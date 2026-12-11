@@ -70,7 +70,7 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
                     <Text style={{ fontFamily: F.body, fontSize: TS.sm, color: th.muted }}>{M(e.name)}</Text>
                   </View>
                   {e.audio && localAudio(e) ? <View accessibilityLabel={t("podSaved")} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}><Icon.dl size={16} color={th.kesk} /></View> : null}
-                  {!e.audio ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 11, color: th.muted, borderWidth: 1, borderColor: th.line2, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 }}>{t("podSoon")}</Text> : null}
+                  {!e.audio ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, color: th.muted, borderWidth: 1, borderColor: th.line2, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 }}>{t("podSoon")}</Text> : null}
                 </Pressable>);
             })}
           </View>)) : null}

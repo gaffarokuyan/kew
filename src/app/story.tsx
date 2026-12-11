@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Animated, { FadeInUp } from "react-native-reanimated";
@@ -15,8 +15,14 @@ import { Icon } from "@/ui/icons";
 import { Btn, confetti, toast } from "@/ui/kit";
 import { F, TS, useTheme } from "@/ui/theme";
 
-export default function Story() {
+/** Guard: an unknown or missing node (old link, reload on the web) goes home instead of crashing. */
+export default function StoryGuard() {
   const { node } = useLocalSearchParams<{ node: string }>();
+  if (!node || !NODE[node] || !UNIT[NODE[node].unit]?.story) return <Redirect href="/" />;
+  return <Story node={node} />;
+}
+
+function Story({ node }: { node: string }) {
   const th = useTheme(); const ins = useSafeAreaInsets();
   const n = NODE[node]; const st = UNIT[n.unit].story!;
   const me = st.lines.find((l) => l[3])?.[0];

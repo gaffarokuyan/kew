@@ -58,7 +58,7 @@ export default function Plus() {
             {(["monthly", "yearly"] as const).map((k) => { const on = plan === k; return (
               <Pressable key={k} onPress={() => { buzz("select"); setPlan(k); }} accessibilityRole="radio" accessibilityState={{ checked: on }}
                 style={{ flex: 1, gap: 2, padding: 14, paddingTop: 18, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: on ? 2.5 : 1.5, borderColor: on ? th.zer : "rgba(246,240,228,0.3)", backgroundColor: on ? "rgba(217,162,27,0.14)" : "transparent" }}>
-                {k === "yearly" ? <Text style={{ position: "absolute", top: -9, left: 12, overflow: "hidden", paddingHorizontal: 7, paddingVertical: 1, borderRadius: 6, backgroundColor: th.zer, color: "#2E1F00", fontFamily: F.bodyHeavy, fontSize: 10, letterSpacing: 0.6 }}>{t("plusBest")}</Text> : null}
+                {k === "yearly" ? <Text style={{ position: "absolute", top: -9, left: 12, overflow: "hidden", paddingHorizontal: 7, paddingVertical: 1, borderRadius: 6, backgroundColor: th.zer, color: "#2E1F00", fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6 }}>{t("plusBest")}</Text> : null}
                 <Text style={{ fontFamily: F.bodyHeavy, fontSize: 15, color: th.panelInk }}>{t(k === "yearly" ? "plusYearly" : "plusMonthly")}</Text>
                 <Text style={{ fontFamily: F.display, fontSize: 22, color: th.panelInk }}>{k === "yearly" ? PRICE.yearly : PRICE.monthly}</Text>
                 {k === "yearly" ? <Text style={{ fontFamily: F.body, fontSize: 12, color: "rgba(246,240,228,0.7)" }}>≈ {PRICE.yearlyMonth} / {t("plusMonthly").toLocaleLowerCase()}</Text> : null}

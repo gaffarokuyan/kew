@@ -173,7 +173,7 @@ function Zone({ label, color }: { label: string; color: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 14, paddingVertical: 4 }}>
       <View style={{ flex: 1, borderTopWidth: 2, borderStyle: "dashed", borderColor: color }} />
-      <Text style={{ fontFamily: F.bodyHeavy, fontSize: 11, letterSpacing: 0.6, color }}>{label.toUpperCase()}</Text>
+      <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6, color }}>{label.toUpperCase()}</Text>
       <View style={{ flex: 1, borderTopWidth: 2, borderStyle: "dashed", borderColor: color }} />
     </View>);
 }
@@ -186,7 +186,7 @@ function TierStrip({ tier }: { tier: number }) {
       {TIERS.map((x, i) => (
         <View key={x.ku} style={{ alignItems: "center", gap: 3, opacity: tier < 0 || i <= tier ? 1 : 0.35 }}>
           <Diamond size={i === tier ? 26 : 16} color={x.c} filled={tier < 0 || i <= tier} />
-          {i === tier ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 10, color: th.ink }}>{x.ku}</Text> : null}
+          {i === tier ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, color: th.ink }}>{x.ku}</Text> : null}
         </View>))}
     </View>);
 }

@@ -93,17 +93,18 @@ function staleChunk(error: unknown) {
 }
 
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  const th = useTheme();
   if (staleChunk(error)) return null;
   return (
-    <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 24, gap: 14, backgroundColor: "#FBF6EC" }}>
-      <Text style={{ fontSize: 22, fontWeight: "800", color: "#2A1F14" }}>Juji bir hatayla karşılaştı</Text>
-      <Text selectable style={{ fontSize: 13, color: "#6B5A47" }}>{String(error?.message || error)}</Text>
-      <Text selectable style={{ fontSize: 11, color: "#9A8A77" }}>{String(error?.stack || "").split("\n").slice(0, 6).join("\n")}</Text>
-      <Pressable onPress={() => { try { switchCourse("kmr"); } catch {} retry(); }} style={{ padding: 14, borderRadius: 12, backgroundColor: "#3F7A4F" }}>
+    <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 24, gap: 14, backgroundColor: th.bg }}>
+      <Text style={{ fontSize: 22, fontWeight: "800", color: th.ink }}>Juji bir hatayla karşılaştı</Text>
+      <Text selectable style={{ fontSize: 13, color: th.muted }}>{String(error?.message || error)}</Text>
+      <Text selectable style={{ fontSize: 12, color: th.muted }}>{String(error?.stack || "").split("\n").slice(0, 6).join("\n")}</Text>
+      <Pressable onPress={() => { try { switchCourse("kmr"); } catch {} retry(); }} accessibilityRole="button" style={{ padding: 14, borderRadius: 12, backgroundColor: th.kesk }}>
         <Text style={{ color: "#fff", fontWeight: "800", textAlign: "center" }}>Kurmancî kursuna dön</Text>
       </Pressable>
-      <Pressable onPress={retry} style={{ padding: 14, borderRadius: 12, borderWidth: 1.5, borderColor: "#C9B99F" }}>
-        <Text style={{ color: "#2A1F14", fontWeight: "700", textAlign: "center" }}>Tekrar dene</Text>
+      <Pressable onPress={retry} accessibilityRole="button" style={{ padding: 14, borderRadius: 12, borderWidth: 1.5, borderColor: th.line2 }}>
+        <Text style={{ color: th.ink, fontWeight: "700", textAlign: "center" }}>Tekrar dene</Text>
       </Pressable>
     </ScrollView>
   );

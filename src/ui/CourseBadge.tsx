@@ -25,7 +25,7 @@ export function CourseRow({ id, name, sub, beta, on, onPress }: { id: CourseId; 
       <View style={{ flex: 1, gap: 1 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <Text style={{ fontFamily: F.display, fontSize: 19, color: th.ink }}>{name}</Text>
-          {beta ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 11, color: th.zerDeep, borderWidth: 1, borderColor: th.zer, borderRadius: 6, paddingHorizontal: 5 }}>{beta}</Text> : null}
+          {beta ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, color: th.zerDeep, borderWidth: 1, borderColor: th.zer, borderRadius: 6, paddingHorizontal: 5 }}>{beta}</Text> : null}
         </View>
         <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: 13, color: th.muted }}>{sub}</Text>
       </View>

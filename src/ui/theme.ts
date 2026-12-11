@@ -9,7 +9,7 @@ import { useColorScheme } from "react-native";
  */
 const light = {
   bg: "#F7F5F0", surface: "#FFFFFF", surface2: "#EFEBE3", line: "#E2DCD0", line2: "#CFC6B6",
-  ink: "#2A211B", muted: "#6B6157", faint: "#978D81",
+  ink: "#2A211B", muted: "#6B6157", faint: "#7E7468",
   kesk: "#2F7A4B", keskDeep: "#1F5A36", keskSoft: "#E3EFE4",
   zer: "#E3A72F", zerDeep: "#855700", zerSoft: "#FBF0D6",
   sor: "#B83440", sorDeep: "#8C2230", sorSoft: "#F8E1DF",
@@ -20,7 +20,7 @@ const light = {
 };
 const dark: typeof light = {
   bg: "#161A2B", surface: "#1E2336", surface2: "#282E45", line: "#343B57", line2: "#4A5274",
-  ink: "#F3EEE4", muted: "#B0AA9F", faint: "#7F7C8A",
+  ink: "#F3EEE4", muted: "#B0AA9F", faint: "#9894A3",
   kesk: "#2F8253", keskDeep: "#8FD3A6", keskSoft: "#1D372B",
   zer: "#E8B341", zerDeep: "#F2C766", zerSoft: "#3A3020",
   sor: "#C2414B", sorDeep: "#F2959B", sorSoft: "#3E2229",

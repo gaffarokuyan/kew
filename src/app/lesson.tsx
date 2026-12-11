@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Animated, { Easing, FadeIn, FadeInDown, SlideInDown, SlideInRight, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming, ZoomIn } from "react-native-reanimated";
@@ -54,9 +54,16 @@ function build(params: { node?: string; practice?: string; jump?: string; legend
   return { kind, exs, id: null, practice: true, xp: 10 };
 }
 
-export default function Lesson() {
+type LP = { node?: string; practice?: string; jump?: string; legend?: string };
+/** Guard: a lesson needs a node, practice kind, jump or legend; a bare /lesson link (web reload, old link) goes home. */
+export default function LessonGuard() {
+  const params = useLocalSearchParams<LP>();
+  if (!(params.node && NODE[params.node]) && !params.practice && !params.jump && !params.legend) return <Redirect href="/" />;
+  return <Lesson params={params} />;
+}
+
+function Lesson({ params }: { params: LP }) {
   const [startedAt] = useState(() => Date.now());
-  const params = useLocalSearchParams<{ node?: string; practice?: string; jump?: string; legend?: string }>();
   const th = useTheme(); const s = useS(); const ins = useSafeAreaInsets();
   const init = useMemo(() => build(params), []);
   const [queue, setQueue] = useState<Ex[]>(() => init.exs.map((e) => ({ ...e })));
@@ -169,7 +176,7 @@ export default function Lesson() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 16, height: 56 }}>
           <Pressable onPress={() => setQuit(true)} accessibilityRole="button" accessibilityLabel={t("quitAria")} style={{ width: 44, height: 44, marginLeft: -10, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
           <View style={{ flex: 1 }}>
-            {combo >= 2 ? <Animated.Text key={combo} entering={ZoomIn.springify().damping(10)} style={{ position: "absolute", top: -17, left: 4, fontFamily: F.bodyHeavy, fontSize: 11, letterSpacing: 0.8, color: combo >= 3 ? th.zerDeep : th.keskDeep }}>{t("comboTag", { n: combo })}</Animated.Text> : null}
+            {combo >= 2 ? <Animated.Text key={combo} entering={ZoomIn.springify().damping(10)} style={{ position: "absolute", top: -17, left: 4, fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.8, color: combo >= 3 ? th.zerDeep : th.keskDeep }}>{t("comboTag", { n: combo })}</Animated.Text> : null}
             <LessonBar pct={pct} hot={combo >= 3} />
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }} accessible accessibilityLabel={inf ? "∞" : t("heartsAria", { n: heartLabel })}><Icon.heart size={22} color={inf ? th.sky : th.sor} /><Text style={{ fontFamily: F.bodyHeavy, fontSize: 17, color: inf ? th.skyDeep : th.sorDeep }}>{heartLabel}</Text></View>

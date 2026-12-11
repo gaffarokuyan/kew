@@ -103,7 +103,7 @@ export default function EpisodeScreen() {
                 style={{ flexDirection: rtl ? "row-reverse" : "row", gap: 12, padding: 10, borderRadius: 12, backgroundColor: on ? th.surface : "transparent", borderWidth: on ? 1.5 : 0, borderColor: th.zer }}>
                 <View style={{ alignItems: "center", width: 46 }}>
                   <Avatar name={l.s} size={40} />
-                  <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: 11, color: th.muted }}>{l.s}</Text>
+                  <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: 12, color: th.muted }}>{l.s}</Text>
                 </View>
                 <View style={{ flex: 1, gap: 3 }}>
                   <Text style={{ fontFamily: F.serif, fontSize: 20, lineHeight: 28, color: th.ink, textAlign: rtl ? "right" : "left", writingDirection: rtl ? "rtl" : "ltr" }}>{main(l)}</Text>

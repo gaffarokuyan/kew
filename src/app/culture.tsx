@@ -81,7 +81,7 @@ export default function Culture() {
               style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 12, borderTopLeftRadius: 3, borderWidth: 1.5, borderColor: c === card ? th.plum : th.line2, backgroundColor: th.surface }}>
               <View style={{ width: 10, height: 10, borderRadius: 2, transform: [{ rotate: "45deg" }], backgroundColor: seen[c.id] ? th.kesk : th.line2 }} />
               <Text style={{ flex: 1, fontFamily: F.serif, fontSize: TS.md, color: th.ink }}>{c.title}</Text>
-              {c === weekCard() ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 11, color: th.zerDeep }}>{t("cultNew")}</Text> : null}
+              {c === weekCard() ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, color: th.zerDeep }}>{t("cultNew")}</Text> : null}
             </Pressable>))}
         </View>
       </ScrollView>

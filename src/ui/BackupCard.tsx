@@ -44,7 +44,7 @@ export function BackupCard() {
         <Btn title={busy ? "…" : t("bkTurnOn")} kind="sky" disabled={busy} onPress={now} />
       </> : <>
         <View style={{ alignItems: "center", gap: 4, padding: 12, borderRadius: 12, backgroundColor: th.zerSoft }}>
-          <Text style={{ fontFamily: F.bodyHeavy, fontSize: 11, letterSpacing: 1, color: th.zerDeep }}>{t("bkCode").toLocaleUpperCase()}</Text>
+          <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 1, color: th.zerDeep }}>{t("bkCode").toLocaleUpperCase()}</Text>
           <Text selectable style={{ fontFamily: F.bodyHeavy, fontSize: 26, letterSpacing: 3, color: th.ink }}>{fmtCode(b.code)}</Text>
           <Text style={{ fontFamily: F.body, fontSize: 12, lineHeight: 17, color: th.zerDeep, textAlign: "center" }}>{t("bkKeep")}</Text>
         </View>

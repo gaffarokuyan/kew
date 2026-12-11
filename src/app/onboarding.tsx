@@ -128,7 +128,7 @@ export default function Onboarding() {
                   <View style={{ flex: 1, gap: 2 }}>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                       <Text style={{ fontFamily: F.display, fontSize: TS.lg + 2, color: th.ink }}>{c.name}</Text>
-                      {c.beta ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 11, color: th.zerDeep, borderWidth: 1, borderColor: th.zer, borderRadius: 6, paddingHorizontal: 5 }}>{t("courseBeta")}</Text> : null}
+                      {c.beta ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, color: th.zerDeep, borderWidth: 1, borderColor: th.zer, borderRadius: 6, paddingHorizontal: 5 }}>{t("courseBeta")}</Text> : null}
                     </View>
                     <Text style={{ fontFamily: F.serif, fontSize: TS.md, color: th.ink, writingDirection: smp.hiLat ? "rtl" : "ltr", textAlign: "left" }}>{smp.hi}</Text>
                     {smp.hiLat ? <Text style={{ fontFamily: F.italic, fontSize: TS.sm, color: th.muted }}>{smp.hiLat}</Text> : null}
@@ -195,7 +195,7 @@ export default function Onboarding() {
               {[0, 1].map((k) => { const rec = (s.level >= 2 ? 1 : 0) === k; return (
                 <Pressable key={k} onPress={() => { tap(); if (k === 0) setStep(8); else setStep(4); }} accessibilityRole="button" accessibilityLabel={`${t(k ? "onbKnowQ" : "onbNewQ")}. ${t(k ? "onbKnowSub" : "onbNewSub")}`}
                   style={({ pressed }) => ({ ...choice(rec)({ pressed }), minHeight: 96, paddingTop: 18 })}>
-                  {rec ? <Text style={{ position: "absolute", top: -9, right: 12, overflow: "hidden", paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: th.sky, color: "#fff", fontFamily: F.bodyHeavy, fontSize: 11, letterSpacing: 0.6 }}>{t("onbRec").toLocaleUpperCase(s.lang === "tr" ? "tr" : "en")}</Text> : null}
+                  {rec ? <Text style={{ position: "absolute", top: -9, right: 12, overflow: "hidden", paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: th.sky, color: "#fff", fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6 }}>{t("onbRec").toLocaleUpperCase(s.lang === "tr" ? "tr" : "en")}</Text> : null}
                   {k === 0 ? <BookOne /> : <Compass />}
                   <View style={{ flex: 1, gap: 2 }}>
                     <Text style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 24, color: th.ink }}>{t(k ? "onbKnowQ" : "onbNewQ")}</Text>

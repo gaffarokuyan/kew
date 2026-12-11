@@ -196,11 +196,13 @@ function PathNode({ n, off, cur, here, deco, onPress }: { n: NodeT; off: number;
       {deco ? <PathDeco side={off < 0 ? 1 : -1} juji={here} color={uc} seed={n.ui} /> : null}
       <View style={{ width: 88, height: 88, transform: [{ translateX: off }] }}>
         {/* "Start" flag sits beside the stop, on the side with more room, so it never covers a unit heading. */}
-        {cur && <Animated.View style={[{ position: "absolute", top: 28, flexDirection: off > 0 ? "row-reverse" : "row", alignItems: "center", zIndex: 2 }, off > 0 ? { right: 88 + 12 } : { left: 88 + 12 }, tip]} pointerEvents="none">
+        {cur && <Animated.View style={[{ position: "absolute", top: 28, flexDirection: off > 0 ? "row-reverse" : "row", alignItems: "center", zIndex: 2 }, off > 0 ? { right: 88 + 12 } : { left: 88 + 12 }, tip]} pointerEvents="box-none">
           <View style={{ width: 10, height: 10, backgroundColor: th.ink, transform: [{ rotate: "45deg" }], [off > 0 ? "marginLeft" : "marginRight"]: -6 }} />
-          <View style={{ paddingHorizontal: 14, paddingVertical: 6, borderRadius: 10, backgroundColor: th.ink }}>
+          {/* The flag is tappable too (people tap the word "Start"); hidden from screen readers, the stop itself is the button. */}
+          <Pressable onPress={onPress} accessible={false} importantForAccessibility="no-hide-descendants" hitSlop={10}
+            style={({ pressed }) => ({ paddingHorizontal: 14, paddingVertical: 6, borderRadius: 10, backgroundColor: th.ink, opacity: pressed ? 0.8 : 1 })}>
             <Text style={{ fontFamily: F.bodyHeavy, color: th.bg, fontSize: TS.sm }}>{t("start")}</Text>
-          </View>
+          </Pressable>
         </Animated.View>}
         {cur && <ProgressLozenge pct={unitPct} color={uc} />}
         <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !un, checked: dn }}

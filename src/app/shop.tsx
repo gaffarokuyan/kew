@@ -117,7 +117,7 @@ function Item({ ic, ti, su, cost, dis, on, act, badge, i }: { ic: React.ReactNod
   const th = useTheme();
   return (
     <Animated.View entering={FadeInDown.delay(i * 50).duration(260)} style={{ flexDirection: "row", alignItems: "center", gap: 14, padding: 14, borderRadius: 16, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: 4, borderColor: th.line2, backgroundColor: th.surface }}>
-      {badge ? <Text style={{ position: "absolute", top: -9, right: 12, overflow: "hidden", paddingHorizontal: 7, paddingVertical: 1, borderRadius: 6, backgroundColor: th.sor, color: "#fff", fontFamily: F.bodyHeavy, fontSize: 11, letterSpacing: 0.6 }}>{badge}</Text> : null}
+      {badge ? <Text style={{ position: "absolute", top: -9, right: 12, overflow: "hidden", paddingHorizontal: 7, paddingVertical: 1, borderRadius: 6, backgroundColor: th.sor, color: "#fff", fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6 }}>{badge}</Text> : null}
       <View style={{ width: 54, height: 54, borderRadius: 14, borderTopLeftRadius: 4, alignItems: "center", justifyContent: "center", backgroundColor: th.surface2 }}>{ic}</View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 24, color: th.ink }}>{ti}</Text>
