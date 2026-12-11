@@ -107,7 +107,7 @@ export default function Onboarding() {
           <View style={{ alignItems: "center", gap: 10 }}>
             <Floaters />
             <Animated.View entering={ZoomIn.springify().damping(11)}><Juji size={190} /></Animated.View>
-            <Text accessibilityRole="header" style={{ fontFamily: F.italicBold, fontSize: 64, lineHeight: 70, color: th.panelInk, letterSpacing: -1 }}>Juji</Text>
+            <Text accessibilityRole="header" style={{ fontFamily: F.italicBold, fontSize: 52, lineHeight: 60, color: th.panelInk, letterSpacing: -1 }}>JujiLingo</Text>
             <KilimRule color={th.zer} accent={th.sor} h={12} seed={2} style={{ width: 200 }} />
             <Text style={{ fontFamily: F.display, fontSize: 26, lineHeight: 32, color: th.panelInk, textAlign: "center", maxWidth: 320 }}>{t("welcomeTag")}</Text>
             <Text style={{ fontFamily: F.body, fontSize: TS.md, lineHeight: 22, color: "rgba(246,240,228,0.8)", textAlign: "center", maxWidth: 320 }}>{t("welcomeSub")}</Text>

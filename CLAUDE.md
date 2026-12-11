@@ -10,10 +10,11 @@ Bu dosya, projeye başka bir Claude oturumundan / hesabından devam edebilmek i�
 
 ## 1. Proje nedir
 
-**Juji**, Duolingo tarzı bir Kürtçe öğrenme uygulaması (maskot: Juji, kirpi). Arayüz dili Türkçe / İngilizce / Almanca.
+**JujiLingo** (eski adı Juji), Duolingo tarzı bir Kürtçe öğrenme uygulaması (maskot: Juji, kirpi). Arayüz dili Türkçe / İngilizce / Almanca.
 
 | | |
 |---|---|
+| Ad | **JujiLingo** (Aralık 2026; Play'de "Jûjî: Learn Kurdish" adlı başka uygulama olduğu için. Maskot hâlâ Juji) |
 | Paket | `com.okuyanstudio.jujilang` |
 | Depo / dal | `gaffarokuyan/kew`, çalışma dalı **`b1-kilim-tasarim`** (main'e push yok) |
 | Web sürümü | https://gaffarokuyan.github.io/kew/ (`gh-pages` dalı) |
