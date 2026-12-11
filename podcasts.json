@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -1302,6 +1302,142 @@
    "dur": 42.9
   },
   {
+   "id": "kmr-a2-06",
+   "course": "kmr",
+   "lvl": "A2",
+   "n": 6,
+   "title": "Li otogarê",
+   "name": "Otogarda|At the bus station|Am Busbahnhof",
+   "sub": "Yolculuk ve bilet almak|Travel and buying tickets|Reisen und Fahrkarten kaufen",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-06.mp3",
+   "lines": [
+    {
+     "s": "Juji",
+     "t": "Silav hevalno! Îro em li otogara Amedê ne. Hêvî dixwaze biçe Wanê.",
+     "m": "Merhaba arkadaşlar! Bugün Amed otogarındayız. Hêvî Wan'a gitmek istiyor.|Hi friends! Today we are at the Amed bus station. Hêvî wants to go to Wan.|Hallo Freunde! Heute sind wir am Busbahnhof von Amed. Hêvî möchte nach Wan fahren.",
+     "at": 0.5
+    },
+    {
+     "s": "Hêvî",
+     "t": "Rojbaş. Ji kerema xwe, bilêtek ji bo Wanê heye?",
+     "m": "İyi günler. Lütfen, Wan'a bir bilet var mı?|Good morning. Is there a ticket to Wan, please?|Guten Tag. Gibt es bitte eine Fahrkarte nach Wan?",
+     "at": 6.37
+    },
+    {
+     "s": "Serhed",
+     "t": "Rojbaş xwişka min. Erê, otobûsa saet dehan û ya saet duyan heye.",
+     "m": "İyi günler bacım. Evet, saat ondaki ve saat ikideki otobüs var.|Good morning. Yes, there is a bus at ten and one at two.|Guten Tag. Ja, es gibt einen Bus um zehn und einen um zwei.",
+     "at": 10.77
+    },
+    {
+     "s": "Hêvî",
+     "t": "Ya saet dehan çiqas dikişîne?",
+     "m": "Saat ondaki ne kadar sürüyor?|How long does the ten o'clock one take?|Wie lange dauert der um zehn?",
+     "at": 16.73
+    },
+    {
+     "s": "Serhed",
+     "t": "Nêzîkî şeş saetan. Li Bedlîsê nîv saetê disekine.",
+     "m": "Yaklaşık altı saat. Bedlîs'te yarım saat duruyor.|About six hours. It stops in Bedlîs for half an hour.|Ungefähr sechs Stunden. In Bedlîs hält er eine halbe Stunde.",
+     "at": 19.21
+    },
+    {
+     "s": "Hêvî",
+     "t": "Baş e. Bihayê bilêtê çiqas e?",
+     "m": "Tamam. Biletin fiyatı ne kadar?|OK. How much is the ticket?|Gut. Was kostet die Fahrkarte?",
+     "at": 23.72
+    },
+    {
+     "s": "Serhed",
+     "t": "Pênc sed lîre. Tu dixwazî li kêleka pencereyê rûnî?",
+     "m": "Beş yüz lira. Pencere kenarında oturmak ister misin?|Five hundred lira. Would you like to sit by the window?|Fünfhundert Lira. Möchtest du am Fenster sitzen?",
+     "at": 26.68
+    },
+    {
+     "s": "Hêvî",
+     "t": "Erê, ji kerema xwe. Ez dixwazim Gola Wanê bibînim.",
+     "m": "Evet, lütfen. Van Gölü'nü görmek istiyorum.|Yes, please. I want to see Lake Wan.|Ja, bitte. Ich möchte den Wansee sehen.",
+     "at": 30.65
+    },
+    {
+     "s": "Serhed",
+     "t": "Fermo, bilêta te. Kursiya te hejmar diwanzdeh e. Rêwîtiya te xweş be!",
+     "m": "Buyur, biletin. Koltuğun on iki numara. İyi yolculuklar!|Here is your ticket. Your seat is number twelve. Have a nice trip!|Bitte, deine Fahrkarte. Dein Platz ist Nummer zwölf. Gute Reise!",
+     "at": 34.86
+    },
+    {
+     "s": "Hêvî",
+     "t": "Gelek spas. Otobûs ji kîjan platformê radibe?",
+     "m": "Çok teşekkürler. Otobüs hangi perondan kalkıyor?|Thanks a lot. Which platform does the bus leave from?|Vielen Dank. Von welchem Bussteig fährt der Bus ab?",
+     "at": 40.98
+    },
+    {
+     "s": "Serhed",
+     "t": "Ji platforma heftan. Deh deqîqe berê li wir be.",
+     "m": "Yedi numaralı perondan. On dakika önce orada ol.|From platform seven. Be there ten minutes early.|Von Bussteig sieben. Sei zehn Minuten vorher da.",
+     "at": 45.11
+    },
+    {
+     "s": "Juji",
+     "t": "We bihîst? Bilêt, kursî, platform, rêwîtî. Rêwîtiya we jî xweş be! Bi xatirê we!",
+     "m": "Duydunuz mu? Bilet, koltuk, peron, yolculuk. Sizin de yolculuğunuz güzel olsun! Hoşça kalın!|Did you hear? Ticket, seat, platform, trip. Have a nice trip too! Goodbye!|Habt ihr gehört? Fahrkarte, Sitz, Bussteig, Reise. Gute Reise auch euch! Tschüss!",
+     "at": 49.02
+    }
+   ],
+   "words": [
+    [
+     "otogar",
+     "otogar|bus station|Busbahnhof"
+    ],
+    [
+     "bilêt",
+     "bilet|ticket|Fahrkarte"
+    ],
+    [
+     "kursî",
+     "koltuk|seat|Sitz"
+    ],
+    [
+     "rêwîtî",
+     "yolculuk|trip|Reise"
+    ],
+    [
+     "radibe",
+     "kalkıyor|departs|fährt ab"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Hêvî nereye gidiyor?|Where is Hêvî going?|Wohin fährt Hêvî?",
+     "o": [
+      "Wan|Wan|Wan",
+      "Bedlîs|Bedlîs|Bedlîs",
+      "Riha|Riha|Riha"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Yolculuk ne kadar sürüyor?|How long is the trip?|Wie lange dauert die Fahrt?",
+     "o": [
+      "Yaklaşık altı saat|About six hours|Etwa sechs Stunden",
+      "İki saat|Two hours|Zwei Stunden",
+      "On saat|Ten hours|Zehn Stunden"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Hêvî neden pencere kenarı istiyor?|Why does Hêvî want a window seat?|Warum will Hêvî am Fenster sitzen?",
+     "o": [
+      "Van Gölü'nü görmek için|To see Lake Wan|Um den Wansee zu sehen",
+      "Uyumak için|To sleep|Um zu schlafen",
+      "Kitap okumak için|To read|Um zu lesen"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 56.8
+  },
+  {
    "id": "kmr-b1-01",
    "course": "kmr",
    "lvl": "B1",
@@ -1458,6 +1594,414 @@
     }
    ],
    "dur": 87.0
+  },
+  {
+   "id": "kmr-b1-02",
+   "course": "kmr",
+   "lvl": "B1",
+   "n": 2,
+   "title": "Mala Dengbêjan",
+   "name": "Dengbêjler Evi|The House of Dengbêjs|Das Haus der Dengbêj",
+   "sub": "Sözlü gelenek ve geçmiş alışkanlıklar|Oral tradition and past habits|Mündliche Tradition und Gewohnheiten",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b1-02.mp3",
+   "lines": [
+    {
+     "s": "Juji",
+     "t": "Silav hevalno! Îro em li Mala Dengbêjan a Amedê ne. Hêvî bi Bapîr re diaxive.",
+     "m": "Merhaba arkadaşlar! Bugün Amed'deki Dengbêjler Evi'ndeyiz. Hêvî, Dede ile konuşuyor.|Hi friends! Today we are at the House of Dengbêjs in Amed. Hêvî is talking with Grandpa.|Hallo Freunde! Heute sind wir im Haus der Dengbêj in Amed. Hêvî spricht mit Opa.",
+     "at": 0.5
+    },
+    {
+     "s": "Hêvî",
+     "t": "Bapîr, dengbêjî çi ye? Gelek kes dibêjin stran e, lê ew ne tenê stran e, ne wisa?",
+     "m": "Dede, dengbêjlik nedir? Birçok kişi şarkı diyor ama sadece şarkı değil, değil mi?|Grandpa, what is dengbêjî? Many people say it's singing, but it's not just singing, right?|Opa, was ist Dengbêjî? Viele sagen, es sei Gesang, aber es ist nicht nur Gesang, oder?",
+     "at": 6.96
+    },
+    {
+     "s": "Bapîr",
+     "t": "Rast e keça min. Dengbêjî çîrok e, dîrok e. Dengbêj bûyerên kevin bi dengê xwe vedibêjin.",
+     "m": "Doğru kızım. Dengbêjlik hikâyedir, tarihtir. Dengbêjler eski olayları sesleriyle anlatır.|That's right, my girl. Dengbêjî is story, it is history. Dengbêjs tell old events with their voice.|Richtig, mein Kind. Dengbêjî ist Erzählung und Geschichte. Die Dengbêj erzählen alte Ereignisse mit ihrer Stimme.",
+     "at": 13.95
+    },
+    {
+     "s": "Hêvî",
+     "t": "Te çawa dengbêjî nas kir?",
+     "m": "Dengbêjliği nasıl tanıdın?|How did you get to know dengbêjî?|Wie hast du Dengbêjî kennengelernt?",
+     "at": 21.24
+    },
+    {
+     "s": "Bapîr",
+     "t": "Dema ez ciwan bûm, şevên zivistanê em li odeya gund kom dibûn. Dengbêjan heta sibê stran digotin û me guhdarî dikir.",
+     "m": "Gençken kış gecelerinde köy odasında toplanırdık. Dengbêjler sabaha kadar söyler, biz dinlerdik.|When I was young, on winter nights we gathered in the village room. The dengbêjs sang until morning and we listened.|Als ich jung war, versammelten wir uns in Winternächten im Dorfraum. Die Dengbêj sangen bis zum Morgen, und wir hörten zu.",
+     "at": 23.31
+    },
+    {
+     "s": "Hêvî",
+     "t": "Ma we stranên wan ji ber dikirin?",
+     "m": "Onların şarkılarını ezberler miydiniz?|Did you learn their songs by heart?|Habt ihr ihre Lieder auswendig gelernt?",
+     "at": 31.61
+    },
+    {
+     "s": "Bapîr",
+     "t": "Erê. Ne nivîs hebû, ne radyo. Her tişt di bîra mirovan de diman.",
+     "m": "Evet. Ne yazı vardı ne radyo. Her şey insanların hafızasında kalırdı.|Yes. There was no writing, no radio. Everything stayed in people's memory.|Ja. Es gab keine Schrift und kein Radio. Alles blieb im Gedächtnis der Menschen.",
+     "at": 34.11
+    },
+    {
+     "s": "Hêvî",
+     "t": "Îro ciwan hîn jî guhdariya dengbêjan dikin?",
+     "m": "Bugün gençler hâlâ dengbêjleri dinliyor mu?|Do young people still listen to dengbêjs today?|Hören junge Leute heute noch den Dengbêj zu?",
+     "at": 39.15
+    },
+    {
+     "s": "Bapîr",
+     "t": "Hinek dikin. Heke ciwan guhdarî nekin, ev mîrate dê winda bibe.",
+     "m": "Bazıları dinliyor. Gençler dinlemezse bu miras kaybolur.|Some do. If young people don't listen, this heritage will be lost.|Manche schon. Wenn die Jungen nicht zuhören, geht dieses Erbe verloren.",
+     "at": 42.32
+    },
+    {
+     "s": "Hêvî",
+     "t": "Ez dixwazim stranekê qeyd bikim û li ser înternetê parve bikim.",
+     "m": "Bir şarkı kaydedip internette paylaşmak istiyorum.|I want to record a song and share it on the internet.|Ich möchte ein Lied aufnehmen und im Internet teilen.",
+     "at": 47.26
+    },
+    {
+     "s": "Bapîr",
+     "t": "Pir baş e! Wê demê dengê me dê bigihêje hemû dinyayê.",
+     "m": "Çok güzel! O zaman sesimiz bütün dünyaya ulaşır.|Very good! Then our voice will reach the whole world.|Sehr gut! Dann erreicht unsere Stimme die ganze Welt.",
+     "at": 51.77
+    },
+    {
+     "s": "Juji",
+     "t": "Mala Dengbêjan her roj vekirî ye. Hûn jî serdana wê bikin! Bi xatirê we!",
+     "m": "Dengbêjler Evi her gün açık. Siz de ziyaret edin! Hoşça kalın!|The House of Dengbêjs is open every day. Visit it too! Goodbye!|Das Haus der Dengbêj ist jeden Tag geöffnet. Besucht es auch! Tschüss!",
+     "at": 55.85
+    }
+   ],
+   "words": [
+    [
+     "dengbêj",
+     "dengbêj, sözlü anlatıcı|dengbêj, oral storyteller|Dengbêj, mündlicher Erzähler"
+    ],
+    [
+     "ji ber kirin",
+     "ezberlemek|to memorise|auswendig lernen"
+    ],
+    [
+     "mîrate",
+     "miras|heritage|Erbe"
+    ],
+    [
+     "qeyd kirin",
+     "kaydetmek|to record|aufnehmen"
+    ],
+    [
+     "parve kirin",
+     "paylaşmak|to share|teilen"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Eskiden kış gecelerinde nerede toplanırlardı?|Where did they gather on winter nights?|Wo versammelten sie sich in Winternächten?",
+     "o": [
+      "Köy odasında|In the village room|Im Dorfraum",
+      "Okulda|At school|In der Schule",
+      "Camide|At the mosque|In der Moschee"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Her şey neden hafızada kalırdı?|Why did everything stay in memory?|Warum blieb alles im Gedächtnis?",
+     "o": [
+      "Yazı ve radyo yoktu|There was no writing or radio|Es gab keine Schrift und kein Radio",
+      "Herkes çok yaşlıydı|Everyone was very old|Alle waren sehr alt",
+      "Kitaplar pahalıydı|Books were expensive|Bücher waren teuer"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Hêvî ne yapmak istiyor?|What does Hêvî want to do?|Was möchte Hêvî tun?",
+     "o": [
+      "Şarkı kaydedip internette paylaşmak|Record a song and share it online|Ein Lied aufnehmen und online teilen",
+      "Dengbêj olmak|Become a dengbêj|Dengbêj werden",
+      "Köye taşınmak|Move to the village|Ins Dorf ziehen"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 61.2
+  },
+  {
+   "id": "kmr-b2-01",
+   "course": "kmr",
+   "lvl": "B2",
+   "n": 1,
+   "title": "Kurdî li ser telefonê",
+   "name": "Telefonda Kürtçe|Kurdish on the phone|Kurdisch auf dem Handy",
+   "sub": "Tartışma: dil ve teknoloji|Debate: language and technology|Diskussion: Sprache und Technik",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b2-01.mp3",
+   "lines": [
+    {
+     "s": "Juji",
+     "t": "Silav! Mijara me ya îro: Kurdî di dinyaya dîjîtal de. Serhed bernamenûs e, Hêvî jî mamosteya kurdî ye.",
+     "m": "Merhaba! Bugünkü konumuz: dijital dünyada Kürtçe. Serhed yazılımcı, Hêvî de Kürtçe öğretmeni.|Hi! Today's topic: Kurdish in the digital world. Serhed is a programmer and Hêvî is a Kurdish teacher.|Hallo! Unser heutiges Thema: Kurdisch in der digitalen Welt. Serhed ist Programmierer und Hêvî Kurdischlehrerin.",
+     "at": 0.5
+    },
+    {
+     "s": "Serhed",
+     "t": "Bi ya min, pirsgirêka herî mezin klavye ye. Gelek kes tîpên «ê», «î» û «û» nanivîsin, ji ber ku li ser telefonê wan nabînin.",
+     "m": "Bence en büyük sorun klavye. Birçok kişi ê, î ve û harflerini yazmıyor, çünkü telefonda onları bulamıyor.|In my opinion, the biggest problem is the keyboard. Many people don't type ê, î and û because they can't find them on the phone.|Meiner Meinung nach ist die Tastatur das größte Problem. Viele tippen ê, î und û nicht, weil sie sie auf dem Handy nicht finden.",
+     "at": 9.27
+    },
+    {
+     "s": "Hêvî",
+     "t": "Rast e, lê ez difikirim ku pirsgirêk ne tenê teknîkî ye. Gelek ciwan bi kurdî diaxivin, lê qet bi kurdî nanivîsin.",
+     "m": "Doğru, ama bence sorun sadece teknik değil. Birçok genç Kürtçe konuşuyor ama hiç Kürtçe yazmıyor.|True, but I think the problem isn't only technical. Many young people speak Kurdish but never write in Kurdish.|Stimmt, aber ich glaube, das Problem ist nicht nur technisch. Viele Junge sprechen Kurdisch, schreiben aber nie auf Kurdisch.",
+     "at": 19.72
+    },
+    {
+     "s": "Juji",
+     "t": "Li gorî te çima wisa ye?",
+     "m": "Sence neden böyle?|Why is that, in your view?|Warum ist das deiner Meinung nach so?",
+     "at": 28.49
+    },
+    {
+     "s": "Hêvî",
+     "t": "Ji ber ku li dibistanê nivîsandina kurdî hîn nebûne. Heke mirov zimanê xwe nenivîse, ew ziman di dinyaya nû de lawaz dibe.",
+     "m": "Çünkü okulda Kürtçe yazmayı öğrenmediler. İnsan dilini yazmazsa, o dil yeni dünyada zayıflar.|Because they didn't learn to write Kurdish at school. If people don't write their language, it weakens in the new world.|Weil sie in der Schule nicht gelernt haben, Kurdisch zu schreiben. Wenn man seine Sprache nicht schreibt, wird sie in der neuen Welt schwach.",
+     "at": 30.84
+    },
+    {
+     "s": "Serhed",
+     "t": "Ji ber vê yekê sepan girîng in. Mînak, sepanên fêrbûnê ciwanan bi lîstikê hîn dikin.",
+     "m": "Bu yüzden uygulamalar önemli. Örneğin öğrenme uygulamaları gençlere oyunla öğretiyor.|That's why apps matter. For example, learning apps teach young people through games.|Deshalb sind Apps wichtig. Lern-Apps zum Beispiel bringen Jugendlichen spielerisch etwas bei.",
+     "at": 39.93
+    },
+    {
+     "s": "Hêvî",
+     "t": "Ez dipejirînim, lê sepan nikarin cihê malbatê bigirin. Zimanê dayikê pêşî li malê tê fêrkirin.",
+     "m": "Katılıyorum ama uygulamalar ailenin yerini tutamaz. Anadil önce evde öğretilir.|I agree, but apps can't replace the family. The mother tongue is first taught at home.|Einverstanden, aber Apps können die Familie nicht ersetzen. Die Muttersprache lernt man zuerst zu Hause.",
+     "at": 46.96
+    },
+    {
+     "s": "Serhed",
+     "t": "Bê guman. Lê dema ku zarok li ser telefonê kurdî bibînin, ew ê bawer bikin ku zimanê wan jî zimanekî nûjen e.",
+     "m": "Elbette. Ama çocuklar telefonda Kürtçe gördüklerinde, kendi dillerinin de modern bir dil olduğuna inanacaklar.|Of course. But when children see Kurdish on the phone, they'll believe their language is a modern language too.|Natürlich. Aber wenn Kinder Kurdisch auf dem Handy sehen, glauben sie, dass auch ihre Sprache modern ist.",
+     "at": 54.26
+    },
+    {
+     "s": "Juji",
+     "t": "Yanî teknolojî dikare rûmeta zimên jî zêde bike?",
+     "m": "Yani teknoloji dilin itibarını da artırabilir mi?|So technology can also raise the prestige of a language?|Kann Technik also auch das Ansehen einer Sprache steigern?",
+     "at": 62.54
+    },
+    {
+     "s": "Hêvî",
+     "t": "Belê, bi şertê ku em naverokên baş biafirînin: pirtûk, podkast, vîdyo.",
+     "m": "Evet, iyi içerikler üretmemiz şartıyla: kitap, podcast, video.|Yes, on condition that we create good content: books, podcasts, videos.|Ja, vorausgesetzt, wir schaffen gute Inhalte: Bücher, Podcasts, Videos.",
+     "at": 66.47
+    },
+    {
+     "s": "Serhed",
+     "t": "Û divê em bi xwe jî bi kurdî binivîsin: mesaj, şîrove, her tişt!",
+     "m": "Ve biz de Kürtçe yazmalıyız: mesaj, yorum, her şey!|And we ourselves must write in Kurdish too: messages, comments, everything!|Und wir selbst müssen auch auf Kurdisch schreiben: Nachrichten, Kommentare, alles!",
+     "at": 73.16
+    },
+    {
+     "s": "Juji",
+     "t": "Ji îro pê ve, mesajên xwe bi kurdî binivîsin! Bi xatirê we!",
+     "m": "Bugünden itibaren mesajlarınızı Kürtçe yazın! Hoşça kalın!|From today on, write your messages in Kurdish! Goodbye!|Schreibt ab heute eure Nachrichten auf Kurdisch! Tschüss!",
+     "at": 78.7
+    }
+   ],
+   "words": [
+    [
+     "bernamenûs",
+     "yazılımcı|programmer|Programmierer"
+    ],
+    [
+     "sepan",
+     "uygulama|app|App"
+    ],
+    [
+     "nûjen",
+     "modern|modern|modern"
+    ],
+    [
+     "naverok",
+     "içerik|content|Inhalt"
+    ],
+    [
+     "bi şertê ku",
+     "şartıyla|on condition that|vorausgesetzt, dass"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Serhed'e göre en büyük sorun ne?|What is the biggest problem according to Serhed?|Was ist laut Serhed das größte Problem?",
+     "o": [
+      "Klavye|The keyboard|Die Tastatur",
+      "İnternet|The internet|Das Internet",
+      "Okullar|Schools|Die Schulen"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Hêvî'ye göre gençler neden Kürtçe yazmıyor?|Why don't young people write Kurdish, according to Hêvî?|Warum schreiben Jugendliche laut Hêvî kein Kurdisch?",
+     "o": [
+      "Okulda öğrenmediler|They didn't learn it at school|Sie haben es in der Schule nicht gelernt",
+      "Sevmiyorlar|They don't like it|Sie mögen es nicht",
+      "Telefonları yok|They have no phones|Sie haben keine Handys"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Sonunda ne öneriliyor?|What is suggested at the end?|Was wird am Ende vorgeschlagen?",
+     "o": [
+      "Mesajları Kürtçe yazmak|Writing messages in Kurdish|Nachrichten auf Kurdisch schreiben",
+      "Telefonu bırakmak|Giving up phones|Das Handy weglegen",
+      "Yeni klavye almak|Buying a new keyboard|Eine neue Tastatur kaufen"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 83.5
+  },
+  {
+   "id": "kmr-b2-02",
+   "course": "kmr",
+   "lvl": "B2",
+   "n": 2,
+   "title": "Rêya koçberiyê",
+   "name": "Göç yolu|The road of migration|Der Weg der Migration",
+   "sub": "Anlatı ve miş'li geçmiş zaman|Narrative and the past perfect|Erzählung und Plusquamperfekt",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b2-02.mp3",
+   "lines": [
+    {
+     "s": "Juji",
+     "t": "Silav hevalno. Îro çîrokeke dilşewat lê hêvîbexş heye. Dapîra Hêviyê dê behsa koçberiya xwe bike.",
+     "m": "Merhaba arkadaşlar. Bugün yürek yakan ama umut veren bir hikâye var. Hêvî'nin ninesi göçünü anlatacak.|Hi friends. Today there is a heartbreaking but hopeful story. Hêvî's grandmother will tell us about her migration.|Hallo Freunde. Heute gibt es eine bewegende, aber hoffnungsvolle Geschichte. Hêvîs Oma erzählt von ihrer Migration.",
+     "at": 0.5
+    },
+    {
+     "s": "Dapîr",
+     "t": "Me di salên heştêyan de ji gundê xwe koçî bajêr kiribû. Wê demê min nizanîbû ku ez ê careke din venegerim.",
+     "m": "Seksenli yıllarda köyümüzden şehre göç etmiştik. O zaman bir daha dönmeyeceğimi bilmiyordum.|In the eighties we had migrated from our village to the city. Back then I didn't know I would never return.|In den Achtzigern waren wir aus unserem Dorf in die Stadt gezogen. Damals wusste ich nicht, dass ich nie zurückkehren würde.",
+     "at": 8.26
+    },
+    {
+     "s": "Hêvî",
+     "t": "Dapîr, roja ku hûn derketin, te çi bi xwe re biribû?",
+     "m": "Nine, çıktığınız gün yanına ne almıştın?|Grandma, on the day you left, what had you taken with you?|Oma, was hattest du an dem Tag, als ihr gegangen seid, mitgenommen?",
+     "at": 16.04
+    },
+    {
+     "s": "Dapîr",
+     "t": "Tenê boxçeyek û çend wêne. Min mifteya malê jî xistibû berîka xwe, mîna ku em ê sibê vegerin.",
+     "m": "Sadece bir bohça ve birkaç fotoğraf. Evin anahtarını da cebime koymuştum, sanki yarın dönecekmişiz gibi.|Just a bundle and a few photos. I had also put the house key in my pocket, as if we would return tomorrow.|Nur ein Bündel und ein paar Fotos. Den Hausschlüssel hatte ich auch eingesteckt, als würden wir morgen zurückkommen.",
+     "at": 20.31
+    },
+    {
+     "s": "Hêvî",
+     "t": "Ew mifte hîn jî li cem te ye?",
+     "m": "O anahtar hâlâ sende mi?|Do you still have that key?|Hast du den Schlüssel noch?",
+     "at": 27.74
+    },
+    {
+     "s": "Dapîr",
+     "t": "Erê, keça min. Her çiqas mal êdî nemabe jî, ez wê mifteyê wek bîranînekê diparêzim.",
+     "m": "Evet kızım. Ev artık kalmamış olsa da o anahtarı bir hatıra olarak saklıyorum.|Yes, my girl. Even though the house no longer exists, I keep that key as a memory.|Ja, mein Kind. Auch wenn das Haus nicht mehr steht, bewahre ich den Schlüssel als Erinnerung auf.",
+     "at": 30.09
+    },
+    {
+     "s": "Juji",
+     "t": "Li bajêr jiyan çawa bû?",
+     "m": "Şehirde hayat nasıldı?|What was life like in the city?|Wie war das Leben in der Stadt?",
+     "at": 37.01
+    },
+    {
+     "s": "Dapîr",
+     "t": "Destpêkê dijwar bû. Me zimanê bajêr baş nizanîbû, kar jî kêm bû. Lê cîranan alîkariya me kir.",
+     "m": "Başta zordu. Şehrin dilini iyi bilmiyorduk, iş de azdı. Ama komşular bize yardım etti.|At first it was hard. We didn't know the city's language well, and there was little work. But the neighbours helped us.|Am Anfang war es schwer. Wir konnten die Sprache der Stadt nicht gut, und Arbeit gab es kaum. Aber die Nachbarn halfen uns.",
+     "at": 39.48
+    },
+    {
+     "s": "Hêvî",
+     "t": "Paşê jî bavê min çû Almanyayê, ne wisa?",
+     "m": "Sonra da babam Almanya'ya gitti, değil mi?|And then my father went to Germany, right?|Und dann ging mein Vater nach Deutschland, oder?",
+     "at": 47.73
+    },
+    {
+     "s": "Dapîr",
+     "t": "Erê. Malbata me li sê welatan belav bû. Lê her havîn em li hev kom dibin û bi kurdî stranan dibêjin.",
+     "m": "Evet. Ailemiz üç ülkeye dağıldı. Ama her yaz bir araya geliyor ve Kürtçe şarkılar söylüyoruz.|Yes. Our family spread across three countries. But every summer we get together and sing songs in Kurdish.|Ja. Unsere Familie verteilte sich auf drei Länder. Aber jeden Sommer kommen wir zusammen und singen kurdische Lieder.",
+     "at": 51.29
+    },
+    {
+     "s": "Hêvî",
+     "t": "Dapîr, ez soz didim ku ez ê van çîrokan ji zarokên xwe re jî vebêjim.",
+     "m": "Nine, bu hikâyeleri kendi çocuklarıma da anlatacağıma söz veriyorum.|Grandma, I promise I will tell these stories to my own children too.|Oma, ich verspreche, dass ich diese Geschichten auch meinen Kindern erzählen werde.",
+     "at": 59.58
+    },
+    {
+     "s": "Juji",
+     "t": "Koçberî rê diguherîne, lê bîranîn û ziman bi me re dimînin. Bi xatirê we!",
+     "m": "Göç yolu değiştirir, ama hatıralar ve dil bizimle kalır. Hoşça kalın!|Migration changes the road, but memories and language stay with us. Goodbye!|Migration verändert den Weg, aber Erinnerungen und Sprache bleiben bei uns. Tschüss!",
+     "at": 64.86
+    }
+   ],
+   "words": [
+    [
+     "koçberî",
+     "göç|migration|Migration"
+    ],
+    [
+     "mifte",
+     "anahtar|key|Schlüssel"
+    ],
+    [
+     "bîranîn",
+     "hatıra|memory|Erinnerung"
+    ],
+    [
+     "belav bûn",
+     "dağılmak|to scatter|sich verteilen"
+    ],
+    [
+     "soz dan",
+     "söz vermek|to promise|versprechen"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Nine göçerken yanına ne almıştı?|What had Grandma taken when they left?|Was hatte Oma mitgenommen?",
+     "o": [
+      "Bir bohça ve birkaç fotoğraf|A bundle and a few photos|Ein Bündel und ein paar Fotos",
+      "Büyük bir valiz|A big suitcase|Einen großen Koffer",
+      "Hiçbir şey|Nothing|Nichts"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Anahtarı neden saklıyor?|Why does she keep the key?|Warum bewahrt sie den Schlüssel auf?",
+     "o": [
+      "Hatıra olarak|As a memory|Als Erinnerung",
+      "Eve dönmek için|To go back home|Um heimzukehren",
+      "Satmak için|To sell it|Um ihn zu verkaufen"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Aile her yaz ne yapıyor?|What does the family do every summer?|Was macht die Familie jeden Sommer?",
+     "o": [
+      "Toplanıp Kürtçe şarkılar söylüyor|Gathers and sings Kurdish songs|Trifft sich und singt kurdische Lieder",
+      "Köye taşınıyor|Moves to the village|Zieht ins Dorf",
+      "Almanya'ya gidiyor|Goes to Germany|Fährt nach Deutschland"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 70.8
   },
   {
    "id": "ckb-a1-01",
@@ -1922,6 +2466,160 @@
    "dur": 39.7
   },
   {
+   "id": "ckb-a1-04",
+   "course": "ckb",
+   "lvl": "A1",
+   "n": 4,
+   "title": "لە تاکسیدا",
+   "titleLat": "Le taksîda",
+   "name": "Takside|In a taxi|Im Taxi",
+   "sub": "Yön tarifi ve fiyat sormak|Directions and asking prices|Wegbeschreibung und Preise",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-04.mp3",
+   "lines": [
+    {
+     "s": "Juji",
+     "t": "سڵاو هاوڕێیان! ئەمڕۆ ڕۆژدا سواری تاکسی دەبێت. با گوێ بگرین!",
+     "lat": "Sillaw hawrrêyan! Emrro Rojda swarî taksî debêt. Ba gwê bigirîn!",
+     "m": "Merhaba arkadaşlar! Bugün Rojda taksiye biniyor. Haydi dinleyelim!|Hi friends! Today Rojda is taking a taxi. Let's listen!|Hallo Freunde! Heute fährt Rojda Taxi. Hören wir zu!",
+     "at": 0.5
+    },
+    {
+     "s": "Şêrko",
+     "t": "سڵاو خوشکم، فەرموو. بۆ کوێ دەچیت؟",
+     "lat": "Sillaw xuşkim, fermû. Bo kwê deçît?",
+     "m": "Merhaba bacım, buyur. Nereye gidiyorsun?|Hello, please get in. Where are you going?|Hallo, bitte schön. Wohin fährst du?",
+     "at": 5.65
+    },
+    {
+     "s": "Rojda",
+     "t": "سڵاو کاکە. دەمەوێت بچم بۆ بازاڕی گەورە.",
+     "lat": "Sillaw kake. Demewêt biçim bo bazarrî gewre.",
+     "m": "Merhaba ağabey. Büyük çarşıya gitmek istiyorum.|Hello. I want to go to the big bazaar.|Hallo. Ich möchte zum großen Basar.",
+     "at": 8.81
+    },
+    {
+     "s": "Şêrko",
+     "t": "باشە. ڕێگاکە دە خولەکە.",
+     "lat": "Başe. Rêgake de xuleke.",
+     "m": "Tamam. Yol on dakika.|OK. It's a ten-minute ride.|Gut. Die Fahrt dauert zehn Minuten.",
+     "at": 12.71
+    },
+    {
+     "s": "Şêrko",
+     "t": "لێرە بە لای چەپدا دەڕۆین، ڕێگاکە کورتترە.",
+     "lat": "Lêre be lay çepda derroyn, rêgake kurtitre.",
+     "m": "Buradan sola dönüyoruz, yol daha kısa.|We turn left here, the road is shorter.|Hier biegen wir links ab, der Weg ist kürzer.",
+     "at": 15.62
+    },
+    {
+     "s": "Rojda",
+     "t": "چەندە؟",
+     "lat": "Çende?",
+     "m": "Ne kadar?|How much?|Wie viel?",
+     "at": 19.11
+    },
+    {
+     "s": "Şêrko",
+     "t": "پێنج هەزار دینار.",
+     "lat": "Pênc hezar dînar.",
+     "m": "Beş bin dinar.|Five thousand dinars.|Fünftausend Dinar.",
+     "at": 20.19
+    },
+    {
+     "s": "Rojda",
+     "t": "باشە. تکایە لای ڕاست بوەستە، لە پێش دەرگاکە.",
+     "lat": "Başe. Tikaye lay rast bweste, le pêş dergake.",
+     "m": "Tamam. Lütfen sağda dur, kapının önünde.|OK. Please stop on the right, in front of the gate.|Gut. Bitte halte rechts, vor dem Tor.",
+     "at": 21.81
+    },
+    {
+     "s": "Şêrko",
+     "t": "ئێرە باشە؟",
+     "lat": "Êre başe?",
+     "m": "Burası iyi mi?|Is here good?|Ist es hier gut?",
+     "at": 26.58
+    },
+    {
+     "s": "Rojda",
+     "t": "بەڵێ، زۆر سوپاس. فەرموو، ئەمەش پارەکەت.",
+     "lat": "Bellê, zor supas. Fermû, emeş pareket.",
+     "m": "Evet, çok teşekkürler. Buyur, bu senin paran.|Yes, thank you very much. Here is your money.|Ja, vielen Dank. Bitte, hier ist dein Geld.",
+     "at": 28.15
+    },
+    {
+     "s": "Şêrko",
+     "t": "سوپاس خوشکم. ڕۆژێکی خۆش!",
+     "lat": "Supas xuşkim. Rojêkî xoş!",
+     "m": "Teşekkürler bacım. İyi günler!|Thank you. Have a nice day!|Danke. Einen schönen Tag!",
+     "at": 32.13
+    },
+    {
+     "s": "Juji",
+     "t": "بیستتان؟ لای ڕاست، لای چەپ، بوەستە. ئەم وشانە لە تاکسیدا زۆر بەکەڵکن. خوات لەگەڵ!",
+     "lat": "Bîstitan? Lay rast, lay çep, bweste. Em wişane le taksîda zor bekellkin. Xwat legell!",
+     "m": "Duydunuz mu? Sağ, sol, dur. Bu kelimeler takside çok işe yarar. Hoşça kalın!|Did you hear? Right, left, stop. These words are very useful in a taxi. Goodbye!|Habt ihr gehört? Rechts, links, halt. Diese Wörter sind im Taxi sehr nützlich. Tschüss!",
+     "at": 34.83
+    }
+   ],
+   "words": [
+    [
+     "تاکسی",
+     "taksi|taxi|Taxi",
+     "taksî"
+    ],
+    [
+     "لای ڕاست",
+     "sağ taraf|right side|rechts",
+     "lay rast"
+    ],
+    [
+     "لای چەپ",
+     "sol taraf|left side|links",
+     "lay çep"
+    ],
+    [
+     "بوەستە",
+     "dur|stop|halt",
+     "biweste"
+    ],
+    [
+     "چەندە؟",
+     "ne kadar?|how much?|wie viel?",
+     "çende?"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Rojda nereye gidiyor?|Where is Rojda going?|Wohin fährt Rojda?",
+     "o": [
+      "Büyük çarşıya|To the big bazaar|Zum großen Basar",
+      "Havaalanına|To the airport|Zum Flughafen",
+      "Okula|To school|Zur Schule"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Yol ne kadar sürüyor?|How long is the ride?|Wie lange dauert die Fahrt?",
+     "o": [
+      "On dakika|Ten minutes|Zehn Minuten",
+      "Bir saat|One hour|Eine Stunde",
+      "Beş dakika|Five minutes|Fünf Minuten"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Taksi kaç dinar?|How many dinars is the taxi?|Wie viele Dinar kostet das Taxi?",
+     "o": [
+      "Beş bin|Five thousand|Fünftausend",
+      "On bin|Ten thousand|Zehntausend",
+      "Bin|One thousand|Tausend"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 42.6
+  },
+  {
    "id": "ckb-a2-01",
    "course": "ckb",
    "lvl": "A2",
@@ -2370,6 +3068,160 @@
    "dur": 35.9
   },
   {
+   "id": "ckb-a2-04",
+   "course": "ckb",
+   "lvl": "A2",
+   "n": 4,
+   "title": "دۆڵمەی پوورە نازدار",
+   "titleLat": "Dollmey pûre Nazdar",
+   "name": "Nazdar teyzenin dolması|Aunt Nazdar's dolma|Tante Nazdars Dolma",
+   "sub": "Mutfak ve emir kipi|The kitchen and imperatives|Küche und Imperativ",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-04.mp3",
+   "lines": [
+    {
+     "s": "Juji",
+     "t": "سڵاو! ئەمڕۆ لە چێشتخانەداین. پوورە نازدار فێری ئازاد دەکات دۆڵمە دروست بکات.",
+     "lat": "Sillaw! Emrro le çêştixanedayin. Pûre Nazdar fêrî Azad dekat dollme dirust bikat.",
+     "m": "Merhaba! Bugün mutfaktayız. Nazdar teyze Azad'a dolma yapmayı öğretiyor.|Hello! Today we are in the kitchen. Aunt Nazdar is teaching Azad to make dolma.|Hallo! Heute sind wir in der Küche. Tante Nazdar bringt Azad bei, Dolma zu machen.",
+     "at": 0.5
+    },
+    {
+     "s": "Nazdar",
+     "t": "ئازاد گیان، پێش هەموو شتێک دەستەکانت بشۆ!",
+     "lat": "Azad gyan, pêş hemû şitêk destekant bişo!",
+     "m": "Azad canım, her şeyden önce ellerini yıka!|Azad dear, first of all wash your hands!|Azad, mein Lieber, wasch dir zuerst die Hände!",
+     "at": 7.18
+    },
+    {
+     "s": "Azad",
+     "t": "شوشتم پوورە. ئێستا چی بکەم؟",
+     "lat": "Şuştim pûre. Êsta çî bikem?",
+     "m": "Yıkadım teyze. Şimdi ne yapayım?|I washed them, auntie. What should I do now?|Hab ich, Tante. Was soll ich jetzt machen?",
+     "at": 11.07
+    },
+    {
+     "s": "Nazdar",
+     "t": "برنج و گۆشتی هاڕاو تێکەڵ بکە، پاشان خوێ و بیبەری تێ بکە.",
+     "lat": "Birinc û goştî harraw têkell bike, paşan xwê û bîberî tê bike.",
+     "m": "Pirinçle kıymayı karıştır, sonra tuz ve biber ekle.|Mix the rice and minced meat, then add salt and pepper.|Misch den Reis mit dem Hackfleisch, dann gib Salz und Pfeffer dazu.",
+     "at": 14.12
+    },
+    {
+     "s": "Azad",
+     "t": "پیاز و تەماتەش تێ بکەم؟",
+     "lat": "Pyaz û temateş tê bikem?",
+     "m": "Soğan ve domates de koyayım mı?|Should I add onion and tomato too?|Soll ich auch Zwiebeln und Tomaten dazugeben?",
+     "at": 19.44
+    },
+    {
+     "s": "Nazdar",
+     "t": "بەڵێ، پیازەکە ورد بکە. دایکم هەمیشە کەمێک لیمۆی تێ دەکرد.",
+     "lat": "Bellê, pyazeke wird bike. Daykim hemîşe kemêk lîmoy tê dekird.",
+     "m": "Evet, soğanı doğra. Annem hep biraz limon da koyardı.|Yes, chop the onion. My mother always added a little lemon too.|Ja, schneid die Zwiebel klein. Meine Mutter gab immer auch etwas Zitrone dazu.",
+     "at": 21.61
+    },
+    {
+     "s": "Azad",
+     "t": "پوورە، گەڵاکان زۆر ناسکن، دەدڕێن!",
+     "lat": "Pûre, gellakan zor naskin, dedrrên!",
+     "m": "Teyze, asma yaprakları çok ince, yırtılıyorlar!|Auntie, the vine leaves are very thin, they're tearing!|Tante, die Weinblätter sind sehr dünn, sie reißen!",
+     "at": 26.77
+    },
+    {
+     "s": "Nazdar",
+     "t": "هێواش بە! کەمێک لە ناوەڕاستدا دابنێ و لوولی بکە، وەک ئەمە.",
+     "lat": "Hêwaş be! Kemêk le nawerrastda dabnê û lûlî bike, wek eme.",
+     "m": "Yavaş ol! Ortasına biraz koy ve sar, bunun gibi.|Slowly! Put a little in the middle and roll it, like this.|Langsam! Gib ein bisschen in die Mitte und roll es, so wie hier.",
+     "at": 30.66
+    },
+    {
+     "s": "Azad",
+     "t": "ئاها، ئێستا تێگەیشتم. چەند کاتژمێر دەکوڵێت؟",
+     "lat": "Aha, êsta têgeyştim. Çend katjimêr dekullêt?",
+     "m": "Aha, şimdi anladım. Kaç saat pişiyor?|Aha, now I get it. How many hours does it cook?|Aha, jetzt verstehe ich. Wie viele Stunden kocht es?",
+     "at": 35.67
+    },
+    {
+     "s": "Nazdar",
+     "t": "نزیکەی یەک کاتژمێر، لەسەر ئاگری کەم.",
+     "lat": "Nizîkey yek katjimêr, leser agirî kem.",
+     "m": "Yaklaşık bir saat, kısık ateşte.|About one hour, on low heat.|Etwa eine Stunde, bei kleiner Flamme.",
+     "at": 40.01
+    },
+    {
+     "s": "Azad",
+     "t": "بۆنەکەی زۆر خۆشە! پوورە، دەستت خۆش بێت.",
+     "lat": "Bonekey zor xoşe! Pûre, destit xoş bêt.",
+     "m": "Kokusu çok güzel! Teyze, eline sağlık.|It smells wonderful! Auntie, well done.|Es riecht toll! Tante, das hast du toll gemacht.",
+     "at": 43.66
+    },
+    {
+     "s": "Juji",
+     "t": "نۆشی گیانتان بێت! ئێوەش ئەمڕۆ چیتان لێنا؟ بۆمان بنووسن. خوات لەگەڵ!",
+     "lat": "Noşî gyantan bêt! Êweş emrro çîtan lêna? Boman binûsin. Xwat legell!",
+     "m": "Afiyet olsun! Siz bugün ne pişirdiniz? Bize yazın. Hoşça kalın!|Enjoy your meal! What did you cook today? Write to us. Goodbye!|Guten Appetit! Was habt ihr heute gekocht? Schreibt uns. Tschüss!",
+     "at": 47.61
+    }
+   ],
+   "words": [
+    [
+     "چێشتخانە",
+     "mutfak|kitchen|Küche",
+     "çêştxane"
+    ],
+    [
+     "برنج",
+     "pirinç|rice|Reis",
+     "birinc"
+    ],
+    [
+     "گۆشتی هاڕاو",
+     "kıyma|minced meat|Hackfleisch",
+     "goştî harraw"
+    ],
+    [
+     "گەڵای مێو",
+     "asma yaprağı|vine leaf|Weinblatt",
+     "gellay mêw"
+    ],
+    [
+     "دەستت خۆش بێت",
+     "eline sağlık|well done|gut gemacht",
+     "destit xoş bêt"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Nazdar önce ne söylüyor?|What does Nazdar say first?|Was sagt Nazdar zuerst?",
+     "o": [
+      "Ellerini yıka|Wash your hands|Wasch dir die Hände",
+      "Pirinci pişir|Cook the rice|Koch den Reis",
+      "Ateşi yak|Light the fire|Mach das Feuer an"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Nazdar'ın annesi dolmaya hep ne koyardı?|What did Nazdar's mother always add?|Was gab Nazdars Mutter immer dazu?",
+     "o": [
+      "Limon|Lemon|Zitrone",
+      "Şeker|Sugar|Zucker",
+      "Peynir|Cheese|Käse"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dolma ne kadar pişiyor?|How long does the dolma cook?|Wie lange kocht die Dolma?",
+     "o": [
+      "Yaklaşık bir saat|About an hour|Etwa eine Stunde",
+      "On dakika|Ten minutes|Zehn Minuten",
+      "Üç saat|Three hours|Drei Stunden"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 53.2
+  },
+  {
    "id": "ckb-b1-01",
    "course": "ckb",
    "lvl": "B1",
@@ -2531,6 +3383,167 @@
    "dur": 66.9
   },
   {
+   "id": "ckb-b1-02",
+   "course": "ckb",
+   "lvl": "B1",
+   "n": 2,
+   "title": "بازاڕی کۆنی سلێمانی",
+   "titleLat": "Bazarrî konî Silêmanî",
+   "name": "Silêmanî'nin eski çarşısı|The old bazaar of Silêmanî|Der alte Basar von Silêmanî",
+   "sub": "Röportaj ve geçmiş alışkanlıklar|Interview and past habits|Interview und Gewohnheiten",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b1-02.mp3",
+   "lines": [
+    {
+     "s": "Juji",
+     "t": "سڵاو گوێگرانی ئازیز! ئەمڕۆ نازدار، ڕۆژنامەنووسی گەنج، لەگەڵ باپیرێکی سلێمانی قسە دەکات.",
+     "lat": "Sillaw gwêgranî azîz! Emrro Nazdar, rojnamenûsî genc, legell bapîrêkî Silêmanî qse dekat.",
+     "m": "Merhaba sevgili dinleyiciler! Bugün genç gazeteci Nazdar, Silêmanîli bir dedeyle konuşuyor.|Hello dear listeners! Today young journalist Nazdar talks with a grandfather from Silêmanî.|Hallo, liebe Zuhörer! Heute spricht die junge Journalistin Nazdar mit einem Großvater aus Silêmanî.",
+     "at": 0.5
+    },
+    {
+     "s": "Nazdar",
+     "t": "مامە گیان، سوپاس کە کاتت پێداین. چەند ساڵە لەم بازاڕەدا کار دەکەیت؟",
+     "lat": "Mame gyan, supas ke katit pêdayn. Çend salle lem bazarreda kar dekeyt?",
+     "m": "Amca, bize vakit ayırdığın için teşekkürler. Kaç yıldır bu çarşıda çalışıyorsun?|Uncle, thank you for your time. How many years have you worked in this bazaar?|Onkel, danke für deine Zeit. Seit wie vielen Jahren arbeitest du auf diesem Basar?",
+     "at": 8.32
+    },
+    {
+     "s": "Bapîr",
+     "t": "پەنجا ساڵ زیاترە کچم. کاتێک منداڵ بووم، لەگەڵ باوکم دەهاتمە ئێرە.",
+     "lat": "Penca sall zyatire kiçim. Katêk mindall bûm, legell bawkim dehatme êre.",
+     "m": "Elli yıldan fazla kızım. Çocukken babamla buraya gelirdim.|More than fifty years, my girl. When I was a child, I used to come here with my father.|Mehr als fünfzig Jahre, mein Kind. Als Kind kam ich mit meinem Vater hierher.",
+     "at": 13.93
+    },
+    {
+     "s": "Nazdar",
+     "t": "ئەو کاتە بازاڕەکە چۆن بوو؟",
+     "lat": "Ew kate bazarreke çon bû?",
+     "m": "O zaman çarşı nasıldı?|What was the bazaar like back then?|Wie war der Basar damals?",
+     "at": 19.01
+    },
+    {
+     "s": "Bapîr",
+     "t": "هەموو شتێک بە دەست دروست دەکرا. ئاسنگەر، دارتاش، جۆلا... هەر کۆڵانێک بۆ پیشەیەک بوو.",
+     "lat": "Hemû şitêk be dest dirust dekira. Asniger, dartaş, cola... Her kollanêk bo pîşeyek bû.",
+     "m": "Her şey elle yapılırdı. Demirci, marangoz, dokumacı... Her sokak bir meslek içindi.|Everything was made by hand. Blacksmiths, carpenters, weavers... every alley was for one trade.|Alles wurde von Hand gemacht. Schmiede, Tischler, Weber... jede Gasse gehörte einem Handwerk.",
+     "at": 21.58
+    },
+    {
+     "s": "Nazdar",
+     "t": "ئێستا چی گۆڕاوە؟",
+     "lat": "Êsta çî gorrawe?",
+     "m": "Şimdi ne değişti?|What has changed now?|Was hat sich jetzt verändert?",
+     "at": 28.65
+    },
+    {
+     "s": "Bapîr",
+     "t": "زۆربەی کاڵاکان لە دەرەوە دێن. خەڵک خێراتر دەکڕن، بەڵام کەمتر قسە دەکەن.",
+     "lat": "Zorbey kallakan le derewe dên. Xellk xêratir dekirrin, bellam kemtir qse deken.",
+     "m": "Malların çoğu dışarıdan geliyor. İnsanlar daha hızlı alıyor ama daha az konuşuyor.|Most goods come from abroad. People buy faster but talk less.|Die meisten Waren kommen von außen. Die Leute kaufen schneller, reden aber weniger.",
+     "at": 30.49
+    },
+    {
+     "s": "Nazdar",
+     "t": "لە ڕابردوو زیاتر بیری چی دەکەیت؟",
+     "lat": "Le rabirdû zyatir bîrî çî dekeyt?",
+     "m": "Geçmişten en çok neyi özlüyorsun?|What do you miss most from the past?|Was vermisst du am meisten von früher?",
+     "at": 36.2
+    },
+    {
+     "s": "Bapîr",
+     "t": "بیری چای خواردنەوەی بەیانیان دەکەم. دوکاندارەکان پێکەوە دادەنیشتن و هەواڵیان دەگۆڕییەوە.",
+     "lat": "Bîrî çay xwardinewey beyanyan dekem. Dukandarekan pêkewe dadenîştin û hewallyan degorrîyewe.",
+     "m": "Sabah çaylarını özlüyorum. Dükkâncılar birlikte oturur, haberleşirlerdi.|I miss the morning tea. The shopkeepers sat together and exchanged news.|Ich vermisse den Morgentee. Die Ladenbesitzer saßen zusammen und tauschten Neuigkeiten aus.",
+     "at": 39.27
+    },
+    {
+     "s": "Nazdar",
+     "t": "پێت وایە گەنجان دەبێت ئەم پیشانە فێر ببن؟",
+     "lat": "Pêt waye gencan debêt em pîşane fêr bibin?",
+     "m": "Sence gençler bu meslekleri öğrenmeli mi?|Do you think young people should learn these trades?|Meinst du, junge Leute sollten diese Handwerke lernen?",
+     "at": 45.22
+    },
+    {
+     "s": "Bapîr",
+     "t": "بێگومان. ئەگەر کەس فێریان نەبێت، ئەم پیشانە ون دەبن.",
+     "lat": "Bêguman. Eger kes fêryan nebêt, em pîşane win debin.",
+     "m": "Kesinlikle. Kimse öğrenmezse bu meslekler kaybolur.|Definitely. If nobody learns them, these trades will disappear.|Auf jeden Fall. Wenn niemand sie lernt, verschwinden diese Handwerke.",
+     "at": 48.86
+    },
+    {
+     "s": "Nazdar",
+     "t": "سوپاس مامە. وتەکانت بۆ هەموومان وانەیەکن.",
+     "lat": "Supas mame. Witekant bo hemûman waneyekin.",
+     "m": "Teşekkürler amca. Sözlerin hepimize ders.|Thank you, uncle. Your words are a lesson for all of us.|Danke, Onkel. Deine Worte sind eine Lehre für uns alle.",
+     "at": 53.12
+    },
+    {
+     "s": "Juji",
+     "t": "ئێوەش بیرەوەرییەکتان لە بازاڕی شارەکەتان هەیە؟ بۆمان بنووسن. خوات لەگەڵ!",
+     "lat": "Êweş bîrewerîyektan le bazarrî şareketan heye? Boman binûsin. Xwat legell!",
+     "m": "Sizin de şehrinizin çarşısından bir anınız var mı? Bize yazın. Hoşça kalın!|Do you have a memory of your city's bazaar? Write to us. Goodbye!|Habt ihr eine Erinnerung an den Basar eurer Stadt? Schreibt uns. Tschüss!",
+     "at": 57.29
+    }
+   ],
+   "words": [
+    [
+     "ڕۆژنامەنووس",
+     "gazeteci|journalist|Journalist",
+     "rojnamenûs"
+    ],
+    [
+     "پیشە",
+     "meslek|trade, profession|Beruf",
+     "pîşe"
+    ],
+    [
+     "ئاسنگەر",
+     "demirci|blacksmith|Schmied",
+     "asinger"
+    ],
+    [
+     "کاڵا",
+     "mal, ürün|goods|Ware",
+     "kalla"
+    ],
+    [
+     "ون بوون",
+     "kaybolmak|to disappear|verschwinden",
+     "win bûn"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dede kaç yıldır çarşıda çalışıyor?|How long has Grandpa worked at the bazaar?|Wie lange arbeitet Opa schon auf dem Basar?",
+     "o": [
+      "Elli yıldan fazla|More than fifty years|Mehr als fünfzig Jahre",
+      "On yıl|Ten years|Zehn Jahre",
+      "Yirmi yıl|Twenty years|Zwanzig Jahre"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Eskiden her sokak neydi?|What was each alley in the past?|Was war früher jede Gasse?",
+     "o": [
+      "Bir meslek içindi|For one trade|Für ein Handwerk",
+      "Bir aile içindi|For one family|Für eine Familie",
+      "Boştu|Empty|Leer"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dede neyi özlüyor?|What does Grandpa miss?|Was vermisst Opa?",
+     "o": [
+      "Sabah çaylarını|The morning tea|Den Morgentee",
+      "Eski evini|His old house|Sein altes Haus",
+      "Radyoyu|The radio|Das Radio"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 63.1
+  },
+  {
    "id": "ckb-b2-01",
    "course": "ckb",
    "lvl": "B2",
@@ -2690,6 +3703,160 @@
     }
    ],
    "dur": 72.2
+  },
+  {
+   "id": "ckb-b2-02",
+   "course": "ckb",
+   "lvl": "B2",
+   "n": 2,
+   "title": "منداڵ و مۆبایل",
+   "titleLat": "Mindall û mobayl",
+   "name": "Çocuklar ve cep telefonu|Children and phones|Kinder und Handys",
+   "sub": "Tartışma, karşı görüş ve uzlaşma|Debate, counterarguments and compromise|Diskussion, Gegenargumente und Kompromiss",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b2-02.mp3",
+   "lines": [
+    {
+     "s": "Juji",
+     "t": "سڵاو! بابەتی ئەمڕۆمان گرنگە: منداڵان و مۆبایل. شێرکۆ، تۆ باوکی دوو منداڵیت، بۆچوونت چییە؟",
+     "lat": "Sillaw! Babetî emrroman giringe: mindallan û mobayl. Şêrko, to bawkî dû mindallît, boçûnt çîye?",
+     "m": "Merhaba! Bugünkü konumuz önemli: çocuklar ve cep telefonu. Şêrko, sen iki çocuk babasısın, görüşün ne?|Hello! Today's topic is important: children and phones. Şêrko, you're a father of two, what's your view?|Hallo! Unser heutiges Thema ist wichtig: Kinder und Handys. Şêrko, du bist Vater von zwei Kindern, was meinst du?",
+     "at": 0.5
+    },
+    {
+     "s": "Şêrko",
+     "t": "لە ڕاستیدا نیگەرانم. منداڵەکانم ئەگەر ڕێگایان پێ بدەم، تا نیوەشەو سەیری شاشە دەکەن.",
+     "lat": "Le rastîda nîgeranim. Mindallekanim eger rêgayan pê bidem, ta nîweşew seyrî şaşe deken.",
+     "m": "Açıkçası endişeliyim. Çocuklarım, izin versem gece yarısına kadar ekrana bakarlar.|Honestly, I'm worried. If I let them, my children would stare at the screen until midnight.|Ehrlich gesagt, ich mache mir Sorgen. Wenn ich es erlaube, schauen meine Kinder bis Mitternacht auf den Bildschirm.",
+     "at": 8.99
+    },
+    {
+     "s": "Rojda",
+     "t": "من وەک مامۆستا جیاواز بیر دەکەمەوە. تەکنەلۆژیا ئامرازە، کێشەکە لە شێوازی بەکارهێنانیدایە.",
+     "lat": "Min wek mamosta cyawaz bîr dekemewe. Teknelojya amraze, kêşeke le şêwazî bekarhênanîdaye.",
+     "m": "Ben öğretmen olarak farklı düşünüyorum. Teknoloji bir araç; sorun kullanım biçiminde.|As a teacher, I think differently. Technology is a tool; the problem lies in how it's used.|Als Lehrerin sehe ich das anders. Technik ist ein Werkzeug; das Problem liegt in der Art der Nutzung.",
+     "at": 15.7
+    },
+    {
+     "s": "Juji",
+     "t": "واتە قەدەغەکردن چارەسەر نییە؟",
+     "lat": "Wate qedexekirdin çareser nîye?",
+     "m": "Yani yasaklamak çözüm değil mi?|So banning isn't the solution?|Verbieten ist also keine Lösung?",
+     "at": 23.99
+    },
+    {
+     "s": "Rojda",
+     "t": "نەخێر. ئەگەر قەدەغەی بکەین، بە نهێنی بەکاری دەهێنن. باشترە فێریان بکەین چۆن بەکاری بهێنن.",
+     "lat": "Nexêr. Eger qedexey bikeyn, be nihênî bekarî dehênin. Baştire fêryan bikeyn çon bekarî bihênin.",
+     "m": "Hayır. Yasaklarsak gizlice kullanırlar. Nasıl kullanacaklarını öğretmek daha iyi.|No. If we ban it, they'll use it secretly. It's better to teach them how to use it.|Nein. Wenn wir es verbieten, benutzen sie es heimlich. Besser ist es, ihnen den Umgang beizubringen.",
+     "at": 27.35
+    },
+    {
+     "s": "Şêrko",
+     "t": "ڕازیم، بەڵام سنوور پێویستە. لە ماڵی ئێمە، لە کاتی نانخواردندا مۆبایل نییە.",
+     "lat": "Razîm, bellam sinûr pêwîste. Le mallî ême, le katî nanxiwardinda mobayl nîye.",
+     "m": "Katılıyorum ama sınır şart. Bizim evde yemek sırasında telefon yok.|I agree, but limits are necessary. In our home there are no phones during meals.|Einverstanden, aber Grenzen sind nötig. Bei uns gibt es beim Essen kein Handy.",
+     "at": 35.1
+    },
+    {
+     "s": "Juji",
+     "t": "یاسایەکی جوانە! ئەی ئەپی پەروەردەیی چی؟ بۆ نموونە ئەپی فێربوونی زمان.",
+     "lat": "Yasayekî cwane! Ey epî perwerdeyî çî? Bo nimûne epî fêrbûnî ziman.",
+     "m": "Güzel bir kural! Peki eğitici uygulamalar? Mesela dil öğrenme uygulaması.|A nice rule! And educational apps? For example a language-learning app.|Eine schöne Regel! Und Lern-Apps? Zum Beispiel eine Sprachlern-App.",
+     "at": 41.66
+    },
+    {
+     "s": "Rojda",
+     "t": "ئەوانە زۆر بەسوودن. قوتابییەکانم بە ئەپ وشەی نوێ فێر دەبن و پێشبڕکێ دەکەن.",
+     "lat": "Ewane zor besûdin. Qutabîyekanim be ep wişey nwê fêr debin û pêşbirrkê deken.",
+     "m": "Onlar çok faydalı. Öğrencilerim uygulamayla yeni kelimeler öğreniyor ve yarışıyorlar.|Those are very useful. My students learn new words with apps and compete.|Die sind sehr nützlich. Meine Schüler lernen mit Apps neue Wörter und treten gegeneinander an.",
+     "at": 47.97
+    },
+    {
+     "s": "Şêrko",
+     "t": "هەرچەندە ئەمە ڕاستە، بەڵام یاری کردن لە دەرەوە هەر گرنگترە.",
+     "lat": "Herçende eme raste, bellam yarî kirdin le derewe her giringitre.",
+     "m": "Bu doğru olsa da dışarıda oyun oynamak yine de daha önemli.|Even if that's true, playing outside is still more important.|Auch wenn das stimmt, ist Spielen draußen trotzdem wichtiger.",
+     "at": 54.44
+    },
+    {
+     "s": "Rojda",
+     "t": "بێگومان. هاوسەنگی کلیلی هەموو شتێکە.",
+     "lat": "Bêguman. Hawsengî kilîlî hemû şitêke.",
+     "m": "Elbette. Denge her şeyin anahtarı.|Of course. Balance is the key to everything.|Natürlich. Das Gleichgewicht ist der Schlüssel zu allem.",
+     "at": 59.11
+    },
+    {
+     "s": "Juji",
+     "t": "کەواتە ئەنجامەکەمان: کات دیاری بکە، پێکەوە بەکاری بهێنن، و یاری دەرەوە لەبیر مەکە.",
+     "lat": "Kewate encamekeman: kat dyarî bike, pêkewe bekarî bihênin, û yarî derewe lebîr meke.",
+     "m": "O zaman sonucumuz: süre belirle, birlikte kullanın ve dışarıda oyunu unutma.|So our conclusion: set a time limit, use it together, and don't forget outdoor play.|Unser Fazit also: Zeit festlegen, gemeinsam nutzen und das Spielen draußen nicht vergessen.",
+     "at": 63.3
+    },
+    {
+     "s": "Juji",
+     "t": "ئێوە لە ماڵەوە چ یاسایەکتان هەیە؟ بۆمان بنووسن. خوات لەگەڵ!",
+     "lat": "Êwe le mallewe çi yasayektan heye? Boman binûsin. Xwat legell!",
+     "m": "Sizin evde hangi kuralınız var? Bize yazın. Hoşça kalın!|What rule do you have at home? Write to us. Goodbye!|Welche Regel habt ihr zu Hause? Schreibt uns. Tschüss!",
+     "at": 70.81
+    }
+   ],
+   "words": [
+    [
+     "نیگەران",
+     "endişeli|worried|besorgt",
+     "nîgeran"
+    ],
+    [
+     "ئامراز",
+     "araç|tool|Werkzeug",
+     "amraz"
+    ],
+    [
+     "قەدەغەکردن",
+     "yasaklamak|to ban|verbieten",
+     "qedexekirdin"
+    ],
+    [
+     "هاوسەنگی",
+     "denge|balance|Gleichgewicht",
+     "hawsengî"
+    ],
+    [
+     "بەسوود",
+     "faydalı|useful|nützlich",
+     "besûd"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Şêrko neden endişeli?|Why is Şêrko worried?|Warum ist Şêrko besorgt?",
+     "o": [
+      "Çocukları gece yarısına kadar ekrana bakar|His kids would stare at screens until midnight|Seine Kinder würden bis Mitternacht auf Bildschirme schauen",
+      "Telefon pahalı|Phones are expensive|Handys sind teuer",
+      "Çocukları okula gitmiyor|His kids skip school|Seine Kinder schwänzen"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Rojda'ya göre asıl sorun ne?|What is the real problem for Rojda?|Was ist für Rojda das eigentliche Problem?",
+     "o": [
+      "Kullanım biçimi|How it's used|Die Art der Nutzung",
+      "Teknolojinin kendisi|Technology itself|Die Technik selbst",
+      "Öğretmenler|Teachers|Die Lehrer"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Şêrko'nun evindeki kural ne?|What is the rule in Şêrko's home?|Welche Regel gilt bei Şêrko?",
+     "o": [
+      "Yemekte telefon yok|No phones during meals|Kein Handy beim Essen",
+      "Hiç telefon yok|No phones at all|Gar keine Handys",
+      "Sadece hafta sonu|Only at weekends|Nur am Wochenende"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 75.8
   }
  ]
 }
