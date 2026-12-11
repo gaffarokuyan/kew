@@ -89,7 +89,8 @@ export default function Learn() {
               <Text style={{ fontFamily: F.display, fontSize: 25, lineHeight: 30, color: c }}>{r.lvl}</Text>
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 28, color: th.ink }}>{t("levelStart", { l: r.lvl })}</Text>
+              {/* One line always: the row has a fixed height (virtualised list), so a long title (German) gets a smaller size instead of wrapping into the banner. */}
+              <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: t("levelStart", { l: r.lvl }).length > 19 ? TS.lg - 1 : TS.xl - 2, lineHeight: 28, color: th.ink }}>{t("levelStart", { l: r.lvl })}</Text>
               <Text numberOfLines={2} style={{ color: th.muted, fontFamily: F.bodySemi, fontSize: 14, lineHeight: 19 }}>{t("level" + r.lvl)}</Text>
             </View>
           </View>
