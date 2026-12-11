@@ -1,4 +1,4 @@
-"""Kurmancî short i is nearly silent: "Silav" must sound like "Slav". Re-voice every lesson clip with silav in it,
+"""(Superseded: the user chose Rojda, Soranî setting, Arabic script; files from /tmp/slav/rojda were put in place.) Kurmancî short i is nearly silent: "Silav" must sound like "Slav". Re-voice every lesson clip with silav in it,
 giving Ülgen the spelling "Slav" (the app still shows "Silav"). eleven_v4, seed 11, no tags (v4 rule)."""
 import json, os, re, shutil, subprocess, sys
 sys.argv = [sys.argv[0]]
