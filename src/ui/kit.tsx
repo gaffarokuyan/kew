@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Dimensions, Modal, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 import Animated, { Easing, FadeIn, FadeOut, SlideInDown, SlideOutDown, useAnimatedStyle, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { speak, sfx } from "@/lib/audio";
+import { isFormula, speak, sfx } from "@/lib/audio";
 import { t, up } from "@/lib/i18n";
 import { buzz } from "./haptics";
 import { Icon } from "./icons";
@@ -30,6 +30,7 @@ export function Btn({ title, onPress, kind = "primary", disabled, style, icon, c
 /* ---------- speaker button ---------- */
 export function Spk({ text, slow, size = 44 }: { text: string; slow?: boolean; size?: number }) {
   const th = useTheme();
+  if (isFormula(text)) return null;
   return (
     <Pressable onPress={() => speak(text, slow)} accessibilityRole="button" accessibilityLabel={slow ? t("slow") : t("listen")}
       hitSlop={size < 44 ? (44 - size) / 2 : 0}

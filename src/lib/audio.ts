@@ -8,6 +8,9 @@ import { getS } from "./store";
 
 const key = (s: string) => s.normalize("NFC").trim();
 const strip = (s: string) => key(s.replace(/[.,!?;:…«»]+/g, ""));
+/** Grammar formulas ("di- + kök + -im", "ez → min", "… ji … -tir") are notation, not speech: never voiced. */
+export const isFormula = (t: string) => /[+→=]|(^|[\s,/])-\p{L}|\p{L}-($|[\s,/])/u.test(t);
+
 export function audioFor(text: string, who?: string): number | undefined {
   const k = key(text), k2 = strip(text);
   if (courseId() === "eng") return (who ? AUDIO_EN_STORY[`${who}|${k}`] : undefined) ?? AUDIO_EN[k] ?? AUDIO_EN[k2] ?? AUDIO_EN[k2.toLowerCase()];
@@ -37,7 +40,7 @@ export async function initAudio() {
 /** Plays the recording of a word or sentence (English: ElevenLabs clips, device voice as fallback). `who` picks a story character's voice. */
 export function speak(text: string, slow = false, onEnd?: () => void, who?: string): boolean {
   const s = getS();
-  if (!s.set.voice || !text) return false;
+  if (!s.set.voice || !text || isFormula(text)) return false;
   const rec = audioFor(text, who);
   if (tts() && rec == null) {
     try {
