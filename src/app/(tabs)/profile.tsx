@@ -12,8 +12,8 @@ import { Btn, H2, Meter } from "@/ui/kit";
 import { F, levelCol, TS, useTheme } from "@/ui/theme";
 
 const lvlPct = (l: string, s: State) => { const ns = NODES.filter((n) => SECTIONS[UNIT[n.unit].si].lvl === l); return ns.length ? Math.round((ns.filter((n) => s.done[n.id]).length / ns.length) * 100) : 0; };
-/** Level-mastery badges: b8 = A1, b9 = A2, b10 = B1, … (only for levels present in the content). */
-const LEVEL_BADGE: Record<string, string> = { A1: "b8", A2: "b9", B1: "b10" };
+/** Level-mastery badges: b8 = A1, b9 = A2, b10 = B1, b11 = B2 (only for levels present in the content). */
+const LEVEL_BADGE: Record<string, string> = { A1: "b8", A2: "b9", B1: "b10", B2: "b11" };
 const BADGES: [string, (s: State) => number, number][] = [
   ["b1", (s) => s.stats.lessons, 1], ["b2", (s) => s.best, 7], ["b3", (s) => learned(s).length, 50], ["b4", (s) => s.stats.perfect, 5],
   ["b5", (s) => s.stats.stories, 3], ["b6", (s) => s.xp, 1000], ["b7", (s) => s.stats.jumps, 1],

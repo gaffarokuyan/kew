@@ -26,6 +26,7 @@ for x in dict.fromkeys(need):
     if x not in keys and strip(x) not in keys and x not in texts:
         texts[x] = hashlib.md5(x.encode()).hexdigest()[:10]
 items = sorted(texts.items(), key=lambda kv: kv[1])
+if "--new" in sys_argv: sys_argv.remove("--new"); items = [kv for kv in items if not os.path.exists(A + kv[1] + ".mp3")]  # only texts without a clip
 if sys_argv: items = items[: int(sys_argv[0])]
 print(len(items), "clips,", sum(len(t) for t, _ in items), "chars", flush=True)
 

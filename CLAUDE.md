@@ -23,10 +23,10 @@ Bu dosya, projeye başka bir Claude oturumundan / hesabından devam edebilmek i�
 ### Kurslar
 | Kurs | Durum | Ses |
 |---|---|---|
-| **Kurmancî** (`kmr`) | A1–B1, 67 ünite | `assets/audio/` (ders kayıtları, Ülgen sesi — bkz. §5) |
+| **Kurmancî** (`kmr`) | A1–B2, 75 ünite (B2: `tools/kmr_b2.py`) | `assets/audio/` (ders kayıtları, Ülgen sesi — bkz. §5) |
 | **Zazakî** (`zza`) | A1 beta, Vate yazımı | yok (TTS desteklemiyor) |
 | **Soranî** (`ckb`) | A1–B2 beta, **iki alfabe** (Arap / Latin / ikisi) | ders sesi yok; podcast sesli |
-| **English** (`eng`) | A1–B1 beta, 52 ünite, **yalnızca Türkçe arayüzle** (`base: ["tr"]`) | cihazın İngilizce sesi (expo-speech, en-US) |
+| **English** (`eng`) | A1–B1 beta, 52 ünite, **yalnızca Türkçe arayüzle** (`base: ["tr"]`) | ElevenLabs v4 kayıtları `assets/audio_en/` + `audioMap_eng.ts` (`tools/eng/voice.py`; hikâyede karakter başına ses). Kayıt yoksa cihaz sesi |
 | **Deutsch** (`deu`) | A1 beta, 17 ünite, yalnızca Türkçe arayüzle | cihazın Almanca sesi (de-DE) |
 
 Yabancı dil kursları `course.ts` → `FOREIGN` (tts dili + örnek cümle) ve `isForeign()` ile tanımlanır; yeni dil = FOREIGN'a satır + `tools/<dil>/` içerik + `CourseBadge` kodu/rengi + i18n `to<Dil>` + lig sunucusundaki COURSES listesi.
@@ -103,7 +103,7 @@ Test için Playwright kullanılabilir (localStorage `kew:v3` içine durum yazıp
 
 ## 4. Podcast
 
-- 16 bölüm: Kurmancî 10 (A1×5, A2×5), Soranî 6 (A1×3, A2×3). Özgün metinler, kelimeler ve 3 soruluk test.
+- 27 bölüm: Kurmancî 15 (A1×5, A2×6, B1×2, B2×2), Soranî 12 (A1×4, A2×4, B1×2, B2×2). Yeni bölüm eklemek: `tools/podcast/<kaynak>.py` → `dialog.py <id…>` → `add.py <kaynak>` (podcasts.json'a ekler, version'ı artırır). Özgün metinler, kelimeler ve 3 soruluk test.
 - Metinler: `tools/podcast/kmr.py`, `tools/podcast/ckb.py` (+ `ckb_lat.txt`: Mazdek ile Latin'e çevrilmiş satırlar).
 - Sesler gh-pages'te: `https://gaffarokuyan.github.io/kew/pod/<id>.mp3`. Uygulama sesi internetten çeker,
   bu yüzden yeni ses / bölüm için APK gerekmez; `podcasts.json` içindeki `version` artırılmalı.
@@ -111,6 +111,11 @@ Test için Playwright kullanılabilir (localStorage `kew:v3` içine durum yazıp
 - Yeni dil eklemek = yeni bölüm dosyası; kod değişmez (her bölüm kendi `course` alanını taşır).
 
 ### Karakter sesleri (ElevenLabs `eleven_v4`)
+**Aralık 2026:** eski hesabın kotası bitti; `dialog.py` ve `el.py` artık `~/.secrets/elevenlabs2` kullanıyor. Eski hesabın özel klonları yeni hesapta yok, yeniden klonlandı:
+Juji `FXS3fBVvI7yVKp6Mb7tt`, Rojda (Soranî) `HH9ubp9uAYdLPBMO6n2q`, Azad (Soranî) `2G9E0UrnyPqgqTkliuZa`, Şêrko `fe4xdBYsCMesuM8vo8y9`, Nazdar `jStyO6Z6ddGFDHfuzmdz`,
+Serhed `o6DjmHKOpp1EIXr9c1sX`, Hêvî `Y0FL32HstFJujswqZkYq`, Bapîr (GASPAR) `nMvZRihyU408YNgNXHuX`. Güncel liste `dialog.py` içinde.
+Not: Scribe bazı Kurmancî satırları Arap harfiyle yazıya döküyor; bu durumda puan düşük görünür ama içerik doğrudur (rapordaki "duyulan" satırına bak).
+Eski tablo (ilk hesap):
 | Karakter | Ses | voice_id |
 |---|---|---|
 | Juji | Gökçe Deniz | `oPC5I9GKjMReiaM29gjY` |

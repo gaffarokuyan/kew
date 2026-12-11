@@ -25,7 +25,7 @@ export default function Story() {
   const mistakes = useRef(0); const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const shown = st.lines.slice(0, i), cur = st.lines[i], q = cur?.[3];
   const opts = useMemo(() => (q ? shuffle(q.options) : []), [i]);
-  useEffect(() => { const l = shown[shown.length - 1]; const tm = setTimeout(() => { speak(l[1]); scroll.current?.scrollToEnd({ animated: true }); }, 200); return () => clearTimeout(tm); }, [i]);
+  useEffect(() => { const l = shown[shown.length - 1]; const tm = setTimeout(() => { speak(l[1], false, undefined, l[0]); scroll.current?.scrollToEnd({ animated: true }); }, 200); return () => clearTimeout(tm); }, [i]);
   useEffect(() => () => stopVoice(), []);
 
   const finish = () => {
@@ -69,7 +69,7 @@ export default function Story() {
         {shown.map((l, k) => { const mine = l[0] === me; return (
           <Animated.View key={k} entering={FadeInUp.duration(260)} style={{ flexDirection: mine ? "row-reverse" : "row", gap: 10, alignItems: "flex-start" }}>
             <Avatar name={l[0]} size={42} />
-            <Pressable onPress={() => speak(l[1])} accessibilityRole="button" accessibilityLabel={`${l[0]}: ${l[1]}`} style={{ flexShrink: 1, padding: 12, borderRadius: 16, borderTopLeftRadius: mine ? 16 : 4, borderTopRightRadius: mine ? 4 : 16, borderWidth: 1.5, borderColor: mine ? th.sky : th.line2, backgroundColor: mine ? th.skySoft : th.surface, gap: 3 }}>
+            <Pressable onPress={() => speak(l[1], false, undefined, l[0])} accessibilityRole="button" accessibilityLabel={`${l[0]}: ${l[1]}`} style={{ flexShrink: 1, padding: 12, borderRadius: 16, borderTopLeftRadius: mine ? 16 : 4, borderTopRightRadius: mine ? 4 : 16, borderWidth: 1.5, borderColor: mine ? th.sky : th.line2, backgroundColor: mine ? th.skySoft : th.surface, gap: 3 }}>
               <Text style={{ fontFamily: F.italic, fontSize: TS.sm, color: th.muted, textAlign: mine ? "right" : "left" }}>{l[0]}</Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>{hasAudio(l[1]) ? <Icon.spk size={16} color={mine ? th.skyDeep : th.sky} /> : null}<Text style={{ flexShrink: 1, fontFamily: F.serif, fontSize: 21, lineHeight: 30, color: th.ink }}>{l[1]}</Text></View>
               {latSub(l[1]) ? <Text style={{ fontFamily: F.italic, fontSize: 14, color: th.muted }}>{latSub(l[1])}</Text> : null}

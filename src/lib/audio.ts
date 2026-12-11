@@ -2,14 +2,16 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from "expo-aud
 import * as Haptics from "expo-haptics";
 import * as Speech from "expo-speech";
 import { AUDIO } from "@/content/audioMap";
+import { AUDIO_EN, AUDIO_EN_STORY } from "@/content/audioMap_eng";
 import { courseId, FOREIGN, isForeign } from "./course";
 import { getS } from "./store";
 
 const key = (s: string) => s.normalize("NFC").trim();
 const strip = (s: string) => key(s.replace(/[.,!?;:…«»]+/g, ""));
-export function audioFor(text: string): number | undefined {
-  if (isForeign()) return undefined; // the Kurmancî clips never apply to foreign-language courses
+export function audioFor(text: string, who?: string): number | undefined {
   const k = key(text), k2 = strip(text);
+  if (courseId() === "eng") return (who ? AUDIO_EN_STORY[`${who}|${k}`] : undefined) ?? AUDIO_EN[k] ?? AUDIO_EN[k2] ?? AUDIO_EN[k2.toLowerCase()];
+  if (isForeign()) return undefined; // the Kurmancî clips never apply to foreign-language courses
   return AUDIO[k] ?? AUDIO[k2] ?? AUDIO[k2.toLowerCase()];
 }
 /** English is read by the device's own English voice (Android TTS / browser speech), so every text has audio. */
@@ -32,11 +34,12 @@ export async function initAudio() {
   (Object.keys(SFX) as (keyof typeof SFX)[]).forEach((k) => { fx[k] = createAudioPlayer(SFX[k]); fx[k].volume = 0.6; });
 }
 
-/** Plays the recording of a Kurmancî word or sentence. Returns false when no recording exists. */
-export function speak(text: string, slow = false, onEnd?: () => void): boolean {
+/** Plays the recording of a word or sentence (English: ElevenLabs clips, device voice as fallback). `who` picks a story character's voice. */
+export function speak(text: string, slow = false, onEnd?: () => void, who?: string): boolean {
   const s = getS();
   if (!s.set.voice || !text) return false;
-  if (tts()) {
+  const rec = audioFor(text, who);
+  if (tts() && rec == null) {
     try {
       Speech.stop();
       Speech.speak(text, { language: FOREIGN[courseId()]?.tts ?? "en-US", rate: slow ? 0.62 : 0.92 * (s.set.rate || 1), onDone: onEnd, onError: onEnd ? () => onEnd() : undefined });
@@ -44,7 +47,7 @@ export function speak(text: string, slow = false, onEnd?: () => void): boolean {
     } catch { return false; }
   }
   if (!voice) return false;
-  const src = audioFor(text);
+  const src = rec;
   if (src == null) return false;
   try {
     voice.pause();

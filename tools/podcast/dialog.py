@@ -5,16 +5,20 @@ Key: ~/.secrets/elevenlabs
 """
 import concurrent.futures as cf, difflib, json, os, re, subprocess, sys, unicodedata
 D = "/home/claude/kew_pod/"; OUT = D + "audio_dlg/"; C = D + "cache_dlg/"
-KEY = open(os.path.expanduser("~/.secrets/elevenlabs")).read().strip()
+KEY = open(os.path.expanduser("~/.secrets/elevenlabs2")).read().strip()  # second account (Dec 2026); voices re-cloned there
 # speaker -> (voice_id, stability), per course
-JUJI = ("h5qtAtbcNxKhIa170f34", 0.5)       # Abdulgaffar Kurmancî (user's own cloned voice)
+JUJI = ("FXS3fBVvI7yVKp6Mb7tt", 0.5)       # Abdulgaffar Kurmancî, re-cloned in account 2 from published episodes
 GASPAR = ("nMvZRihyU408YNgNXHuX", 0.4)
 VOICES = {
   "kmr": {"Juji": JUJI, "Bapîr": GASPAR,
+          "Serhed": ("o6DjmHKOpp1EIXr9c1sX", 0.5),          # clone of Kurdish TTS kurmanji_236
+          "Hêvî": ("Y0FL32HstFJujswqZkYq", 0.5),            # clone of Kurdish TTS kurmanji_233
           "Dapîr": ("UOxKeHS7lixzgw35mtAR", 0.5)},          # Grandma Titina (yaşlı kadın; eski: 0M3917teU4Y57BvDVCKx klon)
   "ckb": {"Juji": JUJI, "Bapîr": GASPAR, "Firoşkar": GASPAR,
-          "Rojda": ("gKBBj5qeN1aYCf7AcOpK", 0.5),           # clone of Kurdish TTS sorani_986
-          "Azad": ("NCVqmerGBlwFSqHbpR0D", 0.5),            # clone of Kurdish TTS sorani_1
+          "Rojda": ("HH9ubp9uAYdLPBMO6n2q", 0.5),           # re-clone (account 2) of the sorani_986 clone
+          "Azad": ("2G9E0UrnyPqgqTkliuZa", 0.5),            # re-clone (account 2) of the sorani_1 clone
+          "Şêrko": ("fe4xdBYsCMesuM8vo8y9", 0.5),           # clone of Kurdish TTS sorani_85
+          "Nazdar": ("jStyO6Z6ddGFDHfuzmdz", 0.5),          # clone of Kurdish TTS sorani_214
           "Bijîşk": ("9UoAU5im7Rl44J2IvBHU", 0.5)},   # Ülgen
 }
 GAP = 0.35
@@ -32,9 +36,9 @@ def score(a, b): return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
 def dur(p): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
 def ff(*a): subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *a], check=True, timeout=120)
 
-def tts(text, voice, stab, out):
+def tts(text, voice, stab, out, seed=11):
     if os.path.exists(out): return out
-    body = json.dumps({"text": text, "model_id": "eleven_v4", "seed": 11, "voice_settings": {"stability": stab, "similarity_boost": 0.85}})
+    body = json.dumps({"text": text, "model_id": "eleven_v4", "seed": seed, "voice_settings": {"stability": stab, "similarity_boost": 0.85}})
     for _ in range(3):
         r = subprocess.run(["curl", "-sS", "--max-time", "120", "-w", "%{http_code}", "-X", "POST",
                             f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128",
@@ -51,13 +55,17 @@ def stt(p, lang="kmr"):
         open(js, "w").write(r.stdout)
     return json.load(open(js)).get("text", "")
 
-SRC = [D + f + ".json" for f in ("kmr", "ckb", "ckb2") if os.path.exists(D + f + ".json")] or [os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/content/podcasts.json")]
+SRC = [D + f + ".json" for f in ("kmr", "ckb", "ckb2", "kmr2", "ckb3") if os.path.exists(D + f + ".json")] or [os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/content/podcasts.json")]
 eps = {e["id"]: e for f in SRC for e in json.load(open(f))["episodes"]}
 for eid in sys.argv[1:]:
     e = eps[eid]
     def one(il):
         i, l = il; c = e["course"]; v, st = VOICES[c][l["s"]]; text = FIX.get((eid, i), l["t"]).replace("ژوژی", "ژووژی")
-        p = tts(text, v, st, f"{C}{eid}_{i:02d}.mp3"); said = stt(p, c); return p, said, score(said, l["t"])
+        p = tts(text, v, st, f"{C}{eid}_{i:02d}.mp3"); said = stt(p, c); sc = score(said, l["t"])
+        if sc < 0.8:  # one more take with another seed, keep the better one
+            p2 = tts(text, v, st, f"{C}{eid}_{i:02d}b.mp3", seed=23); said2 = stt(p2, c); sc2 = score(said2, l["t"])
+            if sc2 > sc: os.replace(p2, p); os.replace(p2[:-4] + ".stt.json", p[:-4] + ".stt.json"); said, sc = said2, sc2
+        return p, said, sc
     with cf.ThreadPoolExecutor(3) as ex: res = list(ex.map(one, enumerate(e["lines"])))
     parts, at, t, rep = [], [], 0.5, []
     for i, (l, (p, said, sc)) in enumerate(zip(e["lines"], res)):
