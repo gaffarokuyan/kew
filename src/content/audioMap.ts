@@ -1,4 +1,4 @@
-/* generated: Kurmancî text -> bundled recording (ElevenLabs eleven_v4, Ülgen) */
+/* generated: Kurmancî text -> bundled recording (ElevenLabs eleven_v4, Rojda, Soranî ayarı + Arap harfi) */
 export const AUDIO: Record<string, number> = {
   "Silav": require("../../assets/audio/c9001b1a86.mp3"),
   "Rojbaş": require("../../assets/audio/083d9a1a31.mp3"),
