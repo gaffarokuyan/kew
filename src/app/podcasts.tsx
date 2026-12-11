@@ -14,8 +14,8 @@ import { Icon } from "@/ui/icons";
 import { H2 } from "@/ui/kit";
 import { F, TS, useTheme } from "@/ui/theme";
 
-/** Podcast shelf for the active course, grouped by level. */
-export default function Podcasts() {
+/** Podcast shelf for the active course, grouped by level. As a tab (`tab`), the app's top bar is above it: no title row, no close button. */
+export function PodcastShelf({ tab = false }: { tab?: boolean }) {
   const th = useTheme();
   usePodsVersion();
   const course = useStore((s) => s.course); const pods = useStore((s) => s.pods); const picked = useStore((s) => s.podLvl?.[s.course]);
@@ -28,12 +28,12 @@ export default function Podcasts() {
   const pick = (l: string) => { sfx("tap"); buzz("tap"); update((s) => { s.podLvl = { ...s.podLvl, [s.course]: l }; }); };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, height: 60 }}>
+    <SafeAreaView edges={tab ? [] : undefined} style={{ flex: 1, backgroundColor: th.bg }}>
+      {tab ? null : <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, height: 60 }}>
         <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("podTitle")}</Text>
         <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
-      </View>
-      <ScrollView contentContainerStyle={{ padding: 18, paddingTop: 4, gap: 18, maxWidth: 560, width: "100%", alignSelf: "center" }}>
+      </View>}
+      <ScrollView contentContainerStyle={{ padding: 18, paddingTop: tab ? 14 : 4, gap: 18, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         <View style={{ flexDirection: "row", gap: 14, alignItems: "center", padding: 16, borderRadius: 16, borderTopLeftRadius: 4, backgroundColor: th.panel }}>
           <Avatar name="Juji" size={56} />
           <Text style={{ flex: 1, fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 21, color: th.panelInk }}>{t("podLead")}</Text>
@@ -79,3 +79,5 @@ export default function Podcasts() {
     </SafeAreaView>
   );
 }
+
+export default function Podcasts() { return <PodcastShelf />; }

@@ -36,7 +36,7 @@ Yabancı dil kursları `course.ts` → `FOREIGN` (tts dili + örnek cümle) ve `
 ## 2. Klasör yapısı
 
 ```
-src/app/            Ekranlar (Expo Router). (tabs)/ = Öğren, Pratik, Kelimeler, Profil
+src/app/            Ekranlar (Expo Router). (tabs)/ = Öğren, Podcast (listen.tsx → PodcastShelf; yabancı dil kurslarında gizli, dinlenmemiş bölüm varsa kırmızı nokta), Pratik, Kelimeler, Profil
   lesson.tsx        Ders motoru (alıştırma türleri: seç, eşleştir, dinle, yaz, konuş, ses farkı…)
   story.tsx read.tsx  Hikâye ve "Oku ve dinle"
   podcasts.tsx      Podcast listesi (üstte seviye seçici A1/A2, seçim store.podLvl'de)
