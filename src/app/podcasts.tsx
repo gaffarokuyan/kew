@@ -5,14 +5,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { sfx } from "@/lib/audio";
 import { scriptOf } from "@/lib/course";
 import { M, t } from "@/lib/i18n";
-import { episodesFor, loadPods, titleOf, usePodsVersion, type Episode } from "@/lib/podcast";
+import { episodesFor, fmt, loadPods, titleOf, usePodsVersion, type Episode } from "@/lib/podcast";
 import { localAudio } from "@/lib/offline";
 import { update, useStore } from "@/lib/store";
 import { Avatar, KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { H2 } from "@/ui/kit";
-import { F, TS, useTheme } from "@/ui/theme";
+import { PodCover } from "@/ui/PodCover";
+import { F, levelCol, TS, useTheme } from "@/ui/theme";
 
 /** Podcast shelf for the active course, grouped by level. As a tab (`tab`), the app's top bar is above it: no title row, no close button. */
 export function PodcastShelf({ tab = false }: { tab?: boolean }) {
@@ -40,37 +41,43 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
         </View>
         {!eps.length ? <Text style={{ fontFamily: F.italic, fontSize: TS.md, color: th.muted, textAlign: "center", paddingVertical: 30 }}>{t("podEmpty")}</Text> : null}
         {levels.length ? (
-          <View accessibilityRole="tablist" style={{ flexDirection: "row", gap: 10 }}>
+          <View accessibilityRole="tablist" style={{ flexDirection: "row", gap: 6 }}>
             {levels.map((l) => {
-              const on = l === lvl, n = groups[l].length, d = groups[l].filter((e) => pods[e.id]).length;
+              const on = l === lvl, n = groups[l].length, d = groups[l].filter((e) => pods[e.id]).length, lc = levelCol(l, th);
               return (
                 <Pressable key={l} onPress={() => pick(l)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${l}, ${d}/${n}`}
-                  style={{ flex: 1, minHeight: 64, alignItems: "center", justifyContent: "center", gap: 2, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 2, borderBottomWidth: on ? 2 : 4,
-                    borderColor: on ? th.plum : th.line2, backgroundColor: on ? th.plum : th.surface }}>
-                  <Text style={{ fontFamily: F.display, fontSize: TS.xl, color: on ? "#fff" : th.ink }}>{l}</Text>
-                  <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: on ? "#fff" : th.muted }}>{d}/{n}</Text>
+                  style={({ pressed }) => ({ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, height: 44, borderRadius: 22, borderWidth: 1.5,
+                    borderColor: on ? lc : th.line, backgroundColor: on ? lc : th.surface, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
+                  <Text style={{ fontFamily: F.display, fontSize: TS.lg, color: on ? "#fff" : th.ink }}>{l}</Text>
+                  <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: on ? "rgba(255,255,255,0.85)" : th.muted, fontVariant: ["tabular-nums"] }}>{d}/{n}</Text>
                 </Pressable>);
             })}
           </View>) : null}
         {lvl ? [[lvl, groups[lvl]] as const].map(([lv, list]) => (
-          <View key={lv} style={{ gap: 10 }}>
-            <H2>{lv}</H2>
+          <View key={lv} style={{ gap: 12 }}>
+            <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" }}>
+              <H2>{lv}</H2>
+              <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: th.muted }}>{t("podCount", { n: list.length })}</Text>
+            </View>
             {list.map((e) => {
-              const done = !!pods[e.id];
+              const done = !!pods[e.id], lc = levelCol(e.lvl, th);
               return (
                 <Pressable key={e.id} onPress={() => { sfx("tap"); buzz("tap"); router.push({ pathname: "/episode", params: { id: e.id } }); }} accessibilityRole="button"
                   accessibilityLabel={`${t("podEp", { n: e.n })}. ${titleOf(e, sc)}. ${M(e.name)}${done ? ". " + t("podDoneTag") : ""}`}
-                  style={({ pressed }) => ({ flexDirection: "row", gap: 14, alignItems: "center", padding: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: pressed ? 1.5 : 4, marginTop: pressed ? 2.5 : 0, borderColor: th.line2, backgroundColor: th.surface })}>
-                  <View style={{ width: 48, height: 48, borderRadius: 12, borderTopLeftRadius: 3, backgroundColor: done ? th.kesk : th.plum, alignItems: "center", justifyContent: "center" }}>
-                    {done ? <Icon.check size={24} /> : <Icon.pod size={26} />}
+                  style={({ pressed }) => ({ flexDirection: "row", gap: 14, alignItems: "center", padding: 12, borderRadius: 20, borderWidth: 1, borderColor: th.line, backgroundColor: th.surface,
+                    boxShadow: pressed ? "0 1px 4px rgba(0,0,0,0.06)" : "0 4px 16px rgba(30,25,20,0.08)", transform: [{ scale: pressed ? 0.985 : 1 }] })}>
+                  <PodCover e={e} w={84} h={84} r={16} />
+                  <View style={{ flex: 1, gap: 3 }}>
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                      <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6, color: lc }}>{t("podEp", { n: e.n }).toUpperCase()}</Text>
+                      {e.dur ? <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted }}>· {fmt(e.dur)}</Text> : null}
+                      {done ? <View accessibilityLabel={t("podDoneTag")} style={{ marginLeft: "auto", width: 22, height: 22, borderRadius: 11, backgroundColor: th.kesk, alignItems: "center", justifyContent: "center" }}><Icon.check size={13} /></View> : null}
+                      {!done && e.audio && localAudio(e) ? <View accessibilityLabel={t("podSaved")} style={{ marginLeft: "auto" }}><Icon.dl size={16} color={th.kesk} /></View> : null}
+                    </View>
+                    <Text numberOfLines={2} style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 24, color: th.ink }}>{titleOf(e, sc)}</Text>
+                    <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: TS.sm, color: th.muted }}>{M(e.name)}</Text>
+                    {!e.audio ? <Text style={{ alignSelf: "flex-start", fontFamily: F.bodyHeavy, fontSize: 12, color: th.muted, borderWidth: 1, borderColor: th.line2, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 }}>{t("podSoon")}</Text> : null}
                   </View>
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={{ fontFamily: F.body, fontSize: TS.xs, color: th.muted }}>{t("podEp", { n: e.n })} · {M(e.sub)}</Text>
-                    <Text style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 24, color: th.ink }}>{titleOf(e, sc)}</Text>
-                    <Text style={{ fontFamily: F.body, fontSize: TS.sm, color: th.muted }}>{M(e.name)}</Text>
-                  </View>
-                  {e.audio && localAudio(e) ? <View accessibilityLabel={t("podSaved")} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}><Icon.dl size={16} color={th.kesk} /></View> : null}
-                  {!e.audio ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, color: th.muted, borderWidth: 1, borderColor: th.line2, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 }}>{t("podSoon")}</Text> : null}
                 </Pressable>);
             })}
           </View>)) : null}

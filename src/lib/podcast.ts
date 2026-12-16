@@ -15,7 +15,7 @@ import type { CourseId, Level, Meaning } from "./course";
 export type PodLine = { s: string; t: string; m: Meaning; lat?: string; at?: number };
 export type Episode = {
   id: string; course: CourseId; lvl: Level | "C1"; n: number; title: string; titleLat?: string; name: Meaning; sub: Meaning;
-  audio: string | null; dur?: number; lines: PodLine[]; words: [string, Meaning, string?][];
+  audio: string | null; dur?: number; cover?: string; lines: PodLine[]; words: [string, Meaning, string?][];
   quiz: { q: Meaning; o: Meaning[]; a: number }[];
 };
 type Manifest = { version: number; episodes: Episode[] };

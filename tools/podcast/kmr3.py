@@ -105,7 +105,7 @@ EPS = [
 ]
 out = []
 for e in EPS:
-    out.append({"id": e["id"], "course": "kmr", "lvl": e["lvl"], "n": e["n"], "title": e["title"], "name": e["name"], "sub": e["sub"],
+    out.append({"id": e["id"], "course": "kmr", "lvl": e["lvl"], "n": e["n"], "title": e["title"], "name": e["name"], "sub": e["sub"], "cover": "https://gaffarokuyan.github.io/kew/pod/cover-rojda.jpg",
                 "lines": [{"s": R, "t": t, "m": m} for t, m in e["lines"]],
                 "words": [list(w) for w in e["words"]],
                 "quiz": [{"q": q, "o": o, "a": 0} for q, o in e["quiz"]]})

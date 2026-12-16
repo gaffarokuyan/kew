@@ -1,7 +1,8 @@
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View, type GestureResponderEvent } from "react-native";
+import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { sfx, speak, stopVoice } from "@/lib/audio";
 import { scriptOf } from "@/lib/course";
@@ -11,11 +12,12 @@ import { episode, episodesFor, fmt, lineAt, titleOf, loadPods, usePodsVersion, t
 import { canOffline, download, localAudio } from "@/lib/offline";
 import { plusAllows, requirePlus } from "@/lib/plus";
 import { addXP, getS, update } from "@/lib/store";
-import { Avatar, KilimRule } from "@/ui/art";
+import { Avatar } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { Btn, confetti, Meter } from "@/ui/kit";
-import { F, TS, useTheme } from "@/ui/theme";
+import { PodCover } from "@/ui/PodCover";
+import { alpha, F, levelCol, TS, useTheme } from "@/ui/theme";
 
 const SPEEDS = [0.75, 1, 1.25];
 
@@ -37,11 +39,12 @@ export default function EpisodeScreen() {
   const [all, setAll] = useState(false);
   const [phase, setPhase] = useState<"listen" | "quiz" | "done">("listen");
   const [qi, setQi] = useState(0); const [sel, setSel] = useState<number | null>(null); const [right, setRight] = useState(0);
-  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null); const ys = useRef<number[]>([]);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null); const ys = useRef<number[]>([]); const linesY = useRef(0);
+  const [barW, setBarW] = useState(1); const [drag, setDrag] = useState<number | null>(null);
 
   const quiz = useMemo(() => (e?.quiz ?? []).map((q) => ({ q: q.q, opts: shuffle(q.o.map((o, i) => ({ o, ok: i === q.a }))) })), [e]);
   const cur = e?.audio ? lineAt(e, st.currentTime) : -1;
-  useEffect(() => { if (cur >= 0 && st.playing && ys.current[cur] != null) scroll.current?.scrollTo({ y: Math.max(0, ys.current[cur] - 120), animated: true }); }, [cur, st.playing]);
+  useEffect(() => { if (cur >= 0 && st.playing && ys.current[cur] != null) scroll.current?.scrollTo({ y: Math.max(0, linesY.current + ys.current[cur] - 160), animated: true }); }, [cur, st.playing]);
 
   if (!e) return <SafeAreaView style={{ flex: 1, backgroundColor: th.bg, alignItems: "center", justifyContent: "center" }}><Btn title={t("close")} onPress={() => router.back()} /></SafeAreaView>;
 
@@ -49,6 +52,9 @@ export default function EpisodeScreen() {
   const main = (l: PodLine) => (sc === "lat" && l.lat ? l.lat : l.t);
   const sub = (l: PodLine) => (sc === "both" && l.lat ? l.lat : null);
   const rtl = /[\u0600-\u06FF]/.test(main(e.lines[0]));
+  const lc = levelCol(e.lvl, th);
+  const solo = e.lines.every((l) => l.s === e.lines[0].s);
+  const pct = drag != null ? drag : st.duration ? Math.min(1, st.currentTime / st.duration) : 0;
   const save = async () => {
     if (dl === "busy" || dl === "yes") return;
     if (!plusAllows()) { requirePlus(() => {}); return; } // offline download is a Plus feature once Plus is on
@@ -85,38 +91,57 @@ export default function EpisodeScreen() {
       </View>
 
       {phase === "listen" ? (<>
-        <ScrollView ref={scroll} contentContainerStyle={{ padding: 18, paddingTop: 0, gap: 14, maxWidth: 560, width: "100%", alignSelf: "center" }}>
-          <View style={{ gap: 4 }}>
-            <Text style={{ fontFamily: F.display, fontSize: 30, lineHeight: 36, color: th.ink, textAlign: rtl ? "right" : "left" }}>{titleOf(e, sc)}</Text>
-            {sc === "both" && e.titleLat ? <Text style={{ fontFamily: F.italic, fontSize: TS.md, color: th.muted }}>{e.titleLat}</Text> : null}
-            <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, color: th.muted }}>{M(e.name)} · {M(e.sub)}</Text>
+        <ScrollView ref={scroll} contentContainerStyle={{ padding: 18, paddingTop: 0, paddingBottom: e.audio ? 150 : 24, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
+          <View style={{ borderRadius: 26, overflow: "hidden", boxShadow: "0 10px 30px rgba(20,15,30,0.22)" }}>
+            <PodCover e={e} w="100%" h={e.cover ? 300 : 210} r={0} icon={false} />
+            <Svg width="100%" height="100%" style={{ position: "absolute" }}>
+              <Defs><LinearGradient id="hero" x1="0" y1="0" x2="0" y2="1"><Stop offset="0.25" stopColor="#000" stopOpacity="0" /><Stop offset="1" stopColor="#0b0a12" stopOpacity="0.88" /></LinearGradient></Defs>
+              <Rect x="0" y="0" width="100%" height="100%" fill="url(#hero)" />
+            </Svg>
+            <View style={{ position: "absolute", left: 18, right: 18, bottom: 16, gap: 6 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                <View style={{ paddingHorizontal: 10, height: 26, borderRadius: 13, backgroundColor: lc, justifyContent: "center" }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.8, color: "#fff" }}>{e.lvl}</Text></View>
+                <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: "rgba(255,255,255,0.85)" }}>{t("podEp", { n: e.n })}{e.dur ? ` · ${fmt(e.dur)}` : ""}{solo ? ` · ${t("podHost")}: ${e.lines[0].s}` : ""}</Text>
+              </View>
+              <Text style={{ fontFamily: F.display, fontSize: 30, lineHeight: 35, color: "#fff", textAlign: rtl ? "right" : "left" }}>{titleOf(e, sc)}</Text>
+              {sc === "both" && e.titleLat ? <Text style={{ fontFamily: F.italic, fontSize: TS.md, color: "rgba(255,255,255,0.8)" }}>{e.titleLat}</Text> : null}
+              <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, color: "rgba(255,255,255,0.85)" }}>{M(e.name)}</Text>
+            </View>
           </View>
-          {!e.audio ? <Text style={{ fontFamily: F.italic, fontSize: TS.sm, lineHeight: 20, color: th.muted }}>{t("podReadMode")}</Text> : <Text style={{ fontFamily: F.italic, fontSize: TS.sm, color: th.muted }}>{t("podHint")}</Text>}
-          <Pressable onPress={() => setAll((a) => !a)} accessibilityRole="button" style={{ alignSelf: "flex-start", paddingVertical: 6 }}>
-            <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.sky }}>{all ? t("podHide") : t("podShow")}</Text>
-          </Pressable>
-          <KilimRule color={th.zer} accent={th.sor} h={10} seed={e.n * 3} />
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+            {M(e.sub).split(" · ").map((x) => <View key={x} style={{ paddingHorizontal: 12, height: 32, borderRadius: 16, backgroundColor: alpha(lc, 0.12), justifyContent: "center" }}><Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: th.ink }}>{x}</Text></View>)}
+            <Pressable onPress={() => setAll((a) => !a)} accessibilityRole="switch" accessibilityState={{ checked: all }} accessibilityLabel={t("podTrans")}
+              style={{ marginLeft: "auto", flexDirection: "row", alignItems: "center", gap: 8, height: 36, paddingLeft: 12, paddingRight: 4, borderRadius: 18, borderWidth: 1.5, borderColor: all ? lc : th.line2, backgroundColor: th.surface }}>
+              <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.ink }}>{t("podTrans")}</Text>
+              <View style={{ width: 40, height: 26, borderRadius: 13, padding: 3, backgroundColor: all ? lc : th.line2, alignItems: all ? "flex-end" : "flex-start" }}><View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: "#fff" }} /></View>
+            </Pressable>
+          </View>
+          <Text style={{ fontFamily: F.italic, fontSize: TS.sm, color: th.muted }}>{e.audio ? t("podHint") : t("podReadMode")}</Text>
+          <View onLayout={(ev) => { linesY.current = ev.nativeEvent.layout.y; }} style={{ gap: solo ? 4 : 8 }}>
           {e.lines.map((l, i) => {
-            const on = i === cur, show = all || open.has(i), s2 = sub(l);
+            const on = i === cur, past = cur >= 0 && i < cur, show = all || open.has(i), s2 = sub(l);
             return (
               <Pressable key={i} onPress={() => tapLine(i)} onLayout={(ev) => { ys.current[i] = ev.nativeEvent.layout.y; }} accessibilityRole="button" accessibilityLabel={`${l.s}: ${main(l)}`}
-                style={{ flexDirection: rtl ? "row-reverse" : "row", gap: 12, padding: 10, borderRadius: 12, backgroundColor: on ? th.surface : "transparent", borderWidth: on ? 1.5 : 0, borderColor: th.zer }}>
-                <View style={{ alignItems: "center", width: 46 }}>
-                  <Avatar name={l.s} size={40} />
-                  <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: 12, color: th.muted }}>{l.s}</Text>
-                </View>
-                <View style={{ flex: 1, gap: 3 }}>
-                  <Text style={{ fontFamily: F.serif, fontSize: 20, lineHeight: 28, color: th.ink, textAlign: rtl ? "right" : "left", writingDirection: rtl ? "rtl" : "ltr" }}>{main(l)}</Text>
+                style={({ pressed }) => ({ flexDirection: rtl ? "row-reverse" : "row", gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 16,
+                  backgroundColor: on ? alpha(lc, 0.12) : pressed ? th.surface2 : "transparent", borderLeftWidth: rtl ? 0 : 4, borderRightWidth: rtl ? 4 : 0, borderColor: on ? lc : "transparent" })}>
+                {solo ? null : (
+                  <View style={{ alignItems: "center", width: 46 }}>
+                    <Avatar name={l.s} size={40} />
+                    <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: 12, color: th.muted }}>{l.s}</Text>
+                  </View>)}
+                <View style={{ flex: 1, gap: 4 }}>
+                  <Text style={{ fontFamily: F.serif, fontSize: solo ? 21 : 20, lineHeight: solo ? 31 : 28, color: th.ink, opacity: on || cur < 0 ? 1 : past ? 0.55 : 0.8, textAlign: rtl ? "right" : "left", writingDirection: rtl ? "rtl" : "ltr" }}>{main(l)}</Text>
                   {s2 ? <Text style={{ fontFamily: F.italic, fontSize: TS.sm, color: th.muted }}>{s2}</Text> : null}
-                  {show ? <Text style={{ fontFamily: F.body, fontSize: TS.md, lineHeight: 21, color: th.keskDeep }}>{M(l.m)}</Text> : null}
+                  {show ? <Text style={{ fontFamily: F.body, fontSize: TS.md, lineHeight: 22, color: th.keskDeep }}>{M(l.m)}</Text> : null}
                 </View>
               </Pressable>);
           })}
-          <View style={{ gap: 8, padding: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderColor: th.line2, backgroundColor: th.surface }}>
-            <Text style={{ fontFamily: F.bodyHeavy, color: th.ink }}>{t("podWords")}</Text>
+          </View>
+          <View style={{ gap: 10, padding: 16, borderRadius: 20, borderWidth: 1, borderColor: th.line, backgroundColor: th.surface, boxShadow: "0 4px 16px rgba(30,25,20,0.06)" }}>
+            <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: th.ink }}>{t("podWords")}</Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
               {e.words.map(([w, m, wl]) => (
-                <View key={w} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, backgroundColor: th.bg, borderWidth: 1, borderColor: th.line2 }}>
+                <View key={w} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14, backgroundColor: alpha(lc, 0.08), borderWidth: 1, borderColor: alpha(lc, 0.25) }}>
                   <Text style={{ fontFamily: F.serif, fontSize: TS.md, color: th.ink }}>{sc === "lat" && wl ? wl : w}</Text>
                   {sc === "both" && wl ? <Text style={{ fontFamily: F.italic, fontSize: TS.xs, color: th.muted }}>{wl}</Text> : null}
                   <Text style={{ fontFamily: F.body, fontSize: TS.xs, color: th.muted }}>{M(m)}</Text>
@@ -127,21 +152,42 @@ export default function EpisodeScreen() {
         </ScrollView>
 
         {e.audio ? (
-          <View style={{ paddingHorizontal: 18, paddingTop: 10, paddingBottom: 14, gap: 8, borderTopWidth: 1, borderColor: th.line, backgroundColor: th.bg }}>
-            <Meter pct={st.duration ? (st.currentTime / st.duration) * 100 : 0} h={6} />
-            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-              <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: th.muted, fontVariant: ["tabular-nums"], width: 70 }}>{fmt(st.currentTime)} / {fmt(st.duration || e.dur || 0)}</Text>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-                <Pressable onPress={() => seek(-10)} accessibilityRole="button" accessibilityLabel={t("podBack")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.back10 size={26} color={th.ink} /></Pressable>
-                <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel={st.playing ? t("podPause") : t("podPlay")}
-                  style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: th.plum, alignItems: "center", justifyContent: "center" }}>
-                  {st.playing ? <Icon.pause size={26} /> : <Icon.play size={26} />}
-                </Pressable>
-                <Pressable onPress={() => seek(10)} accessibilityRole="button" accessibilityLabel={t("podFwd")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.fwd10 size={26} color={th.ink} /></Pressable>
+          <View style={{ position: "absolute", left: 0, right: 0, bottom: 0, alignItems: "center", paddingHorizontal: 12, paddingBottom: 12, paddingTop: 28 }}>
+            <Svg width="100%" height="100%" style={{ position: "absolute" }} pointerEvents="none">
+              <Defs><LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={th.bg} stopOpacity="0" /><Stop offset="0.35" stopColor={th.bg} stopOpacity="0.92" /><Stop offset="1" stopColor={th.bg} stopOpacity="1" /></LinearGradient></Defs>
+              <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
+            </Svg>
+            <View style={{ width: "100%", maxWidth: 560, paddingHorizontal: 18, paddingTop: 14, paddingBottom: 12, gap: 6, borderRadius: 26, backgroundColor: th.surface, borderWidth: 1, borderColor: th.line, boxShadow: "0 12px 36px rgba(20,15,30,0.20)" }}>
+              <View onLayout={(ev) => setBarW(Math.max(1, ev.nativeEvent.layout.width))} onStartShouldSetResponder={() => true} onMoveShouldSetResponder={() => true}
+                onResponderGrant={(ev: GestureResponderEvent) => setDrag(Math.min(1, Math.max(0, ev.nativeEvent.locationX / barW)))}
+                onResponderMove={(ev: GestureResponderEvent) => setDrag(Math.min(1, Math.max(0, ev.nativeEvent.locationX / barW)))}
+                onResponderRelease={() => { if (drag != null && st.duration) player.seekTo(drag * st.duration); setDrag(null); }}
+                accessibilityRole="adjustable" accessibilityLabel={`${fmt(st.currentTime)} / ${fmt(st.duration || e.dur || 0)}`}
+                style={{ height: 22, justifyContent: "center" }}>
+                <View pointerEvents="none" style={{ height: 6, borderRadius: 3, backgroundColor: th.line }}>
+                  <View style={{ width: `${pct * 100}%`, height: 6, borderRadius: 3, backgroundColor: lc }} />
+                </View>
+                <View pointerEvents="none" style={{ position: "absolute", left: Math.max(0, pct * barW - 8), width: 16, height: 16, borderRadius: 8, backgroundColor: lc, borderWidth: 3, borderColor: th.surface, boxShadow: "0 1px 4px rgba(0,0,0,0.25)" }} />
               </View>
-              <Pressable onPress={() => setRate(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} accessibilityRole="button" accessibilityLabel={`${t("podSpeed")} ${speed}x`} style={{ width: 70, height: 44, alignItems: "flex-end", justifyContent: "center" }}>
-                <Text style={{ fontFamily: F.bodyHeavy, color: th.ink }}>{speed}x</Text>
-              </Pressable>
+              <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted, fontVariant: ["tabular-nums"] }}>{fmt(drag != null ? drag * (st.duration || 0) : st.currentTime)}</Text>
+                <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted, fontVariant: ["tabular-nums"] }}>-{fmt(Math.max(0, (st.duration || e.dur || 0) - st.currentTime))}</Text>
+              </View>
+              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                <Pressable onPress={() => setRate(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} accessibilityRole="button" accessibilityLabel={`${t("podSpeed")} ${speed}x`}
+                  style={{ width: 64, height: 36, borderRadius: 18, borderWidth: 1.5, borderColor: th.line2, alignItems: "center", justifyContent: "center" }}>
+                  <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.ink, fontVariant: ["tabular-nums"] }}>{speed}x</Text>
+                </Pressable>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 18 }}>
+                  <Pressable onPress={() => seek(-10)} accessibilityRole="button" accessibilityLabel={t("podBack")} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}><Icon.back10 size={28} color={th.ink} /></Pressable>
+                  <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel={st.playing ? t("podPause") : t("podPlay")}
+                    style={({ pressed }) => ({ width: 68, height: 68, borderRadius: 34, backgroundColor: lc, alignItems: "center", justifyContent: "center", boxShadow: `0 8px 20px ${alpha(lc, 0.45)}`, transform: [{ scale: pressed ? 0.94 : 1 }] })}>
+                    {st.playing ? <Icon.pause size={28} /> : <View style={{ marginLeft: 3 }}><Icon.play size={28} /></View>}
+                  </Pressable>
+                  <Pressable onPress={() => seek(10)} accessibilityRole="button" accessibilityLabel={t("podFwd")} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}><Icon.fwd10 size={28} color={th.ink} /></Pressable>
+                </View>
+                <View style={{ width: 64 }} />
+              </View>
             </View>
           </View>) : null}
       </>) : phase === "quiz" ? (
