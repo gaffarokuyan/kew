@@ -17,7 +17,7 @@ import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { Btn, confetti, Meter } from "@/ui/kit";
 import { PodCover } from "@/ui/PodCover";
-import { alpha, F, levelCol, TS, useTheme } from "@/ui/theme";
+import { alpha, F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
 const SPEEDS = [0.75, 1, 1.25];
 
@@ -82,7 +82,7 @@ export default function EpisodeScreen() {
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 18, height: 60 }}>
         <Text numberOfLines={1} accessibilityRole="header" style={{ flex: 1, fontFamily: F.display, fontSize: TS.lg, color: th.ink }}>{e.lvl} · {t("podEp", { n: e.n })}</Text>
         {canOffline && e.audio ? (
-          <Pressable onPress={save} disabled={dl === "busy" || dl === "yes"} accessibilityRole="button" accessibilityLabel={dl === "yes" ? t("podSaved") : t("podDl")} accessibilityHint={t("podDlHint")}
+          <Pressable onPress={save} hitSlop={6} disabled={dl === "busy" || dl === "yes"} accessibilityRole="button" accessibilityLabel={dl === "yes" ? t("podSaved") : t("podDl")} accessibilityHint={t("podDlHint")}
             style={{ flexDirection: "row", alignItems: "center", gap: 6, height: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1.5, borderColor: dl === "yes" ? th.kesk : th.line2, backgroundColor: th.surface }}>
             {dl === "yes" ? <Icon.saved size={16} color={th.kesk} /> : <Icon.dl size={16} color={dl === "err" ? th.sor : th.ink} />}
             <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: dl === "yes" ? th.kesk : dl === "err" ? th.sor : th.ink }}>{dl === "busy" ? t("podDling") : dl === "yes" ? t("podSaved") : dl === "err" ? t("podDlErr").split(".")[0] : t("podDl")}</Text>
@@ -100,7 +100,7 @@ export default function EpisodeScreen() {
             </Svg>
             <View style={{ position: "absolute", left: 18, right: 18, bottom: 16, gap: 6 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <View style={{ paddingHorizontal: 10, height: 26, borderRadius: 13, backgroundColor: lc, justifyContent: "center" }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.8, color: "#fff" }}>{e.lvl}</Text></View>
+                <View style={{ paddingHorizontal: 10, height: 26, borderRadius: 13, backgroundColor: shade(lc, 0.72), justifyContent: "center" }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.8, color: "#fff" }}>{e.lvl}</Text></View>
                 <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: "rgba(255,255,255,0.85)" }}>{t("podEp", { n: e.n })}{e.dur ? ` · ${fmt(e.dur)}` : ""}{solo ? ` · ${t("podHost")}: ${e.lines[0].s}` : ""}</Text>
               </View>
               <Text style={{ fontFamily: F.display, fontSize: 30, lineHeight: 35, color: "#fff", textAlign: rtl ? "right" : "left" }}>{titleOf(e, sc)}</Text>
@@ -110,7 +110,7 @@ export default function EpisodeScreen() {
           </View>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
             {M(e.sub).split(" · ").map((x) => <View key={x} style={{ paddingHorizontal: 12, height: 32, borderRadius: 16, backgroundColor: alpha(lc, 0.12), justifyContent: "center" }}><Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: th.ink }}>{x}</Text></View>)}
-            <Pressable onPress={() => setAll((a) => !a)} accessibilityRole="switch" accessibilityState={{ checked: all }} accessibilityLabel={t("podTrans")}
+            <Pressable onPress={() => setAll((a) => !a)} hitSlop={6} accessibilityRole="switch" accessibilityState={{ checked: all }} accessibilityLabel={t("podTrans")}
               style={{ marginLeft: "auto", flexDirection: "row", alignItems: "center", gap: 8, height: 36, paddingLeft: 12, paddingRight: 4, borderRadius: 18, borderWidth: 1.5, borderColor: all ? lc : th.line2, backgroundColor: th.surface }}>
               <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.ink }}>{t("podTrans")}</Text>
               <View style={{ width: 40, height: 26, borderRadius: 13, padding: 3, backgroundColor: all ? lc : th.line2, alignItems: all ? "flex-end" : "flex-start" }}><View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: "#fff" }} /></View>
@@ -163,6 +163,7 @@ export default function EpisodeScreen() {
                 onResponderMove={(ev: GestureResponderEvent) => setDrag(Math.min(1, Math.max(0, ev.nativeEvent.locationX / barW)))}
                 onResponderRelease={() => { if (drag != null && st.duration) player.seekTo(drag * st.duration); setDrag(null); }}
                 accessibilityRole="adjustable" accessibilityLabel={`${fmt(st.currentTime)} / ${fmt(st.duration || e.dur || 0)}`}
+                accessibilityActions={[{ name: "increment" }, { name: "decrement" }]} onAccessibilityAction={(ev) => seek(ev.nativeEvent.actionName === "increment" ? 10 : -10)}
                 style={{ height: 22, justifyContent: "center" }}>
                 <View pointerEvents="none" style={{ height: 6, borderRadius: 3, backgroundColor: th.line }}>
                   <View style={{ width: `${pct * 100}%`, height: 6, borderRadius: 3, backgroundColor: lc }} />
@@ -175,16 +176,16 @@ export default function EpisodeScreen() {
               </View>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
                 <Pressable onPress={() => setRate(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} accessibilityRole="button" accessibilityLabel={`${t("podSpeed")} ${speed}x`}
-                  style={{ width: 64, height: 36, borderRadius: 18, borderWidth: 1.5, borderColor: th.line2, alignItems: "center", justifyContent: "center" }}>
+                  style={({ pressed }) => ({ width: 64, height: 44, borderRadius: 22, borderWidth: 1.5, borderColor: th.line2, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
                   <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.ink, fontVariant: ["tabular-nums"] }}>{speed}x</Text>
                 </Pressable>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 18 }}>
-                  <Pressable onPress={() => seek(-10)} accessibilityRole="button" accessibilityLabel={t("podBack")} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}><Icon.back10 size={28} color={th.ink} /></Pressable>
+                  <Pressable onPress={() => seek(-10)} accessibilityRole="button" accessibilityLabel={t("podBack")} style={({ pressed }) => ({ width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? th.surface2 : "transparent" })}><Icon.back10 size={28} color={th.ink} /></Pressable>
                   <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel={st.playing ? t("podPause") : t("podPlay")}
                     style={({ pressed }) => ({ width: 68, height: 68, borderRadius: 34, backgroundColor: lc, alignItems: "center", justifyContent: "center", boxShadow: `0 8px 20px ${alpha(lc, 0.45)}`, transform: [{ scale: pressed ? 0.94 : 1 }] })}>
                     {st.playing ? <Icon.pause size={28} /> : <View style={{ marginLeft: 3 }}><Icon.play size={28} /></View>}
                   </Pressable>
-                  <Pressable onPress={() => seek(10)} accessibilityRole="button" accessibilityLabel={t("podFwd")} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}><Icon.fwd10 size={28} color={th.ink} /></Pressable>
+                  <Pressable onPress={() => seek(10)} accessibilityRole="button" accessibilityLabel={t("podFwd")} style={({ pressed }) => ({ width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? th.surface2 : "transparent" })}><Icon.fwd10 size={28} color={th.ink} /></Pressable>
                 </View>
                 <View style={{ width: 64 }} />
               </View>

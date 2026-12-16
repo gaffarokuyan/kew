@@ -13,7 +13,7 @@ import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { H2 } from "@/ui/kit";
 import { PodCover } from "@/ui/PodCover";
-import { F, levelCol, TS, useTheme } from "@/ui/theme";
+import { F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
 /** Podcast shelf for the active course, grouped by level. As a tab (`tab`), the app's top bar is above it: no title row, no close button. */
 export function PodcastShelf({ tab = false }: { tab?: boolean }) {
@@ -43,11 +43,11 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
         {levels.length ? (
           <View accessibilityRole="tablist" style={{ flexDirection: "row", gap: 6 }}>
             {levels.map((l) => {
-              const on = l === lvl, n = groups[l].length, d = groups[l].filter((e) => pods[e.id]).length, lc = levelCol(l, th);
+              const on = l === lvl, n = groups[l].length, d = groups[l].filter((e) => pods[e.id]).length, lcd = shade(levelCol(l, th), 0.82);
               return (
                 <Pressable key={l} onPress={() => pick(l)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${l}, ${d}/${n}`}
                   style={({ pressed }) => ({ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, height: 44, borderRadius: 22, borderWidth: 1.5,
-                    borderColor: on ? lc : th.line, backgroundColor: on ? lc : th.surface, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
+                    borderColor: on ? lcd : th.line, backgroundColor: on ? lcd : th.surface, opacity: pressed ? 0.8 : 1 })}>
                   <Text style={{ fontFamily: F.display, fontSize: TS.lg, color: on ? "#fff" : th.ink }}>{l}</Text>
                   <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: on ? "rgba(255,255,255,0.85)" : th.muted, fontVariant: ["tabular-nums"] }}>{d}/{n}</Text>
                 </Pressable>);
@@ -65,11 +65,12 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
                 <Pressable key={e.id} onPress={() => { sfx("tap"); buzz("tap"); router.push({ pathname: "/episode", params: { id: e.id } }); }} accessibilityRole="button"
                   accessibilityLabel={`${t("podEp", { n: e.n })}. ${titleOf(e, sc)}. ${M(e.name)}${done ? ". " + t("podDoneTag") : ""}`}
                   style={({ pressed }) => ({ flexDirection: "row", gap: 14, alignItems: "center", padding: 12, borderRadius: 20, borderWidth: 1, borderColor: th.line, backgroundColor: th.surface,
-                    boxShadow: pressed ? "0 1px 4px rgba(0,0,0,0.06)" : "0 4px 16px rgba(30,25,20,0.08)", transform: [{ scale: pressed ? 0.985 : 1 }] })}>
+                    boxShadow: pressed ? "0 1px 4px rgba(0,0,0,0.06)" : "0 4px 16px rgba(30,25,20,0.08)", opacity: pressed ? 0.88 : 1 })}>
                   <PodCover e={e} w={84} h={84} r={16} />
                   <View style={{ flex: 1, gap: 3 }}>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                      <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6, color: lc }}>{t("podEp", { n: e.n }).toUpperCase()}</Text>
+                      <View importantForAccessibility="no" style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: lc }} />
+                      <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6, color: th.ink }}>{t("podEp", { n: e.n }).toUpperCase()}</Text>
                       {e.dur ? <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted }}>· {fmt(e.dur)}</Text> : null}
                       {done ? <View accessibilityLabel={t("podDoneTag")} style={{ marginLeft: "auto", width: 22, height: 22, borderRadius: 11, backgroundColor: th.kesk, alignItems: "center", justifyContent: "center" }}><Icon.check size={13} /></View> : null}
                       {!done && e.audio && localAudio(e) ? <View accessibilityLabel={t("podSaved")} style={{ marginLeft: "auto" }}><Icon.dl size={16} color={th.kesk} /></View> : null}

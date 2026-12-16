@@ -16,7 +16,7 @@ export function PodCover({ e, w, h, r = 16, icon = true, style }: { e: Episode; 
   const c = levelCol(e.lvl, th);
   const id = `pc${e.id}`;
   return (
-    <View style={[{ width: w, height: h, borderRadius: r, overflow: "hidden", backgroundColor: shade(c, 0.6) }, style]}>
+    <View accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={[{ width: w, height: h, borderRadius: r, overflow: "hidden", backgroundColor: shade(c, 0.6) }, style]}>
       {e.cover && !bad ? (
         <Image source={{ uri: e.cover }} onError={() => setBad(true)} resizeMode="cover" accessibilityIgnoresInvertColors style={{ width: "100%", height: "100%" }} />
       ) : (
