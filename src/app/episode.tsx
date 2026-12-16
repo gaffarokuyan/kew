@@ -15,7 +15,7 @@ import { addXP, getS, update } from "@/lib/store";
 import { Avatar } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
-import { Btn, confetti, Meter } from "@/ui/kit";
+import { Btn, confetti } from "@/ui/kit";
 import { PodCover } from "@/ui/PodCover";
 import { alpha, F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
@@ -38,7 +38,7 @@ export default function EpisodeScreen() {
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [all, setAll] = useState(false);
   const [phase, setPhase] = useState<"listen" | "quiz" | "done">("listen");
-  const [qi, setQi] = useState(0); const [sel, setSel] = useState<number | null>(null); const [right, setRight] = useState(0);
+  const [qi, setQi] = useState(0); const [gained, setGained] = useState(0); const [sel, setSel] = useState<number | null>(null); const [right, setRight] = useState(0);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null); const ys = useRef<number[]>([]); const linesY = useRef(0);
   const [barW, setBarW] = useState(1); const [drag, setDrag] = useState<number | null>(null);
 
@@ -73,7 +73,7 @@ export default function EpisodeScreen() {
   const finish = () => {
     const first = !getS().pods[e.id];
     update((s) => { s.pods = { ...s.pods, [e.id]: Date.now() }; });
-    addXP(first ? 10 + right * 2 : 3 + right); sfx("win"); buzz("win"); confetti(); setPhase("done");
+    const xp = first ? 10 + right * 2 : 3 + right; setGained(xp); addXP(xp); sfx("win"); buzz("win"); confetti(); setPhase("done");
   };
   const list = episodesFor(e.course); const next = list[list.findIndex((x) => x.id === e.id) + 1];
 
@@ -225,23 +225,61 @@ export default function EpisodeScreen() {
             </View>
           </View>) : null}
       </>) : phase === "quiz" ? (
-        <ScrollView contentContainerStyle={{ padding: 18, gap: 14, maxWidth: 560, width: "100%", alignSelf: "center" }}>
-          <Meter pct={(qi / Math.max(1, quiz.length)) * 100} h={8} />
-          <Text style={{ fontFamily: F.display, fontSize: 26, lineHeight: 32, color: th.ink }}>{M(quiz[qi].q)}</Text>
+        <ScrollView contentContainerStyle={{ padding: 18, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
+          <View style={{ gap: 10 }}>
+            <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, letterSpacing: 0.8, color: th.muted }}>{t("podQ", { i: qi + 1, n: quiz.length }).toUpperCase()}</Text>
+            <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: quiz.length, now: qi + (sel != null ? 1 : 0) }} style={{ flexDirection: "row", gap: 6 }}>
+              {quiz.map((_, k) => <View key={k} style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: k < qi || (k === qi && sel != null) ? lc : th.line }} />)}
+            </View>
+          </View>
+          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 26, lineHeight: 33, color: th.ink }}>{M(quiz[qi].q)}</Text>
+          <View style={{ gap: 10 }}>
           {quiz[qi].opts.map((o, i) => {
-            const bc = sel != null ? (o.ok ? th.kesk : i === sel ? th.sor : th.line2) : th.line2;
-            return <Pressable key={i} disabled={sel != null} onPress={() => { setSel(i); sfx(o.ok ? "ok" : "bad"); buzz(o.ok ? "ok" : "bad"); if (o.ok) setRight((r) => r + 1); }} accessibilityRole="button"
-              style={{ minHeight: 56, justifyContent: "center", padding: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 2, borderBottomWidth: 4, borderColor: bc, backgroundColor: th.surface }}>
-              <Text style={{ fontFamily: F.bodySemi, fontSize: 17, color: th.ink }}>{M(o.o)}</Text></Pressable>;
+            const picked = sel === i, reveal = sel != null;
+            const good = reveal && o.ok, bad = reveal && picked && !o.ok;
+            const bc = good ? th.kesk : bad ? th.sor : th.line;
+            const bg = good ? alpha(th.kesk, 0.1) : bad ? alpha(th.sor, 0.1) : th.surface;
+            return (
+              <Pressable key={i} disabled={reveal} onPress={() => { setSel(i); sfx(o.ok ? "ok" : "bad"); buzz(o.ok ? "ok" : "bad"); if (o.ok) setRight((r) => r + 1); }}
+                accessibilityRole="button" accessibilityState={{ disabled: reveal, selected: picked }} accessibilityLabel={`${String.fromCharCode(65 + i)}. ${M(o.o)}${good ? ". " + t("podRight") : ""}`}
+                style={({ pressed }) => ({ minHeight: 60, flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1.5, borderColor: bc, backgroundColor: pressed ? th.surface2 : bg,
+                  opacity: reveal && !good && !bad ? 0.55 : 1, boxShadow: reveal ? "none" : "0 2px 8px rgba(30,25,20,0.06)" })}>
+                <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: good ? th.kesk : bad ? th.sor : alpha(lc, 0.14) }}>
+                  {good ? <Icon.check size={16} /> : bad ? <Icon.x size={14} color="#fff" /> : <Text style={{ fontFamily: F.bodyHeavy, fontSize: 14, color: th.ink }}>{String.fromCharCode(65 + i)}</Text>}
+                </View>
+                <Text style={{ flex: 1, fontFamily: F.bodySemi, fontSize: 17, lineHeight: 23, color: th.ink }}>{M(o.o)}</Text>
+              </Pressable>);
           })}
-          {sel != null ? <Btn title={t("cont")} onPress={() => { setSel(null); if (qi + 1 >= quiz.length) finish(); else setQi(qi + 1); }} /> : null}
+          </View>
+          {sel != null ? (
+            <View accessibilityLiveRegion="polite" style={{ gap: 12, padding: 14, borderRadius: 18, backgroundColor: quiz[qi].opts[sel].ok ? alpha(th.kesk, 0.12) : alpha(th.sor, 0.1) }}>
+              <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: quiz[qi].opts[sel].ok ? th.keskDeep : th.sor }}>
+                {quiz[qi].opts[sel].ok ? t("podRight") : `${t("correctIs")} ${M(quiz[qi].opts.find((x) => x.ok)!.o)}`}
+              </Text>
+              <Btn title={t("cont")} onPress={() => { setSel(null); if (qi + 1 >= quiz.length) finish(); else setQi(qi + 1); }} />
+            </View>) : null}
         </ScrollView>
       ) : (
         <ScrollView contentContainerStyle={{ padding: 18, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center", alignItems: "stretch" }}>
-          <View style={{ alignItems: "center", paddingTop: 20 }}><Avatar name="Juji" size={96} /></View>
-          <Text style={{ fontFamily: F.display, fontSize: 30, color: th.ink, textAlign: "center" }}>{t("podDone")}</Text>
-          <Text style={{ fontFamily: F.bodySemi, fontSize: TS.lg, color: th.muted, textAlign: "center" }}>{right} / {quiz.length}</Text>
-          {next ? <Btn title={`${t("podNext")}: ${titleOf(next, sc)}`} kind="sky" upper={false} onPress={() => router.replace({ pathname: "/episode", params: { id: next.id } })} /> : null}
+          <View style={{ alignItems: "center", gap: 10, paddingTop: 16 }}>
+            <Avatar name="Juji" size={96} />
+            <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 30, color: th.ink, textAlign: "center" }}>{t("podDone")}</Text>
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              {quiz.map((_, k) => <View key={k} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: k < right ? th.kesk : th.line }} />)}
+            </View>
+            <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, color: th.muted }}>{t("podScore", { r: right, n: quiz.length })} · +{gained} XP</Text>
+          </View>
+          {next ? (
+            <Pressable onPress={() => router.replace({ pathname: "/episode", params: { id: next.id } })} accessibilityRole="button" accessibilityLabel={`${t("podNext")}: ${titleOf(next, sc)}`}
+              style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 14, padding: 12, borderRadius: 20, borderWidth: 1, borderColor: th.line, backgroundColor: th.surface, opacity: pressed ? 0.88 : 1, boxShadow: "0 4px 16px rgba(30,25,20,0.08)" })}>
+              <PodCover e={next} w={72} h={72} r={14} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6, color: th.muted }}>{t("podNext").toUpperCase()}</Text>
+                <Text numberOfLines={2} style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 24, color: th.ink }}>{titleOf(next, sc)}</Text>
+                <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: TS.sm, color: th.muted }}>{M(next.name)}</Text>
+              </View>
+              <View importantForAccessibility="no" style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: shade(levelCol(next.lvl, th), 0.8), alignItems: "center", justifyContent: "center" }}><View style={{ marginLeft: 2 }}><Icon.play size={18} /></View></View>
+            </Pressable>) : null}
           <Btn title={t("contOn")} onPress={close} />
         </ScrollView>
       )}
