@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { router } from "expo-router";
 import { SectionList, Text, TextInput, View } from "react-native";
 import { hasAudio } from "@/lib/audio";
 import { UNITS } from "@/lib/course";
@@ -6,7 +7,7 @@ import { norm } from "@/lib/exercises";
 import { M, t } from "@/lib/i18n";
 import { learned, useS, wordStrength } from "@/lib/store";
 import { Diamond, Juji, KilimRule } from "@/ui/art";
-import { PageHead, Spk } from "@/ui/kit";
+import { Btn, PageHead, Spk } from "@/ui/kit";
 import { F, TS, ucol, useTheme } from "@/ui/theme";
 
 export default function Words() {
@@ -21,6 +22,7 @@ export default function Words() {
       <Juji size={120} />
       <KilimRule color={th.line2} accent={th.zer} h={10} seed={3} style={{ width: 140, alignSelf: "center" }} />
       <Text style={{ fontFamily: F.italic, fontSize: TS.md, lineHeight: 24, color: th.muted, textAlign: "center", maxWidth: 320 }}>{t("wordsEmpty")}</Text>
+      <View style={{ width: "100%", maxWidth: 320, marginTop: 6 }}><Btn title={t("wordsStart")} onPress={() => router.navigate("/")} /></View>
     </View>
   );
   return (

@@ -86,7 +86,7 @@ export default function Alpha() {
           <View style={{ gap: 8, padding: 16, borderRadius: 16, borderTopLeftRadius: 4, backgroundColor: th.panel }}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
               <Text style={{ fontFamily: F.display, fontSize: TS.xl, color: th.panelInk }}>{open.ch}  =  {open.lat}</Text>
-              <Pressable onPress={() => setOpen(null)} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}><Icon.x size={20} color={th.panelInk} /></Pressable>
+              <Pressable onPress={() => setOpen(null)} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={20} color={th.panelInk} /></Pressable>
             </View>
             <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.panelInk, opacity: 0.8 }}>{open.joins ? t("alphaForms4") : t("alphaForms2")}</Text>
             <View style={{ flexDirection: "row-reverse", gap: 14, flexWrap: "wrap" }}>

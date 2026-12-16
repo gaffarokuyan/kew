@@ -138,7 +138,7 @@ export default function Learn() {
       <FlatList ref={list} data={rows()} renderItem={render} keyExtractor={(r, i) => r.k + i} extraData={s}
         getItemLayout={(_, i) => ({ ...OFFSETS[i], index: i })}
         onScroll={(e) => { const id = unitAt(e.nativeEvent.contentOffset.y); if (id !== topUnit) setTopUnit(id); }} scrollEventThrottle={64}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: BANNER + 4, paddingBottom: 30, maxWidth: 560, width: "100%", alignSelf: "center" }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: BANNER + 14, paddingBottom: 30, maxWidth: 560, width: "100%", alignSelf: "center" }}
         initialNumToRender={20} windowSize={9} />
       {/* sticky unit banner, as in the reference apps: always shows the unit under the reader's thumb */}
       <View style={{ position: "absolute", top: 8, left: 0, right: 0, paddingHorizontal: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
