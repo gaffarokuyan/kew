@@ -5,7 +5,7 @@ import { Pressable, ScrollView, Text, View, type GestureResponderEvent } from "r
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { hasAudio, sfx, speak, stopVoice } from "@/lib/audio";
-import { scriptOf } from "@/lib/course";
+import { CHARS, scriptOf } from "@/lib/course";
 import { shuffle } from "@/lib/exercises";
 import { M, t } from "@/lib/i18n";
 import { episode, episodesFor, fmt, lineAt, titleOf, loadPods, usePodsVersion, type PodLine } from "@/lib/podcast";
@@ -117,18 +117,32 @@ export default function EpisodeScreen() {
             </Pressable>
           </View>
           <Text style={{ fontFamily: F.italic, fontSize: TS.sm, color: th.muted }}>{e.audio ? t("podHint") : t("podReadMode")}</Text>
-          <View onLayout={(ev) => { linesY.current = ev.nativeEvent.layout.y; }} style={{ gap: solo ? 4 : 8 }}>
+          <View onLayout={(ev) => { linesY.current = ev.nativeEvent.layout.y; }} style={{ gap: solo ? 4 : 6 }}>
           {e.lines.map((l, i) => {
             const on = i === cur, past = cur >= 0 && i < cur, show = all || open.has(i), s2 = sub(l);
+            if (!solo) {
+              const first = i === 0 || e.lines[i - 1].s !== l.s; const sc_ = CHARS[l.s]?.c ?? lc;
+              return (
+                <Pressable key={i} onPress={() => tapLine(i)} onLayout={(ev) => { ys.current[i] = ev.nativeEvent.layout.y; }} accessibilityRole="button" accessibilityLabel={`${l.s}: ${main(l)}`}
+                  style={({ pressed }) => ({ flexDirection: rtl ? "row-reverse" : "row", gap: 10, marginTop: first && i ? 6 : 0, opacity: pressed ? 0.8 : 1 })}>
+                  <View style={{ width: 40, alignItems: "center" }}>{first ? <Avatar name={l.s} size={40} /> : null}</View>
+                  <View style={{ flex: 1, gap: 4, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, borderTopLeftRadius: first && !rtl ? 6 : 18, borderTopRightRadius: first && rtl ? 6 : 18,
+                    backgroundColor: on ? alpha(lc, 0.14) : th.surface, borderWidth: on ? 1.5 : 1, borderColor: on ? lc : th.line, boxShadow: on ? `0 4px 14px ${alpha(lc, 0.18)}` : "0 1px 3px rgba(30,25,20,0.05)" }}>
+                    {first ? (
+                      <View style={{ flexDirection: rtl ? "row-reverse" : "row", alignItems: "center", gap: 6 }}>
+                        <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: sc_ }} />
+                        <Text style={{ fontFamily: F.bodyHeavy, fontSize: 13, letterSpacing: 0.3, color: th.ink }}>{l.s}</Text>
+                      </View>) : null}
+                    <Text style={{ fontFamily: F.serif, fontSize: 19, lineHeight: 28, color: th.ink, opacity: on || cur < 0 ? 1 : past ? 0.6 : 0.85, textAlign: rtl ? "right" : "left", writingDirection: rtl ? "rtl" : "ltr" }}>{main(l)}</Text>
+                    {s2 ? <Text style={{ fontFamily: F.italic, fontSize: TS.sm, color: th.muted }}>{s2}</Text> : null}
+                    {show ? <Text style={{ fontFamily: F.body, fontSize: TS.md, lineHeight: 22, color: th.keskDeep }}>{M(l.m)}</Text> : null}
+                  </View>
+                </Pressable>);
+            }
             return (
               <Pressable key={i} onPress={() => tapLine(i)} onLayout={(ev) => { ys.current[i] = ev.nativeEvent.layout.y; }} accessibilityRole="button" accessibilityLabel={`${l.s}: ${main(l)}`}
                 style={({ pressed }) => ({ flexDirection: rtl ? "row-reverse" : "row", gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 16,
                   backgroundColor: on ? alpha(lc, 0.12) : pressed ? th.surface2 : "transparent", borderLeftWidth: rtl ? 0 : 4, borderRightWidth: rtl ? 4 : 0, borderColor: on ? lc : "transparent" })}>
-                {solo ? null : (
-                  <View style={{ alignItems: "center", width: 46 }}>
-                    <Avatar name={l.s} size={40} />
-                    <Text numberOfLines={1} style={{ fontFamily: F.body, fontSize: 12, color: th.muted }}>{l.s}</Text>
-                  </View>)}
                 <View style={{ flex: 1, gap: 4 }}>
                   <Text style={{ fontFamily: F.serif, fontSize: solo ? 21 : 20, lineHeight: solo ? 31 : 28, color: th.ink, opacity: on || cur < 0 ? 1 : past ? 0.55 : 0.8, textAlign: rtl ? "right" : "left", writingDirection: rtl ? "rtl" : "ltr" }}>{main(l)}</Text>
                   {s2 ? <Text style={{ fontFamily: F.italic, fontSize: TS.sm, color: th.muted }}>{s2}</Text> : null}
