@@ -5,9 +5,8 @@ import { CHARS } from "@/lib/course";
 import { useStore } from "@/lib/store";
 import { hogNodes } from "./hogArt";
 import { jujiNodes, type JNode, type Mood } from "./jujiArt";
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const AVESTA_FACE = require("../../assets/podcast/avesta-face.jpg");
 import { useTheme } from "./theme";
+const AVESTA_FACE = require("../../assets/podcast/avesta-face.jpg");
 
 export function Sun({ size = 34, color }: { size?: number; color?: string }) {
   const th = useTheme(); const rays = 21, r1 = 28, r2 = 47; const pts: string[] = [];

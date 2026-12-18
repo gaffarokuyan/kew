@@ -9,15 +9,20 @@ import { M, t } from "@/lib/i18n";
 import { episodesFor, fmt, hostOf, loadPods, titleOf, usePodsVersion, type Episode } from "@/lib/podcast";
 import { localAudio } from "@/lib/offline";
 import { update, useStore } from "@/lib/store";
-import { Avatar, KilimRule } from "@/ui/art";
+import { KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { H2 } from "@/ui/kit";
 import { PodCover } from "@/ui/PodCover";
 import { F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const AVESTA = require("../../assets/podcast/avesta-hero.jpg");
+const JUJI_HERO = require("../../assets/podcast/juji-hero.jpg");
+/** Show card per host: English is Avesta's Corner, the Kurdish courses are Juji's talk show. */
+const SHOWS = {
+  Avesta: { img: AVESTA, title: "Avesta's Corner", lead: "podLeadEng", alt: "podHostPhoto" },
+  Juji: { img: JUJI_HERO, title: "Bi Juji re", lead: "podLead", alt: "podJujiPhoto" },
+};
 
 /** Podcast shelf for the active course, grouped by level. As a tab (`tab`), the app's top bar is above it: no title row, no close button. */
 export function PodcastShelf({ tab = false }: { tab?: boolean }) {
@@ -30,6 +35,7 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
   const levels = Object.keys(groups);
   // default: the first level that still has an unheard episode
   const lvl = picked && groups[picked] ? picked : levels.find((l) => groups[l].some((e) => !pods[e.id])) ?? levels[0];
+  const show = SHOWS[hostOf(course) === "Avesta" ? "Avesta" : "Juji"];
   const pick = (l: string) => { sfx("tap"); buzz("tap"); update((s) => { s.podLvl = { ...s.podLvl, [s.course]: l }; }); };
 
   return (
@@ -39,24 +45,18 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
         <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
       </View>}
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: tab ? 14 : 4, gap: 18, maxWidth: 560, width: "100%", alignSelf: "center" }}>
-        {hostOf(course) === "Avesta" ? (
-          // English: Avesta's studio photo as the show card
-          <View style={{ width: "100%", aspectRatio: 16 / 9, minHeight: 200, borderRadius: 22, overflow: "hidden", backgroundColor: th.panel, boxShadow: "0 10px 30px rgba(31,42,90,0.22)" }}>
-            <Image source={AVESTA} resizeMode="cover" accessibilityIgnoresInvertColors accessibilityLabel={t("podHostPhoto")} style={{ position: "absolute", width: "100%", height: "100%" }} />
-            <Svg width="100%" height="100%" style={{ position: "absolute" }}>
-              <Defs><LinearGradient id="avh" x1="0" y1="0" x2="0" y2="1"><Stop offset="0.35" stopColor="#1F2A5A" stopOpacity="0" /><Stop offset="1" stopColor="#1F2A5A" stopOpacity="0.92" /></LinearGradient></Defs>
-              <Rect x="0" y="0" width="100%" height="100%" fill="url(#avh)" />
-            </Svg>
-            <View style={{ position: "absolute", left: 16, right: 16, bottom: 14, gap: 4 }}>
-              <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 28, lineHeight: 32, color: "#fff" }}>Avesta's Corner</Text>
-              <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 20, color: "rgba(255,255,255,0.9)" }}>{t("podLeadEng")}</Text>
-            </View>
+        {/* the show card: the host's studio picture with the show name over it */}
+        <View style={{ width: "100%", aspectRatio: 16 / 9, minHeight: 200, borderRadius: 22, overflow: "hidden", backgroundColor: th.panel, boxShadow: "0 10px 30px rgba(31,42,90,0.22)" }}>
+          <Image source={show.img} resizeMode="cover" accessibilityIgnoresInvertColors accessibilityLabel={t(show.alt)} style={{ position: "absolute", width: "100%", height: "100%" }} />
+          <Svg width="100%" height="100%" style={{ position: "absolute" }}>
+            <Defs><LinearGradient id="avh" x1="0" y1="0" x2="0" y2="1"><Stop offset="0.35" stopColor="#1F2A5A" stopOpacity="0" /><Stop offset="1" stopColor="#1F2A5A" stopOpacity="0.92" /></LinearGradient></Defs>
+            <Rect x="0" y="0" width="100%" height="100%" fill="url(#avh)" />
+          </Svg>
+          <View style={{ position: "absolute", left: 16, right: 16, bottom: 14, gap: 4 }}>
+            <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 28, lineHeight: 32, color: "#fff" }}>{show.title}</Text>
+            <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 20, color: "rgba(255,255,255,0.9)" }}>{t(show.lead)}</Text>
           </View>
-        ) : (
-        <View style={{ flexDirection: "row", gap: 14, alignItems: "center", padding: 16, borderRadius: 16, borderTopLeftRadius: 4, backgroundColor: th.panel }}>
-          <Avatar name={hostOf(course)} size={56} />
-          <Text style={{ flex: 1, fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 21, color: th.panelInk }}>{t("podLead")}</Text>
-        </View>)}
+        </View>
         {!eps.length ? <Text style={{ fontFamily: F.italic, fontSize: TS.md, color: th.muted, textAlign: "center", paddingVertical: 30 }}>{t("podEmpty")}</Text> : null}
         {levels.length ? (
           <View accessibilityRole="tablist" style={{ flexDirection: "row", gap: 6 }}>

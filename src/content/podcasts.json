@@ -1,5 +1,5 @@
 {
- "version": 17,
+ "version": 18,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -135,7 +135,8 @@
      "a": 0
     }
    ],
-   "dur": 41.5
+   "dur": 41.5,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-rojda.jpg"
   },
   {
    "id": "kmr-a1-02",
@@ -271,7 +272,8 @@
      "a": 0
     }
    ],
-   "dur": 44.3
+   "dur": 44.3,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
   },
   {
    "id": "kmr-a1-03",
@@ -401,7 +403,8 @@
      "a": 0
     }
    ],
-   "dur": 41.0
+   "dur": 41.0,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-firoskar.jpg"
   },
   {
    "id": "kmr-a1-04",
@@ -531,7 +534,8 @@
      "a": 0
     }
    ],
-   "dur": 40.0
+   "dur": 40.0,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-dayik.jpg"
   },
   {
    "id": "kmr-a1-05",
@@ -661,7 +665,8 @@
      "a": 0
     }
    ],
-   "dur": 37.7
+   "dur": 37.7,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-berfin.jpg"
   },
   {
    "id": "kmr-a2-01",
@@ -785,7 +790,8 @@
      "a": 0
     }
    ],
-   "dur": 40.5
+   "dur": 40.5,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bapir.jpg"
   },
   {
    "id": "kmr-a2-02",
@@ -915,7 +921,8 @@
      "a": 0
     }
    ],
-   "dur": 38.7
+   "dur": 38.7,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
   },
   {
    "id": "kmr-a2-03",
@@ -1045,7 +1052,8 @@
      "a": 0
     }
    ],
-   "dur": 40.6
+   "dur": 40.6,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bijisk.jpg"
   },
   {
    "id": "kmr-a2-04",
@@ -1169,7 +1177,8 @@
      "a": 0
     }
    ],
-   "dur": 48.5
+   "dur": 48.5,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bapir.jpg"
   },
   {
    "id": "kmr-a2-05",
@@ -1299,7 +1308,8 @@
      "a": 0
     }
    ],
-   "dur": 42.9
+   "dur": 42.9,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-berfin.jpg"
   },
   {
    "id": "kmr-a2-06",
@@ -1435,7 +1445,8 @@
      "a": 0
     }
    ],
-   "dur": 56.8
+   "dur": 56.8,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-serhed.jpg"
   },
   {
    "id": "kmr-b1-01",
@@ -1593,7 +1604,8 @@
      "a": 0
     }
    ],
-   "dur": 87.0
+   "dur": 87.0,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-dapir.jpg"
   },
   {
    "id": "kmr-b1-02",
@@ -1729,7 +1741,8 @@
      "a": 0
     }
    ],
-   "dur": 61.2
+   "dur": 61.2,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-hevi.jpg"
   },
   {
    "id": "kmr-b2-01",
@@ -1865,7 +1878,8 @@
      "a": 0
     }
    ],
-   "dur": 83.5
+   "dur": 83.5,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-serhed.jpg"
   },
   {
    "id": "kmr-b2-02",
@@ -2001,7 +2015,8 @@
      "a": 0
     }
    ],
-   "dur": 70.8
+   "dur": 70.8,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-dapir.jpg"
   },
   {
    "id": "kmr-b2-03",
@@ -2810,7 +2825,8 @@
     }
    ],
    "titleLat": "Sillaw, min Jujim!",
-   "dur": 37.8
+   "dur": 37.8,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-rojda.jpg"
   },
   {
    "id": "ckb-a1-02",
@@ -2964,7 +2980,8 @@
     }
    ],
    "titleLat": "Xêzanekey Azad",
-   "dur": 40.0
+   "dur": 40.0,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
   },
   {
    "id": "ckb-a1-03",
@@ -3118,7 +3135,8 @@
     }
    ],
    "titleLat": "Le bazarr",
-   "dur": 39.7
+   "dur": 39.7,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-firoskar.jpg"
   },
   {
    "id": "ckb-a1-04",
@@ -3272,7 +3290,8 @@
      "a": 0
     }
    ],
-   "dur": 42.6
+   "dur": 42.6,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-serko.jpg"
   },
   {
    "id": "ckb-a2-01",
@@ -3426,7 +3445,8 @@
     }
    ],
    "titleLat": "Newrozî caran",
-   "dur": 41.4
+   "dur": 41.4,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bapir.jpg"
   },
   {
    "id": "ckb-a2-02",
@@ -3573,7 +3593,8 @@
     }
    ],
    "titleLat": "Geştêk bo Silêmanî",
-   "dur": 37.2
+   "dur": 37.2,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
   },
   {
    "id": "ckb-a2-03",
@@ -3720,7 +3741,8 @@
     }
    ],
    "titleLat": "Le lay pizîşk",
-   "dur": 35.9
+   "dur": 35.9,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bijisk.jpg"
   },
   {
    "id": "ckb-a2-04",
@@ -3874,7 +3896,8 @@
      "a": 0
     }
    ],
-   "dur": 53.2
+   "dur": 53.2,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-nazdar.jpg"
   },
   {
    "id": "ckb-b1-01",
@@ -4035,7 +4058,8 @@
      "a": 0
     }
    ],
-   "dur": 66.9
+   "dur": 66.9,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-rojda.jpg"
   },
   {
    "id": "ckb-b1-02",
@@ -4196,7 +4220,8 @@
      "a": 0
     }
    ],
-   "dur": 63.1
+   "dur": 63.1,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-nazdar.jpg"
   },
   {
    "id": "ckb-b2-01",
@@ -4357,7 +4382,8 @@
      "a": 0
     }
    ],
-   "dur": 72.2
+   "dur": 72.2,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
   },
   {
    "id": "ckb-b2-02",
@@ -4511,7 +4537,8 @@
      "a": 0
     }
    ],
-   "dur": 75.8
+   "dur": 75.8,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-serko.jpg"
   },
   {
    "id": "eng-a1-01",
