@@ -1,8 +1,8 @@
-"""Juji'nin konuklu bölümlerine kapak bağlar (Aralık 2026, Canva ile üretildi: Juji + konuk, Quling renkli stüdyo).
-Görseller gh-pages'te pod/juji-<konuk>.jpg. Yeniden çalıştırılabilir; podcasts.json version'ını artırır.
+"""Juji'nin konuklu bölümlerine kapak bağlar (Aralık 2026, Canva: maskot Quling + konuk, Quling renkli stüdyo; önce Juji vardı).
+Görseller gh-pages'te pod/quling-<konuk>.jpg. Yeniden çalıştırılabilir; podcasts.json version'ını artırır.
   python3 covers.py"""
 import json
-P = "/home/claude/kew/src/content/podcasts.json"; URL = "https://gaffarokuyan.github.io/kew/pod/juji-{}.jpg"
+P = "/home/claude/kew/src/content/podcasts.json"; URL = "https://gaffarokuyan.github.io/kew/pod/quling-{}.jpg"
 MAP = {
  "kmr-a1-01": "rojda", "kmr-a1-02": "azad", "kmr-a1-03": "firoskar", "kmr-a1-04": "dayik", "kmr-a1-05": "berfin",
  "kmr-a2-01": "bapir", "kmr-a2-02": "azad", "kmr-a2-03": "bijisk", "kmr-a2-04": "bapir", "kmr-a2-05": "berfin", "kmr-a2-06": "serhed",

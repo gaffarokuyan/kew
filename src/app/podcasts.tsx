@@ -17,11 +17,11 @@ import { PodCover } from "@/ui/PodCover";
 import { F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
 const AVESTA = require("../../assets/podcast/avesta-hero.jpg");
-const JUJI_HERO = require("../../assets/podcast/juji-hero.jpg");
-/** Show card per host: English is Avesta's Corner, the Kurdish courses are Juji's talk show. */
+const SHOW_HERO = require("../../assets/podcast/quling-hero.jpg");
+/** Show card per host: English is Avesta's Corner; the Kurdish courses show Quling in the studio (the voice host is still Juji). */
 const SHOWS = {
   Avesta: { img: AVESTA, title: "Avesta's Corner", lead: "podLeadEng", alt: "podHostPhoto" },
-  Juji: { img: JUJI_HERO, title: "Bi Juji re", lead: "podLead", alt: "podJujiPhoto" },
+  Juji: { img: SHOW_HERO, title: "Bi Quling re", lead: "podLead", alt: "podJujiPhoto" },
 };
 
 /** Podcast shelf for the active course, grouped by level. As a tab (`tab`), the app's top bar is above it: no title row, no close button. */

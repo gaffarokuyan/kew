@@ -1,5 +1,5 @@
 {
- "version": 18,
+ "version": 19,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -136,7 +136,7 @@
     }
    ],
    "dur": 41.5,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-rojda.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-rojda.jpg"
   },
   {
    "id": "kmr-a1-02",
@@ -273,7 +273,7 @@
     }
    ],
    "dur": 44.3,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-azad.jpg"
   },
   {
    "id": "kmr-a1-03",
@@ -404,7 +404,7 @@
     }
    ],
    "dur": 41.0,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-firoskar.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-firoskar.jpg"
   },
   {
    "id": "kmr-a1-04",
@@ -535,7 +535,7 @@
     }
    ],
    "dur": 40.0,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-dayik.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-dayik.jpg"
   },
   {
    "id": "kmr-a1-05",
@@ -666,7 +666,7 @@
     }
    ],
    "dur": 37.7,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-berfin.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-berfin.jpg"
   },
   {
    "id": "kmr-a2-01",
@@ -791,7 +791,7 @@
     }
    ],
    "dur": 40.5,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bapir.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-bapir.jpg"
   },
   {
    "id": "kmr-a2-02",
@@ -922,7 +922,7 @@
     }
    ],
    "dur": 38.7,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-azad.jpg"
   },
   {
    "id": "kmr-a2-03",
@@ -1053,7 +1053,7 @@
     }
    ],
    "dur": 40.6,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bijisk.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-bijisk.jpg"
   },
   {
    "id": "kmr-a2-04",
@@ -1178,7 +1178,7 @@
     }
    ],
    "dur": 48.5,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bapir.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-bapir.jpg"
   },
   {
    "id": "kmr-a2-05",
@@ -1309,7 +1309,7 @@
     }
    ],
    "dur": 42.9,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-berfin.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-berfin.jpg"
   },
   {
    "id": "kmr-a2-06",
@@ -1446,7 +1446,7 @@
     }
    ],
    "dur": 56.8,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-serhed.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-serhed.jpg"
   },
   {
    "id": "kmr-b1-01",
@@ -1605,7 +1605,7 @@
     }
    ],
    "dur": 87.0,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-dapir.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-dapir.jpg"
   },
   {
    "id": "kmr-b1-02",
@@ -1742,7 +1742,7 @@
     }
    ],
    "dur": 61.2,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-hevi.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-hevi.jpg"
   },
   {
    "id": "kmr-b2-01",
@@ -1879,7 +1879,7 @@
     }
    ],
    "dur": 83.5,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-serhed.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-serhed.jpg"
   },
   {
    "id": "kmr-b2-02",
@@ -2016,7 +2016,7 @@
     }
    ],
    "dur": 70.8,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-dapir.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-dapir.jpg"
   },
   {
    "id": "kmr-b2-03",
@@ -2826,7 +2826,7 @@
    ],
    "titleLat": "Sillaw, min Jujim!",
    "dur": 37.8,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-rojda.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-rojda.jpg"
   },
   {
    "id": "ckb-a1-02",
@@ -2981,7 +2981,7 @@
    ],
    "titleLat": "Xêzanekey Azad",
    "dur": 40.0,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-azad.jpg"
   },
   {
    "id": "ckb-a1-03",
@@ -3136,7 +3136,7 @@
    ],
    "titleLat": "Le bazarr",
    "dur": 39.7,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-firoskar.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-firoskar.jpg"
   },
   {
    "id": "ckb-a1-04",
@@ -3291,7 +3291,7 @@
     }
    ],
    "dur": 42.6,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-serko.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-serko.jpg"
   },
   {
    "id": "ckb-a2-01",
@@ -3446,7 +3446,7 @@
    ],
    "titleLat": "Newrozî caran",
    "dur": 41.4,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bapir.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-bapir.jpg"
   },
   {
    "id": "ckb-a2-02",
@@ -3594,7 +3594,7 @@
    ],
    "titleLat": "Geştêk bo Silêmanî",
    "dur": 37.2,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-azad.jpg"
   },
   {
    "id": "ckb-a2-03",
@@ -3742,7 +3742,7 @@
    ],
    "titleLat": "Le lay pizîşk",
    "dur": 35.9,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-bijisk.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-bijisk.jpg"
   },
   {
    "id": "ckb-a2-04",
@@ -3897,7 +3897,7 @@
     }
    ],
    "dur": 53.2,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-nazdar.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-nazdar.jpg"
   },
   {
    "id": "ckb-b1-01",
@@ -4059,7 +4059,7 @@
     }
    ],
    "dur": 66.9,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-rojda.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-rojda.jpg"
   },
   {
    "id": "ckb-b1-02",
@@ -4221,7 +4221,7 @@
     }
    ],
    "dur": 63.1,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-nazdar.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-nazdar.jpg"
   },
   {
    "id": "ckb-b2-01",
@@ -4383,7 +4383,7 @@
     }
    ],
    "dur": 72.2,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-azad.jpg"
   },
   {
    "id": "ckb-b2-02",
@@ -4538,7 +4538,7 @@
     }
    ],
    "dur": 75.8,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/juji-serko.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/quling-serko.jpg"
   },
   {
    "id": "eng-a1-01",
