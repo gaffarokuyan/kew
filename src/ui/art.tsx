@@ -125,7 +125,8 @@ function prng(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b
  * A woven border strip: a row of "eye" lozenges (göz) between two warp lines, each stitch
  * nudged a little so it reads as hand-woven, not vector-perfect. Measures its own width.
  */
-export function KilimRule({ color, h = 12, seed = 7, style, accent, lines = true }: { color: string; h?: number; seed?: number; style?: StyleProp<ViewStyle>; accent?: string; lines?: boolean }) {
+export function KilimRule({ color: c0, h = 12, seed = 7, style, accent, lines = true }: { color: string; h?: number; seed?: number; style?: StyleProp<ViewStyle>; accent?: string; lines?: boolean }) {
+  const th = useTheme(); const color = c0 === th.zer ? th.weave : c0; // beak yellow is too pale on the sky page
   const [w, setW] = useState(0);
   const step = h * 1.9; const n = Math.max(1, Math.floor(w / step)); const off = (w - n * step) / 2;
   const r = prng(seed); const j = () => (r() - 0.5) * h * 0.09;
@@ -139,9 +140,9 @@ export function KilimRule({ color, h = 12, seed = 7, style, accent, lines = true
     <View style={[{ height: h, alignSelf: "stretch" }, style]} onLayout={(e) => setW(e.nativeEvent.layout.width)} pointerEvents="none">
       {w > 0 && (
         <Svg width={w} height={h}>
-          {lines ? <Path d={`M0 0.75 H${w} M0 ${h - 0.75} H${w}`} stroke={color} strokeWidth={1.5} opacity={0.55} /> : null}
-          {shapes.map((d, i) => <Path key={i} d={d} fill={i % 2 ? color : "none"} stroke={color} strokeWidth={1.4} strokeLinejoin="round" />)}
-          {dots.map(([x, y], i) => (i % 2 ? null : <Circle key={i} cx={x} cy={y} r={h * 0.1} fill={accent ?? color} />))}
+          {lines ? <Path d={`M0 0.75 H${w} M0 ${h - 0.75} H${w}`} stroke={color} strokeWidth={1.6} opacity={0.85} /> : null}
+          {shapes.map((d, i) => <Path key={i} d={d} fill={i % 2 ? color : "none"} stroke={color} strokeWidth={1.8} strokeLinejoin="round" />)}
+          {dots.map(([x, y], i) => (i % 2 ? null : <Circle key={i} cx={x} cy={y} r={h * 0.13} fill={accent ?? color} />))}
         </Svg>
       )}
     </View>

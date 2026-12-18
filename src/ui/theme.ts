@@ -3,7 +3,9 @@ import { useColorScheme } from "react-native";
 /*
  * Quling palette (brand sheet, Dec 2026): Gökyüzü #CFE8F7, Kar Beyazı #FFFFFF, Gece Laciverti #1F2A5A,
  * Tepe Kırmızısı #E5484D, Gaga Sarısı #F5A524. Light mode is the open sky with navy ink; dark mode is the
- * night sky (Gece Laciverti). Kilim motifs stay, woven in beak yellow and crest red.
+ * night sky (Gece Laciverti). Kilim motifs stay, woven in beak yellow and crest red; B1/B2/C1 keep the old kilim
+ * dyes (madder plum, turquoise tile, saffron ochre) so the path colours up like a kilim as you climb.
+ * weave: saffron tuned to read on the page (beak yellow is too pale on Gökyüzü).
  * Rule of thumb: the plain token is a fill (buttons, nodes, bars); the "Deep" token is the same hue tuned to
  * be readable as text on the page in that mode. cta is the main call-to-action fill, ctaInk its label.
  */
@@ -14,9 +16,9 @@ const light = {
   zer: "#F5A524", zerDeep: "#8A5300", zerSoft: "#FEF1D8",
   sor: "#E5484D", sorDeep: "#B0242B", sorSoft: "#FCE3E4",
   sky: "#2F6DB5", skyDeep: "#1F4F8C", skySoft: "#E2F0FA",
-  plum: "#7A4FA8", turq: "#1F8A8A", ochre: "#D98A12", walnut: "#55628F", fire: "#E86A2A",
+  plum: "#7A3D6B", turq: "#1F7A78", ochre: "#B8721A", walnut: "#55628F", fire: "#E86A2A",
   panel: "#1F2A5A", panelInk: "#FFFFFF",
-  cta: "#F5A524", ctaInk: "#1F2A5A",
+  cta: "#F5A524", ctaInk: "#1F2A5A", weave: "#D9850B",
   locked: "#DCE9F3", lockedDeep: "#8CA3BE", shadow: "rgba(31,42,90,0.12)", dark: false,
 };
 const dark: typeof light = {
@@ -26,9 +28,9 @@ const dark: typeof light = {
   zer: "#F5A524", zerDeep: "#FFC765", zerSoft: "#4A4038",
   sor: "#E5484D", sorDeep: "#FF9EA1", sorSoft: "#4F2C4A",
   sky: "#4A8DD6", skyDeep: "#B3D6F7", skySoft: "#2D3F7E",
-  plum: "#9B73C9", turq: "#2BA3A3", ochre: "#E39A2B", walnut: "#A3B2D3", fire: "#F28A4A",
+  plum: "#B0629A", turq: "#2E9C99", ochre: "#D18A2C", walnut: "#A3B2D3", fire: "#F28A4A",
   panel: "#17204A", panelInk: "#FFFFFF",
-  cta: "#F5A524", ctaInk: "#1F2A5A",
+  cta: "#F5A524", ctaInk: "#1F2A5A", weave: "#F5A524",
   locked: "#2E3B74", lockedDeep: "#6576AE", shadow: "rgba(0,0,0,0.35)", dark: true,
 };
 export type Theme = typeof light;
