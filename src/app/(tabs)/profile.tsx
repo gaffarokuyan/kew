@@ -79,7 +79,7 @@ export default function Profile() {
         <Medallion size={58} color={TIERS[s.lgCache?.tier ?? 0].c} accent={th.zer} seed={(s.lgCache?.tier ?? 0) + 2} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={{ fontFamily: F.display, fontSize: 20, color: th.panelInk }}>{s.lg && s.lgCache ? t("lgTier", { t: TIERS[s.lgCache.tier].ku }) : t("lgTitle")}</Text>
-          <Text style={{ fontFamily: F.body, fontSize: TS.sm, color: "rgba(246,240,228,0.8)" }}>
+          <Text style={{ fontFamily: F.body, fontSize: TS.sm, color: "rgba(255,255,255,0.8)" }}>
             {s.lg && s.lgCache ? `${myRank(s.lgCache) ? t("lgRank", { n: myRank(s.lgCache) }) + " · " : ""}${t("lgFriendsN", { n: s.lgCache.friends.length })}` : t("lgCardSub")}
           </Text>
         </View>

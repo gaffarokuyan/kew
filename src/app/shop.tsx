@@ -54,7 +54,7 @@ export default function Shop() {
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, padding: 16, paddingTop: 10 }}>
             <View style={{ flex: 1, gap: 6 }}>
               <Text style={{ fontFamily: F.display, fontSize: 24, lineHeight: 29, color: th.panelInk }}>{t("shopHero")}</Text>
-              <Text style={{ fontFamily: F.body, fontSize: TS.sm, lineHeight: 20, color: "rgba(246,240,228,0.85)" }}>{t("shopHeroSub")}</Text>
+              <Text style={{ fontFamily: F.body, fontSize: TS.sm, lineHeight: 20, color: "rgba(255,255,255,0.85)" }}>{t("shopHeroSub")}</Text>
             </View>
             <Juji size={96} />
           </View>

@@ -1,33 +1,35 @@
 import { useColorScheme } from "react-native";
 
 /*
- * "Kilim" palette. Light mode is a lime-washed village wall with walnut ink;
- * dark mode is the Zagros night (deep indigo, not black). Accents are the dyes of a
- * Kurdish kilim: mountain green, saffron, pomegranate, indigo, madder plum, turquoise tile.
- * Rule of thumb: the plain token is a fill (buttons, nodes, bars); the "Deep" token is the
- * same hue tuned to be readable as text on the page in that mode.
+ * Quling palette (brand sheet, Dec 2026): Gökyüzü #CFE8F7, Kar Beyazı #FFFFFF, Gece Laciverti #1F2A5A,
+ * Tepe Kırmızısı #E5484D, Gaga Sarısı #F5A524. Light mode is the open sky with navy ink; dark mode is the
+ * night sky (Gece Laciverti). Kilim motifs stay, woven in beak yellow and crest red.
+ * Rule of thumb: the plain token is a fill (buttons, nodes, bars); the "Deep" token is the same hue tuned to
+ * be readable as text on the page in that mode. cta is the main call-to-action fill, ctaInk its label.
  */
 const light = {
-  bg: "#F7F5F0", surface: "#FFFFFF", surface2: "#EFEBE3", line: "#E2DCD0", line2: "#CFC6B6",
-  ink: "#2A211B", muted: "#6B6157", faint: "#7E7468",
-  kesk: "#2F7A4B", keskDeep: "#1F5A36", keskSoft: "#E3EFE4",
-  zer: "#E3A72F", zerDeep: "#855700", zerSoft: "#FBF0D6",
-  sor: "#B83440", sorDeep: "#8C2230", sorSoft: "#F8E1DF",
-  sky: "#34488F", skyDeep: "#283A78", skySoft: "#E4E8F4",
-  plum: "#7A3D6B", turq: "#1F7A78", ochre: "#B8721A", walnut: "#6B4A2F", fire: "#D2601E",
-  panel: "#26305C", panelInk: "#F6F0E4",
-  locked: "#E6E0D5", lockedDeep: "#A49A8C", shadow: "rgba(42,33,27,0.10)", dark: false,
+  bg: "#CFE8F7", surface: "#FFFFFF", surface2: "#E6F2FB", line: "#B5D4EA", line2: "#8DB6D6",
+  ink: "#1F2A5A", muted: "#43507E", faint: "#55628F",
+  kesk: "#2E9D63", keskDeep: "#17683F", keskSoft: "#DDF3E6",
+  zer: "#F5A524", zerDeep: "#8A5300", zerSoft: "#FEF1D8",
+  sor: "#E5484D", sorDeep: "#B0242B", sorSoft: "#FCE3E4",
+  sky: "#2F6DB5", skyDeep: "#1F4F8C", skySoft: "#E2F0FA",
+  plum: "#7A4FA8", turq: "#1F8A8A", ochre: "#D98A12", walnut: "#55628F", fire: "#E86A2A",
+  panel: "#1F2A5A", panelInk: "#FFFFFF",
+  cta: "#F5A524", ctaInk: "#1F2A5A",
+  locked: "#DCE9F3", lockedDeep: "#8CA3BE", shadow: "rgba(31,42,90,0.12)", dark: false,
 };
 const dark: typeof light = {
-  bg: "#161A2B", surface: "#1E2336", surface2: "#282E45", line: "#343B57", line2: "#4A5274",
-  ink: "#F3EEE4", muted: "#B0AA9F", faint: "#9894A3",
-  kesk: "#2F8253", keskDeep: "#8FD3A6", keskSoft: "#1D372B",
-  zer: "#E8B341", zerDeep: "#F2C766", zerSoft: "#3A3020",
-  sor: "#C2414B", sorDeep: "#F2959B", sorSoft: "#3E2229",
-  sky: "#5367C2", skyDeep: "#AEBBF2", skySoft: "#262F55",
-  plum: "#9A5185", turq: "#278C89", ochre: "#B87824", walnut: "#B88A62", fire: "#F08A3E",
-  panel: "#232B52", panelInk: "#F6F0E4",
-  locked: "#2A3047", lockedDeep: "#5B6280", shadow: "rgba(0,0,0,0.35)", dark: true,
+  bg: "#1F2A5A", surface: "#28356D", surface2: "#31407D", line: "#3D4D8B", line2: "#5465A3",
+  ink: "#F3F8FD", muted: "#BFCCE6", faint: "#A3B2D3",
+  kesk: "#2E9D63", keskDeep: "#8FE2B4", keskSoft: "#1C4A44",
+  zer: "#F5A524", zerDeep: "#FFC765", zerSoft: "#4A4038",
+  sor: "#E5484D", sorDeep: "#FF9EA1", sorSoft: "#4F2C4A",
+  sky: "#4A8DD6", skyDeep: "#B3D6F7", skySoft: "#2D3F7E",
+  plum: "#9B73C9", turq: "#2BA3A3", ochre: "#E39A2B", walnut: "#A3B2D3", fire: "#F28A4A",
+  panel: "#17204A", panelInk: "#FFFFFF",
+  cta: "#F5A524", ctaInk: "#1F2A5A",
+  locked: "#2E3B74", lockedDeep: "#6576AE", shadow: "rgba(0,0,0,0.35)", dark: true,
 };
 export type Theme = typeof light;
 export const useTheme = (): Theme => (useColorScheme() === "dark" ? dark : light);
@@ -38,7 +40,7 @@ export const useTheme = (): Theme => (useColorScheme() === "dark" ? dark : light
  * Nunito stays for interface text and the base language.
  */
 export const F = {
-  display: "Alegreya_800ExtraBold", displaySemi: "Alegreya_700Bold", serif: "Alegreya_700Bold", italic: "Alegreya_500Medium_Italic", italicBold: "Alegreya_700Bold_Italic",
+  brand: "Nunito_900Black", display: "Alegreya_800ExtraBold", displaySemi: "Alegreya_700Bold", serif: "Alegreya_700Bold", italic: "Alegreya_500Medium_Italic", italicBold: "Alegreya_700Bold_Italic",
   body: "Nunito_700Bold", bodyHeavy: "Nunito_800ExtraBold", bodySemi: "Nunito_600SemiBold",
 };
 /** Modular type scale (≈1.25). */
@@ -56,7 +58,7 @@ export const alpha = (hex: string, a: number) => hex + Math.round(a * 255).toStr
 /** The course content ships generic unit colours; translate them into kilim dyes. */
 export function ucol(hex: string, th: Theme) {
   switch (hex.toLowerCase()) {
-    case "#1f8a4c": return th.kesk;
+    case "#1f8a4c": return th.sky;
     case "#1c8fc7": return th.sky;
     case "#8a4fbf": return th.plum;
     case "#d9822b": return th.ochre;
@@ -67,6 +69,6 @@ export function ucol(hex: string, th: Theme) {
 }
 /** One colour per CEFR level, used on the path, in the profile and in onboarding. */
 export function levelCol(lvl: string, th: Theme) {
-  const m: Record<string, string> = { A1: th.kesk, A2: th.sky, B1: th.plum, B2: th.turq, C1: th.ochre };
+  const m: Record<string, string> = { A1: th.sky, A2: th.sor, B1: th.plum, B2: th.turq, C1: th.ochre };
   return m[lvl] ?? th.walnut;
 }

@@ -74,8 +74,10 @@ export default function Onboarding() {
   const back = step === 0 ? null : step === 5 || step === 11 ? 0 : step === 6 ? 5 : step === 9 ? (courseId() === "ckb" ? 6 : 5) : step === 2 ? 9 : step === 3 ? 2 : step === 10 ? 3 : step === 7 ? (native && !s.remind ? 10 : 3) : step === 8 ? (jt ? 7 : 3) : step === 4 ? 7 : null;
   const prog = [0, 5, 6, 9, 2, 3, 10, 7, 8, 4].indexOf(step) / 9;
   const curLang = LANGS.find(([c]) => c === s.lang) ?? LANGS[0];
+  // welcome: open sky by day, night sky in dark mode
+  const hi = th.dark ? th.panelInk : th.ink, hiSoft = th.dark ? "rgba(255,255,255,0.82)" : th.muted, hiLine = th.dark ? "rgba(255,255,255,0.35)" : th.line2;
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: step === 0 ? th.panel : th.bg }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: step === 0 && th.dark ? th.panel : th.bg }}>
       {step > 0 ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, height: 52, maxWidth: 520, width: "100%", alignSelf: "center" }}>
           <Pressable onPress={() => back != null && setStep(back)} accessibilityRole="button" accessibilityLabel={t("back")} hitSlop={8} style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}>
@@ -90,9 +92,9 @@ export default function Onboarding() {
           {/* top-right: interface language */}
           <View style={{ alignItems: "flex-end", zIndex: 10 }}>
             <Pressable onPress={() => { tap(); setLangOpen((o) => !o); }} accessibilityRole="button" accessibilityLabel={`${t("uiLang")}: ${curLang[1]}`}
-              style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, borderWidth: 1.5, borderColor: "rgba(246,240,228,0.35)" }}>
+              style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, borderWidth: 1.5, borderColor: hiLine }}>
               <Text style={{ fontSize: 16 }}>🌐</Text>
-              <Text style={{ fontFamily: F.bodyHeavy, fontSize: 14, color: th.panelInk }}>{String(curLang[0]).toUpperCase()}</Text>
+              <Text style={{ fontFamily: F.bodyHeavy, fontSize: 14, color: hi }}>{String(curLang[0]).toUpperCase()}</Text>
             </Pressable>
             {langOpen ? (
               <Animated.View entering={FadeInDown.duration(160)} style={{ position: "absolute", top: 46, right: 0, minWidth: 180, padding: 6, borderRadius: 14, backgroundColor: th.surface, borderWidth: 1.5, borderColor: th.line2, shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 12, elevation: 8 }}>
@@ -106,16 +108,16 @@ export default function Onboarding() {
           </View>
           <View style={{ alignItems: "center", gap: 10 }}>
             <Floaters />
-            <Animated.View entering={ZoomIn.springify().damping(11)}><Juji size={190} /></Animated.View>
-            <Text accessibilityRole="header" style={{ fontFamily: F.italicBold, fontSize: 52, lineHeight: 60, color: th.panelInk, letterSpacing: -1 }}>JujiLingo</Text>
-            <KilimRule color={th.zer} accent={th.sor} h={12} seed={2} style={{ width: 200 }} />
-            <Text style={{ fontFamily: F.display, fontSize: 26, lineHeight: 32, color: th.panelInk, textAlign: "center", maxWidth: 320 }}>{t("welcomeTag")}</Text>
-            <Text style={{ fontFamily: F.body, fontSize: TS.md, lineHeight: 22, color: "rgba(246,240,228,0.8)", textAlign: "center", maxWidth: 320 }}>{t("welcomeSub")}</Text>
+            <Animated.View entering={ZoomIn.springify().damping(11)} style={{ width: 196, height: 196, borderRadius: 98, backgroundColor: th.dark ? "#CFE8F7" : "#FFFFFF", alignItems: "center", justifyContent: "center" }}><Juji size={176} /></Animated.View>
+            <Text accessibilityRole="header" style={{ fontFamily: F.brand, fontSize: 58, lineHeight: 66, color: hi, letterSpacing: -1 }}>Quling</Text>
+            <KilimRule color={th.zer} accent={th.sor} h={12} seed={2} style={{ width: 200, alignSelf: "center" }} />
+            <Text style={{ fontFamily: F.display, fontSize: 26, lineHeight: 32, color: hi, textAlign: "center", maxWidth: 320 }}>{t("welcomeTag")}</Text>
+            <Text style={{ fontFamily: F.body, fontSize: TS.md, lineHeight: 22, color: hiSoft, textAlign: "center", maxWidth: 320 }}>{t("welcomeSub")}</Text>
           </View>
           <View style={{ gap: 12, width: "100%", maxWidth: 440, alignSelf: "center" }}>
             <Btn title={t("welcomeStart")} onPress={() => { tap(); setStep(5); }} />
             <Pressable onPress={() => { tap(); setStep(11); }} accessibilityRole="button" style={{ alignSelf: "center", paddingVertical: 10 }}>
-              <Text style={{ fontFamily: F.body, fontSize: TS.md, color: "rgba(246,240,228,0.85)" }}>{t("haveAccount")} <Text style={{ fontFamily: F.bodyHeavy, color: th.zer }}>{t("signIn")}</Text></Text>
+              <Text style={{ fontFamily: F.body, fontSize: TS.md, color: hiSoft }}>{t("haveAccount")} <Text style={{ fontFamily: F.bodyHeavy, color: th.dark ? th.zer : th.sorDeep }}>{t("signIn")}</Text></Text>
             </Pressable>
           </View>
         </>}
@@ -227,10 +229,10 @@ export default function Onboarding() {
   );
 }
 
-/** Kilim diamonds drifting around Juji on the welcome screen. */
+/** Kilim diamonds drifting around Quling on the welcome screen. */
 function Floaters() {
   const th = useTheme();
-  const items = [{ x: -130, y: 20, c: th.zer, s: 18, d: 0 }, { x: 120, y: 0, c: th.sor, s: 14, d: 300 }, { x: -100, y: 150, c: th.sky, s: 12, d: 600 }, { x: 135, y: 130, c: th.kesk, s: 20, d: 150 }, { x: 0, y: -16, c: th.zer, s: 10, d: 450 }];
+  const items = [{ x: -130, y: 20, c: th.zer, s: 18, d: 0 }, { x: 120, y: 0, c: th.sor, s: 14, d: 300 }, { x: -100, y: 150, c: th.sky, s: 12, d: 600 }, { x: 135, y: 130, c: th.sky, s: 20, d: 150 }, { x: 0, y: -16, c: th.zer, s: 10, d: 450 }];
   return (
     <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: 200, alignItems: "center" }}>
       {items.map((it, i) => <Drift key={i} {...it} />)}
@@ -252,7 +254,7 @@ function Target() {
     </Svg>);
 }
 
-/** Juji asks the question in a speech bubble, the text typed out like Duolingo's owl. */
+/** Quling asks the question in a speech bubble, the text typed out like Duolingo's owl. */
 function Ask({ text }: { text: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 4 }}>

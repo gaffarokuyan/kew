@@ -45,7 +45,7 @@ export default function Culture() {
             <View style={{ borderRadius: 18, borderTopLeftRadius: 4, backgroundColor: th.panel, overflow: "hidden" }}>
               <KilimRule color={th.zer} accent={th.sor} h={12} seed={card.id.length * 7} style={{ marginTop: 12, marginHorizontal: 12, width: undefined }} />
               <View style={{ padding: 18, gap: 8 }}>
-                <Text style={{ fontFamily: F.body, fontSize: TS.xs, color: "rgba(246,240,228,0.75)" }}>{card === weekCard() ? t("cultWeek") : t("cultTitle")}</Text>
+                <Text style={{ fontFamily: F.body, fontSize: TS.xs, color: "rgba(255,255,255,0.75)" }}>{card === weekCard() ? t("cultWeek") : t("cultTitle")}</Text>
                 <Text style={{ fontFamily: F.display, fontSize: 30, lineHeight: 36, color: th.panelInk }}>{card.title}</Text>
                 <Text style={{ fontFamily: F.italicBold, fontSize: TS.lg, color: th.zer }}>{card.ku}</Text>
               </View>

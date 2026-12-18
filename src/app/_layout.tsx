@@ -1,4 +1,4 @@
-import { Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold, useFonts } from "@expo-google-fonts/nunito";
+import { Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold, Nunito_900Black, useFonts } from "@expo-google-fonts/nunito";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
@@ -28,7 +28,7 @@ export default function RootLayout() {
     Alegreya_500Medium_Italic: require("../../assets/fonts/Alegreya_500Medium_Italic_lnum.ttf"),
     Alegreya_700Bold: require("../../assets/fonts/Alegreya_700Bold_lnum.ttf"),
     Alegreya_700Bold_Italic: require("../../assets/fonts/Alegreya_700Bold_Italic_lnum.ttf"),
-    Alegreya_800ExtraBold: require("../../assets/fonts/Alegreya_800ExtraBold_lnum.ttf"), Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold });
+    Alegreya_800ExtraBold: require("../../assets/fonts/Alegreya_800ExtraBold_lnum.ttf"), Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold, Nunito_900Black });
 
   useEffect(() => {
     let stopLeague: (() => void) | null = null, stopBackup: (() => void) | null = null;
@@ -97,7 +97,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   if (staleChunk(error)) return null;
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 24, gap: 14, backgroundColor: th.bg }}>
-      <Text style={{ fontSize: 22, fontWeight: "800", color: th.ink }}>Juji bir hatayla karşılaştı</Text>
+      <Text style={{ fontSize: 22, fontWeight: "800", color: th.ink }}>Quling bir hatayla karşılaştı</Text>
       <Text selectable style={{ fontSize: 13, color: th.muted }}>{String(error?.message || error)}</Text>
       <Text selectable style={{ fontSize: 12, color: th.muted }}>{String(error?.stack || "").split("\n").slice(0, 6).join("\n")}</Text>
       <Pressable onPress={() => { try { switchCourse("kmr"); } catch {} retry(); }} accessibilityRole="button" style={{ padding: 14, borderRadius: 12, backgroundColor: th.kesk }}>

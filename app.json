@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "JujiLingo",
+    "name": "Quling",
     "slug": "kew",
     "version": "1.0.6",
     "orientation": "portrait",
@@ -32,7 +32,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Juji, konuşma alıştırmalarında Kurmancî telaffuzunu kontrol etmek için mikrofonunu kullanır.",
+          "microphonePermission": "Quling, konuşma alıştırmalarında Kurmancî telaffuzunu kontrol etmek için mikrofonunu kullanır.",
           "recordAudioAndroid": true,
           "enableBackgroundPlayback": false
         }
@@ -42,9 +42,9 @@
         {
           "image": "./assets/splash-icon.png",
           "imageWidth": 200,
-          "backgroundColor": "#F7F5F0",
+          "backgroundColor": "#CFE8F7",
           "dark": {
-            "backgroundColor": "#161A2B"
+            "backgroundColor": "#1F2A5A"
           }
         }
       ],
@@ -52,14 +52,14 @@
       [
         "expo-notifications",
         {
-          "color": "#2F7A4F",
+          "color": "#1F2A5A",
           "enableRemoteNotifications": false,
           "icon": "./assets/notification-icon.png"
         }
       ]
     ],
     "scheme": "kew",
-    "backgroundColor": "#F7F5F0",
+    "backgroundColor": "#CFE8F7",
     "experiments": {
       "typedRoutes": true,
       "baseUrl": "/kew"

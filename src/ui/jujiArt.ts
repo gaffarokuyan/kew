@@ -1,118 +1,112 @@
 /*
- * Juji the hedgehog ("jûjî" in Kurmancî), drawn as plain data so the same artwork feeds the
+ * Quling the crane ("quling" in Kurmancî), drawn as plain data so the same artwork feeds the
  * in-app <Juji/> component and the icon/splash rasteriser. viewBox is 0 0 120 120.
- * Spines are rounded triangles with a seeded wobble so they read as hand-cut, not vector-perfect.
+ * Flat fills with one navy outline weight, after the Quling brand sheet.
+ * Moods: idle (open eyes), happy (^^), excited (open beak + spark), sad = "thinking" (brows + ?).
  */
 export type JNode = { t: "path" | "circle" | "ellipse" | "g"; p: Record<string, string | number>; c?: JNode[] };
+export type Mood = "idle" | "happy" | "excited" | "sad";
 
 export const JUJI_COL = {
-  spineBack: "#4E3220", spine: "#6B4A2F", spineTip: "#8F6640", flick: "#A97C50",
-  face: "#F4E6CC", faceShade: "#E8D3AE", ink: "#2A1A12", ear: "#E9A493",
-  cheek: "#D86A6F", scarf: "#B83440", scarfDeep: "#8C2230", saffron: "#E3A72F", indigo: "#34488F",
-  feet: "#7A5232", tear: "#86BBE0", shadow: "rgba(42,33,27,0.13)",
+  ink: "#1F2A5A", body: "#FFFFFF", crest: "#E5484D", beak: "#F5A524", beakLow: "#E0901A", mouth: "#7A1F2B",
+  wing: "#DCEAF7", cheek: "#FFB3A7", shadow: "rgba(31,42,90,0.14)",
+  // shop scarf (only drawn when the learner wears one); art.tsx swaps these three for the chosen colours
+  scarf: "#B83440", scarfDeep: "#8C2230", saffron: "#E3A72F",
 };
 
-function prng(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const f = (n: number) => n.toFixed(1);
 
-/** One ring of spines: n rounded triangles fanned over the back, from -span..+span degrees off vertical. */
-function ring(seed: number, n: number, span: number, rb: number, rt: number, half: number, cx: number, cy: number, offset = 0) {
-  const r = prng(seed); const j = (k: number) => (r() - 0.5) * k; const out: string[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = ((-span + (2 * span * (i + offset)) / (n - 1)) * Math.PI) / 180 + j(0.05);
-    const P = (ang: number, rad: number) => `${f(cx + Math.sin(ang) * rad)} ${f(cy - Math.cos(ang) * rad)}`;
-    const tip = rt + j(3);
-    out.push(`M${P(a - half, rb)} L${P(a + j(0.04), tip)} L${P(a + half, rb)}Z`);
-  }
-  return out.join(" ");
-}
-
-export function jujiNodes(sad = false): JNode[] {
-  const C = JUJI_COL; const cx = 60, cy = 66;
-  const drop = sad ? 4 : 0; // sad: spines sit lower and flatter
-  const back = ring(11, 11, 104, 31, sad ? 44 : 48, 0.27, cx, cy + drop * 0.5);
-  const mid = ring(23, 10, 94, 28, sad ? 40.5 : 44, 0.29, cx, cy + drop * 0.5, 0.5);
-  const front = ring(37, 7, 74, 24, sad ? 36 : 39, 0.32, cx, cy + drop * 0.5);
-  const sp = (d: string, col: string, w: number): JNode => ({ t: "path", p: { d, fill: col, stroke: col, strokeWidth: w, strokeLinejoin: "round" } });
-  const eyeL = 47.5, eyeR = 72.5, eyeY = 70;
+export function jujiNodes(sad = false, opt: { mood?: Mood; scarf?: boolean; halo?: string } = {}): JNode[] {
+  const C = JUJI_COL; const mood: Mood = opt.mood ?? (sad ? "sad" : "idle");
+  const W = 2.6; const line = { stroke: C.ink, strokeWidth: W, strokeLinejoin: "round", strokeLinecap: "round" };
+  const hx = 52, hy = 34, hr = 17; // head
   const eyes: JNode[] = [];
-  for (const ex of [eyeL, eyeR]) {
-    const s = ex < 60 ? -1 : 1;
-    eyes.push({ t: "ellipse", p: { cx: ex, cy: eyeY, rx: 5.8, ry: 6.8, fill: C.ink } });
-    if (sad) {
-      // droopy upper lid: the outer corner sags, the inner brow lifts
-      const o = ex + 7.2 * s, i = ex - 7.2 * s;
-      eyes.push({ t: "path", p: { d: `M${f(o)} ${f(eyeY - 9)} L${f(i)} ${f(eyeY - 9)} L${f(i)} ${f(eyeY - 5.2)} Q${f(ex)} ${f(eyeY - 4.6)} ${f(o)} ${f(eyeY - 0.2)}Z`, fill: C.face } });
-      eyes.push({ t: "path", p: { d: `M${f(ex - 6 * s)} ${f(eyeY - 5)} Q${f(ex)} ${f(eyeY - 4.4)} ${f(ex + 6.3 * s)} ${f(eyeY - 0.8)}`, stroke: C.ink, strokeWidth: 1.6, fill: "none", strokeLinecap: "round" } });
-      eyes.push({ t: "circle", p: { cx: ex + 1.4, cy: eyeY + 0.6, r: 1.7, fill: "#fff" } });
-      eyes.push({ t: "path", p: { d: `M${f(ex + 5 * s)} ${f(eyeY - 9.5)} Q${f(ex)} ${f(eyeY - 10.5)} ${f(ex - 4.5 * s)} ${f(eyeY - 13.5)}`, stroke: C.spineBack, strokeWidth: 2, fill: "none", strokeLinecap: "round" } });
+  for (const ex of [hx - 5.5, hx + 4.5]) {
+    if (mood === "happy") {
+      eyes.push({ t: "path", p: { d: `M${f(ex - 3)} ${hy + 1.5} Q${f(ex)} ${hy - 3} ${f(ex + 3)} ${hy + 1.5}`, fill: "none", ...line, strokeWidth: 2.2 } });
     } else {
-      eyes.push({ t: "circle", p: { cx: ex + 1.9, cy: eyeY - 2.6, r: 2.3, fill: "#fff" } });
-      eyes.push({ t: "circle", p: { cx: ex - 1.8, cy: eyeY + 2.6, r: 1, fill: "#fff", opacity: 0.85 } });
+      eyes.push({ t: "ellipse", p: { cx: ex, cy: hy, rx: 2.4, ry: 3, fill: C.ink } });
+      eyes.push({ t: "circle", p: { cx: ex + 0.8, cy: hy - 1.1, r: 0.9, fill: "#fff" } });
     }
   }
-  // tiny kilim scarf: pomegranate band with saffron lozenges and an indigo stitch line
-  const scarfBand = "M31 89 Q60 101 89 89 L88.5 96.5 Q60 108.5 31.5 96.5Z";
-  const lozenges: JNode[] = [44, 60, 76].map((x, i) => {
-    const y = i === 1 ? 99 : 96.6; const r = 2.7;
-    return { t: "path", p: { d: `M${x} ${f(y - r)} L${x + r} ${y} L${x} ${f(y + r)} L${x - r} ${y}Z`, fill: C.saffron } };
-  });
+  const brows: JNode[] = mood === "sad" ? [
+    { t: "path", p: { d: `M${hx - 9} ${hy - 6.5} L${hx - 3} ${hy - 4.8}`, fill: "none", ...line, strokeWidth: 2 } },
+    { t: "path", p: { d: `M${hx + 1.5} ${hy - 4.8} L${hx + 7.5} ${hy - 6.8}`, fill: "none", ...line, strokeWidth: 2 } },
+  ] : [];
+  const open = mood === "excited";
+  const beak: JNode[] = open ? [
+    { t: "path", p: { d: "M66.5 38 L84 39.5 L67 45.5Z", fill: C.mouth } },
+    { t: "path", p: { d: "M66 33.5 Q78 33 87 37 L66.8 39.5Z", fill: C.beak, ...line, strokeWidth: 2.2 } },
+    { t: "path", p: { d: "M67 43 Q76 43 82 45.5 Q75 49.5 67.5 47.5Z", fill: C.beakLow, ...line, strokeWidth: 2.2 } },
+  ] : [
+    { t: "path", p: { d: "M66 34.5 Q78 34 87 38.5 L66.6 40Z", fill: C.beak, ...line, strokeWidth: 2.2 } },
+    { t: "path", p: { d: "M66.6 40 L87 38.5 Q78 43.5 67 43.5Z", fill: mood === "sad" ? C.beak : C.beakLow, ...line, strokeWidth: 2.2 } },
+  ];
+  const extras: JNode[] = [];
+  if (open) extras.push({ t: "path", p: { d: "M88 18 v8 M84 22 h8", stroke: C.beak, strokeWidth: 2.6, strokeLinecap: "round", fill: "none" } });
+  if (mood === "sad") {
+    extras.push({ t: "circle", p: { cx: 84, cy: 17, r: 7.5, fill: "#fff", ...line, strokeWidth: 2 } });
+    extras.push({ t: "path", p: { d: "M81.6 15.2 Q81.8 12.4 84.2 12.4 Q86.6 12.6 86.4 14.8 Q86.2 16.4 84.2 17.2 L84.2 18.6", fill: "none", ...line, strokeWidth: 1.8 } });
+    extras.push({ t: "circle", p: { cx: 84.2, cy: 21.4, r: 1.05, fill: C.ink } });
+    extras.push({ t: "circle", p: { cx: 76.6, cy: 23.4, r: 1.5, fill: "#fff", ...line, strokeWidth: 1.4 } });
+  }
+  const scarf: JNode[] = opt.scarf ? [
+    { t: "path", p: { d: "M44.2 47.5 Q52 52.5 59.8 47.5 L60.4 53.2 Q52 58.4 43.6 53.2Z", fill: C.scarf, ...line, strokeWidth: 1.8 } },
+    ...[47, 52, 57].map((x, i): JNode => { const y = i === 1 ? 53.4 : 52; const r = 1.7; return { t: "path", p: { d: `M${x} ${f(y - r)} L${x + r} ${y} L${x} ${f(y + r)} L${x - r} ${y}Z`, fill: C.saffron } }; }),
+    { t: "path", p: { d: "M55.5 54.6 L60.2 53.2 L62.4 62.2 L58 63.2Z", fill: C.scarfDeep, ...line, strokeWidth: 1.6 } },
+  ] : [];
+  // halo: a sticker edge in a light colour so the navy outline still reads on a dark background
+  const hp = opt.halo ? { fill: opt.halo, stroke: opt.halo, strokeWidth: 7, strokeLinejoin: "round", strokeLinecap: "round" } : null;
+  const halo: JNode[] = hp ? [
+    { t: "path", p: { d: "M51 96 V108.5 M45.5 112 L51 108.5 L55.5 111 M63 96 V108.5 M57.5 112 L63 108.5 L67.5 111", ...hp, fill: "none" } },
+    { t: "path", p: { d: "M37 74 L19 65.5 L23.5 80 L15 86.5 L38 89Z", ...hp } },
+    { t: "ellipse", p: { cx: 58, cy: 77, rx: 25.5, ry: 21.5, ...hp } },
+    { t: "path", p: { d: "M45.6 44 H58.4 V60 H45.6Z", ...hp } },
+    { t: "circle", p: { cx: hx, cy: hy, r: hr, ...hp } },
+    { t: "path", p: { d: open ? "M66 33.5 Q78 33 87 37 L82 45.5 Q75 49.5 67.5 47.5Z" : "M66 34.5 Q78 34 87 38.5 Q78 43.5 67 43.5Z", ...hp } },
+  ] : [];
   return [
-    { t: "ellipse", p: { cx: 60, cy: 112, rx: 30, ry: 4.5, fill: C.shadow } },
-    sp(back, C.spineBack, 6.5),
-    sp(mid, C.spine, 6),
-    { t: "circle", p: { cx, cy: cy + drop * 0.5, r: 32, fill: C.spine } },
-    sp(front, C.spineTip, 5.5),
-    // a few light flicks of quill texture
-    { t: "path", p: { d: "M43 38 l3 4 M58 30 l1 4.5 M74 36 l-2 4 M33 52 l4 2.5 M86 51 l-4 2.5", stroke: C.flick, strokeWidth: 1.8, strokeLinecap: "round", fill: "none", opacity: sad ? 0.6 : 1 } },
-    // ears
-    { t: "circle", p: { cx: 35.5, cy: 52 + drop * 0.6, r: 6.8, fill: C.face } },
-    { t: "circle", p: { cx: 84.5, cy: 52 + drop * 0.6, r: 6.8, fill: C.face } },
-    { t: "circle", p: { cx: 35.8, cy: 52.6 + drop * 0.6, r: 3.6, fill: C.ear } },
-    { t: "circle", p: { cx: 84.2, cy: 52.6 + drop * 0.6, r: 3.6, fill: C.ear } },
-    // feet
-    { t: "ellipse", p: { cx: 46, cy: 106.5, rx: 7.5, ry: 4.6, fill: C.feet } },
-    { t: "ellipse", p: { cx: 74, cy: 106.5, rx: 7.5, ry: 4.6, fill: C.feet } },
-    // face + belly (heart-topped, so the quills come down in a little widow's peak)
-    { t: "path", p: { d: "M60 49 C67 42 86 45 90.5 64 C95 86 82 105 60 105 C38 105 25 86 29.5 64 C34 45 53 42 60 49Z", fill: C.face } },
-    { t: "path", p: { d: "M33 86 C38 100 50 105 60 105 C70 105 82 100 87 86 C80 98 70 101 60 101 C50 101 40 98 33 86Z", fill: C.faceShade } },
-    // cheeks
-    { t: "ellipse", p: { cx: 39.5, cy: 80.5, rx: 5, ry: 3, fill: C.cheek, opacity: sad ? 0.18 : 0.38 } },
-    { t: "ellipse", p: { cx: 80.5, cy: 80.5, rx: 5, ry: 3, fill: C.cheek, opacity: sad ? 0.18 : 0.38 } },
-    ...eyes,
-    // nose + mouth
-    { t: "ellipse", p: { cx: 60, cy: 79.5, rx: 4.6, ry: 3.4, fill: C.ink } },
-    { t: "ellipse", p: { cx: 58.6, cy: 78.5, rx: 1.5, ry: 0.9, fill: "#fff", opacity: 0.7 } },
-    sad
-      ? { t: "path", p: { d: "M55.5 88.5 Q60 84.8 64.5 88.5", stroke: C.ink, strokeWidth: 1.7, fill: "none", strokeLinecap: "round" } }
-      : { t: "path", p: { d: "M55.5 84.6 Q57.8 87.6 60 84.8 Q62.2 87.6 64.5 84.6", stroke: C.ink, strokeWidth: 1.7, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } },
-    ...(sad ? [{ t: "path", p: { d: "M41 77.5 Q38.4 81.6 41 83.4 Q43.6 81.6 41 77.5Z", fill: C.tear } } as JNode] : []),
-    // scarf
-    { t: "path", p: { d: scarfBand, fill: C.scarf } },
-    { t: "path", p: { d: "M32 92.6 Q60 104.6 88 92.6", stroke: C.indigo, strokeWidth: 1, fill: "none", strokeDasharray: "2.2 1.6", opacity: 0.85 } },
-    ...lozenges,
-    { t: "path", p: { d: "M79.5 98 L86.5 96 L88.5 110 L82 111.5Z", fill: C.scarfDeep } },
-    { t: "path", p: { d: "M82.6 111.3 l-0.6 2.6 M85 110.8 l0 2.6 M87.6 110.3 l0.6 2.5", stroke: C.saffron, strokeWidth: 1.3, strokeLinecap: "round" } },
+    { t: "ellipse", p: { cx: 57, cy: 113, rx: 22, ry: 3.6, fill: C.shadow } },
+    ...halo,
+    // legs + feet
+    { t: "path", p: { d: "M51 96 V108.5 M45.5 112 L51 108.5 L55.5 111 M63 96 V108.5 M57.5 112 L63 108.5 L67.5 111", fill: "none", ...line } },
+    // tail
+    { t: "path", p: { d: "M37 74 L19 65.5 L23.5 80 L15 86.5 L38 89Z", fill: C.ink, ...line } },
+    // body
+    { t: "ellipse", p: { cx: 58, cy: 77, rx: 25.5, ry: 21.5, fill: C.body, ...line } },
+    // neck (covers the body's top outline, then its two sides)
+    { t: "path", p: { d: "M45.6 44 H58.4 V60 H45.6Z", fill: C.body } },
+    { t: "path", p: { d: "M45.6 46 L45 58.6 M58.4 46 L59.2 56.2", fill: "none", ...line } },
+    // wing: pale feathers with a navy flight edge
+    { t: "path", p: { d: "M38.5 73 C39.5 64.5 55.5 63.5 64 73.5 C68.5 79.5 65 88.5 54.5 88.5 C44 88.5 37.5 82 38.5 73Z", fill: C.wing, ...line } },
+    { t: "path", p: { d: "M39.2 78.6 C46.5 84 57 85 65.6 80.6 C65.4 85.6 61 88.5 54.5 88.5 C46 88.5 40.4 84.6 39.2 78.6Z", fill: C.ink } },
+    ...scarf,
+    // head
+    { t: "circle", p: { cx: hx, cy: hy, r: hr, fill: C.body, ...line } },
+    { t: "path", p: { d: `M${hx - 10.5} ${hy - 9.5} Q${hx} ${hy - 19.5} ${hx + 10.5} ${hy - 9.5} Q${hx} ${hy - 6} ${hx - 10.5} ${hy - 9.5}Z`, fill: C.crest } },
+    { t: "ellipse", p: { cx: hx - 9.5, cy: hy + 6, rx: 2.8, ry: 1.8, fill: C.cheek } },
+    { t: "ellipse", p: { cx: hx + 8, cy: hy + 6.5, rx: 2.8, ry: 1.8, fill: C.cheek } },
+    ...brows, ...eyes, ...beak, ...extras,
   ];
 }
 
 const attr = (k: string) => k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 /** Serialise to a standalone SVG string (used by the icon rasteriser). */
-export function jujiSvg(sad = false, opts: { size?: number; mono?: string; noShadow?: boolean; viewBox?: string } = {}): string {
+export function jujiSvg(sad = false, opts: { size?: number; mono?: string; noShadow?: boolean; viewBox?: string; mood?: Mood } = {}): string {
   const s = opts.size ?? 120;
   // mono: a one-colour silhouette with the eyes, nose and mouth cut out (Android themed icon)
-  const isFeature = (n: JNode) => n.p.fill === JUJI_COL.ink || n.p.stroke === JUJI_COL.ink;
+  const isFeature = (n: JNode) => n.t === "ellipse" && n.p.fill === JUJI_COL.ink; // the eyes
   const ser = (n: JNode, cut = false): string => {
     const p = { ...n.p };
     if (opts.mono) { for (const k of ["fill", "stroke"]) if (p[k] && p[k] !== "none") p[k] = cut ? "#000" : "#fff"; delete p.opacity; }
     const a = Object.entries(p).map(([k, v]) => `${attr(k)}="${v}"`).join(" ");
     return n.c ? `<g ${a}>${n.c.map((c) => ser(c, cut)).join("")}</g>` : `<${n.t} ${a}/>`;
   };
-  let nodes = jujiNodes(sad); if (opts.noShadow || opts.mono) nodes = nodes.slice(1);
+  let nodes = jujiNodes(sad, { mood: opts.mood }); if (opts.noShadow || opts.mono) nodes = nodes.slice(1);
   const vb = opts.viewBox ?? "0 0 120 120";
   const open = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="${vb}">`;
   if (opts.mono) {
-    const body = nodes.filter((n) => n.p.fill !== JUJI_COL.ink && !(n.p.fill === "#fff"));
+    const body = nodes.filter((n) => !isFeature(n) && n.p.fill !== "#fff");
     const feat = nodes.filter(isFeature);
     return `${open}<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">${body.map((n) => ser(n)).join("")}${feat.map((n) => ser(n, true)).join("")}</mask></defs><rect width="120" height="120" fill="${opts.mono}" mask="url(#m)"/></svg>`;
   }

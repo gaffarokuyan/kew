@@ -3,7 +3,7 @@ import Svg, { Circle, Ellipse, G, Path, Polygon, Rect } from "react-native-svg";
 import { Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { CHARS } from "@/lib/course";
 import { useStore } from "@/lib/store";
-import { jujiNodes, type JNode } from "./jujiArt";
+import { jujiNodes, type JNode, type Mood } from "./jujiArt";
 import { useTheme } from "./theme";
 
 export function Sun({ size = 34, color }: { size?: number; color?: string }) {
@@ -20,7 +20,6 @@ export function Sun({ size = 34, color }: { size?: number; color?: string }) {
   );
 }
 
-const JUJI = { happy: jujiNodes(false), sad: jujiNodes(true) };
 function jNode(n: JNode, k: number): React.ReactElement {
   const { p } = n;
   if (n.t === "circle") return <Circle key={k} {...p} />;
@@ -29,8 +28,8 @@ function jNode(n: JNode, k: number): React.ReactElement {
   return <Path key={k} d={String(p.d)} {...p} />;
 }
 
-/** Juji, the app's hedgehog mascot ("jûjî" in Kurmancî). Artwork lives in jujiArt.ts. */
-/** Juji's kilim scarf colours, bought in the shop: [band, shadow, lozenges]. */
+/** Quling, the app's crane mascot ("quling" in Kurmancî). Artwork lives in jujiArt.ts. */
+/** Quling's kilim scarf colours, bought in the shop: [band, shadow, lozenges]. */
 export const SCARVES: Record<string, { c: [string, string, string]; cost: number; ku: string; m: string }> = {
   nar: { c: ["#B83440", "#8C2230", "#E3A72F"], cost: 0, ku: "Hinar", m: "Nar kırmızısı|Pomegranate|Granatapfel" },
   zeytin: { c: ["#2F7A4F", "#1F5537", "#E3A72F"], cost: 300, ku: "Zeytûn", m: "Zeytin yeşili|Olive|Olive" },
@@ -41,21 +40,23 @@ export const SCARVES: Record<string, { c: [string, string, string]; cost: number
 };
 const SCARF_SRC = ["#B83440", "#8C2230", "#E3A72F"];
 
-export function Juji({ size = 120, sad = false, scarf }: { size?: number; sad?: boolean; scarf?: string }) {
-  const mine = useStore((s) => s.outfit);
+export function Juji({ size = 120, sad = false, scarf, mood, head }: { size?: number; sad?: boolean; scarf?: string; mood?: Mood; head?: boolean }) {
+  const mine = useStore((s) => s.outfit); const th = useTheme(); const halo = th.dark && !head ? "#CFE8F7" : undefined;
+  // The plain crane matches the brand sheet; a scarf shows only once one is chosen (or previewed in the shop).
   const key = scarf ?? mine ?? "nar";
+  const wear = scarf !== undefined || (!!mine && mine !== "nar");
   const nodes = useMemo(() => {
-    const base = sad ? JUJI.sad : JUJI.happy;
-    const to = SCARVES[key]?.c; if (!to || key === "nar") return base;
+    const base = jujiNodes(sad, { mood, scarf: wear, halo });
+    const to = SCARVES[key]?.c; if (!wear || !to || key === "nar") return base;
     const swap = (n: JNode): JNode => {
       const p = { ...n.p } as Record<string, unknown>;
       const i = SCARF_SRC.indexOf(String(p.fill)); if (i >= 0) p.fill = to[i];
       return { ...n, p: p as JNode["p"], c: n.c?.map(swap) };
     };
     return base.map(swap);
-  }, [sad, key]);
+  }, [sad, mood, wear, key, halo]);
   return (
-    <Svg width={size} height={size} viewBox="0 0 120 120" accessibilityLabel="Juji" importantForAccessibility="no-hide-descendants">
+    <Svg width={size} height={size} viewBox={head ? "26 8 66 66" : "0 0 120 120"} accessibilityLabel="Quling" importantForAccessibility="no-hide-descendants">
       {nodes.map(jNode)}
     </Svg>
   );
@@ -78,7 +79,7 @@ export function Chest({ size = 80, open = false, lock = false }: { size?: number
 }
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
-  if (name === "Juji") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#F3E3C4", alignItems: "center", justifyContent: "center", overflow: "hidden" }}><Juji size={size * 1.12} /></View>;
+  if (name === "Juji") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#CFE8F7", alignItems: "center", justifyContent: "center", overflow: "hidden" }}><Juji size={size * 0.96} mood="happy" head /></View>;
   if (name === "Rovî") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#ffe6cf", alignItems: "center", justifyContent: "center" }}><Text style={{ fontSize: size * 0.6 }}>🦊</Text></View>;
   const c = CHARS[name] || { c: "#1f8a4c", hair: "#333", g: "m" };
   return (

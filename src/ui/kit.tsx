@@ -14,9 +14,9 @@ export function Btn({ title, onPress, kind = "primary", disabled, style, icon, c
   title: string; upper?: boolean; onPress?: () => void; kind?: BtnKind; disabled?: boolean; style?: StyleProp<ViewStyle>; icon?: ReactNode; color?: string;
 }) {
   const th = useTheme();
-  const bg = color ?? (kind === "sky" ? th.sky : kind === "bad" ? th.sor : kind === "gold" ? th.zer : kind === "ghost" ? th.surface : th.kesk);
+  const bg = color ?? (kind === "sky" ? th.sky : kind === "bad" ? th.sor : kind === "gold" ? th.zer : kind === "ghost" ? th.surface : th.cta);
   const lip = kind === "ghost" ? th.line2 : shade(bg, 0.72);
-  const fg = kind === "ghost" ? th.ink : kind === "gold" ? "#2E1F00" : "#fff";
+  const fg = kind === "ghost" ? th.ink : kind === "gold" || (kind === "primary" && !color) ? th.ctaInk : "#fff";
   return (
     <Pressable disabled={disabled} onPress={() => { sfx("tap"); buzz("tap"); onPress?.(); }} accessibilityRole="button" accessibilityState={{ disabled }} accessibilityLabel={title}
       style={({ pressed }) => [{ minHeight: 52, borderRadius: 14, backgroundColor: disabled ? th.surface2 : bg, borderBottomWidth: pressed || disabled ? 1 : 4, borderColor: disabled ? th.line : lip,
@@ -99,7 +99,7 @@ export function ToastHost() {
 }
 
 /* ---------- confetti ---------- */
-const COLS = ["#2F7A4B", "#E3A72F", "#B83440", "#F6F0E4", "#34488F", "#7A3D6B"];
+const COLS = ["#F5A524", "#E5484D", "#CFE8F7", "#FFFFFF", "#1F2A5A", "#2F6DB5"];
 function Piece({ i, w }: { i: number; w: number }) {
   const [r] = useState(() => ({ x0: w / 2 + (Math.random() - 0.5) * 80, dx: (Math.random() - 0.5) * w * 1.1, up: 120 + Math.random() * 220, rot: (Math.random() - 0.5) * 900,
     delay: Math.random() * 120, dur: 1700 + Math.random() * 600, s: 6 + Math.random() * 6 }));

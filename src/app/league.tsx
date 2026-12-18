@@ -87,7 +87,7 @@ export default function League() {
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={{ fontFamily: F.display, fontSize: 28, lineHeight: 33, color: th.panelInk }}>{t("lgTier", { t: T.ku })}</Text>
               <Text style={{ fontFamily: F.italicBold, fontSize: TS.md, color: th.zer }}>{M(T.m)}</Text>
-              {st ? <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: "rgba(246,240,228,0.8)" }}>{left(st.ends)} · {t("lgWeekXp", { n: weekXP() })}</Text> : null}
+              {st ? <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: "rgba(255,255,255,0.8)" }}>{left(st.ends)} · {t("lgWeekXp", { n: weekXP() })}</Text> : null}
             </View>
           </View>
         </View>

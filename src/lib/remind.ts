@@ -8,12 +8,12 @@ import { day, getS } from "./store";
  * so a learner who already practised is never nagged. Rescheduled on app start and after every lesson.
  */
 const LINES = [
-  "Juji li benda te ye! 🦔|Juji is waiting for you to practise for 5 minutes.|Juji wartet auf dich: 5 Minuten üben?",
+  "Quling li benda te ye!|Quling is waiting for you to practise for 5 minutes.|Quling wartet auf dich: 5 Minuten üben?",
   "Rojeke din, peyveke nû. Bugünün kelimesi seni bekliyor.|A new day, a new word. Today's word is waiting.|Ein neuer Tag, ein neues Wort. Das Wort des Tages wartet.",
   "Serini koru: kısa bir ders yeter. 🔥|Keep your streak alive: one short lesson is enough. 🔥|Halte deine Serie: eine kurze Lektion reicht. 🔥",
   "Dengê te li ku ye? Bugün bir cümle söyle.|Say one sentence out loud today.|Sag heute einen Satz laut.",
 ];
-const TITLE = "Juji · Kurdî|Juji · Kurdish|Juji · Kurdisch";
+const TITLE = "Quling · Kurdî|Quling · Kurdish|Quling · Kurdisch";
 
 type N = typeof import("expo-notifications");
 let mod: N | null | undefined;

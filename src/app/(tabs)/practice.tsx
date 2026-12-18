@@ -60,9 +60,9 @@ export default function Practice() {
         style={({ pressed }) => ({ borderRadius: 16, borderTopLeftRadius: 4, backgroundColor: th.panel, overflow: "hidden", opacity: pressed ? 0.92 : 1 })}>
         <KilimRule color={th.zer} accent={th.sor} h={12} seed={say[0].length} style={{ marginTop: 12, marginHorizontal: 12, width: undefined }} />
         <View style={{ padding: 18, paddingTop: 14, gap: 6 }}>
-          <Text style={{ fontFamily: F.body, fontSize: TS.xs, color: "rgba(246,240,228,0.75)" }}>{t("saying")}</Text>
+          <Text style={{ fontFamily: F.body, fontSize: TS.xs, color: "rgba(255,255,255,0.75)" }}>{t("saying")}</Text>
           <Text style={{ fontFamily: F.italicBold, fontSize: 25, lineHeight: 31, color: th.panelInk }}>{say[0]}</Text>
-          <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 21, color: "rgba(246,240,228,0.82)" }}>{M(say[1])}</Text>
+          <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 21, color: "rgba(255,255,255,0.82)" }}>{M(say[1])}</Text>
         </View>
       </Pressable> : null}
 

@@ -674,7 +674,7 @@ function ResultView({ phase, practice, kind, jumpUnit, close, setPhase }: { phas
     <Btn title={t("contOn")} onPress={close} style={{ alignSelf: "stretch" }} />
   </>);
   if (phase.p === "jumpFail") return wrap(<><Juji size={140} sad /><Title>{t("jumpFail")}</Title><Lead>{t("jumpFailText")}</Lead><Btn title={t("home")} onPress={close} style={{ alignSelf: "stretch" }} /></>);
-  if (phase.p === "jumpPass") return wrap(<><Juji size={140} /><Title>{t("jumpPass")}</Title><Lead>{t("jumpPassText", { u: UNIT[jumpUnit!].ku })}</Lead><Btn title={t("contOn")} onPress={close} style={{ alignSelf: "stretch" }} /></>);
+  if (phase.p === "jumpPass") return wrap(<><Juji size={140} mood="excited" /><Title>{t("jumpPass")}</Title><Lead>{t("jumpPassText", { u: UNIT[jumpUnit!].ku })}</Lead><Btn title={t("contOn")} onPress={close} style={{ alignSelf: "stretch" }} /></>);
   if (phase.p === "streak") {
     const days = [...Array(7)].map((_, i) => dayAdd(day(), i - 6));
     return wrap(<>
