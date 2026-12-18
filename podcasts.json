@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -4522,6 +4522,7 @@
    "name": "Merhaba, ben Avesta!",
    "sub": "Tanışma · to be, have got",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -4635,8 +4636,7 @@
      "a": 0
     }
    ],
-   "dur": 50.3,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
+   "dur": 50.3
   },
   {
    "id": "eng-a1-02",
@@ -4647,6 +4647,7 @@
    "name": "Benim günüm",
    "sub": "Günlük rutin · geniş zaman, saatler",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -4766,8 +4767,257 @@
      "a": 0
     }
    ],
-   "dur": 42.3,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
+   "dur": 42.3
+  },
+  {
+   "id": "eng-a1-03",
+   "course": "eng",
+   "lvl": "A1",
+   "n": 3,
+   "title": "My favourite food",
+   "name": "En sevdiğim yemek",
+   "sub": "Yemek · like, love, don't like",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello, I'm Avesta! Welcome to Avesta's Corner. Today, let's talk about food.",
+     "m": "Merhaba, ben Avesta! Avesta'nın Köşesi'ne hoş geldin. Bugün yemekten konuşalım.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "I love food! My favourite food is my mum's dolma.",
+     "m": "Yemeği çok severim! En sevdiğim yemek annemin dolması.",
+     "at": 7.01
+    },
+    {
+     "s": "Avesta",
+     "t": "Dolma is rice and meat inside vegetables. It is delicious.",
+     "m": "Dolma, sebzelerin içinde pirinç ve et demek. Çok lezzetli.",
+     "at": 11.45
+    },
+    {
+     "s": "Avesta",
+     "t": "In England, I often eat fish and chips. It is cheap and hot.",
+     "m": "İngiltere'de sık sık balık ve patates kızartması yerim. Ucuz ve sıcak.",
+     "at": 16.53
+    },
+    {
+     "s": "Avesta",
+     "t": "I like fruit. Apples and grapes are my favourite.",
+     "m": "Meyve severim. Elma ve üzüm en sevdiklerim.",
+     "at": 21.05
+    },
+    {
+     "s": "Avesta",
+     "t": "I don't like very spicy food. It is too hot for me!",
+     "m": "Çok acı yemekleri sevmem. Benim için fazla acı!",
+     "at": 24.73
+    },
+    {
+     "s": "Avesta",
+     "t": "In the morning, I drink tea with milk. English people love tea with milk.",
+     "m": "Sabahları sütlü çay içerim. İngilizler sütlü çayı çok sever.",
+     "at": 28.69
+    },
+    {
+     "s": "Avesta",
+     "t": "But in Amed, we drink our tea without milk, in small glasses.",
+     "m": "Ama Amed'de çayımızı sütsüz, küçük bardaklarda içeriz.",
+     "at": 33.57
+    },
+    {
+     "s": "Avesta",
+     "t": "What is your favourite food? Say it: My favourite food is…",
+     "m": "Senin en sevdiğin yemek ne? Söyle: En sevdiğim yemek…",
+     "at": 38.21
+    },
+    {
+     "s": "Avesta",
+     "t": "Enjoy your meal, and see you soon!",
+     "m": "Afiyet olsun, yakında görüşürüz!",
+     "at": 43.2
+    }
+   ],
+   "words": [
+    [
+     "favourite",
+     "en sevilen"
+    ],
+    [
+     "delicious",
+     "lezzetli"
+    ],
+    [
+     "spicy",
+     "acı, baharatlı"
+    ],
+    [
+     "cheap",
+     "ucuz"
+    ],
+    [
+     "glass",
+     "bardak"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta'nın en sevdiği yemek ne?",
+     "o": [
+      "Annesinin dolması",
+      "Balık ve patates",
+      "Pizza"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta hangi yemekleri sevmiyor?",
+     "o": [
+      "Çok acı yemekleri",
+      "Meyveleri",
+      "Dolmayı"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Amed'de çay nasıl içilir?",
+     "o": [
+      "Sütsüz, küçük bardaklarda",
+      "Sütlü, büyük fincanlarda",
+      "Buzlu"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 46.2
+  },
+  {
+   "id": "eng-a1-04",
+   "course": "eng",
+   "lvl": "A1",
+   "n": 4,
+   "title": "My home",
+   "name": "Benim evim",
+   "sub": "Ev · there is, there are",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-04.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hi everyone, I'm Avesta. Today I want to show you my home.",
+     "m": "Herkese merhaba, ben Avesta. Bugün sana evimi göstermek istiyorum.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "I live in a small flat in Bristol. It is on the second floor.",
+     "m": "Bristol'da küçük bir dairede yaşıyorum. İkinci katta.",
+     "at": 5.17
+    },
+    {
+     "s": "Avesta",
+     "t": "There are three rooms: a living room, a bedroom and a kitchen.",
+     "m": "Üç oda var: bir oturma odası, bir yatak odası ve bir mutfak.",
+     "at": 9.25
+    },
+    {
+     "s": "Avesta",
+     "t": "There is a big window in the living room. I can see the river.",
+     "m": "Oturma odasında büyük bir pencere var. Nehri görebiliyorum.",
+     "at": 13.57
+    },
+    {
+     "s": "Avesta",
+     "t": "There is a sofa, a small table and a lot of books.",
+     "m": "Bir kanepe, küçük bir masa ve bir sürü kitap var.",
+     "at": 17.33
+    },
+    {
+     "s": "Avesta",
+     "t": "On the floor, there is a red kilim from my grandmother.",
+     "m": "Yerde babaannemden kalma kırmızı bir kilim var.",
+     "at": 21.25
+    },
+    {
+     "s": "Avesta",
+     "t": "My kitchen is very small, but I love cooking there.",
+     "m": "Mutfağım çok küçük ama orada yemek yapmayı seviyorum.",
+     "at": 24.69
+    },
+    {
+     "s": "Avesta",
+     "t": "There isn't a garden, but there are plants everywhere!",
+     "m": "Bahçe yok ama her yerde bitki var!",
+     "at": 28.37
+    },
+    {
+     "s": "Avesta",
+     "t": "What about your home? How many rooms are there?",
+     "m": "Peki senin evin? Kaç oda var?",
+     "at": 31.73
+    },
+    {
+     "s": "Avesta",
+     "t": "Thanks for visiting my home. Bye for now!",
+     "m": "Evimi ziyaret ettiğin için teşekkürler. Şimdilik hoşça kal!",
+     "at": 34.69
+    }
+   ],
+   "words": [
+    [
+     "flat",
+     "daire"
+    ],
+    [
+     "floor",
+     "kat; yer, zemin"
+    ],
+    [
+     "living room",
+     "oturma odası"
+    ],
+    [
+     "window",
+     "pencere"
+    ],
+    [
+     "plant",
+     "bitki"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta'nın dairesi kaçıncı katta?",
+     "o": [
+      "İkinci katta",
+      "Birinci katta",
+      "Beşinci katta"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Oturma odasının penceresinden ne görünüyor?",
+     "o": [
+      "Nehir",
+      "Deniz",
+      "Dağlar"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Yerdeki kilim kimden kalma?",
+     "o": [
+      "Babaannesinden",
+      "Annesinden",
+      "Bir arkadaşından"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 38.2
   },
   {
    "id": "eng-a2-01",
@@ -4778,6 +5028,7 @@
    "name": "İstanbul'da bir hafta sonu",
    "sub": "Seyahat · geçmiş zaman (past simple)",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -4897,8 +5148,7 @@
      "a": 0
     }
    ],
-   "dur": 58.7,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
+   "dur": 58.7
   },
   {
    "id": "eng-a2-02",
@@ -4909,6 +5159,7 @@
    "name": "Pazarda",
    "sub": "Alışveriş · would like, how much, some/any",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5028,8 +5279,269 @@
      "a": 0
     }
    ],
-   "dur": 55.1,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
+   "dur": 55.1
+  },
+  {
+   "id": "eng-a2-03",
+   "course": "eng",
+   "lvl": "A2",
+   "n": 3,
+   "title": "My best friend",
+   "name": "En iyi arkadaşım",
+   "sub": "İnsanları anlatmak · karşılaştırma",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello, this is Avesta. Today I want to tell you about my best friend, Lucy.",
+     "m": "Merhaba, ben Avesta. Bugün sana en iyi arkadaşım Lucy'den bahsetmek istiyorum.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "We met five years ago at a language class. She was learning Turkish!",
+     "m": "Beş yıl önce bir dil kursunda tanıştık. O Türkçe öğreniyordu!",
+     "at": 6.37
+    },
+    {
+     "s": "Avesta",
+     "t": "Lucy is taller than me, and she has short curly hair.",
+     "m": "Lucy benden daha uzun ve kısa kıvırcık saçları var.",
+     "at": 11.17
+    },
+    {
+     "s": "Avesta",
+     "t": "She is funnier than anyone I know. She always makes me laugh.",
+     "m": "Tanıdığım herkesten daha komik. Beni hep güldürür.",
+     "at": 15.01
+    },
+    {
+     "s": "Avesta",
+     "t": "I am quieter and more organised. She is louder and more creative.",
+     "m": "Ben daha sakin ve daha düzenliyim. O daha gürültücü ve daha yaratıcı.",
+     "at": 19.41
+    },
+    {
+     "s": "Avesta",
+     "t": "We are very different, but that is why we are good friends.",
+     "m": "Çok farklıyız ama iyi arkadaş olmamızın sebebi de bu.",
+     "at": 24.69
+    },
+    {
+     "s": "Avesta",
+     "t": "Every Sunday, we go for a long walk and talk about everything.",
+     "m": "Her pazar uzun bir yürüyüşe çıkar ve her şeyi konuşuruz.",
+     "at": 28.61
+    },
+    {
+     "s": "Avesta",
+     "t": "When I was ill last winter, she brought me soup every day.",
+     "m": "Geçen kış hastayken bana her gün çorba getirdi.",
+     "at": 32.96
+    },
+    {
+     "s": "Avesta",
+     "t": "A good friend is better than a lot of money. Do you agree?",
+     "m": "İyi bir arkadaş bir sürü paradan daha iyidir. Katılıyor musun?",
+     "at": 36.88
+    },
+    {
+     "s": "Avesta",
+     "t": "Tell me about your best friend. What is he or she like?",
+     "m": "Bana en iyi arkadaşını anlat. Nasıl biri?",
+     "at": 40.89
+    },
+    {
+     "s": "Avesta",
+     "t": "See you in the next episode!",
+     "m": "Bir sonraki bölümde görüşürüz!",
+     "at": 44.61
+    }
+   ],
+   "words": [
+    [
+     "curly",
+     "kıvırcık"
+    ],
+    [
+     "organised",
+     "düzenli"
+    ],
+    [
+     "creative",
+     "yaratıcı"
+    ],
+    [
+     "loud",
+     "gürültülü, sesli"
+    ],
+    [
+     "ill",
+     "hasta"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta ve Lucy nerede tanıştı?",
+     "o": [
+      "Bir dil kursunda",
+      "Okulda",
+      "Bir kafede"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Lucy nasıl biri?",
+     "o": [
+      "Daha komik ve daha yaratıcı",
+      "Daha sakin ve daha düzenli",
+      "Daha kısa ve sessiz"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta hastayken Lucy ne yaptı?",
+     "o": [
+      "Her gün çorba getirdi",
+      "Doktor çağırdı",
+      "Ona kitap okudu"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 47.0
+  },
+  {
+   "id": "eng-a2-04",
+   "course": "eng",
+   "lvl": "A2",
+   "n": 4,
+   "title": "Plans for the weekend",
+   "name": "Hafta sonu planları",
+   "sub": "Planlar · be going to, will",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-04.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hi there, I'm Avesta! It's Friday, and I have big plans for the weekend.",
+     "m": "Merhaba, ben Avesta! Bugün cuma ve hafta sonu için büyük planlarım var.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "Tomorrow morning, I'm going to visit the farmers' market.",
+     "m": "Yarın sabah çiftçi pazarına gideceğim.",
+     "at": 5.97
+    },
+    {
+     "s": "Avesta",
+     "t": "Then I'm going to cook a big Kurdish breakfast for my friends.",
+     "m": "Sonra arkadaşlarım için büyük bir Kürt kahvaltısı hazırlayacağım.",
+     "at": 9.33
+    },
+    {
+     "s": "Avesta",
+     "t": "We're going to have eggs with tomatoes, fresh bread, cheese and honey.",
+     "m": "Domatesli yumurta, taze ekmek, peynir ve bal yiyeceğiz.",
+     "at": 13.33
+    },
+    {
+     "s": "Avesta",
+     "t": "In the afternoon, we're going to watch a football match. My brother is playing!",
+     "m": "Öğleden sonra bir futbol maçı izleyeceğiz. Kardeşim oynuyor!",
+     "at": 18.21
+    },
+    {
+     "s": "Avesta",
+     "t": "On Sunday, I'm not going to do anything. I'm going to rest.",
+     "m": "Pazar günü hiçbir şey yapmayacağım. Dinleneceğim.",
+     "at": 22.93
+    },
+    {
+     "s": "Avesta",
+     "t": "Maybe I'll read a book, or maybe I'll call my mum in Amed.",
+     "m": "Belki kitap okurum, belki de Amed'deki annemi ararım.",
+     "at": 27.17
+    },
+    {
+     "s": "Avesta",
+     "t": "Here's a tip: use going to for plans, and will for quick decisions.",
+     "m": "İşte bir ipucu: planlar için going to, ani kararlar için will kullan.",
+     "at": 31.65
+    },
+    {
+     "s": "Avesta",
+     "t": "For example: Oh, it's raining! I'll take an umbrella.",
+     "m": "Örneğin: Aa, yağmur yağıyor! Şemsiye alayım.",
+     "at": 37.01
+    },
+    {
+     "s": "Avesta",
+     "t": "What are you going to do this weekend?",
+     "m": "Sen bu hafta sonu ne yapacaksın?",
+     "at": 41.49
+    },
+    {
+     "s": "Avesta",
+     "t": "Have a lovely weekend. Bye!",
+     "m": "İyi hafta sonları. Hoşça kal!",
+     "at": 43.49
+    }
+   ],
+   "words": [
+    [
+     "farmers' market",
+     "üretici pazarı"
+    ],
+    [
+     "match",
+     "maç"
+    ],
+    [
+     "rest",
+     "dinlenmek"
+    ],
+    [
+     "decision",
+     "karar"
+    ],
+    [
+     "umbrella",
+     "şemsiye"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta cumartesi sabahı nereye gidecek?",
+     "o": [
+      "Çiftçi pazarına",
+      "Spor salonuna",
+      "İşe"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Pazar günü ne yapacak?",
+     "o": [
+      "Dinlenecek",
+      "Futbol oynayacak",
+      "Seyahate çıkacak"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Ani kararlar için hangisi kullanılır?",
+     "o": [
+      "will",
+      "going to",
+      "used to"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 46.5
   },
   {
    "id": "eng-b1-01",
@@ -5040,6 +5552,7 @@
    "name": "Yeni bir dili nasıl öğrendim",
    "sub": "Deneyim · present perfect, tavsiye verme",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5159,8 +5672,7 @@
      "a": 0
     }
    ],
-   "dur": 71.9,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
+   "dur": 71.9
   },
   {
    "id": "eng-b1-02",
@@ -5171,6 +5683,7 @@
    "name": "Küçük alışkanlıklar, büyük değişimler",
    "sub": "Alışkanlıklar · used to, should, fikir bildirme",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5290,8 +5803,1055 @@
      "a": 0
     }
    ],
-   "dur": 69.0,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
+   "dur": 69.0
+  },
+  {
+   "id": "eng-b1-03",
+   "course": "eng",
+   "lvl": "B1",
+   "n": 3,
+   "title": "A week without my phone",
+   "name": "Telefonsuz bir hafta",
+   "sub": "Deney · geçmiş zaman, present perfect, duygular",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello and welcome to Avesta's Corner. Last month, I tried an experiment: one week without my smartphone.",
+     "m": "Merhaba, Avesta'nın Köşesi'ne hoş geldin. Geçen ay bir deney yaptım: akıllı telefonsuz bir hafta.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "I'd noticed that I was checking it more than a hundred times a day.",
+     "m": "Günde yüzden fazla kez telefonuma baktığımı fark etmiştim.",
+     "at": 9.01
+    },
+    {
+     "s": "Avesta",
+     "t": "The first two days were really hard. I kept reaching for my pocket, but it was empty.",
+     "m": "İlk iki gün gerçekten zordu. Elim sürekli cebime gidiyordu ama cebim boştu.",
+     "at": 13.09
+    },
+    {
+     "s": "Avesta",
+     "t": "I couldn't use maps, so I had to ask people for directions. It was a bit embarrassing at first.",
+     "m": "Harita kullanamadığım için insanlara yol sormak zorunda kaldım. İlk başta biraz utanç vericiydi.",
+     "at": 19.09
+    },
+    {
+     "s": "Avesta",
+     "t": "But by Wednesday, something had changed. I felt calmer, and I was sleeping much better.",
+     "m": "Ama çarşambaya gelindiğinde bir şeyler değişmişti. Daha sakin hissediyordum ve çok daha iyi uyuyordum.",
+     "at": 25.33
+    },
+    {
+     "s": "Avesta",
+     "t": "I read a whole novel, I wrote real letters to two friends, and I actually talked to my neighbours.",
+     "m": "Koca bir roman okudum, iki arkadaşıma gerçek mektuplar yazdım ve komşularımla gerçekten sohbet ettim.",
+     "at": 31.65
+    },
+    {
+     "s": "Avesta",
+     "t": "Of course, there were problems. I missed a message about a meeting, and my boss wasn't very happy.",
+     "m": "Tabii sorunlar da oldu. Bir toplantıyla ilgili mesajı kaçırdım ve patronum pek memnun olmadı.",
+     "at": 38.21
+    },
+    {
+     "s": "Avesta",
+     "t": "Since then, I've changed a few things. I don't take my phone to bed, and I've turned off most notifications.",
+     "m": "O zamandan beri birkaç şeyi değiştirdim. Telefonumu yatağa götürmüyorum ve bildirimlerin çoğunu kapattım.",
+     "at": 44.61
+    },
+    {
+     "s": "Avesta",
+     "t": "I don't think phones are bad. But I've learned that I should control my phone, not the other way round.",
+     "m": "Telefonların kötü olduğunu düşünmüyorum. Ama telefonumu benim kontrol etmem gerektiğini öğrendim, tersini değil.",
+     "at": 51.73
+    },
+    {
+     "s": "Avesta",
+     "t": "Could you live without your phone for a week? Maybe try it for a day first.",
+     "m": "Sen bir hafta telefonsuz yaşayabilir miydin? Belki önce bir gün dene.",
+     "at": 58.25
+    },
+    {
+     "s": "Avesta",
+     "t": "Thanks for listening. Take care!",
+     "m": "Dinlediğin için teşekkürler. Kendine iyi bak!",
+     "at": 62.93
+    }
+   ],
+   "words": [
+    [
+     "experiment",
+     "deney"
+    ],
+    [
+     "reach for",
+     "uzanmak"
+    ],
+    [
+     "directions",
+     "yol tarifi"
+    ],
+    [
+     "embarrassing",
+     "utanç verici"
+    ],
+    [
+     "notification",
+     "bildirim"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta günde kaç kez telefonuna bakıyordu?",
+     "o": [
+      "Yüzden fazla",
+      "On kez",
+      "Hiç bakmıyordu"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Çarşambaya gelindiğinde ne değişmişti?",
+     "o": [
+      "Daha sakin hissediyor ve iyi uyuyordu",
+      "Telefonunu geri almıştı",
+      "Hasta olmuştu"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta artık ne yapmıyor?",
+     "o": [
+      "Telefonunu yatağa götürmüyor",
+      "Kitap okumuyor",
+      "Komşularıyla konuşmuyor"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 65.8
+  },
+  {
+   "id": "eng-b1-04",
+   "course": "eng",
+   "lvl": "B1",
+   "n": 4,
+   "title": "Newroz: a new day",
+   "name": "Newroz: yeni bir gün",
+   "sub": "Kültür · edilgen yapı, gelenekler",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-04.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello everyone, this is Avesta. Today I want to talk about my favourite festival: Newroz.",
+     "m": "Herkese merhaba, ben Avesta. Bugün en sevdiğim bayramdan bahsetmek istiyorum: Newroz.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "Newroz means new day. It is celebrated on the twenty-first of March, when spring begins.",
+     "m": "Newroz yeni gün demek. Baharın başladığı yirmi bir martta kutlanır.",
+     "at": 7.41
+    },
+    {
+     "s": "Avesta",
+     "t": "It has been celebrated for thousands of years by Kurds, Persians and many other peoples.",
+     "m": "Kürtler, Farslar ve birçok başka halk tarafından binlerce yıldır kutlanmaktadır.",
+     "at": 13.97
+    },
+    {
+     "s": "Avesta",
+     "t": "There's an old Kurdish story about it. A cruel king called Dehak was defeated by a blacksmith called Kawa.",
+     "m": "Bununla ilgili eski bir Kürt hikâyesi var. Dehak adında zalim bir kral, Kawa adında bir demirci tarafından yenilmiş.",
+     "at": 19.85
+    },
+    {
+     "s": "Avesta",
+     "t": "To share the good news, fires were lit on the mountains. That's why people still jump over fires today.",
+     "m": "İyi haberi paylaşmak için dağlarda ateşler yakılmış. İnsanların bugün hâlâ ateşin üzerinden atlamasının sebebi bu.",
+     "at": 27.33
+    },
+    {
+     "s": "Avesta",
+     "t": "When I was a child in Amed, we wore our best clothes and danced the govend for hours.",
+     "m": "Amed'de çocukken en güzel kıyafetlerimizi giyer, saatlerce govend oynardık.",
+     "at": 33.92
+    },
+    {
+     "s": "Avesta",
+     "t": "In Bristol, Newroz is smaller, but it's just as warm. We meet in a park, bring food and play music.",
+     "m": "Bristol'da Newroz daha küçük ama aynı derecede sıcak. Bir parkta buluşur, yemek getirir ve müzik çalarız.",
+     "at": 39.65
+    },
+    {
+     "s": "Avesta",
+     "t": "Last year, my English friends joined us. They loved the dancing, even though they kept getting the steps wrong!",
+     "m": "Geçen yıl İngiliz arkadaşlarım da bize katıldı. Adımları sürekli şaşırsalar da dansa bayıldılar!",
+     "at": 47.09
+    },
+    {
+     "s": "Avesta",
+     "t": "For me, Newroz is a reminder that after every long winter, spring always comes.",
+     "m": "Benim için Newroz, her uzun kışın ardından baharın mutlaka geldiğini hatırlatır.",
+     "at": 53.68
+    },
+    {
+     "s": "Avesta",
+     "t": "Is there a festival that is special to you? Think about how you would describe it in English.",
+     "m": "Senin için özel bir bayram var mı? Onu İngilizce nasıl anlatacağını düşün.",
+     "at": 59.89
+    },
+    {
+     "s": "Avesta",
+     "t": "Newroz pîroz be, and see you next time!",
+     "m": "Newroz pîroz be, bir dahaki sefere görüşürüz!",
+     "at": 65.81
+    }
+   ],
+   "words": [
+    [
+     "celebrate",
+     "kutlamak"
+    ],
+    [
+     "defeat",
+     "yenmek"
+    ],
+    [
+     "blacksmith",
+     "demirci"
+    ],
+    [
+     "reminder",
+     "hatırlatıcı"
+    ],
+    [
+     "even though",
+     "-e rağmen"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Newroz ne zaman kutlanır?",
+     "o": [
+      "21 Mart'ta",
+      "1 Ocak'ta",
+      "21 Haziran'da"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Hikâyede zalim kral Dehak'ı kim yendi?",
+     "o": [
+      "Demirci Kawa",
+      "Bir çoban",
+      "Bir prens"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta için Newroz neyi hatırlatıyor?",
+     "o": [
+      "Her uzun kışın ardından baharın geldiğini",
+      "Okulların kapandığını",
+      "Yeni yıl hediyelerini"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 69.9
+  },
+  {
+   "id": "eng-b2-01",
+   "course": "eng",
+   "lvl": "B2",
+   "n": 1,
+   "title": "Should we all work from home?",
+   "name": "Hepimiz evden mi çalışmalıyız?",
+   "sub": "Tartışma · bağlaçlar, artılar ve eksiler",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b2-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello and welcome to Avesta's Corner. Today's question divides families, offices and even friends: should we all work from home?",
+     "m": "Merhaba, Avesta'nın Köşesi'ne hoş geldin. Bugünkü soru aileleri, ofisleri, hatta arkadaşları ikiye bölüyor: hepimiz evden mi çalışmalıyız?",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "A few years ago, remote work was a luxury. Nowadays, millions of people do it at least part of the time.",
+     "m": "Birkaç yıl önce uzaktan çalışma bir lükstü. Bugün milyonlarca insan bunu en azından zamanının bir kısmında yapıyor.",
+     "at": 10.77
+    },
+    {
+     "s": "Avesta",
+     "t": "Let's start with the advantages. First of all, there's no commute. That can save two hours a day.",
+     "m": "Avantajlarla başlayalım. Her şeyden önce, işe gidip gelme yok. Bu, günde iki saat kazandırabilir.",
+     "at": 18.13
+    },
+    {
+     "s": "Avesta",
+     "t": "Many people also say they concentrate better at home, without colleagues interrupting them every five minutes.",
+     "m": "Birçok kişi evde, iş arkadaşları beş dakikada bir bölmeden daha iyi odaklandığını da söylüyor.",
+     "at": 24.85
+    },
+    {
+     "s": "Avesta",
+     "t": "On the other hand, working from home can be lonely. Some people go for days without a real conversation.",
+     "m": "Öte yandan evden çalışmak yalnızlaştırabilir. Bazı insanlar günlerce gerçek bir sohbet etmeden geçiriyor.",
+     "at": 31.49
+    },
+    {
+     "s": "Avesta",
+     "t": "What's more, the line between work and life gets blurred. If your office is your kitchen, when do you stop working?",
+     "m": "Üstelik iş ile hayat arasındaki çizgi bulanıklaşıyor. Ofisin mutfağınsa, çalışmayı ne zaman bırakırsın?",
+     "at": 38.29
+    },
+    {
+     "s": "Avesta",
+     "t": "Young employees in particular often miss out, because they learn so much by watching experienced colleagues.",
+     "m": "Özellikle genç çalışanlar çoğu zaman bir şeyler kaçırıyor, çünkü deneyimli meslektaşlarını izleyerek çok şey öğreniyorlar.",
+     "at": 46.57
+    },
+    {
+     "s": "Avesta",
+     "t": "Personally, I've tried both. Although I love my quiet mornings at home, I need the energy of a classroom.",
+     "m": "Kişisel olarak ikisini de denedim. Evdeki sessiz sabahlarımı sevsem de bir sınıfın enerjisine ihtiyacım var.",
+     "at": 53.77
+    },
+    {
+     "s": "Avesta",
+     "t": "That's why I think a mix is the answer: a few days at home and a few days with real people.",
+     "m": "Bu yüzden çözümün karışık bir model olduğunu düşünüyorum: birkaç gün evde, birkaç gün gerçek insanlarla.",
+     "at": 60.97
+    },
+    {
+     "s": "Avesta",
+     "t": "What about you? Would you rather work in pyjamas or in an office? Try answering with although and on the other hand.",
+     "m": "Peki sen? Pijamayla mı çalışmayı tercih ederdin, ofiste mi? Although ve on the other hand ile cevap vermeyi dene.",
+     "at": 67.49
+    },
+    {
+     "s": "Avesta",
+     "t": "Thanks for listening, and see you next week.",
+     "m": "Dinlediğin için teşekkürler, haftaya görüşürüz.",
+     "at": 76.21
+    }
+   ],
+   "words": [
+    [
+     "remote work",
+     "uzaktan çalışma"
+    ],
+    [
+     "commute",
+     "işe gidip gelme"
+    ],
+    [
+     "concentrate",
+     "odaklanmak"
+    ],
+    [
+     "blurred",
+     "bulanık"
+    ],
+    [
+     "miss out",
+     "bir şeyleri kaçırmak"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Evden çalışmanın ilk avantajı olarak ne söyleniyor?",
+     "o": [
+      "İşe gidip gelme olmaması",
+      "Daha yüksek maaş",
+      "Daha çok toplantı"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Genç çalışanlar neden bir şeyler kaçırıyor?",
+     "o": [
+      "Deneyimli meslektaşlarını izleyerek öğrenemiyorlar",
+      "Bilgisayarları yok",
+      "Çok fazla tatil yapıyorlar"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'ya göre çözüm ne?",
+     "o": [
+      "Ev ve ofisin karışımı",
+      "Sadece evden çalışmak",
+      "Sadece ofiste çalışmak"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 79.7
+  },
+  {
+   "id": "eng-b2-02",
+   "course": "eng",
+   "lvl": "B2",
+   "n": 2,
+   "title": "What I wish I'd known at twenty",
+   "name": "Yirmi yaşında bilmeyi isterdim",
+   "sub": "Pişmanlık · wish, üçüncü koşul",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b2-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hi everyone, I'm Avesta. Today's episode is a little more personal: what I wish I'd known when I was twenty.",
+     "m": "Herkese merhaba, ben Avesta. Bugünkü bölüm biraz daha kişisel: yirmi yaşındayken bilmeyi istediğim şeyler.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "At twenty, I was a student in Amed, and I was sure I had to have my whole life planned.",
+     "m": "Yirmi yaşında Amed'de öğrenciydim ve tüm hayatımı planlamış olmam gerektiğinden emindim.",
+     "at": 8.65
+    },
+    {
+     "s": "Avesta",
+     "t": "First, I wish I'd known that it's fine not to know. If I had relaxed a bit, I would have enjoyed those years much more.",
+     "m": "İlk olarak, bilmemenin sorun olmadığını bilmeyi isterdim. Biraz rahatlasaydım o yılların çok daha tadını çıkarırdım.",
+     "at": 14.93
+    },
+    {
+     "s": "Avesta",
+     "t": "Second, I wish I hadn't been so afraid of making mistakes in English. I stayed silent in class for months.",
+     "m": "İkincisi, keşke İngilizcede hata yapmaktan bu kadar korkmasaydım. Derslerde aylarca sessiz kaldım.",
+     "at": 22.77
+    },
+    {
+     "s": "Avesta",
+     "t": "If I had spoken up earlier, I would have improved much faster. Mistakes are not failures; they're lessons.",
+     "m": "Daha erken konuşsaydım çok daha hızlı gelişirdim. Hatalar başarısızlık değil, derstir.",
+     "at": 30.29
+    },
+    {
+     "s": "Avesta",
+     "t": "Third, I should have called my grandmother more often. She had so many stories, and I didn't write them down.",
+     "m": "Üçüncüsü, babaannemi daha sık aramalıydım. O kadar çok hikâyesi vardı ki ben onları yazmadım.",
+     "at": 37.81
+    },
+    {
+     "s": "Avesta",
+     "t": "She must have known how much they meant, because she kept telling them again and again.",
+     "m": "Ne kadar anlamlı olduklarını biliyor olmalıydı, çünkü onları tekrar tekrar anlatıp dururdu.",
+     "at": 44.85
+    },
+    {
+     "s": "Avesta",
+     "t": "And finally, I wish someone had told me that friendships need time, just like plants need water.",
+     "m": "Ve son olarak, keşke biri bana dostlukların, tıpkı bitkilerin suya ihtiyacı olduğu gibi, zamana ihtiyaç duyduğunu söyleseydi.",
+     "at": 50.13
+    },
+    {
+     "s": "Avesta",
+     "t": "Of course, I can't change the past. But I can share these lessons with you, and maybe save you a few years.",
+     "m": "Elbette geçmişi değiştiremem. Ama bu dersleri seninle paylaşabilir ve belki sana birkaç yıl kazandırabilirim.",
+     "at": 57.17
+    },
+    {
+     "s": "Avesta",
+     "t": "Here's a challenge: write three sentences starting with I wish I had… and one with If I had…",
+     "m": "İşte bir görev: I wish I had… ile başlayan üç cümle ve If I had… ile başlayan bir cümle yaz.",
+     "at": 64.77
+    },
+    {
+     "s": "Avesta",
+     "t": "Thank you for listening. Until next time.",
+     "m": "Dinlediğin için teşekkür ederim. Bir dahaki sefere kadar.",
+     "at": 72.37
+    }
+   ],
+   "words": [
+    [
+     "relax",
+     "rahatlamak"
+    ],
+    [
+     "speak up",
+     "sesini yükseltmek, konuşmak"
+    ],
+    [
+     "improve",
+     "gelişmek"
+    ],
+    [
+     "failure",
+     "başarısızlık"
+    ],
+    [
+     "challenge",
+     "görev, meydan okuma"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta İngilizce derslerinde neden sessiz kaldı?",
+     "o": [
+      "Hata yapmaktan korkuyordu",
+      "Dersleri sevmiyordu",
+      "Hep geç geliyordu"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta babaannesiyle ilgili neye pişman?",
+     "o": [
+      "Onu daha sık aramadığına ve hikâyelerini yazmadığına",
+      "Ona yalan söylediğine",
+      "Onu hiç ziyaret etmediğine"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'ya göre dostluklar neye ihtiyaç duyar?",
+     "o": [
+      "Zamana",
+      "Paraya",
+      "Tatillere"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 75.9
+  },
+  {
+   "id": "eng-b2-03",
+   "course": "eng",
+   "lvl": "B2",
+   "n": 3,
+   "title": "How to spot fake news",
+   "name": "Sahte haber nasıl anlaşılır?",
+   "sub": "Medya · according to, edilgen, tavsiye",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b2-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello, this is Avesta. Today we're talking about something we all see every day, often without noticing: fake news.",
+     "m": "Merhaba, ben Avesta. Bugün hepimizin her gün, çoğu zaman fark etmeden gördüğü bir şeyden konuşuyoruz: sahte haber.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "According to several studies, false stories spread faster online than true ones. Why? Because they're more surprising.",
+     "m": "Birçok araştırmaya göre yalan haberler internette doğrulardan daha hızlı yayılıyor. Neden? Çünkü daha şaşırtıcılar.",
+     "at": 9.25
+    },
+    {
+     "s": "Avesta",
+     "t": "So how can you protect yourself? Here are four simple questions to ask before you share anything.",
+     "m": "Peki kendini nasıl koruyabilirsin? İşte bir şeyi paylaşmadan önce sorman gereken dört basit soru.",
+     "at": 17.46
+    },
+    {
+     "s": "Avesta",
+     "t": "One: who wrote it? If you can't find the author or the source, be careful.",
+     "m": "Bir: bunu kim yazdı? Yazarı ya da kaynağı bulamıyorsan dikkatli ol.",
+     "at": 23.89
+    },
+    {
+     "s": "Avesta",
+     "t": "Two: is it reported anywhere else? A real story is usually covered by more than one reliable news outlet.",
+     "m": "İki: başka bir yerde de haber yapılmış mı? Gerçek bir haber genellikle birden fazla güvenilir yayın organında yer alır.",
+     "at": 29.81
+    },
+    {
+     "s": "Avesta",
+     "t": "Three: how does it make you feel? Fake news is often designed to make us angry or afraid, so that we share it without thinking.",
+     "m": "Üç: sana ne hissettiriyor? Sahte haber çoğu zaman bizi kızdırmak ya da korkutmak için tasarlanır, böylece düşünmeden paylaşırız.",
+     "at": 37.37
+    },
+    {
+     "s": "Avesta",
+     "t": "Four: check the date and the photo. An old picture can easily be used to tell a new lie.",
+     "m": "Dört: tarihe ve fotoğrafa bak. Eski bir resim yeni bir yalanı anlatmak için kolayca kullanılabilir.",
+     "at": 45.73
+    },
+    {
+     "s": "Avesta",
+     "t": "I'll be honest: I was fooled once. I shared a story about a 'miracle' cure, and it turned out to be completely false.",
+     "m": "Dürüst olacağım: bir kez kandırıldım. 'Mucize' bir tedavi hakkında bir haber paylaştım ve tamamen yalan çıktı.",
+     "at": 52.34
+    },
+    {
+     "s": "Avesta",
+     "t": "I felt embarrassed, but I learned an important lesson: if something sounds too good or too shocking to be true, it probably is.",
+     "m": "Utandım ama önemli bir ders aldım: bir şey gerçek olamayacak kadar iyi ya da şok edici geliyorsa, muhtemelen gerçek değildir.",
+     "at": 60.45
+    },
+    {
+     "s": "Avesta",
+     "t": "Next time you see an amazing headline, pause for ten seconds and ask those four questions.",
+     "m": "Bir dahaki sefere inanılmaz bir manşet gördüğünde on saniye dur ve o dört soruyu sor.",
+     "at": 69.73
+    },
+    {
+     "s": "Avesta",
+     "t": "Thanks for listening, and stay curious.",
+     "m": "Dinlediğin için teşekkürler, meraklı kal.",
+     "at": 75.73
+    }
+   ],
+   "words": [
+    [
+     "spread",
+     "yayılmak"
+    ],
+    [
+     "author",
+     "yazar"
+    ],
+    [
+     "news outlet",
+     "yayın organı"
+    ],
+    [
+     "be fooled",
+     "kandırılmak"
+    ],
+    [
+     "turn out",
+     "çıkmak, ortaya çıkmak"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Araştırmalara göre yalan haberler neden daha hızlı yayılıyor?",
+     "o": [
+      "Daha şaşırtıcı oldukları için",
+      "Daha kısa oldukları için",
+      "Daha eski oldukları için"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Sahte haber çoğu zaman bize ne hissettirmek için tasarlanır?",
+     "o": [
+      "Öfke ya da korku",
+      "Mutluluk",
+      "Can sıkıntısı"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta bir keresinde ne paylaştı?",
+     "o": [
+      "Mucize bir tedavi hakkında yalan bir haber",
+      "Yanlış bir hava durumu",
+      "Bir arkadaşının fotoğrafını"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 79.3
+  },
+  {
+   "id": "eng-c1-01",
+   "course": "eng",
+   "lvl": "C1",
+   "n": 1,
+   "title": "Two languages, one mind",
+   "name": "İki dil, tek zihin",
+   "sub": "Bilim ve kimlik · temkinli dil, araştırma dili",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c1-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello and welcome to Avesta's Corner. Today's topic is one I live every single day: what happens in a mind that holds two languages?",
+     "m": "Merhaba, Avesta'nın Köşesi'ne hoş geldin. Bugünkü konu her gün yaşadığım bir şey: iki dili taşıyan bir zihinde neler oluyor?",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "For much of the twentieth century, it was widely believed that growing up with two languages would confuse children.",
+     "m": "Yirminci yüzyılın büyük bölümünde, iki dille büyümenin çocukların kafasını karıştıracağına yaygın olarak inanılıyordu.",
+     "at": 10.77
+    },
+    {
+     "s": "Avesta",
+     "t": "Parents were often advised to choose one language and abandon the other. Many Kurdish families heard exactly that.",
+     "m": "Ebeveynlere çoğu zaman bir dili seçip diğerini bırakmaları tavsiye edilirdi. Pek çok Kürt aile tam olarak bunu duydu.",
+     "at": 17.73
+    },
+    {
+     "s": "Avesta",
+     "t": "The evidence, however, tells a rather different story. Bilingual children may start speaking slightly later, but they tend to catch up quickly.",
+     "m": "Ancak kanıtlar oldukça farklı bir hikâye anlatıyor. İki dilli çocuklar biraz daha geç konuşmaya başlayabilir ama hızla yetişme eğilimindeler.",
+     "at": 25.57
+    },
+    {
+     "s": "Avesta",
+     "t": "Some studies suggest that switching between languages trains our ability to focus and to ignore distractions.",
+     "m": "Bazı araştırmalar, diller arasında geçiş yapmanın odaklanma ve dikkat dağıtıcıları görmezden gelme becerimizi çalıştırdığını ileri sürüyor.",
+     "at": 35.01
+    },
+    {
+     "s": "Avesta",
+     "t": "It would be unwise to exaggerate these findings; not every study agrees, and the effects appear to be modest.",
+     "m": "Bu bulguları abartmak akıllıca olmaz; her araştırma aynı sonuca varmıyor ve etkiler mütevazı görünüyor.",
+     "at": 42.37
+    },
+    {
+     "s": "Avesta",
+     "t": "What is beyond doubt, though, is the emotional side. Many bilinguals report feeling like a slightly different person in each language.",
+     "m": "Ancak şüphe götürmeyen şey duygusal taraf. Pek çok iki dilli, her dilde biraz farklı bir insan gibi hissettiğini söylüyor.",
+     "at": 49.65
+    },
+    {
+     "s": "Avesta",
+     "t": "I certainly do. In English, I'm a teacher: precise and patient. In Kurdish, I'm a daughter and a granddaughter, warmer and louder.",
+     "m": "Ben kesinlikle öyle hissediyorum. İngilizcede bir öğretmenim: titiz ve sabırlı. Kürtçede bir kız ve bir torunum, daha sıcak ve daha gürültülü.",
+     "at": 58.61
+    },
+    {
+     "s": "Avesta",
+     "t": "Never have I felt that one language was taking something away from the other. If anything, each makes the other richer.",
+     "m": "Bir dilin diğerinden bir şey aldığını hiç hissetmedim. Aksine, her biri diğerini zenginleştiriyor.",
+     "at": 69.65
+    },
+    {
+     "s": "Avesta",
+     "t": "So if you're learning English as a Kurdish or Turkish speaker, you're not replacing who you are. You're adding a room to the house.",
+     "m": "Yani Kürtçe ya da Türkçe konuşan biri olarak İngilizce öğreniyorsan, kim olduğunu değiştirmiyorsun. Eve bir oda ekliyorsun.",
+     "at": 77.41
+    },
+    {
+     "s": "Avesta",
+     "t": "Thank you for listening. Take care of all your languages.",
+     "m": "Dinlediğin için teşekkür ederim. Bütün dillerine iyi bak.",
+     "at": 86.05
+    }
+   ],
+   "words": [
+    [
+     "abandon",
+     "bırakmak, terk etmek"
+    ],
+    [
+     "catch up",
+     "yetişmek"
+    ],
+    [
+     "distraction",
+     "dikkat dağıtıcı"
+    ],
+    [
+     "exaggerate",
+     "abartmak"
+    ],
+    [
+     "beyond doubt",
+     "şüphe götürmez"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Yirminci yüzyılda iki dillilik hakkında yaygın inanç neydi?",
+     "o": [
+      "Çocukların kafasını karıştıracağı",
+      "Çocukları daha zeki yapacağı",
+      "Hiçbir etkisi olmadığı"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta araştırma bulgularını nasıl değerlendiriyor?",
+     "o": [
+      "Abartılmamalı, etkiler mütevazı",
+      "Kesin ve çok büyük",
+      "Tamamen yanlış"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'ya göre yeni bir dil öğrenmek neye benziyor?",
+     "o": [
+      "Eve bir oda eklemeye",
+      "Evi yıkıp yeniden yapmaya",
+      "Taşınmaya"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 90.7
+  },
+  {
+   "id": "eng-c1-02",
+   "course": "eng",
+   "lvl": "C1",
+   "n": 2,
+   "title": "The temple that rewrote history",
+   "name": "Tarihi yeniden yazan tapınak",
+   "sub": "Arkeoloji · ileri edilgen, haber dili",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c1-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello, this is Avesta. Today I'd like to take you to a hill in Urfa, not far from where I grew up: Göbekli Tepe.",
+     "m": "Merhaba, ben Avesta. Bugün seni büyüdüğüm yerden çok uzak olmayan, Urfa'daki bir tepeye götürmek istiyorum: Göbekli Tepe.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "For centuries, local farmers ploughed the hill without suspecting what lay beneath their feet.",
+     "m": "Yüzyıllar boyunca yerel çiftçiler, ayaklarının altında ne yattığından şüphelenmeden tepeyi sürdüler.",
+     "at": 9.25
+    },
+    {
+     "s": "Avesta",
+     "t": "In the nineteen-nineties, excavations revealed enormous carved stone pillars arranged in circles.",
+     "m": "Bin dokuz yüz doksanlarda yapılan kazılar, daireler hâlinde dizilmiş devasa oyma taş sütunları ortaya çıkardı.",
+     "at": 14.97
+    },
+    {
+     "s": "Avesta",
+     "t": "The site is believed to date back around eleven thousand years, which makes it older than Stonehenge by roughly six thousand years.",
+     "m": "Alanın yaklaşık on bir bin yıl öncesine dayandığına inanılıyor; bu da onu Stonehenge'den kabaca altı bin yıl daha eski yapıyor.",
+     "at": 21.84
+    },
+    {
+     "s": "Avesta",
+     "t": "What makes it so remarkable is not only its age, but who built it. It is thought to have been built by hunter-gatherers, before farming had begun.",
+     "m": "Onu bu kadar dikkat çekici kılan yalnızca yaşı değil, onu kimin inşa ettiği. Tarım başlamadan önce avcı-toplayıcılar tarafından inşa edildiği düşünülüyor.",
+     "at": 30.08
+    },
+    {
+     "s": "Avesta",
+     "t": "For a long time, it had been assumed that people first settled down to farm, and only later built temples.",
+     "m": "Uzun süre insanların önce tarım yapmak için yerleştiği, tapınakları ancak daha sonra inşa ettiği varsayılmıştı.",
+     "at": 39.76
+    },
+    {
+     "s": "Avesta",
+     "t": "Göbekli Tepe suggests that it may have been the other way round: perhaps the need to gather and worship came first.",
+     "m": "Göbekli Tepe bunun tam tersi olabileceğini düşündürüyor: belki de bir araya gelme ve ibadet etme ihtiyacı önce geldi.",
+     "at": 46.34
+    },
+    {
+     "s": "Avesta",
+     "t": "The pillars are decorated with foxes, snakes, boars and vultures, and their meaning is still being debated.",
+     "m": "Sütunlar tilki, yılan, yaban domuzu ve akbaba figürleriyle süslü ve anlamları hâlâ tartışılıyor.",
+     "at": 53.92
+    },
+    {
+     "s": "Avesta",
+     "t": "Only a small part of the site has been excavated so far, so many of its secrets are yet to be discovered.",
+     "m": "Şimdiye kadar alanın sadece küçük bir kısmı kazıldı, bu yüzden sırlarının çoğu henüz keşfedilmeyi bekliyor.",
+     "at": 61.17
+    },
+    {
+     "s": "Avesta",
+     "t": "When I stood there for the first time, I felt something I can only describe as humility. We know so little about those who came before us.",
+     "m": "Orada ilk kez durduğumda ancak alçakgönüllülük diye tarif edebileceğim bir şey hissettim. Bizden öncekiler hakkında o kadar az şey biliyoruz ki.",
+     "at": 68.21
+    },
+    {
+     "s": "Avesta",
+     "t": "Thanks for travelling back in time with me. See you next week.",
+     "m": "Benimle zamanda yolculuk ettiğin için teşekkürler. Haftaya görüşürüz.",
+     "at": 77.65
+    }
+   ],
+   "words": [
+    [
+     "excavation",
+     "kazı"
+    ],
+    [
+     "pillar",
+     "sütun"
+    ],
+    [
+     "date back",
+     "…-e dayanmak"
+    ],
+    [
+     "hunter-gatherer",
+     "avcı-toplayıcı"
+    ],
+    [
+     "humility",
+     "alçakgönüllülük"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Göbekli Tepe'nin yaklaşık kaç yıllık olduğuna inanılıyor?",
+     "o": [
+      "On bir bin yıl",
+      "İki bin yıl",
+      "Beş yüz yıl"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Göbekli Tepe'yi kimin inşa ettiği düşünülüyor?",
+     "o": [
+      "Avcı-toplayıcılar",
+      "Romalılar",
+      "Çiftçi köylüler"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Göbekli Tepe hangi varsayımı sorgulatıyor?",
+     "o": [
+      "Önce tarımın, sonra tapınakların geldiği",
+      "İnsanların hiç tapınak yapmadığı",
+      "Taşın işlenemeyeceği"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 81.9
+  },
+  {
+   "id": "eng-c1-03",
+   "course": "eng",
+   "lvl": "C1",
+   "n": 3,
+   "title": "The art of disagreeing well",
+   "name": "İyi tartışma sanatı",
+   "sub": "İletişim · ikna dili, devrik yapı, vurgu",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c1-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello and welcome to Avesta's Corner. Today, a skill that is rarely taught but constantly needed: disagreeing well.",
+     "m": "Merhaba, Avesta'nın Köşesi'ne hoş geldin. Bugün nadiren öğretilen ama sürekli ihtiyaç duyulan bir beceri: iyi tartışmak.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "We tend to think of disagreement as a battle, something to be won. But what if the goal were to understand rather than to win?",
+     "m": "Anlaşmazlığı bir savaş, kazanılması gereken bir şey olarak düşünme eğilimindeyiz. Peki ya amaç kazanmak değil anlamak olsaydı?",
+     "at": 9.65
+    },
+    {
+     "s": "Avesta",
+     "t": "The first step is to listen properly. Not to wait for your turn to speak, but to genuinely follow the other person's reasoning.",
+     "m": "İlk adım doğru dinlemek. Konuşma sırasını beklemek değil, karşındakinin akıl yürütmesini gerçekten takip etmek.",
+     "at": 17.89
+    },
+    {
+     "s": "Avesta",
+     "t": "A useful technique is to summarise their view before you respond: So, if I've understood you correctly, you're saying that…",
+     "m": "İşe yarar bir teknik, cevap vermeden önce onun görüşünü özetlemek: Yani, seni doğru anladıysam, şunu söylüyorsun…",
+     "at": 26.21
+    },
+    {
+     "s": "Avesta",
+     "t": "Only when the other person feels heard will they be ready to hear you.",
+     "m": "Karşındaki kişi ancak dinlendiğini hissettiğinde seni dinlemeye hazır olur.",
+     "at": 34.77
+    },
+    {
+     "s": "Avesta",
+     "t": "Second, separate the idea from the person. What we disagree with is an argument, not a human being.",
+     "m": "İkincisi, fikri kişiden ayır. Katılmadığımız şey bir argümandır, bir insan değil.",
+     "at": 39.49
+    },
+    {
+     "s": "Avesta",
+     "t": "Phrases like I see it slightly differently, or I'm not entirely convinced, keep the door open in a way that You're wrong never does.",
+     "m": "Ben biraz farklı görüyorum ya da tam olarak ikna olmadım gibi ifadeler kapıyı, Yanılıyorsun ifadesinin asla yapamayacağı bir şekilde açık tutar.",
+     "at": 47.17
+    },
+    {
+     "s": "Avesta",
+     "t": "Third, be willing to change your mind. Not only does this make you more credible, but it also makes the conversation safer for everyone.",
+     "m": "Üçüncüsü, fikrini değiştirmeye istekli ol. Bu sadece seni daha inandırıcı kılmakla kalmaz, aynı zamanda sohbeti herkes için daha güvenli hâle getirir.",
+     "at": 57.33
+    },
+    {
+     "s": "Avesta",
+     "t": "In my family in Amed, political discussions at dinner could get very heated. My grandfather had a rule: you may raise your argument, but never your voice.",
+     "m": "Amed'deki ailemde akşam yemeğindeki siyasi tartışmalar çok alevlenebilirdi. Dedemin bir kuralı vardı: argümanını yükseltebilirsin ama asla sesini değil.",
+     "at": 66.37
+    },
+    {
+     "s": "Avesta",
+     "t": "To sum up: listen first, summarise, attack ideas rather than people, and stay open. It sounds simple, but it takes a lifetime to master.",
+     "m": "Özetle: önce dinle, özetle, insanlara değil fikirlere karşı çık ve açık kal. Basit görünüyor ama ustalaşmak bir ömür sürer.",
+     "at": 77.17
+    },
+    {
+     "s": "Avesta",
+     "t": "This is Avesta, signing off. Thank you for listening, and for disagreeing well.",
+     "m": "Ben Avesta, yayını kapatıyorum. Dinlediğin ve iyi tartıştığın için teşekkürler.",
+     "at": 88.37
+    }
+   ],
+   "words": [
+    [
+     "disagreement",
+     "anlaşmazlık"
+    ],
+    [
+     "reasoning",
+     "akıl yürütme"
+    ],
+    [
+     "credible",
+     "inandırıcı"
+    ],
+    [
+     "heated",
+     "hararetli, alevli"
+    ],
+    [
+     "master",
+     "ustalaşmak"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta'ya göre tartışmada amaç ne olmalı?",
+     "o": [
+      "Kazanmak değil anlamak",
+      "Her zaman kazanmak",
+      "Konuyu değiştirmek"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Cevap vermeden önce önerilen teknik ne?",
+     "o": [
+      "Karşıdakinin görüşünü özetlemek",
+      "Sesini yükseltmek",
+      "Hemen itiraz etmek"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'nın dedesinin kuralı neydi?",
+     "o": [
+      "Argümanını yükselt ama asla sesini değil",
+      "Yemekte siyaset konuşulmaz",
+      "Son sözü hep büyükler söyler"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 94.9
   }
  ]
 }
