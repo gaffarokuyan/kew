@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
 import Svg, { Circle, Ellipse, G, Path, Polygon, Rect } from "react-native-svg";
-import { Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Image, type StyleProp, Text, View, type ViewStyle } from "react-native";
 import { CHARS } from "@/lib/course";
 import { useStore } from "@/lib/store";
 import { hogNodes } from "./hogArt";
 import { jujiNodes, type JNode, type Mood } from "./jujiArt";
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const AVESTA_FACE = require("../../assets/podcast/avesta-face.jpg");
 import { useTheme } from "./theme";
 
 export function Sun({ size = 34, color }: { size?: number; color?: string }) {
@@ -90,6 +92,7 @@ export function Chest({ size = 80, open = false, lock = false }: { size?: number
 }
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
+  if (name === "Avesta") return <Image source={AVESTA_FACE} accessibilityIgnoresInvertColors style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#CFE8F7" }} />;
   if (name === "Juji") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#F3E3C4", alignItems: "center", justifyContent: "center", overflow: "hidden" }}><Hog size={size * 1.12} /></View>;
   if (name === "Rovî") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#ffe6cf", alignItems: "center", justifyContent: "center" }}><Text style={{ fontSize: size * 0.6 }}>🦊</Text></View>;
   const c = CHARS[name] || { c: "#1f8a4c", hair: "#333", g: "m" };

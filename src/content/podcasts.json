@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -4635,7 +4635,8 @@
      "a": 0
     }
    ],
-   "dur": 50.3
+   "dur": 50.3,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
   },
   {
    "id": "eng-a1-02",
@@ -4765,7 +4766,8 @@
      "a": 0
     }
    ],
-   "dur": 42.3
+   "dur": 42.3,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
   },
   {
    "id": "eng-a2-01",
@@ -4895,7 +4897,8 @@
      "a": 0
     }
    ],
-   "dur": 58.7
+   "dur": 58.7,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
   },
   {
    "id": "eng-a2-02",
@@ -5025,7 +5028,8 @@
      "a": 0
     }
    ],
-   "dur": 55.1
+   "dur": 55.1,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
   },
   {
    "id": "eng-b1-01",
@@ -5155,7 +5159,8 @@
      "a": 0
     }
    ],
-   "dur": 71.9
+   "dur": 71.9,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
   },
   {
    "id": "eng-b1-02",
@@ -5285,7 +5290,8 @@
      "a": 0
     }
    ],
-   "dur": 69.0
+   "dur": 69.0,
+   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg"
   }
  ]
 }

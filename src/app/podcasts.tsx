@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useEffect } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Image, Pressable, ScrollView, Text, View } from "react-native";
+import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { sfx } from "@/lib/audio";
 import { scriptOf } from "@/lib/course";
@@ -14,6 +15,9 @@ import { Icon } from "@/ui/icons";
 import { H2 } from "@/ui/kit";
 import { PodCover } from "@/ui/PodCover";
 import { F, levelCol, shade, TS, useTheme } from "@/ui/theme";
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const AVESTA = require("../../assets/podcast/avesta-hero.jpg");
 
 /** Podcast shelf for the active course, grouped by level. As a tab (`tab`), the app's top bar is above it: no title row, no close button. */
 export function PodcastShelf({ tab = false }: { tab?: boolean }) {
@@ -35,10 +39,24 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
         <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
       </View>}
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: tab ? 14 : 4, gap: 18, maxWidth: 560, width: "100%", alignSelf: "center" }}>
+        {hostOf(course) === "Avesta" ? (
+          // English: Avesta's studio photo as the show card
+          <View style={{ width: "100%", aspectRatio: 16 / 9, minHeight: 200, borderRadius: 22, overflow: "hidden", backgroundColor: th.panel, boxShadow: "0 10px 30px rgba(31,42,90,0.22)" }}>
+            <Image source={AVESTA} resizeMode="cover" accessibilityIgnoresInvertColors accessibilityLabel={t("podHostPhoto")} style={{ position: "absolute", width: "100%", height: "100%" }} />
+            <Svg width="100%" height="100%" style={{ position: "absolute" }}>
+              <Defs><LinearGradient id="avh" x1="0" y1="0" x2="0" y2="1"><Stop offset="0.35" stopColor="#1F2A5A" stopOpacity="0" /><Stop offset="1" stopColor="#1F2A5A" stopOpacity="0.92" /></LinearGradient></Defs>
+              <Rect x="0" y="0" width="100%" height="100%" fill="url(#avh)" />
+            </Svg>
+            <View style={{ position: "absolute", left: 16, right: 16, bottom: 14, gap: 4 }}>
+              <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 28, lineHeight: 32, color: "#fff" }}>Avesta's Corner</Text>
+              <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 20, color: "rgba(255,255,255,0.9)" }}>{t("podLeadEng")}</Text>
+            </View>
+          </View>
+        ) : (
         <View style={{ flexDirection: "row", gap: 14, alignItems: "center", padding: 16, borderRadius: 16, borderTopLeftRadius: 4, backgroundColor: th.panel }}>
           <Avatar name={hostOf(course)} size={56} />
-          <Text style={{ flex: 1, fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 21, color: th.panelInk }}>{t(hostOf(course) === "Avesta" ? "podLeadEng" : "podLead")}</Text>
-        </View>
+          <Text style={{ flex: 1, fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 21, color: th.panelInk }}>{t("podLead")}</Text>
+        </View>)}
         {!eps.length ? <Text style={{ fontFamily: F.italic, fontSize: TS.md, color: th.muted, textAlign: "center", paddingVertical: 30 }}>{t("podEmpty")}</Text> : null}
         {levels.length ? (
           <View accessibilityRole="tablist" style={{ flexDirection: "row", gap: 6 }}>
@@ -66,7 +84,7 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
                   accessibilityLabel={`${t("podEp", { n: e.n })}. ${titleOf(e, sc)}. ${M(e.name)}${done ? ". " + t("podDoneTag") : ""}`}
                   style={({ pressed }) => ({ flexDirection: "row", gap: 14, alignItems: "center", padding: 12, borderRadius: 20, borderWidth: 1, borderColor: th.line, backgroundColor: th.surface,
                     boxShadow: pressed ? "0 1px 4px rgba(0,0,0,0.06)" : "0 4px 16px rgba(30,25,20,0.08)", opacity: pressed ? 0.88 : 1 })}>
-                  <PodCover e={e} w={84} h={84} r={16} />
+                  <PodCover e={e} w={84} h={84} r={16} photo={false} />
                   <View style={{ flex: 1, gap: 3 }}>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                       <View importantForAccessibility="no" style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: lc }} />
