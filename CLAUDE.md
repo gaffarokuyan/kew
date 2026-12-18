@@ -10,11 +10,11 @@ Bu dosya, projeye başka bir Claude oturumundan / hesabından devam edebilmek i�
 
 ## 1. Proje nedir
 
-**JujiLingo** (eski adı Juji), Duolingo tarzı bir Kürtçe öğrenme uygulaması (maskot: Juji, kirpi). Arayüz dili Türkçe / İngilizce / Almanca.
+**Quling** (önce Juji, sonra JujiLingo), Duolingo tarzı bir Kürtçe öğrenme uygulaması (maskot: Quling, turna). Arayüz dili Türkçe / İngilizce / Almanca.
 
 | | |
 |---|---|
-| Ad | **JujiLingo** (Aralık 2026; Play'de "Jûjî: Learn Kurdish" adlı başka uygulama olduğu için. Maskot hâlâ Juji) |
+| Ad | **Quling** (18 Aralık 2026, kullanıcının marka görseliyle; önce JujiLingo). Maskot: turna Quling (`src/ui/jujiArt.ts`, ruh halleri idle/happy/excited/sad=düşünceli). Palet: Gökyüzü #CFE8F7, Kar Beyazı #FFFFFF, Gece Laciverti #1F2A5A, Tepe Kırmızısı #E5484D, Gaga Sarısı #F5A524; ana buton sarı + lacivert yazı (`th.cta`). Koyu modda maskota açık mavi kenar (halo). Podcast karakteri Juji ve ses kayıtları değişmedi. Bileşen adları (`<Juji/>`, `jujiNodes`) kod içinde aynı kaldı |
 | Paket | `com.okuyanstudio.jujilang` |
 | Depo / dal | `gaffarokuyan/kew`, çalışma dalı **`b1-kilim-tasarim`** (main'e push yok) |
 | Web sürümü | https://gaffarokuyan.github.io/kew/ (`gh-pages` dalı) |
@@ -177,7 +177,7 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - Kullanıcı kısa ve doğrudan yanıt sever. Uzun işlerde ilerlemeyi kısa notlarla bildir.
 - İngilizce kursu: cevap karşılaştırmada kısaltmalar açılır (I'm = I am, doesn't = does not; exercises.ts `enNorm`). Konuşma alıştırması ve ses farkı pratiği bu kursta kapalı; köprü, kültür, podcast kartları gizli.
 - Web yayınında `_expo/` klasörü silinmez (eski parçalar kalsın, açık sekmeler bozulmasın); ErrorBoundary eski parça hatasında bir kez yeniler.
-- Tasarım: "kilim" teması (kilim desenli ayraçlar, sıcak renkler, köşesi küçük yuvarlatılmış kartlar).
+- Tasarım: Quling paleti + kilim motifleri (sarı/kırmızı kilim ayraçları, köşesi küçük yuvarlatılmış kartlar). İkonlar `jujiSvg` ile üretilir (rsvg-convert).
 
 ---
 
