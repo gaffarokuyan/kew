@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -5024,77 +5024,77 @@
    "course": "eng",
    "lvl": "A2",
    "n": 1,
-   "title": "A weekend in Istanbul",
-   "name": "İstanbul'da bir hafta sonu",
+   "title": "A weekend in Amed",
+   "name": "Amed'de bir hafta sonu",
    "sub": "Seyahat · geçmiş zaman (past simple)",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-01.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
    "lines": [
     {
      "s": "Avesta",
-     "t": "Hello, this is Avesta again! Last month, I visited Istanbul for the first time.",
-     "m": "Merhaba, yine ben Avesta! Geçen ay İstanbul'u ilk kez ziyaret ettim.",
+     "t": "Hello, this is Avesta again! Last month, I went back to Amed for a long weekend.",
+     "m": "Merhaba, yine ben Avesta! Geçen ay uzun bir hafta sonu için Amed'e geri döndüm.",
      "at": 0.5
     },
     {
      "s": "Avesta",
-     "t": "I arrived on Friday evening. The city was so big and so beautiful!",
-     "m": "Cuma akşamı vardım. Şehir o kadar büyük ve o kadar güzeldi ki!",
-     "at": 6.69
+     "t": "I arrived on Friday evening. My whole family was waiting for me at the airport!",
+     "m": "Cuma akşamı vardım. Bütün ailem beni havalimanında bekliyordu!",
+     "at": 6.29
     },
     {
      "s": "Avesta",
-     "t": "On Saturday morning, I had a Turkish breakfast. There was cheese, olives, tomatoes, honey and, of course, lots of tea.",
-     "m": "Cumartesi sabahı Türk kahvaltısı yaptım. Peynir, zeytin, domates, bal ve tabii ki bolca çay vardı.",
-     "at": 12.53
+     "t": "On Saturday morning, we had breakfast at an old inn in the city centre. There was cheese, olives, honey, eggs and, of course, lots of tea.",
+     "m": "Cumartesi sabahı şehir merkezindeki eski bir handa kahvaltı yaptık. Peynir, zeytin, bal, yumurta ve tabii ki bolca çay vardı.",
+     "at": 11.49
     },
     {
      "s": "Avesta",
-     "t": "After breakfast, I took a ferry across the Bosphorus. The view was amazing.",
-     "m": "Kahvaltıdan sonra Boğaz'ı vapurla geçtim. Manzara muhteşemdi.",
-     "at": 21.53
+     "t": "After breakfast, I walked along the old city walls. They are made of black stone, and they are very, very long.",
+     "m": "Kahvaltıdan sonra eski surlar boyunca yürüdüm. Siyah taştan yapılmışlar ve çok, çok uzunlar.",
+     "at": 21.49
     },
     {
      "s": "Avesta",
-     "t": "I fed the seagulls with simit. They were very hungry!",
-     "m": "Martıları simitle besledim. Çok açlardı!",
-     "at": 27.04
+     "t": "Then we drove to the Ten-Eyed Bridge on the Tigris River. The view was amazing.",
+     "m": "Sonra Dicle Nehri üzerindeki On Gözlü Köprü'ye gittik. Manzara muhteşemdi.",
+     "at": 28.93
     },
     {
      "s": "Avesta",
-     "t": "In the afternoon, I walked around the Grand Bazaar. I bought a small carpet for my flat.",
-     "m": "Öğleden sonra Kapalıçarşı'yı gezdim. Evim için küçük bir halı aldım.",
-     "at": 30.85
+     "t": "In the afternoon, I walked around the bazaar with my grandmother. She bought me a beautiful scarf.",
+     "m": "Öğleden sonra babaannemle çarşıyı gezdim. Bana çok güzel bir eşarp aldı.",
+     "at": 34.93
     },
     {
      "s": "Avesta",
-     "t": "People were very kind and helpful everywhere.",
-     "m": "İnsanlar her yerde çok nazik ve yardımseverdi.",
-     "at": 36.45
+     "t": "The shopkeepers were very kind. They gave us free tea and asked about my life in England.",
+     "m": "Esnaf çok nazikti. Bize bedava çay verdiler ve İngiltere'deki hayatımı sordular.",
+     "at": 40.85
     },
     {
      "s": "Avesta",
-     "t": "On Sunday, it rained, so I went to a museum and then I ate baklava in a little café.",
-     "m": "Pazar günü yağmur yağdı, ben de bir müzeye gittim, sonra küçük bir kafede baklava yedim.",
-     "at": 39.57
+     "t": "On Sunday, it rained, so we stayed at home. My mum cooked dolma, and we ate together for hours.",
+     "m": "Pazar günü yağmur yağdı, biz de evde kaldık. Annem dolma pişirdi ve saatlerce birlikte yemek yedik.",
+     "at": 46.85
     },
     {
      "s": "Avesta",
-     "t": "I spoke Turkish with the shopkeepers and Kurdish with a taxi driver from Amed!",
-     "m": "Esnafla Türkçe, Amed'li bir taksi şoförüyle de Kürtçe konuştum!",
-     "at": 45.52
+     "t": "I spoke Kurdish all weekend, and my English felt very far away!",
+     "m": "Bütün hafta sonu Kürtçe konuştum, İngilizcem çok uzakta kaldı!",
+     "at": 53.89
     },
     {
      "s": "Avesta",
      "t": "It was a short trip, but I want to go back soon. Where did you go last weekend?",
      "m": "Kısa bir yolculuktu ama yakında tekrar gitmek istiyorum. Sen geçen hafta sonu nereye gittin?",
-     "at": 50.53
+     "at": 58.93
     },
     {
      "s": "Avesta",
      "t": "See you next time. Bye for now!",
      "m": "Bir dahaki sefere görüşürüz. Şimdilik hoşça kal!",
-     "at": 55.73
+     "at": 64.13
     }
    ],
    "words": [
@@ -5103,16 +5103,16 @@
      "varmak"
     ],
     [
-     "ferry",
-     "vapur"
+     "city walls",
+     "surlar"
     ],
     [
-     "seagull",
-     "martı"
+     "bridge",
+     "köprü"
     ],
     [
-     "kind",
-     "nazik"
+     "bazaar",
+     "çarşı"
     ],
     [
      "trip",
@@ -5121,34 +5121,34 @@
    ],
    "quiz": [
     {
-     "q": "Avesta Boğaz'ı nasıl geçti?",
+     "q": "Avesta'yı havalimanında kim bekliyordu?",
      "o": [
-      "Vapurla",
-      "Köprüden yürüyerek",
-      "Taksiyle"
+      "Bütün ailesi",
+      "Bir taksi şoförü",
+      "Arkadaşı Lucy"
      ],
      "a": 0
     },
     {
-     "q": "Avesta Kapalıçarşı'dan ne aldı?",
+     "q": "Dicle Nehri üzerindeki köprünün adı ne?",
      "o": [
-      "Küçük bir halı",
-      "Bir çanta",
-      "Çay bardakları"
+      "On Gözlü Köprü",
+      "Galata Köprüsü",
+      "Boğaz Köprüsü"
      ],
      "a": 0
     },
     {
-     "q": "Pazar günü hava nasıldı?",
+     "q": "Pazar günü ne yaptılar?",
      "o": [
-      "Yağmurluydu",
-      "Güneşliydi",
-      "Karlıydı"
+      "Evde kalıp birlikte dolma yediler",
+      "Plaja gittiler",
+      "Müzeyi gezdiler"
      ],
      "a": 0
     }
    ],
-   "dur": 58.7
+   "dur": 67.1
   },
   {
    "id": "eng-a2-02",
