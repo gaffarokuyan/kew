@@ -1,0 +1,128 @@
+"""İngilizce kursu podcastleri: Emma'nın tek kişilik programı "Emma's Corner", A1/A2/B1 × 2 bölüm.
+Anlamlar yalnızca Türkçe (İngilizce kursu yalnızca Türkçe arayüzle). Ses: tools/podcast/emma_pod.py
+python3 eng.py  → /home/claude/kew_pod/eng.json"""
+import json, os
+E = "Emma"
+EPS = [
+ dict(id="eng-a1-01", lvl="A1", n=1, title="Hello, I'm Emma!", name="Merhaba, ben Emma!", sub="Tanışma · to be, have got",
+  lines=[
+   ("Hello and welcome to Emma's Corner! My name is Emma.", "Merhaba, Emma'nın Köşesi'ne hoş geldin! Benim adım Emma."),
+   ("I'm twenty-eight years old and I'm from Bristol. Bristol is a city in England.", "Yirmi sekiz yaşındayım ve Bristol'lıyım. Bristol, İngiltere'de bir şehir."),
+   ("I'm an English teacher. I love my job.", "Ben bir İngilizce öğretmeniyim. İşimi çok seviyorum."),
+   ("I have a small family. My mum is a nurse and my dad is a cook.", "Küçük bir ailem var. Annem hemşire, babam aşçı."),
+   ("I have one brother. His name is Tom. He is very funny.", "Bir erkek kardeşim var. Adı Tom. Çok komik biridir."),
+   ("I also have a cat. Her name is Biscuit, and she is orange.", "Bir de kedim var. Adı Bisküvi, turuncu renkli."),
+   ("I like tea, books and long walks. I don't like rainy days, but in England it rains a lot!", "Çayı, kitapları ve uzun yürüyüşleri severim. Yağmurlu günleri sevmem ama İngiltere'de çok yağmur yağar!"),
+   ("Now it's your turn. What's your name? Where are you from?", "Şimdi sıra sende. Adın ne? Nerelisin?"),
+   ("Say it out loud: My name is… I'm from…", "Yüksek sesle söyle: Benim adım… Ben …lıyım."),
+   ("Great job! See you next time. Bye!", "Harika! Bir dahaki sefere görüşürüz. Hoşça kal!"),
+  ],
+  words=[("nurse", "hemşire"), ("cook", "aşçı"), ("brother", "erkek kardeş"), ("funny", "komik"), ("rainy", "yağmurlu")],
+  quiz=[("Emma nereli?", ["Bristol", "Londra", "İstanbul"]),
+        ("Emma'nın babası ne iş yapıyor?", ["Aşçı", "Öğretmen", "Hemşire"]),
+        ("Emma neyi sevmiyor?", ["Yağmurlu günleri", "Çayı", "Kitapları"])]),
+ dict(id="eng-a1-02", lvl="A1", n=2, title="My day", name="Benim günüm", sub="Günlük rutin · geniş zaman, saatler",
+  lines=[
+   ("Hi everyone, it's Emma! Today I want to tell you about my day.", "Herkese merhaba, ben Emma! Bugün sana günümü anlatmak istiyorum."),
+   ("I get up at seven o'clock. First, I drink a big cup of tea.", "Saat yedide kalkarım. Önce büyük bir fincan çay içerim."),
+   ("Then I have a shower and I get dressed.", "Sonra duş alırım ve giyinirim."),
+   ("For breakfast, I usually eat eggs and toast.", "Kahvaltıda genellikle yumurta ve kızarmış ekmek yerim."),
+   ("I go to work by bus. The bus is slow, so I read a book.", "İşe otobüsle giderim. Otobüs yavaş, bu yüzden kitap okurum."),
+   ("I start work at nine. I teach English to children and adults.", "Dokuzda işe başlarım. Çocuklara ve yetişkinlere İngilizce öğretirim."),
+   ("At one o'clock I have lunch with my friends.", "Saat birde arkadaşlarımla öğle yemeği yerim."),
+   ("I finish work at five and I go home.", "Beşte işi bitiririm ve eve giderim."),
+   ("In the evening, I cook dinner and I play with my cat.", "Akşam yemek pişiririm ve kedimle oynarım."),
+   ("I go to bed at eleven. What time do you go to bed?", "On birde yatarım. Sen saat kaçta yatarsın?"),
+   ("Thank you for listening. Have a lovely day!", "Dinlediğin için teşekkürler. Güzel bir gün geçir!"),
+  ],
+  words=[("get up", "kalkmak"), ("get dressed", "giyinmek"), ("breakfast", "kahvaltı"), ("lunch", "öğle yemeği"), ("go to bed", "yatmak")],
+  quiz=[("Emma saat kaçta kalkıyor?", ["Yedide", "Sekizde", "Dokuzda"]),
+        ("Emma işe nasıl gidiyor?", ["Otobüsle", "Bisikletle", "Yürüyerek"]),
+        ("Emma akşam ne yapıyor?", ["Yemek pişirip kedisiyle oynuyor", "Spor salonuna gidiyor", "Televizyon izliyor"])]),
+ dict(id="eng-a2-01", lvl="A2", n=1, title="A weekend in Istanbul", name="İstanbul'da bir hafta sonu", sub="Seyahat · geçmiş zaman (past simple)",
+  lines=[
+   ("Hello, it's Emma again! Last month, I visited Istanbul for the first time.", "Merhaba, yine ben Emma! Geçen ay İstanbul'u ilk kez ziyaret ettim."),
+   ("I arrived on Friday evening. The city was so big and so beautiful!", "Cuma akşamı vardım. Şehir o kadar büyük ve o kadar güzeldi ki!"),
+   ("On Saturday morning, I had a Turkish breakfast. There was cheese, olives, tomatoes, honey and, of course, lots of tea.", "Cumartesi sabahı Türk kahvaltısı yaptım. Peynir, zeytin, domates, bal ve tabii ki bolca çay vardı."),
+   ("After breakfast, I took a ferry across the Bosphorus. The view was amazing.", "Kahvaltıdan sonra Boğaz'ı vapurla geçtim. Manzara muhteşemdi."),
+   ("I fed the seagulls with simit. They were very hungry!", "Martıları simitle besledim. Çok açlardı!"),
+   ("In the afternoon, I walked around the Grand Bazaar. I bought a small carpet for my flat.", "Öğleden sonra Kapalıçarşı'yı gezdim. Evim için küçük bir halı aldım."),
+   ("I didn't speak Turkish, but people were very kind and helpful.", "Türkçe konuşamadım ama insanlar çok nazik ve yardımseverdi."),
+   ("On Sunday, it rained, so I went to a museum and then I ate baklava in a little café.", "Pazar günü yağmur yağdı, ben de bir müzeye gittim, sonra küçük bir kafede baklava yedim."),
+   ("I learned two Turkish words: merhaba and teşekkürler.", "İki Türkçe kelime öğrendim: merhaba ve teşekkürler."),
+   ("It was a short trip, but I want to go back soon. Where did you go last weekend?", "Kısa bir yolculuktu ama yakında tekrar gitmek istiyorum. Sen geçen hafta sonu nereye gittin?"),
+   ("See you next time. Bye for now!", "Bir dahaki sefere görüşürüz. Şimdilik hoşça kal!"),
+  ],
+  words=[("arrive", "varmak"), ("ferry", "vapur"), ("seagull", "martı"), ("kind", "nazik"), ("trip", "yolculuk, gezi")],
+  quiz=[("Emma Boğaz'ı nasıl geçti?", ["Vapurla", "Köprüden yürüyerek", "Taksiyle"]),
+        ("Emma Kapalıçarşı'dan ne aldı?", ["Küçük bir halı", "Bir çanta", "Çay bardakları"]),
+        ("Pazar günü hava nasıldı?", ["Yağmurluydu", "Güneşliydi", "Karlıydı"])]),
+ dict(id="eng-a2-02", lvl="A2", n=2, title="At the market", name="Pazarda", sub="Alışveriş · would like, how much, some/any",
+  lines=[
+   ("Hi there, Emma here! Every Saturday, I go to the market near my house.", "Merhaba, ben Emma! Her cumartesi evimin yakınındaki pazara giderim."),
+   ("I love markets. They are noisy, colourful and full of life.", "Pazarları çok severim. Gürültülü, rengârenk ve hayat dolu."),
+   ("Today I need some vegetables, some fruit and a loaf of bread.", "Bugün biraz sebzeye, biraz meyveye ve bir somun ekmeğe ihtiyacım var."),
+   ("At the first stall, I ask: Excuse me, how much are the tomatoes?", "İlk tezgâhta sorarım: Afedersiniz, domatesler ne kadar?"),
+   ("The seller says: Two pounds a kilo. They're very fresh today.", "Satıcı der ki: Kilosu iki sterlin. Bugün çok taze."),
+   ("I say: I'd like one kilo, please. And do you have any cucumbers?", "Ben derim ki: Bir kilo istiyorum lütfen. Salatalığınız var mı?"),
+   ("Sorry, we don't have any cucumbers today, but we have some lovely peppers.", "Üzgünüm, bugün hiç salatalığımız yok ama çok güzel biberlerimiz var."),
+   ("Then I buy some strawberries. They're a bit expensive, but they smell wonderful.", "Sonra biraz çilek alırım. Biraz pahalılar ama harika kokuyorlar."),
+   ("Here are some useful phrases: How much is it? I'd like… Can I pay by card?", "İşte bazı faydalı kalıplar: Ne kadar? … istiyorum. Kartla ödeyebilir miyim?"),
+   ("And always say thank you! A smile is free at every market.", "Ve her zaman teşekkür et! Her pazarda gülümseme bedavadır."),
+   ("That's all for today. Happy shopping!", "Bugünlük bu kadar. İyi alışverişler!"),
+  ],
+  words=[("stall", "tezgâh"), ("seller", "satıcı"), ("fresh", "taze"), ("expensive", "pahalı"), ("pay by card", "kartla ödemek")],
+  quiz=[("Domatesin kilosu kaç sterlin?", ["İki", "Bir", "Beş"]),
+        ("Satıcıda bugün ne yok?", ["Salatalık", "Biber", "Domates"]),
+        ("Emma'ya göre çilekler nasıl?", ["Biraz pahalı ama harika kokuyor", "Ucuz ve taze", "Küçük ve ekşi"])]),
+ dict(id="eng-b1-01", lvl="B1", n=1, title="How I learned a new language", name="Yeni bir dili nasıl öğrendim", sub="Deneyim · present perfect, tavsiye verme",
+  lines=[
+   ("Hello and welcome back to Emma's Corner. Today's topic is close to my heart: learning a new language.", "Merhaba, Emma'nın Köşesi'ne tekrar hoş geldin. Bugünün konusu kalbime çok yakın: yeni bir dil öğrenmek."),
+   ("I've been learning Spanish for three years now, and I've made a lot of mistakes along the way.", "Üç yıldır İspanyolca öğreniyorum ve bu yolda çok hata yaptım."),
+   ("At first, I tried to learn everything from grammar books. Honestly, it was boring, and I gave up after a month.", "İlk başta her şeyi dilbilgisi kitaplarından öğrenmeye çalıştım. Açıkçası sıkıcıydı ve bir ay sonra bıraktım."),
+   ("Then a friend gave me some advice: learn a little every day, and make it fun.", "Sonra bir arkadaşım bana bir tavsiye verdi: her gün biraz öğren ve bunu eğlenceli hâle getir."),
+   ("So I started listening to podcasts on the way to work, just like you're doing now.", "Ben de işe giderken podcast dinlemeye başladım, tıpkı şu an senin yaptığın gibi."),
+   ("I've also watched lots of Spanish series with subtitles. You'd be surprised how much you can pick up.", "Bir sürü İspanyol dizisini de altyazıyla izledim. Ne kadar çok şey kapabildiğine şaşırırsın."),
+   ("The hardest part for me has been speaking. I was afraid of sounding silly.", "Benim için en zor kısım konuşmak oldu. Komik duruma düşmekten korkuyordum."),
+   ("But here's the secret: nobody cares about your mistakes as much as you do. People are just happy that you're trying.", "Ama işin sırrı şu: kimse senin hatalarını senin kadar umursamıyor. İnsanlar sadece denediğin için mutlu oluyor."),
+   ("If you want my advice, set a small goal, like five minutes a day, and don't break the chain.", "Tavsiyemi istersen küçük bir hedef koy, mesela günde beş dakika, ve zinciri kırma."),
+   ("Have you ever felt shy when speaking English? Remember, every expert was once a beginner.", "Hiç İngilizce konuşurken utandın mı? Unutma, her uzman bir zamanlar acemiydi."),
+   ("Thanks for listening, and keep going. See you next time!", "Dinlediğin için teşekkürler, devam et. Bir dahaki sefere görüşürüz!"),
+  ],
+  words=[("give up", "pes etmek, bırakmak"), ("advice", "tavsiye"), ("pick up", "(dili) kapmak, öğrenmek"), ("afraid of", "…den korkmak"), ("break the chain", "zinciri kırmak")],
+  quiz=[("Emma ne kadar süredir İspanyolca öğreniyor?", ["Üç yıldır", "Bir aydır", "On yıldır"]),
+        ("Emma'ya göre en zor kısım neydi?", ["Konuşmak", "Okumak", "Dinlemek"]),
+        ("Emma'nın tavsiyesi ne?", ["Küçük bir hedef koyup her gün devam etmek", "Sadece dilbilgisi kitabı okumak", "Haftada bir kez çok çalışmak"])]),
+ dict(id="eng-b1-02", lvl="B1", n=2, title="Small habits, big changes", name="Küçük alışkanlıklar, büyük değişimler", sub="Alışkanlıklar · used to, should, fikir bildirme",
+  lines=[
+   ("Hi everyone, it's Emma. Today I'd like to talk about something that has changed my life: small habits.", "Herkese merhaba, ben Emma. Bugün hayatımı değiştiren bir şeyden bahsetmek istiyorum: küçük alışkanlıklar."),
+   ("A few years ago, I used to check my phone the moment I woke up. I used to feel stressed before I even got out of bed.", "Birkaç yıl önce uyanır uyanmaz telefonuma bakardım. Daha yataktan çıkmadan stresli hissederdim."),
+   ("Then I read that big changes rarely work, but tiny ones often do.", "Sonra büyük değişikliklerin nadiren işe yaradığını, küçük olanların ise çoğu zaman işe yaradığını okudum."),
+   ("So I decided to change just one thing. Now I leave my phone in the kitchen at night.", "Ben de sadece tek bir şeyi değiştirmeye karar verdim. Artık geceleri telefonumu mutfakta bırakıyorum."),
+   ("Instead, I drink a glass of water and read two pages of a book. That's all.", "Onun yerine bir bardak su içiyor ve bir kitaptan iki sayfa okuyorum. Hepsi bu."),
+   ("It doesn't sound like much, does it? But after a month, I felt calmer, and I'd finished three books.", "Pek bir şey gibi gelmiyor, değil mi? Ama bir ay sonra daha sakin hissediyordum ve üç kitap bitirmiştim."),
+   ("In my opinion, the trick is to make a habit so easy that you can't say no.", "Bence işin püf noktası, bir alışkanlığı hayır diyemeyeceğin kadar kolay yapmak."),
+   ("You should also link a new habit to an old one. For example: after I brush my teeth, I learn five new words.", "Yeni bir alışkanlığı eski bir alışkanlığa bağlaman da gerekir. Örneğin: dişlerimi fırçaladıktan sonra beş yeni kelime öğreniyorum."),
+   ("And don't be too hard on yourself. If you miss a day, just start again tomorrow.", "Ve kendine fazla yüklenme. Bir günü kaçırırsan yarın yeniden başla."),
+   ("So, here's my question for you: what's one tiny habit you could start today?", "O zaman sana sorum şu: bugün başlayabileceğin küçücük bir alışkanlık ne olabilir?"),
+   ("Take care, and I'll see you in the next episode of Emma's Corner.", "Kendine iyi bak, Emma'nın Köşesi'nin bir sonraki bölümünde görüşürüz."),
+  ],
+  words=[("habit", "alışkanlık"), ("used to", "eskiden …rdı"), ("rarely", "nadiren"), ("calm", "sakin"), ("be hard on yourself", "kendine yüklenmek")],
+  quiz=[("Emma eskiden uyanır uyanmaz ne yapardı?", ["Telefonuna bakardı", "Koşuya çıkardı", "Kahve içerdi"]),
+        ("Emma artık geceleri telefonunu nerede bırakıyor?", ["Mutfakta", "Yatağının yanında", "İş yerinde"]),
+        ("Emma'ya göre bir günü kaçırırsan ne yapmalısın?", ["Yarın yeniden başlamalısın", "Her şeyi bırakmalısın", "İki katı çalışmalısın"])]),
+]
+
+def build():
+    out = []
+    for e in EPS:
+        out.append({"id": e["id"], "course": "eng", "lvl": e["lvl"], "n": e["n"], "title": e["title"], "name": e["name"], "sub": e["sub"],
+                    "audio": None, "lines": [{"s": E, "t": t, "m": m} for t, m in e["lines"]],
+                    "words": [[w, m] for w, m in e["words"]],
+                    "quiz": [{"q": q, "o": o, "a": 0} for q, o in e["quiz"]]})
+    return out
+
+if __name__ == "__main__":
+    os.makedirs("/home/claude/kew_pod/audio_dlg", exist_ok=True)
+    json.dump({"episodes": build()}, open("/home/claude/kew_pod/eng.json", "w"), ensure_ascii=False, indent=1)
+    print(len(EPS), "episodes")

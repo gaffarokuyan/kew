@@ -8,7 +8,7 @@ import { hasAudio, sfx, speak, stopVoice } from "@/lib/audio";
 import { CHARS, scriptOf } from "@/lib/course";
 import { shuffle } from "@/lib/exercises";
 import { M, t } from "@/lib/i18n";
-import { episode, episodesFor, fmt, lineAt, titleOf, loadPods, usePodsVersion, type PodLine } from "@/lib/podcast";
+import { episode, episodesFor, fmt, hostOf, lineAt, titleOf, loadPods, usePodsVersion, type PodLine } from "@/lib/podcast";
 import { canOffline, download, localAudio } from "@/lib/offline";
 import { plusAllows, requirePlus } from "@/lib/plus";
 import { addXP, getS, update } from "@/lib/store";
@@ -262,7 +262,7 @@ export default function EpisodeScreen() {
       ) : (
         <ScrollView contentContainerStyle={{ padding: 18, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center", alignItems: "stretch" }}>
           <View style={{ alignItems: "center", gap: 10, paddingTop: 16 }}>
-            <Avatar name="Juji" size={96} />
+            <Avatar name={e ? hostOf(e.course) : "Juji"} size={96} />
             <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 30, color: th.ink, textAlign: "center" }}>{t("podDone")}</Text>
             <View style={{ flexDirection: "row", gap: 8 }}>
               {quiz.map((_, k) => <View key={k} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: k < right ? th.kesk : th.line }} />)}

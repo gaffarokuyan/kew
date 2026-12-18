@@ -10,7 +10,7 @@ for src in sys.argv[1:]:
         for l, t in zip(e["lines"], a["at"]): l["at"] = t
         if e["id"] in have: man["episodes"][have[e["id"]]] = e
         else: man["episodes"].append(e)
-order = {"kmr": 0, "ckb": 1}; lv = {"A1": 0, "A2": 1, "B1": 2, "B2": 3, "C1": 4}
+order = {"kmr": 0, "ckb": 1, "eng": 2}; lv = {"A1": 0, "A2": 1, "B1": 2, "B2": 3, "C1": 4}
 man["episodes"].sort(key=lambda e: (order.get(e["course"], 9), lv[e["lvl"]], e["n"]))
 man["version"] += 1
 json.dump(man, open(P, "w"), ensure_ascii=False, indent=1)

@@ -25,7 +25,7 @@ export default function TabsLayout() {
   const th = useTheme(); const ins = useSafeAreaInsets(); useLang(); usePodsVersion();
   const course = useStore((s) => s.course); const heard = useStore((s) => s.pods);
   useEffect(() => { loadPods(); }, []);
-  const foreign = isForeign(course);
+  const foreign = isForeign(course) && !episodesFor(course).length; // a foreign course shows Podcast once it has episodes
   const fresh = foreign ? 0 : episodesFor(course).filter((e) => e.audio && !heard[e.id]).length;
   return (
     <Tabs
