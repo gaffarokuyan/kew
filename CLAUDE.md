@@ -14,11 +14,11 @@ Bu dosya, projeye başka bir Claude oturumundan / hesabından devam edebilmek i�
 
 | | |
 |---|---|
-| Ad | **Quling** (18 Aralık 2026, kullanıcının marka görseliyle; önce JujiLingo). Maskot: turna Quling (`src/ui/jujiArt.ts`, ruh halleri idle/happy/excited/sad=düşünceli). Palet: Gökyüzü #CFE8F7, Kar Beyazı #FFFFFF, Gece Laciverti #1F2A5A, Tepe Kırmızısı #E5484D, Gaga Sarısı #F5A524; ana buton sarı + lacivert yazı (`th.cta`). Koyu modda maskota açık mavi kenar (halo). Juji (kirpi) artık Quling'in arkadaşı ve podcast sunucusu: çizimi `src/ui/hogArt.ts`, bileşen `<Hog/>` (Avatar "Juji" ve derslerde konuşan Juji). Podcast adı "Quling Podcast". Seviye renkleri: A1 Tepe Kırmızısı, A2 mavi, B1/B2/C1 eski kilim boyaları. Bileşen adları (`<Juji/>`, `jujiNodes`) kod içinde aynı kaldı |
+| Ad | **Quling** (18 Aralık 2026, kullanıcının marka görseliyle; önce JujiLingo). Maskot: turna Quling (`src/ui/jujiArt.ts`, önden bakar, kısa gaga yüzün ortasında (Aralık 2026), ruh halleri idle/happy/excited/sad=düşünceli). Palet: Gökyüzü #CFE8F7, Kar Beyazı #FFFFFF, Gece Laciverti #1F2A5A, Tepe Kırmızısı #E5484D, Gaga Sarısı #F5A524; ana buton sarı + lacivert yazı (`th.cta`). Koyu modda maskota açık mavi kenar (halo). Juji (kirpi) artık Quling'in arkadaşı ve podcast sunucusu: çizimi `src/ui/hogArt.ts`, bileşen `<Hog/>` (Avatar "Juji" ve derslerde konuşan Juji). Podcast adı "Quling Podcast". Seviye renkleri: A1 Tepe Kırmızısı, A2 mavi, B1/B2/C1 eski kilim boyaları. Bileşen adları (`<Juji/>`, `jujiNodes`) kod içinde aynı kaldı |
 | Paket | `com.okuyanstudio.jujilang` |
 | Depo / dal | `gaffarokuyan/kew`, çalışma dalı **`b1-kilim-tasarim`** (main'e push yok) |
 | Web sürümü | https://gaffarokuyan.github.io/kew/ (`gh-pages` dalı) |
-| Sürüm | `app.json` → `version` / `android.versionCode` (şu an 1.0.6 / 7) |
+| Sürüm | `app.json` → `version` / `android.versionCode` (şu an 1.0.7 / 8) |
 | Teknoloji | Expo SDK 58, React Native 0.88, Expo Router, expo-audio, Reanimated, react-native-svg, Hermes |
 
 ### Kurslar
@@ -96,7 +96,7 @@ Test için Playwright kullanılabilir (localStorage `kew:v3` içine durum yazıp
 ### Android
 - Bulut: `npx eas-cli@latest build -p android --profile preview` (APK) / `production` (AAB).
 - Yerel derleme yapıldıysa: `./gradlew --max-workers=1 assembleRelease bundleRelease`, `-Xmx2600m -XX:+UseSerialGC` (bellek az).
-- İmza anahtarı (keystore) depoda **yok**; kullanıcıdan iste, asla commit etme.
+- İmza anahtarı (keystore) depoda **yok**; kullanıcıdan iste, asla commit etme. Play yükleme anahtarı = Expo Credentials'taki keystore (SHA-1 69:E9:D9:06…EB:7C); kullanıcı yedeğini zip olarak verir, `~/.k_juji/` içine açılır, şifreler `~/.gradle/gradle.properties` (JUJI_*). `android/` gitignore'da (yalnız app/build.gradle izleniyor): `npx expo prebuild -p android` sonrası build.gradle'ı geri koy. Bellek: --max-workers=1, -Xmx2600m, kotlin in-process.
 - Kullanıcı APK'yı kendi telefonuna kurar; Play'den gelen kopyayla imza çakışırsa önce eskisini kaldırması gerekir.
 - **Kullanıcı tercihi:** önce web güncellenir; APK'yı kullanıcı "go" deyince derle.
 
