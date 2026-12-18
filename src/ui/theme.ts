@@ -60,7 +60,7 @@ export const alpha = (hex: string, a: number) => hex + Math.round(a * 255).toStr
 /** The course content ships generic unit colours; translate them into kilim dyes. */
 export function ucol(hex: string, th: Theme) {
   switch (hex.toLowerCase()) {
-    case "#1f8a4c": return th.sky;
+    case "#1f8a4c": return th.sor;
     case "#1c8fc7": return th.sky;
     case "#8a4fbf": return th.plum;
     case "#d9822b": return th.ochre;
@@ -71,6 +71,6 @@ export function ucol(hex: string, th: Theme) {
 }
 /** One colour per CEFR level, used on the path, in the profile and in onboarding. */
 export function levelCol(lvl: string, th: Theme) {
-  const m: Record<string, string> = { A1: th.sky, A2: th.sor, B1: th.plum, B2: th.turq, C1: th.ochre };
+  const m: Record<string, string> = { A1: th.sor, A2: th.sky, B1: th.plum, B2: th.turq, C1: th.ochre };
   return m[lvl] ?? th.walnut;
 }

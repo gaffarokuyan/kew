@@ -3,6 +3,7 @@ import Svg, { Circle, Ellipse, G, Path, Polygon, Rect } from "react-native-svg";
 import { Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { CHARS } from "@/lib/course";
 import { useStore } from "@/lib/store";
+import { hogNodes } from "./hogArt";
 import { jujiNodes, type JNode, type Mood } from "./jujiArt";
 import { useTheme } from "./theme";
 
@@ -62,6 +63,16 @@ export function Juji({ size = 120, sad = false, scarf, mood, head }: { size?: nu
   );
 }
 
+const HOG = hogNodes(false);
+/** Juji the hedgehog: Quling's friend and the podcast host (the recordings are in Juji's voice). */
+export function Hog({ size = 120 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 120 120" accessibilityLabel="Juji" importantForAccessibility="no-hide-descendants">
+      {HOG.map(jNode)}
+    </Svg>
+  );
+}
+
 export function Chest({ size = 80, open = false, lock = false }: { size?: number; open?: boolean; lock?: boolean }) {
   const th = useTheme();
   const body = lock ? th.locked : "#c9822b", deep = lock ? th.lockedDeep : "#9e5f19", lid = lock ? th.locked : "#e0a03f";
@@ -79,7 +90,7 @@ export function Chest({ size = 80, open = false, lock = false }: { size?: number
 }
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
-  if (name === "Juji") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#CFE8F7", alignItems: "center", justifyContent: "center", overflow: "hidden" }}><Juji size={size * 0.96} mood="happy" head /></View>;
+  if (name === "Juji") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#F3E3C4", alignItems: "center", justifyContent: "center", overflow: "hidden" }}><Hog size={size * 1.12} /></View>;
   if (name === "Rovî") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#ffe6cf", alignItems: "center", justifyContent: "center" }}><Text style={{ fontSize: size * 0.6 }}>🦊</Text></View>;
   const c = CHARS[name] || { c: "#1f8a4c", hair: "#333", g: "m" };
   return (

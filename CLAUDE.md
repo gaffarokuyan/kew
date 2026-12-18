@@ -14,7 +14,7 @@ Bu dosya, projeye başka bir Claude oturumundan / hesabından devam edebilmek i�
 
 | | |
 |---|---|
-| Ad | **Quling** (18 Aralık 2026, kullanıcının marka görseliyle; önce JujiLingo). Maskot: turna Quling (`src/ui/jujiArt.ts`, ruh halleri idle/happy/excited/sad=düşünceli). Palet: Gökyüzü #CFE8F7, Kar Beyazı #FFFFFF, Gece Laciverti #1F2A5A, Tepe Kırmızısı #E5484D, Gaga Sarısı #F5A524; ana buton sarı + lacivert yazı (`th.cta`). Koyu modda maskota açık mavi kenar (halo). Podcast karakteri Juji ve ses kayıtları değişmedi. Bileşen adları (`<Juji/>`, `jujiNodes`) kod içinde aynı kaldı |
+| Ad | **Quling** (18 Aralık 2026, kullanıcının marka görseliyle; önce JujiLingo). Maskot: turna Quling (`src/ui/jujiArt.ts`, ruh halleri idle/happy/excited/sad=düşünceli). Palet: Gökyüzü #CFE8F7, Kar Beyazı #FFFFFF, Gece Laciverti #1F2A5A, Tepe Kırmızısı #E5484D, Gaga Sarısı #F5A524; ana buton sarı + lacivert yazı (`th.cta`). Koyu modda maskota açık mavi kenar (halo). Juji (kirpi) artık Quling'in arkadaşı ve podcast sunucusu: çizimi `src/ui/hogArt.ts`, bileşen `<Hog/>` (Avatar "Juji" ve derslerde konuşan Juji). Podcast adı "Quling Podcast". Seviye renkleri: A1 Tepe Kırmızısı, A2 mavi, B1/B2/C1 eski kilim boyaları. Bileşen adları (`<Juji/>`, `jujiNodes`) kod içinde aynı kaldı |
 | Paket | `com.okuyanstudio.jujilang` |
 | Depo / dal | `gaffarokuyan/kew`, çalışma dalı **`b1-kilim-tasarim`** (main'e push yok) |
 | Web sürümü | https://gaffarokuyan.github.io/kew/ (`gh-pages` dalı) |
