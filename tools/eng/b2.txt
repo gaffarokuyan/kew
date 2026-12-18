@@ -1,0 +1,192 @@
+// English B2 — for Turkish speakers
+# B2 | Geçmiş ve olasılıklar | Past perfect, üçüncü koşul, geçmişe dair tahmin, pişmanlık
+
+## pastperf | I had already left | Geçmişten önceki geçmiş | #2F6B4F
+w: had left = ayrılmıştı
+w: by the time = -dığı zamana kadar
+w: before = -den önce
+w: after = -den sonra
+w: realise = fark etmek
+w: notice = dikkat etmek, fark etmek
+w: forget = unutmak
+w: arrive = varmak
+w: already = çoktan
+w: platform = peron | 🚉
+s: When I got to the station, the train had already left. = İstasyona vardığımda tren çoktan kalkmıştı.
+s: By the time we arrived, the film had started. = Biz vardığımızda film başlamıştı.
+s: She realised she had forgotten her passport. = Pasaportunu unuttuğunu fark etti.
+s: I had never seen the sea before I moved to İzmir. = İzmir'e taşınmadan önce denizi hiç görmemiştim.
+s: After he had finished work, he went for a run. = İşini bitirdikten sonra koşuya çıktı.
+s: Had you met her before the party? = Partiden önce onunla tanışmış mıydın?
+t: had + V3 = Past perfect, geçmişteki bir olaydan daha önce olanı anlatır: The train had left when I arrived.
+t: by the time = «-dığında çoktan…»: By the time I woke up, everyone had gone.
+story: The missed train
+> Tom: You're late! What happened? = Geç kaldın! Ne oldu?
+> Sara: When I got to the platform, the train had already left. = Perona vardığımda tren çoktan kalkmıştı.
+> Tom: Oh no. Hadn't you checked the timetable? = Eyvah. Saatlere bakmamış mıydın?
+> Sara: I had, but they had changed it that morning. = Bakmıştım ama o sabah değiştirmişlerdi. ? Sara neden treni kaçırdı? = I had, but they had changed it that morning. / I had forgotten my ticket at home. / The train was cancelled yesterday.
+> Tom: Well, you're here now. That's what matters. = Neyse, şimdi buradasın. Önemli olan bu.
+
+## third | If I had known… | Geçmişe dair koşullar | #34488F
+w: if I had known = bilseydim
+w: would have = …-ırdım (geçmiş)
+w: could have = …-abilirdim
+w: chance = fırsat, şans
+w: mistake = hata
+w: apply = başvurmak
+w: accept = kabul etmek
+w: miss = kaçırmak
+w: in time = vaktinde
+w: regret = pişman olmak
+s: If I had known, I would have helped you. = Bilseydim sana yardım ederdim.
+s: If she had applied, she would have got the job. = Başvursaydı işi alırdı.
+s: We would have missed the plane if we hadn't left early. = Erken çıkmasaydık uçağı kaçırırdık.
+s: If you had told me, I could have come. = Bana söyleseydin gelebilirdim.
+s: What would you have done in my place? = Benim yerimde olsan ne yapardın?
+s: If it hadn't rained, we would have gone to the beach. = Yağmur yağmasaydı plaja giderdik.
+t: If + had V3, would have V3 = Üçüncü koşul: geçmişte olmamış bir şeyin hayali sonucu. If I had studied, I would have passed.
+t: could have / might have = would have yerine «yapabilirdim / belki yapardım» anlamında kullanılır.
+n: Türkçedeki «-saydı …-ırdı» kalıbının tam karşılığı budur; iki tarafta da geçmiş vardır.
+
+## musthave | She must have forgotten | Geçmişe dair tahmin | #B83440
+w: must have = …-mış olmalı
+w: might have = …-mış olabilir
+w: can't have = …-mış olamaz
+w: should have = …-malıydı
+w: probably = muhtemelen
+w: surely = kesinlikle, herhalde
+w: explanation = açıklama
+w: lose = kaybetmek
+w: guess = tahmin etmek
+w: on purpose = bilerek, kasten
+s: She must have forgotten about the meeting. = Toplantıyı unutmuş olmalı.
+s: He might have missed the bus. = Otobüsü kaçırmış olabilir.
+s: They can't have finished already! = Çoktan bitirmiş olamazlar!
+s: You should have called me. = Beni aramalıydın.
+s: I must have left my phone at work. = Telefonumu işte bırakmış olmalıyım.
+s: She didn't do it on purpose. = Bunu bilerek yapmadı.
+t: must have V3 = Geçmişe dair güçlü tahmin: The road is wet. It must have rained.
+t: can't have V3 = «olamaz»: He can't have seen me; I was behind the door.
+t: should have V3 = Yapılmamış bir şeye dair eleştiri ya da pişmanlık: I should have listened.
+story: Where is Mr Brown?
+> Emma: Mr Brown isn't here. The meeting started ten minutes ago. = Bay Brown burada değil. Toplantı on dakika önce başladı.
+> Tom: He must have forgotten. He's been very busy. = Unutmuş olmalı. Çok meşgul.
+> Emma: He can't have forgotten. I reminded him this morning. = Unutmuş olamaz. Bu sabah ona hatırlattım. ? Emma neden Bay Brown'ın unutmadığını düşünüyor? = He can't have forgotten. I reminded him this morning. / He must have gone home early. / He never comes to meetings.
+> Tom: Then he might have got stuck in traffic. = O zaman trafiğe takılmış olabilir.
+> Mr Brown: Sorry, everyone! The lift broke down. = Herkesten özür dilerim! Asansör bozuldu.
+
+## wish | I wish I had… | Dilek ve pişmanlık | #855700
+w: I wish = keşke
+w: if only = ah bir …
+w: would rather = tercih ederim
+w: it's time = vakti geldi
+w: free time = boş zaman
+w: earlier = daha erken
+w: patient = sabırlı
+w: complain = şikâyet etmek
+w: hope = ummak
+w: dream = hayal, rüya
+s: I wish I had more free time. = Keşke daha çok boş zamanım olsa.
+s: I wish I had learned English earlier. = Keşke İngilizceyi daha erken öğrenseydim.
+s: If only I could speak Kurdish fluently! = Ah bir Kürtçeyi akıcı konuşabilsem!
+s: I wish you wouldn't complain so much. = Keşke bu kadar şikâyet etmesen.
+s: I'd rather stay at home tonight. = Bu akşam evde kalmayı tercih ederim.
+s: It's time we went home. = Eve gitme vaktimiz geldi.
+t: wish + past = Şimdiki zamanla ilgili dilek: I wish I lived near the sea (ama yaşamıyorum).
+t: wish + had V3 = Geçmişle ilgili pişmanlık: I wish I hadn't said that.
+t: wish + would = Başkasının davranışından şikâyet: I wish it would stop raining.
+
+# B2 | İş ve toplum | İş hayatı, medya, sağlık, fikir tartışma
+
+## interview | At the job interview | İş görüşmesi | #8A4FBF
+w: candidate = aday
+w: position = pozisyon, kadro
+w: experience = deneyim
+w: skill = beceri
+w: strength = güçlü yön
+w: weakness = zayıf yön
+w: salary = maaş
+w: deadline = son teslim tarihi
+w: team = ekip
+w: responsible for = …-den sorumlu
+s: Why are you interested in this position? = Bu pozisyonla neden ilgileniyorsunuz?
+s: I have three years of experience in sales. = Satışta üç yıllık deneyimim var.
+s: I was responsible for a team of five people. = Beş kişilik bir ekipten sorumluydum.
+s: My greatest strength is that I learn quickly. = En güçlü yönüm hızlı öğrenmem.
+s: I work well under pressure and always meet deadlines. = Baskı altında iyi çalışırım ve teslim tarihlerine hep uyarım.
+s: When would you be able to start? = Ne zaman başlayabilirsiniz?
+t: I have … years of experience in … = Deneyimi anlatmanın en doğal yolu: I have two years of experience in teaching.
+t: I would be able to… = Görüşmede kibar ve resmî bir dil: I would be able to start next month.
+story: The interview
+> Mr Brown: So, tell me a little about yourself. = Bize biraz kendinizden bahsedin.
+> Avesta: I'm an English teacher. I have five years of experience with adults and children. = Ben bir İngilizce öğretmeniyim. Yetişkinler ve çocuklarla beş yıllık deneyimim var.
+> Mr Brown: What would you say is your greatest strength? = En güçlü yönünüz nedir sizce?
+> Avesta: I'm patient, and I know how it feels to learn a new language. = Sabırlıyım ve yeni bir dil öğrenmenin nasıl bir his olduğunu biliyorum. ? Avesta'nın en güçlü yönü ne? = I'm patient, and I know how it feels to learn a new language. / I'm very good at maths and computers. / I never make mistakes in my work.
+> Mr Brown: Excellent. When would you be able to start? = Harika. Ne zaman başlayabilirsiniz?
+> Avesta: Next Monday, if that suits you. = Size uyarsa gelecek pazartesi.
+
+## media | In the news | Haberler ve medya | #1C8FC7
+w: headline = manşet
+w: article = makale
+w: journalist = gazeteci
+w: source = kaynak
+w: reliable = güvenilir
+w: fake news = sahte haber
+w: according to = …-e göre
+w: report = haber vermek, bildirmek
+w: social media = sosyal medya
+w: spread = yayılmak
+s: According to the report, prices will rise next year. = Rapora göre fiyatlar gelecek yıl artacak.
+s: Fake news spreads faster than the truth. = Sahte haber gerçeklerden daha hızlı yayılır.
+s: Always check the source before you share something. = Bir şeyi paylaşmadan önce her zaman kaynağı kontrol et.
+s: The journalist interviewed people in the street. = Gazeteci sokaktaki insanlarla röportaj yaptı.
+s: I don't think this website is very reliable. = Bu sitenin pek güvenilir olduğunu düşünmüyorum.
+s: The headline was shocking, but the article was boring. = Manşet şok ediciydi ama makale sıkıcıydı.
+t: according to = Bilginin kaynağını verir: According to scientists, … (According to me demeyiz; In my opinion deriz).
+t: it is reported that = Haber dilinde sık geçer: It is reported that the minister will resign.
+
+## healthy | A healthy life | Sağlık ve yaşam tarzı | #2F6B4F
+w: habit = alışkanlık
+w: diet = beslenme, diyet
+w: exercise = egzersiz
+w: stress = stres
+w: sleep = uyku
+w: balanced = dengeli
+w: avoid = kaçınmak
+w: reduce = azaltmak
+w: benefit = fayda
+w: mental health = ruh sağlığı
+s: A balanced diet is more important than a strict one. = Dengeli beslenme, katı bir diyetten daha önemlidir.
+s: Regular exercise reduces stress. = Düzenli egzersiz stresi azaltır.
+s: Try to avoid screens an hour before bed. = Yatmadan bir saat önce ekranlardan uzak durmaya çalış.
+s: Walking every day has many benefits. = Her gün yürümenin birçok faydası var.
+s: Mental health is just as important as physical health. = Ruh sağlığı beden sağlığı kadar önemlidir.
+s: I've cut down on sugar this year. = Bu yıl şekeri azalttım.
+t: cut down on = Bir şeyi azaltmak: I'm trying to cut down on coffee.
+t: avoid + -ing = avoid'den sonra fiil -ing alır: Avoid eating late at night.
+story: Doctor's advice
+> Doctor: How have you been sleeping lately? = Son zamanlarda nasıl uyuyorsunuz?
+> Azad: Not very well. I usually check my phone until midnight. = Pek iyi değil. Genelde gece yarısına kadar telefonuma bakıyorum.
+> Doctor: That might be the problem. Try to avoid screens an hour before bed. = Sorun bu olabilir. Yatmadan bir saat önce ekranlardan uzak durmaya çalışın. ? Doktor ne öneriyor? = That might be the problem. Try to avoid screens an hour before bed. / You should drink more coffee in the evening. / Go to bed at midnight every day.
+> Azad: I'll try. Anything else? = Deneyeceğim. Başka bir şey var mı?
+> Doctor: A short walk every day would also help. = Her gün kısa bir yürüyüş de iyi gelir.
+
+## debate | On the other hand | Tartışma ve bağlaçlar | #B83440
+w: however = ancak
+w: although = -e rağmen, gerçi
+w: on the other hand = öte yandan
+w: whereas = oysa, -ken
+w: therefore = bu nedenle
+w: despite = …-e rağmen
+w: advantage = avantaj
+w: disadvantage = dezavantaj
+w: argue = savunmak, tartışmak
+w: point of view = bakış açısı
+s: Living in a city is exciting. On the other hand, it can be stressful. = Şehirde yaşamak heyecan verici. Öte yandan stresli olabilir.
+s: Although it was raining, we went out. = Yağmur yağmasına rağmen dışarı çıktık.
+s: Despite the traffic, we arrived on time. = Trafiğe rağmen zamanında vardık.
+s: Some people prefer books, whereas others prefer films. = Bazı insanlar kitabı tercih eder, oysa diğerleri filmi.
+s: The tickets are expensive. Therefore, we should book early. = Biletler pahalı. Bu nedenle erken rezervasyon yapmalıyız.
+s: I see your point of view, but I don't agree. = Bakış açını anlıyorum ama katılmıyorum.
+t: although + cümle / despite + isim = Although it was cold… ≠ Despite the cold… (despite'tan sonra cümle gelmez).
+t: however = Genelde cümle başında ve virgülle: The plan is good. However, it is expensive.

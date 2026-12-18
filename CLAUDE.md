@@ -27,7 +27,7 @@ Bu dosya, projeye başka bir Claude oturumundan / hesabından devam edebilmek i�
 | **Kurmancî** (`kmr`) | A1–B2, 75 ünite (B2: `tools/kmr_b2.py`) | `assets/audio/` (ders kayıtları, **Rojda** sesi — bkz. §5) |
 | **Zazakî** (`zza`) | A1 beta, Vate yazımı | yok (TTS desteklemiyor) |
 | **Soranî** (`ckb`) | A1–B2 beta, **iki alfabe** (Arap / Latin / ikisi) | ders sesi yok; podcast sesli |
-| **English** (`eng`) | A1–B1 beta, 52 ünite, **yalnızca Türkçe arayüzle** (`base: ["tr"]`) | ElevenLabs v4 kayıtları `assets/audio_en/` + `audioMap_eng.ts` (`tools/eng/voice.py`; hikâyede karakter başına ses). Kayıt yoksa cihaz sesi |
+| **English** (`eng`) | A1–C1 beta, 68 ünite (B2/C1: 8'er ünite, Aralık 2026; ders sesi yok, cihaz sesi), **yalnızca Türkçe arayüzle** (`base: ["tr"]`) | ElevenLabs v4 kayıtları `assets/audio_en/` + `audioMap_eng.ts` (`tools/eng/voice.py`; hikâyede karakter başına ses). Kayıt yoksa cihaz sesi |
 | **Deutsch** (`deu`) | A1 beta, 17 ünite, yalnızca Türkçe arayüzle | cihazın Almanca sesi (de-DE) |
 
 Yabancı dil kursları `course.ts` → `FOREIGN` (tts dili + örnek cümle) ve `isForeign()` ile tanımlanır; yeni dil = FOREIGN'a satır + `tools/<dil>/` içerik + `CourseBadge` kodu/rengi + i18n `to<Dil>` + lig sunucusundaki COURSES listesi.
@@ -61,7 +61,7 @@ src/ui/             Tema, ikonlar, maskot çizimleri, ortak bileşenler, TopBar 
 src/content/
   course.json course_zza.json course_ckb.json   Kurs içerikleri
   course_deu.json   ÜRETİLMİŞ: tools/deu/build.py (kaynak tools/deu/a1.txt; cevapta ä=ae, ö=oe, ü=ue, ß=ss kabul)
-  course_eng.json   ÜRETİLMİŞ: tools/eng/build.py (kaynak: tools/eng/a1.txt a2.txt b1.txt, basit satır biçimi; anlamlar yalnızca Türkçe)
+  course_eng.json   ÜRETİLMİŞ: tools/eng/build.py (kaynak: tools/eng/a1.txt a2.txt b1.txt b2.txt c1.txt, basit satır biçimi; anlamlar yalnızca Türkçe)
   strings.json      Arayüz metinleri "tr|en|de"
   audioMap.ts       ÜRETİLMİŞ: Kurmancî metin -> assets/audio/<hash>.mp3
   podcasts.json     ÜRETİLMİŞ: tools/podcast/build.py
@@ -104,9 +104,9 @@ Test için Playwright kullanılabilir (localStorage `kew:v3` içine durum yazıp
 
 ## 4. Podcast
 
-- 38 bölüm: Kurmancî 20 (A1×5, A2×6, B1×2, B2×4, C1×3), Soranî 12 (A1×4, A2×4, B1×2, B2×2).
-- **İngilizce (Aralık 2026): "Avesta's Corner"**, A1/A2/B1 × 2 (eng-a1-01…eng-b1-02). Sunucu Avesta: Amed'li, Bristol'da İngilizce öğretmeni (kullanıcı seçti; önce Emma). Metin `tools/podcast/eng.py` (anlamlar yalnızca Türkçe), ses `tools/podcast/avesta_pod.py` (ElevenLabs "Alice" `Xb7hH8MSUJpSbSDYk0k2`, İngiliz aksanı, eleven_v4, hız A1 0.9 / A2 0.95 / B1 1.0, anahtar `~/.secrets/elevenlabs`). "it's Avesta" kalıbı "Esther" gibi duyuluyor: "I'm Avesta" / "this is Avesta" yaz. İngilizce kursta Podcast sekmesi bölüm varsa görünür; sunucu `hostOf()` (podcast.ts).
-- **Aralık 2026, Rojda radyo programları (Dengê Rojê):** kmr-b2-03/04, kmr-c1-01/02/03 tek kişilik monolog. Metin `tools/podcast/kmr3.py`, ses `tools/podcast/rojda_pod.py` (ses `YfuUMLPNh4PiwLxNOlJZ`, eleven_v4, ckb, Arap harfi `kuar.py`, bütün metin TEK istek, with-timestamps ile satır başları; anahtar `~/.secrets/elevenlabs3`). Podcast seviyesi C1 olabilir (`Episode.lvl: Level | "C1"`). Yeni bölüm eklemek: `tools/podcast/<kaynak>.py` → `dialog.py <id…>` → `add.py <kaynak>` (podcasts.json'a ekler, version'ı artırır). Özgün metinler, kelimeler ve 3 soruluk test.
+- 50 bölüm (İngilizce 18): Kurmancî 20 (A1×5, A2×6, B1×2, B2×4, C1×3), Soranî 12 (A1×4, A2×4, B1×2, B2×2).
+- **İngilizce (Aralık 2026): "Avesta's Corner"**, 18 bölüm: A1/A2/B1 × 4, B2/C1 × 3 (eng-a1-01…eng-c1-03), hepsi sesli, kapak `pod/avesta.jpg` (Canva ile üretildi; liste kartı `assets/podcast/avesta-hero.jpg`, profil resmi `avesta-face.jpg`). Sunucu Avesta: Amed'li, Bristol'da İngilizce öğretmeni (kullanıcı seçti; önce Emma). Metin `tools/podcast/eng.py` (anlamlar yalnızca Türkçe), ses `tools/podcast/avesta_pod.py` (ElevenLabs "Alice" `Xb7hH8MSUJpSbSDYk0k2`, İngiliz aksanı, eleven_v4, hız A1 0.9 / A2 0.95 / B1 1.0, anahtar `~/.secrets/elevenlabs`). "it's Avesta" kalıbı "Esther" gibi duyuluyor: "I'm Avesta" / "this is Avesta" yaz. İngilizce kursta Podcast sekmesi bölüm varsa görünür; sunucu `hostOf()` (podcast.ts).
+- **Aralık 2026, Rojda radyo programları (Dengê Rojê):** kmr-b2-03/04, kmr-c1-01/02/03 tek kişilik monolog. Metin `tools/podcast/kmr3.py`, ses `tools/podcast/rojda_pod.py` (ses `YfuUMLPNh4PiwLxNOlJZ`, eleven_v4, ckb, Arap harfi `kuar.py`, bütün metin TEK istek, with-timestamps ile satır başları; anahtar `~/.secrets/elevenlabs3`). `Level` tipi artık C1 içeriyor (İngilizce C1). Yeni bölüm eklemek: `tools/podcast/<kaynak>.py` → `dialog.py <id…>` → `add.py <kaynak>` (podcasts.json'a ekler, version'ı artırır). Özgün metinler, kelimeler ve 3 soruluk test.
 - Metinler: `tools/podcast/kmr.py`, `tools/podcast/ckb.py` (+ `ckb_lat.txt`: Mazdek ile Latin'e çevrilmiş satırlar).
 - Sesler gh-pages'te: `https://gaffarokuyan.github.io/kew/pod/<id>.mp3`. Uygulama sesi internetten çeker,
   bu yüzden yeni ses / bölüm için APK gerekmez; `podcasts.json` içindeki `version` artırılmalı.
@@ -188,6 +188,6 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - Podcast'te şüpheli satırlar (kullanıcı dinleyip bildirecek).
 - Zazakî ve Soranî içeriğin anadili konuşan biri tarafından gözden geçirilmesi.
 - Soranî / Zazakî ders sesleri (Zazakî için TTS yok).
-- B2 seviyesi (istendi, ertelendi).
+- İngilizce B2/C1 ders sesleri (ElevenLabs kotası yenilenince `tools/eng/voice.py`).
 - Juji Plus'ı açmak (kullanıcı kararı: altyapı hazır, Play'de yayın ve ilk birkaç yüz kullanıcıdan sonra). Dersler her zaman ücretsiz kalacak.
 - Play Console: gizlilik sayfası (mikrofon), Data safety formu, kapalı test için AAB yükleme — kullanıcı yapar.

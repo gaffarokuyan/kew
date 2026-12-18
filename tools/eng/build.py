@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds src/content/course_eng.json (English for Turkish speakers, A1–B1) from tools/eng/*.txt.
+"""Builds src/content/course_eng.json (English for Turkish speakers, A1–C1) from tools/eng/*.txt.
 
 Format (one unit per "##" block):
   # A1 | Section name (Türkçe) | section description          -> starts a section
@@ -16,7 +16,7 @@ import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = pathlib.Path(__file__).parent
-FILES = ["a1.txt", "a2.txt", "b1.txt"]
+FILES = ["a1.txt", "a2.txt", "b1.txt", "b2.txt", "c1.txt"]
 
 CHARS = {
     "Avesta": {"c": "#E5484D", "hair": "#2b1a12", "g": "f"},  # podcast sunucusu

@@ -17,7 +17,7 @@ import { Btn, Lead, Title, toast } from "@/ui/kit";
 import { F, levelCol, TS, useTheme } from "@/ui/theme";
 
 /** Self-rated level → where a placement (jump) test could drop the learner. */
-const TARGET: Record<number, Level> = { 2: "A2", 3: "B1", 4: "B1" };
+const TARGET: Record<number, Level> = { 2: "A2", 3: "B1", 4: "B2" };
 const LEVEL_CHOICES = [0, 1, 2, 3, 4];
 /** A greeting and where each course is mostly spoken, shown on the course picker. */
 const COURSE_SAMPLE: Record<CourseId, { hi: string; hiLat?: string; where: string }> = {
@@ -31,7 +31,7 @@ const COURSE_SAMPLE: Record<CourseId, { hi: string; hiLat?: string; where: strin
 /** The highest course level at or below the wanted one that exists in the content and is not the very start. */
 function jumpTarget(level: number) {
   const want = TARGET[level]; if (!want) return null;
-  const order: Level[] = ["A1", "A2", "B1"];
+  const order: Level[] = ["A1", "A2", "B1", "B2"];
   for (let i = order.indexOf(want); i > 0; i--) {
     const l = order[i]; const u = LEVELS.includes(l) ? levelFirstUnit(l) : undefined;
     if (u && UNITS.indexOf(u) > 0) return { lvl: l, unit: u.id };

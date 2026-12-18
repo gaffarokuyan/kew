@@ -1,0 +1,185 @@
+// English C1 — for Turkish speakers
+# C1 | İnce yapılar | Devrik yapı, vurgulu cümleler, ileri edilgen, temkinli dil
+
+## invert | Never have I seen… | Devrik yapı | #1C8FC7
+w: never have I = hiç …-medim
+w: rarely = nadiren
+w: seldom = pek az, nadiren
+w: not only … but also = sadece … değil, aynı zamanda
+w: no sooner … than = …-er …-mez
+w: hardly = neredeyse hiç, ancak
+w: under no circumstances = hiçbir koşulda
+w: little did I know = hiç bilmiyordum ki
+w: breathtaking = nefes kesici
+w: stunning = çarpıcı
+s: Never have I seen such a breathtaking view. = Hiç bu kadar nefes kesici bir manzara görmedim.
+s: Rarely do we get a chance like this. = Böyle bir fırsatı nadiren yakalarız.
+s: Not only did she win, but she also broke the record. = Sadece kazanmakla kalmadı, rekoru da kırdı.
+s: No sooner had I sat down than the phone rang. = Oturur oturmaz telefon çaldı.
+s: Under no circumstances should you open this door. = Bu kapıyı hiçbir koşulda açmamalısın.
+s: Little did I know that my life was about to change. = Hayatımın değişmek üzere olduğunu hiç bilmiyordum.
+t: olumsuz zarf + yardımcı fiil + özne = Vurgu için zarf başa alınır, soru gibi devrilir: Never have I…, Rarely do we…
+t: No sooner … than / Hardly … when = «…-er …-mez»: Hardly had we arrived when it started to rain.
+n: Devrik yapı daha çok yazıda, konuşmalarda ve hikâye anlatırken etki yaratmak için kullanılır; günlük sohbette abartılı durabilir.
+
+## cleft | What I need is… | Vurgulu cümleler | #2F6B4F
+w: what I need is = ihtiyacım olan şey …
+w: it was … that = …-en …-ydı
+w: the reason why = …-in sebebi
+w: all I want is = tek istediğim …
+w: the thing is = mesele şu ki
+w: the point is = asıl nokta şu
+w: emphasise = vurgulamak
+w: patience = sabır
+w: honesty = dürüstlük
+w: matter = önemli olmak
+s: What I need is a long holiday. = İhtiyacım olan şey uzun bir tatil.
+s: It was my grandmother who taught me to cook. = Bana yemek yapmayı öğreten babaannemdi.
+s: All I want is a little peace and quiet. = Tek istediğim biraz huzur ve sessizlik.
+s: The reason why I called is to apologise. = Aramamın sebebi özür dilemek.
+s: The thing is, we don't have enough time. = Mesele şu ki yeterince vaktimiz yok.
+s: What matters most is honesty. = En önemli olan dürüstlüktür.
+t: What + özne + fiil + is… = Vurgulamak istediğin şeyi sona taşır: What I love about Amed is the food.
+t: It is/was … that/who … = Cümlenin bir parçasını öne çıkarır: It was Avesta who called, not Sara.
+story: The real reason
+> Tom: Why did you really leave your old job? = Eski işinden gerçekte neden ayrıldın?
+> Avesta: It wasn't the salary that bothered me. = Beni rahatsız eden maaş değildi.
+> Tom: Then what was it? = O zaman neydi?
+> Avesta: What I really missed was the feeling that my work mattered. = Asıl özlediğim, işimin bir anlamı olduğu hissiydi. ? Avesta işinden neden ayrıldı? = What I really missed was the feeling that my work mattered. / The salary was far too low for me. / Her boss asked her to leave.
+> Tom: And now, teaching, you have that feeling? = Peki şimdi öğretmenlikte o his var mı?
+> Avesta: Every single day. = Her gün.
+
+## passadv | It is said that… | İleri edilgen yapılar | #8A4FBF
+w: it is said that = …-dığı söyleniyor
+w: is believed to = …-dığına inanılıyor
+w: is thought to = …-dığı düşünülüyor
+w: is expected to = …-mesi bekleniyor
+w: is reported to = …-dığı bildiriliyor
+w: ancient = antik, çok eski
+w: settlement = yerleşim yeri
+w: discover = keşfetmek
+w: estimate = tahmin etmek
+w: archaeologist = arkeolog
+s: It is said that this bridge is over five hundred years old. = Bu köprünün beş yüz yıldan eski olduğu söyleniyor.
+s: Göbekli Tepe is believed to be the oldest temple in the world. = Göbekli Tepe'nin dünyanın en eski tapınağı olduğuna inanılıyor.
+s: The new law is expected to come into force next year. = Yeni yasanın gelecek yıl yürürlüğe girmesi bekleniyor.
+s: The singer is reported to be working on a new album. = Şarkıcının yeni bir albüm üzerinde çalıştığı bildiriliyor.
+s: The settlement is thought to have been built around 9000 BC. = Yerleşim yerinin MÖ 9000 civarında inşa edildiği düşünülüyor.
+s: Thousands of people are estimated to visit the site every year. = Her yıl binlerce kişinin bölgeyi ziyaret ettiği tahmin ediliyor.
+t: It is said that… = People say that… cümlesinin resmî, kişisiz hâli; haber ve akademik dilde yaygındır.
+t: özne + is said to + fiil = Aynı anlam, daha kısa: He is said to be very rich. Geçmiş için: is said to have + V3.
+
+## hedge | It would seem that… | Temkinli dil | #B83440
+w: it would seem that = görünüşe göre
+w: tend to = …-me eğiliminde olmak
+w: to some extent = bir dereceye kadar
+w: arguably = tartışmaya açık olsa da
+w: likely = muhtemel
+w: suggest = ileri sürmek, göstermek
+w: evidence = kanıt
+w: claim = iddia, iddia etmek
+w: assume = varsaymak
+w: generalise = genelleme yapmak
+s: It would seem that the plan has failed. = Görünüşe göre plan başarısız oldu.
+s: Young people tend to spend more time online. = Gençler internette daha çok vakit geçirme eğiliminde.
+s: I agree with you to some extent. = Sana bir dereceye kadar katılıyorum.
+s: This is arguably the best film of the decade. = Bu, tartışmaya açık olsa da on yılın en iyi filmi.
+s: The evidence suggests that the climate is changing faster than expected. = Kanıtlar iklimin beklenenden hızlı değiştiğini gösteriyor.
+s: We shouldn't generalise from just one example. = Tek bir örnekten genelleme yapmamalıyız.
+t: tend to / seem to / appear to = Kesin konuşmaktan kaçınıp iddiayı yumuşatır: Prices seem to be rising.
+t: suggest that = Akademik dilde «kanıtlıyor» yerine «gösteriyor»: The data suggest that… (prove çok güçlü kaçar).
+story: A careful answer
+> Sara: Do you think social media makes people unhappy? = Sence sosyal medya insanları mutsuz ediyor mu?
+> Mr Brown: To some extent, yes. But we shouldn't generalise. = Bir dereceye kadar evet. Ama genelleme yapmamalıyız.
+> Sara: What does the research say? = Araştırmalar ne diyor?
+> Mr Brown: The evidence suggests that heavy users tend to feel lonelier. = Kanıtlar, çok kullananların kendini daha yalnız hissetme eğiliminde olduğunu gösteriyor. ? Araştırmalar ne gösteriyor? = The evidence suggests that heavy users tend to feel lonelier. / Everyone who uses social media is unhappy. / Social media has no effect on people.
+> Sara: So it depends on how we use it. = Yani nasıl kullandığımıza bağlı.
+> Mr Brown: Exactly. = Aynen öyle.
+
+# C1 | Fikirler dünyası | Deyimler, bilim, göç ve kimlik, ikna etme
+
+## idioms | It's a piece of cake | Deyimler | #855700
+w: a piece of cake = çocuk oyuncağı
+w: break the ice = buzları eritmek
+w: hit the nail on the head = taşı gediğine koymak
+w: once in a blue moon = kırk yılda bir
+w: under the weather = keyifsiz, hasta
+w: cost an arm and a leg = servet değerinde olmak
+w: let the cat out of the bag = ağzından kaçırmak
+w: on the same page = aynı fikirde, aynı noktada
+w: the last straw = bardağı taşıran son damla
+w: get cold feet = son anda korkmak, cayıp vazgeçmek
+s: The exam was a piece of cake. = Sınav çocuk oyuncağıydı.
+s: He told a joke to break the ice. = Buzları eritmek için bir şaka yaptı.
+s: You've hit the nail on the head. = Taşı gediğine koydun.
+s: I only eat fast food once in a blue moon. = Kırk yılda bir fast food yerim.
+s: That new phone costs an arm and a leg. = O yeni telefon servet değerinde.
+s: Let's make sure we're all on the same page. = Hepimizin aynı noktada olduğundan emin olalım.
+t: Deyimler kelimesi kelimesine çevrilmez = «a piece of cake» bir dilim kek değil, «çok kolay» demektir.
+n: Deyimleri önce anlamayı, sonra kendi cümlelerinde bir iki tanesini doğal biçimde kullanmayı dene; hepsini bir cümleye doldurmak yapay durur.
+
+## science | Research shows… | Bilim ve araştırma | #1C8FC7
+w: research = araştırma
+w: study = çalışma, araştırma
+w: findings = bulgular
+w: sample = örneklem
+w: data = veri
+w: significant = anlamlı, önemli
+w: hypothesis = hipotez
+w: conclusion = sonuç
+w: participant = katılımcı
+w: peer-reviewed = hakemli
+s: The study involved over two thousand participants. = Çalışmaya iki binden fazla katılımcı katıldı.
+s: The findings were published in a peer-reviewed journal. = Bulgular hakemli bir dergide yayımlandı.
+s: The sample was too small to draw a conclusion. = Örneklem bir sonuca varmak için fazla küçüktü.
+s: There was a significant difference between the two groups. = İki grup arasında anlamlı bir fark vardı.
+s: More research is needed to test this hypothesis. = Bu hipotezi test etmek için daha fazla araştırma gerekiyor.
+s: Correlation does not mean causation. = Korelasyon nedensellik anlamına gelmez.
+t: research = Sayılamaz: much research, a piece of research (researches demeyiz).
+t: data = Resmî dilde çoğul sayılır (The data show…), günlük dilde tekil de kullanılır (The data shows…).
+
+## identity | Between two cultures | Göç ve kimlik | #2F6B4F
+w: identity = kimlik
+w: belong = ait olmak
+w: heritage = miras
+w: migrate = göç etmek
+w: homesick = sıla hasreti çeken
+w: bilingual = iki dilli
+w: roots = kökler
+w: adapt = uyum sağlamak
+w: generation = kuşak, nesil
+w: mother tongue = ana dil
+s: Many migrants feel they belong to two places at once. = Pek çok göçmen aynı anda iki yere ait olduğunu hisseder.
+s: Being bilingual is a gift, not a burden. = İki dilli olmak bir yük değil, bir armağandır.
+s: She adapted quickly, but she never forgot her roots. = Hızla uyum sağladı ama köklerini hiç unutmadı.
+s: The second generation often loses the mother tongue. = İkinci kuşak çoğu zaman ana dilini kaybeder.
+s: Food is one of the strongest links to our heritage. = Yemek, mirasımızla en güçlü bağlarımızdan biridir.
+s: I still get homesick when I hear my grandmother's songs. = Ninemin şarkılarını duyunca hâlâ sıla hasreti çekiyorum.
+t: belong to = Ait olmak her zaman «to» ile: I belong to two cultures.
+t: homesick = Sıla hasretinin tek kelimelik karşılığı: I was homesick for Amed.
+story: Two languages
+> Avesta: When I first moved to England, I felt I didn't belong anywhere. = İngiltere'ye ilk taşındığımda hiçbir yere ait değilmişim gibi hissettim.
+> Tom: And now? = Ya şimdi?
+> Avesta: Now I think I belong to both places. I dream in Kurdish and English. = Şimdi iki yere de ait olduğumu düşünüyorum. Kürtçe ve İngilizce rüya görüyorum.
+> Tom: Do you speak Kurdish with your children? = Çocuklarınla Kürtçe konuşuyor musun?
+> Avesta: Always. A language you don't pass on is a heritage you lose. = Her zaman. Aktarmadığın bir dil, kaybettiğin bir mirastır. ? Avesta çocuklarıyla neden Kürtçe konuşuyor? = Always. A language you don't pass on is a heritage you lose. / Because her children don't speak English. / Because it is easier than English.
+
+## persuade | Let me put it this way | İkna ve sunum | #B83440
+w: convince = ikna etmek
+w: argument = argüman, tartışma
+w: let me put it this way = şöyle anlatayım
+w: to sum up = özetlemek gerekirse
+w: first and foremost = her şeyden önce
+w: bear in mind = aklında tutmak
+w: it's worth = …-meye değer
+w: crucial = hayati, çok önemli
+w: objection = itiraz
+w: compromise = uzlaşma, orta yol
+s: First and foremost, I'd like to thank you all for coming. = Her şeyden önce hepinize geldiğiniz için teşekkür etmek isterim.
+s: Let me put it this way: if we don't act now, it will be too late. = Şöyle anlatayım: şimdi harekete geçmezsek çok geç olacak.
+s: Bear in mind that the budget is limited. = Bütçenin sınırlı olduğunu aklınızda tutun.
+s: It's worth considering every option. = Her seçeneği düşünmeye değer.
+s: I understand your objection, but hear me out. = İtirazını anlıyorum ama beni sonuna kadar dinle.
+s: To sum up, a compromise is the best solution for everyone. = Özetlemek gerekirse, uzlaşma herkes için en iyi çözüm.
+t: it's worth + -ing = …-meye değer: It's worth visiting Mardin.
+t: Sunum kalıpları = First and foremost… / Moving on to… / To sum up… dinleyicinin seni takip etmesini kolaylaştırır.

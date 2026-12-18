@@ -8,7 +8,7 @@ D = "/home/claude/kew_pod/"; KEY = open(os.path.expanduser("~/.secrets/elevenlab
 MODEL = os.environ.get("EL_MODEL", "eleven_v4")
 SET = {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15}
 
-SPEED = {"A1": 0.9, "A2": 0.95, "B1": 1.0}  # yavaş başla, B1'de doğal hız
+SPEED = {"A1": 0.9, "A2": 0.95, "B1": 1.0, "B2": 1.0, "C1": 1.0}  # yavaş başla, B1'de doğal hız
 
 def tts(voice, text, ts=True, speed=1.0):
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice}{'/with-timestamps' if ts else ''}?output_format=mp3_44100_128"
