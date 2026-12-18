@@ -1,5 +1,5 @@
 {
- "version": 19,
+ "version": 20,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -2030,7 +2030,7 @@
    "lines": [
     {
      "s": "Rojda",
-     "t": "Silav û rêz, guhdarên hêja. Ez Rojda me û hûn guhdariya bernameya Dengê Rojê dikin.",
+     "t": "Silav û rêz guhdarên hêja. Ez Rojda me û hûn guhdariya bernameya Dengê Rojê dikin.",
      "m": "Merhaba ve saygılar, değerli dinleyiciler. Ben Rojda, Dengê Rojê programını dinliyorsunuz.|Hello and greetings, dear listeners. I'm Rojda and you're listening to Dengê Rojê.|Hallo und herzlich willkommen, liebe Zuhörer. Ich bin Rojda und Sie hören Dengê Rojê.",
      "at": 0.5
     },
@@ -2038,61 +2038,61 @@
      "s": "Rojda",
      "t": "Îro em ê li ser mijareke ku gelek malbatan eleqedar dike biaxivin: zimanê dayikê li xerîbiyê.",
      "m": "Bugün birçok aileyi ilgilendiren bir konuyu konuşacağız: gurbette ana dil.|Today we'll talk about a topic that concerns many families: the mother tongue abroad.|Heute sprechen wir über ein Thema, das viele Familien betrifft: die Muttersprache in der Fremde.",
-     "at": 7.49
+     "at": 6.8
     },
     {
      "s": "Rojda",
      "t": "Bi milyonan Kurd îro li Ewropayê û li bajarên mezin dijîn. Zarokên wan li dibistanê bi zimanekî din dixwînin û bi hevalên xwe re bi zimanekî din dilîzin.",
      "m": "Bugün milyonlarca Kürt Avrupa'da ve büyük şehirlerde yaşıyor. Çocukları okulda başka bir dilde okuyor, arkadaşlarıyla başka bir dilde oynuyor.|Today millions of Kurds live in Europe and in big cities. Their children study in another language at school and play with friends in another language.|Heute leben Millionen Kurden in Europa und in Großstädten. Ihre Kinder lernen in der Schule in einer anderen Sprache und spielen mit Freunden in einer anderen Sprache.",
-     "at": 14.53
+     "at": 13.84
     },
     {
      "s": "Rojda",
      "t": "Pisporên ziman dibêjin ku zimanê malê di nifşa duyem de lawaz dibe, û di nifşa sêyem de pir caran bi temamî winda dibe.",
      "m": "Dil uzmanları, ev dilinin ikinci kuşakta zayıfladığını, üçüncü kuşakta ise çoğu zaman tamamen kaybolduğunu söylüyor.|Language experts say the home language weakens in the second generation and is often lost completely in the third.|Sprachexperten sagen, dass die Familiensprache in der zweiten Generation schwächer wird und in der dritten oft ganz verloren geht.",
-     "at": 25.65
+     "at": 24.96
     },
     {
      "s": "Rojda",
      "t": "Lê ev ne çarenivîs e. Gelek dê û bav dibêjin: li malê tenê kurdî. Û ev qaîdeya hêsan encamên mezin dide.",
      "m": "Ama bu bir kader değil. Birçok anne baba şöyle diyor: evde sadece Kürtçe. Ve bu basit kural büyük sonuçlar veriyor.|But this isn't fate. Many parents say: at home, only Kurdish. And this simple rule has big results.|Aber das ist kein Schicksal. Viele Eltern sagen: Zu Hause nur Kurdisch. Und diese einfache Regel wirkt enorm.",
-     "at": 34.45
+     "at": 33.76
     },
     {
      "s": "Rojda",
      "t": "Ji bo vê bernameyê ez bi Nazdarê re axivîm. Ew li Berlînê dijî û dayika du zarokan e. Wê got ku her şev berî xewê ji zarokên xwe re çîrokên kurdî dixwîne.",
      "m": "Bu program için Nazdar'la konuştum. Berlin'de yaşıyor ve iki çocuk annesi. Her gece uyumadan önce çocuklarına Kürtçe masallar okuduğunu söyledi.|For this programme I spoke with Nazdar. She lives in Berlin and is a mother of two. She said she reads Kurdish stories to her children every night before bed.|Für diese Sendung habe ich mit Nazdar gesprochen. Sie lebt in Berlin und ist Mutter von zwei Kindern. Sie liest ihnen jeden Abend vor dem Schlafen kurdische Geschichten vor.",
-     "at": 43.61
+     "at": 42.92
     },
     {
      "s": "Rojda",
      "t": "Li gorî wê, ya herî girîng ev e ku zarok şerm nekin. Divê ew hîs bikin ku kurdî ne zimanekî kevn û biçûk e, lê zimanekî zindî û xweş e.",
      "m": "Ona göre en önemlisi çocukların utanmaması. Kürtçenin eski ve küçük bir dil değil, canlı ve güzel bir dil olduğunu hissetmeleri gerekiyor.|According to her, the most important thing is that children aren't ashamed. They must feel that Kurdish isn't an old, small language but a living, beautiful one.|Ihrer Meinung nach ist das Wichtigste, dass sich die Kinder nicht schämen. Sie müssen spüren, dass Kurdisch keine alte, kleine Sprache ist, sondern eine lebendige und schöne.",
-     "at": 55.41
+     "at": 54.72
     },
     {
      "s": "Rojda",
      "t": "Teknolojî jî dikare bibe alîkar. Stran, fîlm, podkast û sepanên ziman îro ji her demê zêdetir in.",
      "m": "Teknoloji de yardımcı olabilir. Şarkılar, filmler, podcastler ve dil uygulamaları bugün her zamankinden fazla.|Technology can help too. Songs, films, podcasts and language apps are more plentiful today than ever.|Auch Technik kann helfen. Lieder, Filme, Podcasts und Sprach-Apps gibt es heute mehr denn je.",
-     "at": 66.4
+     "at": 65.71
     },
     {
      "s": "Rojda",
      "t": "Lê tu amûr nikare cihê axaftina rojane bigire. Ziman di mitbexê de, li ser sifrê û di henekên malbatê de dijî.",
      "m": "Ama hiçbir araç gündelik konuşmanın yerini tutamaz. Dil mutfakta, sofrada ve ailenin şakalarında yaşar.|But no tool can replace everyday conversation. Language lives in the kitchen, at the table and in family jokes.|Aber kein Werkzeug ersetzt das tägliche Gespräch. Sprache lebt in der Küche, am Esstisch und in den Witzen der Familie.",
-     "at": 74.85
+     "at": 74.16
     },
     {
      "s": "Rojda",
      "t": "Pirsa min ji we ev e: hûn ê ji zarokên xwe re kîjan zimanî wek diyarî bihêlin?",
      "m": "Size sorum şu: çocuklarınıza hangi dili miras olarak bırakacaksınız?|My question to you is this: which language will you leave to your children as a gift?|Meine Frage an Sie: Welche Sprache werden Sie Ihren Kindern als Geschenk hinterlassen?",
-     "at": 83.37
+     "at": 82.68
     },
     {
      "s": "Rojda",
      "t": "Ez Rojda bûm. Heta bernameya bê, xwe baş biparêzin. Bi xatirê we.",
      "m": "Ben Rojda'ydım. Bir sonraki programa kadar kendinize iyi bakın. Hoşça kalın.|This was Rojda. Until the next programme, take care. Goodbye.|Das war Rojda. Bis zur nächsten Sendung, passen Sie auf sich auf. Auf Wiedersehen.",
-     "at": 89.05
+     "at": 88.36
     }
    ],
    "words": [
@@ -2147,7 +2147,7 @@
     }
    ],
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b2-03.mp3",
-   "dur": 95.5
+   "dur": 94.9
   },
   {
    "id": "kmr-b2-04",
@@ -2161,69 +2161,69 @@
    "lines": [
     {
      "s": "Rojda",
-     "t": "Silav û rêz, guhdarên delal. Ez Rojda me, û ev Dengê Rojê ye.",
-     "m": "Merhaba ve saygılar, sevgili dinleyiciler. Ben Rojda, burası Dengê Rojê.|Hello and greetings, dear listeners. I'm Rojda, and this is Dengê Rojê.|Hallo und herzlich willkommen, liebe Zuhörer. Ich bin Rojda, und das ist Dengê Rojê.",
+     "t": "Silav û rêz guhdarên hêja. Ez Rojda me, û ev Dengê Rojê ye.",
+     "m": "Merhaba ve saygılar, değerli dinleyiciler. Ben Rojda, burası Dengê Rojê.|Hello and greetings, dear listeners. I'm Rojda, and this is Dengê Rojê.|Hallo und herzlich willkommen, liebe Zuhörer. Ich bin Rojda, und das ist Dengê Rojê.",
      "at": 0.5
     },
     {
      "s": "Rojda",
      "t": "Berî ku nivîs li her derê belav bibe, dîroka gelek gelan di dengê mirovan de dijiya. Li Kurdistanê ev kar ji aliyê dengbêjan ve dihat kirin.",
      "m": "Yazı her yere yayılmadan önce birçok halkın tarihi insanların sesinde yaşardı. Kürdistan'da bu iş dengbêjler tarafından yapılırdı.|Before writing spread everywhere, the history of many peoples lived in human voices. In Kurdistan this work was done by the dengbêjs.|Bevor sich die Schrift überall verbreitete, lebte die Geschichte vieler Völker in den Stimmen der Menschen. In Kurdistan übernahmen das die Dengbêjs.",
-     "at": 6.21
+     "at": 5.55
     },
     {
      "s": "Rojda",
      "t": "Dengbêj bê amûrên muzîkê, tenê bi dengê xwe, kilaman dibêjin. Hin kilam bi saetan didomin.",
      "m": "Dengbêjler müzik aleti olmadan, yalnızca sesleriyle kilam söyler. Bazı kilamlar saatlerce sürer.|Dengbêjs sing kilams without instruments, with their voice alone. Some kilams last for hours.|Dengbêjs singen Kilams ohne Instrumente, nur mit ihrer Stimme. Manche Kilams dauern stundenlang.",
-     "at": 16.21
+     "at": 15.55
     },
     {
      "s": "Rojda",
      "t": "Di van kilaman de şer, evîn, koçberî û bêbextî hene. Bi gotineke din, dengbêj hem stranbêj, hem jî dîroknas bû.",
      "m": "Bu kilamlarda savaş, aşk, göç ve ihanet vardır. Başka bir deyişle dengbêj hem şarkıcı hem de tarihçiydi.|These kilams hold war, love, migration and betrayal. In other words, the dengbêj was both a singer and a historian.|In diesen Kilams geht es um Krieg, Liebe, Migration und Verrat. Mit anderen Worten: Der Dengbêj war Sänger und Historiker zugleich.",
-     "at": 23.33
+     "at": 22.67
     },
     {
      "s": "Rojda",
      "t": "Di zivistanên dirêj de, mirov li odeyên gundan kom dibûn û guhdariya dengbêjan dikirin. Ev ode mîna radyoya wê demê bûn.",
      "m": "Uzun kışlarda insanlar köy odalarında toplanıp dengbêjleri dinlerdi. Bu odalar o zamanın radyosu gibiydi.|In long winters people gathered in village guest rooms and listened to dengbêjs. These rooms were like the radio of the time.|In langen Wintern versammelten sich die Leute in den Dorfstuben und hörten den Dengbêjs zu. Diese Stuben waren wie das Radio jener Zeit.",
-     "at": 33.05
+     "at": 32.39
     },
     {
      "s": "Rojda",
      "t": "Yek ji kilamên herî navdar Memê Alan e, çîrokeke evînê ku bi sedsalan dev bi dev hatiye veguhastin.",
      "m": "En ünlü kilamlardan biri Memê Alan'dır; yüzyıllardır ağızdan ağıza aktarılan bir aşk hikâyesi.|One of the most famous kilams is Memê Alan, a love story passed down by word of mouth for centuries.|Eines der berühmtesten Kilams ist Memê Alan, eine Liebesgeschichte, die seit Jahrhunderten mündlich überliefert wird.",
-     "at": 42.33
+     "at": 41.67
     },
     {
      "s": "Rojda",
      "t": "Di sedsala bîstan de, dengbêjên wekî Karapetê Xaço dengê xwe bi rêya Radyoya Êrîvanê gihand hezaran malan.",
      "m": "Yirminci yüzyılda Karapetê Xaço gibi dengbêjler seslerini Erivan Radyosu aracılığıyla binlerce eve ulaştırdı.|In the twentieth century, dengbêjs like Karapetê Xaço carried their voices to thousands of homes through Radio Yerevan.|Im zwanzigsten Jahrhundert brachten Dengbêjs wie Karapetê Xaço ihre Stimme über Radio Jerewan in tausende Haushalte.",
-     "at": 49.81
+     "at": 49.15
     },
     {
      "s": "Rojda",
      "t": "Îro hejmara dengbêjan kêm bûye, lê ciwan dîsa li vê hunerê vedigerin. Li Amedê Mala Dengbêjan heye, ku dengbêj lê kom dibin û kilaman dibêjin.",
      "m": "Bugün dengbêjlerin sayısı azaldı ama gençler yeniden bu sanata dönüyor. Amed'de dengbêjlerin toplanıp kilam söylediği Dengbêj Evi var.|Today there are fewer dengbêjs, but young people are returning to this art. In Amed there is the House of Dengbêjs, where they gather and sing.|Heute gibt es weniger Dengbêjs, doch junge Menschen kehren zu dieser Kunst zurück. In Amed gibt es das Haus der Dengbêjs, wo sie sich treffen und singen.",
-     "at": 57.93
+     "at": 57.27
     },
     {
      "s": "Rojda",
      "t": "Hin lêkolîner jî kilaman tomar dikin û dinivîsin, da ku ev arşîva dengî winda nebe.",
      "m": "Bazı araştırmacılar da bu sesli arşiv kaybolmasın diye kilamları kaydediyor ve yazıya geçiriyor.|Some researchers also record and write down the kilams so that this sound archive isn't lost.|Einige Forscher nehmen die Kilams auf und schreiben sie nieder, damit dieses Tonarchiv nicht verloren geht.",
-     "at": 68.77
+     "at": 68.11
     },
     {
      "s": "Rojda",
      "t": "Ji ber vê yekê, carê din ku hûn dengê dengbêjekî bibihîzin, bizanin ku hûn ne tenê li stranekê, lê li dîrokê guhdarî dikin.",
      "m": "Bu yüzden bir dahaki sefere bir dengbêjin sesini duyduğunuzda, yalnızca bir şarkıyı değil, tarihi dinlediğinizi bilin.|So next time you hear a dengbêj, know that you're listening not just to a song, but to history.|Wenn Sie also das nächste Mal einen Dengbêj hören, wissen Sie: Sie hören nicht nur ein Lied, sondern Geschichte.",
-     "at": 75.13
+     "at": 74.47
     },
     {
      "s": "Rojda",
      "t": "Ez Rojda bûm. Heta hefteya bê, bi xatirê we.",
      "m": "Ben Rojda'ydım. Haftaya kadar hoşça kalın.|This was Rojda. Until next week, goodbye.|Das war Rojda. Bis nächste Woche, auf Wiedersehen.",
-     "at": 84.16
+     "at": 83.5
     }
    ],
    "words": [
@@ -2278,7 +2278,7 @@
     }
    ],
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b2-04.mp3",
-   "dur": 88.9
+   "dur": 88.2
   },
   {
    "id": "kmr-c1-01",
@@ -2292,7 +2292,7 @@
    "lines": [
     {
      "s": "Rojda",
-     "t": "Silav û rêz, guhdarên hêja. Bi xêr hatin bernameya Dengê Rojê. Ez Rojda me.",
+     "t": "Silav û rêz guhdarên hêja. Bi xêr hatin bernameya Dengê Rojê. Ez Rojda me.",
      "m": "Merhaba ve saygılar, değerli dinleyiciler. Dengê Rojê programına hoş geldiniz. Ben Rojda.|Hello and greetings, dear listeners. Welcome to Dengê Rojê. I'm Rojda.|Hallo und herzlich willkommen, liebe Zuhörer. Willkommen bei Dengê Rojê. Ich bin Rojda.",
      "at": 0.5
     },
@@ -2300,61 +2300,61 @@
      "s": "Rojda",
      "t": "Îro em ê li ser mijareke ku her ku diçe girîngtir dibe rawestin: av.",
      "m": "Bugün giderek önem kazanan bir konu üzerinde duracağız: su.|Today we'll dwell on a topic that grows more important by the day: water.|Heute befassen wir uns mit einem Thema, das immer wichtiger wird: Wasser.",
-     "at": 7.05
+     "at": 6.64
     },
     {
      "s": "Rojda",
      "t": "Herêma me bi çem û kaniyên xwe navdar e. Dicle û Firat, ku şaristaniyên kevnar li ser kenarên wan şîn bûne, ji çiyayên me derdikevin.",
      "m": "Bölgemiz nehirleri ve pınarlarıyla ünlüdür. Kıyılarında kadim uygarlıkların yeşerdiği Dicle ve Fırat dağlarımızdan doğar.|Our region is famous for its rivers and springs. The Tigris and Euphrates, on whose banks ancient civilisations flourished, rise in our mountains.|Unsere Region ist für ihre Flüsse und Quellen bekannt. Tigris und Euphrat, an deren Ufern alte Hochkulturen aufblühten, entspringen in unseren Bergen.",
-     "at": 12.45
+     "at": 12.04
     },
     {
      "s": "Rojda",
      "t": "Lê di dehsalên dawî de, ji ber guherîna avhewayê, berf li çiyayan kêmtir dibare û hişkesalî dirêjtir dibin.",
      "m": "Ama son on yıllarda iklim değişikliği nedeniyle dağlara daha az kar yağıyor ve kuraklıklar uzuyor.|But in recent decades, because of climate change, less snow falls on the mountains and droughts are getting longer.|Doch in den letzten Jahrzehnten fällt wegen des Klimawandels weniger Schnee in den Bergen, und Dürren dauern länger.",
-     "at": 22.21
+     "at": 21.8
     },
     {
      "s": "Rojda",
      "t": "Gotineke kevn a gundiyan heye: berfa zivistanê ava havînê ye. Îro ev gotin ji her demê zêdetir watedar e.",
      "m": "Köylülerin eski bir sözü vardır: kışın karı, yazın suyudur. Bugün bu söz her zamankinden daha anlamlı.|Villagers have an old saying: winter's snow is summer's water. Today it means more than ever.|Die Dorfbewohner haben ein altes Sprichwort: Der Schnee des Winters ist das Wasser des Sommers. Heute ist es aktueller denn je.",
-     "at": 30.57
+     "at": 30.16
     },
     {
      "s": "Rojda",
      "t": "Bendav jî rewşê tevlîhevtir dikin. Ji aliyekî ve elektrîkê hildiberînin, lê ji aliyê din ve dikarin gund, zevî û cihên dîrokî bixin bin avê. Heskîf mînaka herî naskirî ye.",
      "m": "Barajlar da durumu karmaşıklaştırıyor. Bir yandan elektrik üretiyorlar, öte yandan köyleri, tarlaları ve tarihî yerleri sular altında bırakabiliyorlar. Heskîf bunun en bilinen örneği.|Dams complicate things further. On the one hand they produce electricity; on the other, they can submerge villages, fields and historic sites. Heskîf is the best-known example.|Auch Staudämme machen die Lage komplizierter. Einerseits erzeugen sie Strom, andererseits können sie Dörfer, Felder und historische Orte überfluten. Heskîf ist das bekannteste Beispiel.",
-     "at": 39.33
+     "at": 38.92
     },
     {
      "s": "Rojda",
      "t": "Pispor dibêjin ku pirsgirêk ne tenê kêmbûna avê ye, lê rêveberiya wê ye jî. Di çandiniyê de beşeke mezin a avê bi rêbazên kevn winda dibe.",
      "m": "Uzmanlar sorunun yalnızca suyun azlığı değil, yönetimi de olduğunu söylüyor. Tarımda suyun büyük bir kısmı eski yöntemlerle boşa gidiyor.|Experts say the problem isn't only scarcity but also management. In farming, much of the water is wasted through old methods.|Experten sagen, das Problem sei nicht nur der Mangel, sondern auch die Bewirtschaftung. In der Landwirtschaft geht viel Wasser durch alte Methoden verloren.",
-     "at": 52.69
+     "at": 52.28
     },
     {
      "s": "Rojda",
      "t": "Avdana dilopî, berhevkirina ava baranê û parastina kaniyan çareseriyên hêsan in, lê hewcedariya wan bi zanîn û hevkariyê heye.",
      "m": "Damla sulama, yağmur suyu toplama ve pınarları korumak basit çözümler; ama bilgi ve iş birliği gerektiriyor.|Drip irrigation, rainwater harvesting and protecting springs are simple solutions, but they need knowledge and cooperation.|Tröpfchenbewässerung, Regenwassersammeln und Quellschutz sind einfache Lösungen, doch sie brauchen Wissen und Zusammenarbeit.",
-     "at": 63.09
+     "at": 62.68
     },
     {
      "s": "Rojda",
      "t": "Bav û kalên me av pîroz dihesiband; li ser kaniyê kesî şer nedikir û kesî av qirêj nedikir. Belkî divê em ji wê hişmendiyê hîn bibin.",
      "m": "Atalarımız suyu kutsal sayardı; pınar başında kavga etmez, suyu kirletmezlerdi. Belki o bilinçten öğrenmemiz gerekiyor.|Our ancestors held water sacred; they didn't fight at the spring or pollute the water. Perhaps we should learn from that awareness.|Unsere Vorfahren hielten Wasser für heilig; an der Quelle stritt man nicht und verschmutzte das Wasser nicht. Vielleicht sollten wir von diesem Bewusstsein lernen.",
-     "at": 72.69
+     "at": 72.28
     },
     {
      "s": "Rojda",
      "t": "Di dawiyê de pirsek ji bo fikirînê: heke sibê kaniya gundê we biçike, hûn ê çi winda bikin? Tenê avê, an jî beşeke ji bîranînên xwe jî?",
      "m": "Son olarak düşünmeniz için bir soru: Yarın köyünüzün pınarı kurursa ne kaybedersiniz? Sadece suyu mu, yoksa anılarınızın bir parçasını da mı?|Finally, a question to ponder: if your village spring dried up tomorrow, what would you lose? Only water, or part of your memories too?|Zum Schluss eine Frage zum Nachdenken: Wenn morgen die Quelle Ihres Dorfes versiegt, was verlieren Sie? Nur Wasser oder auch einen Teil Ihrer Erinnerungen?",
-     "at": 83.05
+     "at": 82.64
     },
     {
      "s": "Rojda",
      "t": "Ez Rojda bûm. Spas ji bo guhdariya we, û heta bernameya bê, xwe baş biparêzin.",
      "m": "Ben Rojda'ydım. Dinlediğiniz için teşekkürler; bir sonraki programa kadar kendinize iyi bakın.|This was Rojda. Thank you for listening, and until the next programme, take care.|Das war Rojda. Danke fürs Zuhören, und bis zur nächsten Sendung, passen Sie auf sich auf.",
-     "at": 93.06
+     "at": 92.65
     }
    ],
    "words": [
@@ -2409,7 +2409,7 @@
     }
    ],
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-c1-01.mp3",
-   "dur": 100.3
+   "dur": 99.8
   },
   {
    "id": "kmr-c1-02",
@@ -2423,69 +2423,69 @@
    "lines": [
     {
      "s": "Rojda",
-     "t": "Silav û rêz, guhdarên delal. Ez Rojda me, û hûn li Dengê Rojê guhdarî dikin.",
-     "m": "Merhaba ve saygılar, sevgili dinleyiciler. Ben Rojda, Dengê Rojê'yi dinliyorsunuz.|Hello and greetings, dear listeners. I'm Rojda, and you're listening to Dengê Rojê.|Hallo und herzlich willkommen, liebe Zuhörer. Ich bin Rojda, und Sie hören Dengê Rojê.",
+     "t": "Silav û rêz guhdarên hêja. Ez Rojda me, û hûn li Dengê Rojê guhdarî dikin.",
+     "m": "Merhaba ve saygılar, değerli dinleyiciler. Ben Rojda, Dengê Rojê'yi dinliyorsunuz.|Hello and greetings, dear listeners. I'm Rojda, and you're listening to Dengê Rojê.|Hallo und herzlich willkommen, liebe Zuhörer. Ich bin Rojda, und Sie hören Dengê Rojê.",
      "at": 0.5
     },
     {
      "s": "Rojda",
      "t": "Pirsa îro hinekî felsefî ye: em çima çîrokan vedibêjin?",
      "m": "Bugünün sorusu biraz felsefi: neden hikâye anlatırız?|Today's question is a little philosophical: why do we tell stories?|Die heutige Frage ist ein wenig philosophisch: Warum erzählen wir Geschichten?",
-     "at": 6.85
+     "at": 6.75
     },
     {
      "s": "Rojda",
      "t": "Zanyar dibêjin ku mejiyê mirov ji bo çîrokan hatiye çêkirin. Em agahiyan bi hêsanî ji bîr dikin, lê çîrokekê bi salan di bîra xwe de diparêzin.",
      "m": "Bilim insanları insan beyninin hikâyeler için yaratıldığını söylüyor. Bilgileri kolayca unuturuz ama bir hikâyeyi yıllarca aklımızda tutarız.|Scientists say the human brain is made for stories. We easily forget facts, but we keep a story in mind for years.|Wissenschaftler sagen, das menschliche Gehirn sei für Geschichten gemacht. Fakten vergessen wir leicht, eine Geschichte behalten wir jahrelang.",
-     "at": 11.73
+     "at": 11.63
     },
     {
      "s": "Rojda",
      "t": "Di civakên ku nivîs tê de kêm bû, çîrok hem dibistan, hem dadgeh, hem jî pirtûkxane bûn. Rêzikên exlaqî, zanîna dîrokî û hetta rêyên koçberiyê bi çîrokan dihatin hînkirin.",
      "m": "Yazının az olduğu toplumlarda hikâyeler hem okul, hem mahkeme, hem de kütüphaneydi. Ahlak kuralları, tarih bilgisi, hatta göç yolları hikâyelerle öğretilirdi.|In societies with little writing, stories were school, court and library at once. Moral rules, historical knowledge and even migration routes were taught through stories.|In Gesellschaften mit wenig Schrift waren Geschichten Schule, Gericht und Bibliothek zugleich. Moralregeln, Geschichtswissen und sogar Wanderwege wurden durch Geschichten vermittelt.",
-     "at": 22.05
+     "at": 21.95
     },
     {
      "s": "Rojda",
      "t": "Dapîrên me bi çîrokên Keçelok û Mîrza Mihemed em hînî wêrekî, aqil û sebrê dikirin, bêyî ku carekê jî bêjin divê hûn wêrek bin.",
      "m": "Ninelerimiz Keloğlan ve Mîrza Mihemed masallarıyla bize cesareti, aklı ve sabrı öğretirdi; bir kez bile cesur olmalısınız demeden.|Our grandmothers taught us courage, wisdom and patience through tales of Keçelok and Mîrza Mihemed, without once saying you must be brave.|Unsere Großmütter lehrten uns mit Märchen von Keçelok und Mîrza Mihemed Mut, Klugheit und Geduld, ohne ein einziges Mal zu sagen: Ihr müsst mutig sein.",
-     "at": 35.53
+     "at": 35.43
     },
     {
      "s": "Rojda",
      "t": "Çîrok nasnameyê jî ava dikin. Dema ku em dibêjin em kî ne, em bi rastî çîrokeke hevpar a li ser xwe vedibêjin.",
      "m": "Hikâyeler kimliği de inşa eder. Kim olduğumuzu söylerken aslında kendimiz hakkında ortak bir hikâye anlatırız.|Stories also build identity. When we say who we are, we are really telling a shared story about ourselves.|Geschichten formen auch Identität. Wenn wir sagen, wer wir sind, erzählen wir eigentlich eine gemeinsame Geschichte über uns.",
-     "at": 45.13
+     "at": 45.03
     },
     {
      "s": "Rojda",
      "t": "Ji ber vê yekê, gelên ku çîrokên wan hatine qedexekirin an jî ji bîr kirin, pir caran hîs dikin ku beşeke ji xwe winda kirine.",
      "m": "Bu yüzden hikâyeleri yasaklanmış ya da unutturulmuş halklar çoğu zaman kendilerinden bir parçayı kaybetmiş gibi hisseder.|That's why peoples whose stories were banned or forgotten often feel they have lost a part of themselves.|Deshalb haben Völker, deren Geschichten verboten oder vergessen wurden, oft das Gefühl, einen Teil von sich verloren zu haben.",
-     "at": 53.53
+     "at": 53.43
     },
     {
      "s": "Rojda",
      "t": "Lê çîrok ne tenê mîrateyeke ji rabirdûyê ne. Her nifş wan ji nû ve vedibêje, diguherîne û li gorî serdema xwe şîrove dike.",
      "m": "Ama hikâyeler yalnızca geçmişten kalan bir miras değildir. Her kuşak onları yeniden anlatır, değiştirir ve kendi çağına göre yorumlar.|But stories aren't only a legacy of the past. Every generation retells them, changes them and interprets them for its own time.|Doch Geschichten sind nicht nur ein Erbe der Vergangenheit. Jede Generation erzählt sie neu, verändert sie und deutet sie für ihre Zeit.",
-     "at": 62.25
+     "at": 62.15
     },
     {
      "s": "Rojda",
      "t": "Belkî podkast, fîlm û hetta peyamên me yên rojane jî forma îroyîn a heman hewcedariya kevnar in: ku em bên bihîstin.",
      "m": "Belki podcastler, filmler, hatta günlük mesajlarımız da aynı kadim ihtiyacın bugünkü biçimidir: duyulmak.|Perhaps podcasts, films and even our daily messages are today's form of the same ancient need: to be heard.|Vielleicht sind Podcasts, Filme und sogar unsere täglichen Nachrichten die heutige Form desselben uralten Bedürfnisses: gehört zu werden.",
-     "at": 71.33
+     "at": 71.23
     },
     {
      "s": "Rojda",
      "t": "Ji ber vê yekê, îşev çîrokekê ji yekî ku hûn jê hez dikin re vebêjin. Dibe ku ew çîrok, bêyî ku hûn bizanin, bigihîje nifşên pêşerojê.",
      "m": "Bu yüzden bu gece sevdiğiniz birine bir hikâye anlatın. Belki o hikâye, siz farkında olmadan gelecek kuşaklara ulaşır.|So tonight, tell a story to someone you love. Without your knowing, that story may reach future generations.|Erzählen Sie also heute Abend jemandem, den Sie lieben, eine Geschichte. Vielleicht erreicht sie, ohne dass Sie es wissen, künftige Generationen.",
-     "at": 80.49
+     "at": 80.39
     },
     {
      "s": "Rojda",
      "t": "Ez Rojda bûm. Heta hefteya bê, bi xatirê we.",
      "m": "Ben Rojda'ydım. Haftaya kadar hoşça kalın.|This was Rojda. Until next week, goodbye.|Das war Rojda. Bis nächste Woche, auf Wiedersehen.",
-     "at": 91.41
+     "at": 91.31
     }
    ],
    "words": [
@@ -2540,7 +2540,7 @@
     }
    ],
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-c1-02.mp3",
-   "dur": 96.3
+   "dur": 96.2
   },
   {
    "id": "kmr-c1-03",
@@ -2554,7 +2554,7 @@
    "lines": [
     {
      "s": "Rojda",
-     "t": "Silav û rêz, guhdarên hêja. Bi xêr hatin Dengê Rojê. Ez Rojda me.",
+     "t": "Silav û rêz guhdarên hêja. Bi xêr hatin Dengê Rojê. Ez Rojda me.",
      "m": "Merhaba ve saygılar, değerli dinleyiciler. Dengê Rojê'ye hoş geldiniz. Ben Rojda.|Hello and greetings, dear listeners. Welcome to Dengê Rojê. I'm Rojda.|Hallo und herzlich willkommen, liebe Zuhörer. Willkommen bei Dengê Rojê. Ich bin Rojda.",
      "at": 0.5
     },
@@ -2562,61 +2562,61 @@
      "s": "Rojda",
      "t": "Gelek ji we bi kêmanî du zimanan diaxivin. Lê gelo we qet pirsiye ka ev yek çi bi mejiyê we dike?",
      "m": "Birçoğunuz en az iki dil konuşuyor. Peki bunun beyninize ne yaptığını hiç sordunuz mu?|Many of you speak at least two languages. But have you ever asked what this does to your brain?|Viele von Ihnen sprechen mindestens zwei Sprachen. Aber haben Sie sich je gefragt, was das mit Ihrem Gehirn macht?",
-     "at": 6.45
+     "at": 5.93
     },
     {
      "s": "Rojda",
      "t": "Demeke dirêj, hin perwerdekaran digot ku duzimanî zarokan tevlîhev dike û fêrbûnê hêdî dike. Lêkolînên nûjen vê ramanê bi giranî red dikin.",
      "m": "Uzun süre bazı eğitimciler iki dilliliğin çocukların kafasını karıştırdığını ve öğrenmeyi yavaşlattığını söyledi. Modern araştırmalar bu düşünceyi büyük ölçüde reddediyor.|For a long time some educators claimed bilingualism confuses children and slows learning. Modern research largely rejects this idea.|Lange behaupteten manche Pädagogen, Zweisprachigkeit verwirre Kinder und bremse das Lernen. Die moderne Forschung weist diese Annahme weitgehend zurück.",
-     "at": 13.25
+     "at": 12.73
     },
     {
      "s": "Rojda",
      "t": "Hin lêkolîn nîşan didin ku mirovên duzimanî di guhertina di navbera karan de hinekî jêhatîtir in, ji ber ku mejiyê wan her tim di navbera du pergalan de hilbijartinê dike. Lê zanyar hîn li ser mezinahiya vê bandorê nîqaş dikin.",
      "m": "Bazı araştırmalar, iki dilli insanların görevler arasında geçişte biraz daha becerikli olduğunu gösteriyor, çünkü beyinleri sürekli iki sistem arasında seçim yapıyor. Ama bilim insanları bu etkinin büyüklüğünü hâlâ tartışıyor.|Some studies suggest bilinguals are slightly better at switching between tasks, because their brain constantly chooses between two systems. But scientists still debate how big this effect is.|Einige Studien deuten an, dass Zweisprachige etwas geschickter zwischen Aufgaben wechseln, weil ihr Gehirn ständig zwischen zwei Systemen wählt. Wie groß dieser Effekt ist, wird aber noch diskutiert.",
-     "at": 23.49
+     "at": 22.97
     },
     {
      "s": "Rojda",
      "t": "Tiştekî din ê balkêş jî heye: gelek mirovên duzimanî dibêjin ku dema ziman diguherînin, kesayetiya wan jî hinekî diguhere.",
      "m": "Bir ilginç şey daha var: birçok iki dilli insan, dil değiştirdiklerinde kişiliklerinin de biraz değiştiğini söylüyor.|There's another interesting thing: many bilinguals say that when they switch languages, their personality shifts a little too.|Es gibt noch etwas Spannendes: Viele Zweisprachige sagen, dass sich beim Sprachwechsel auch ihre Persönlichkeit ein wenig verändert.",
-     "at": 39.21
+     "at": 38.69
     },
     {
      "s": "Rojda",
      "t": "Psîkolog vê yekê bi bîranînan ve girê didin. Ziman ne tenê peyv in; her ziman bi cih, mirov û hestên ku me ew tê de hîn bûye ve girêdayî ye.",
      "m": "Psikologlar bunu anılara bağlıyor. Dil sadece kelimelerden ibaret değil; her dil onu öğrendiğimiz yerlere, insanlara ve duygulara bağlıdır.|Psychologists link this to memories. Language isn't just words; each language is tied to the places, people and feelings where we learned it.|Psychologen führen das auf Erinnerungen zurück. Sprache ist nicht nur Wörter; jede Sprache ist mit den Orten, Menschen und Gefühlen verbunden, bei denen wir sie gelernt haben.",
-     "at": 48.05
+     "at": 47.53
     },
     {
      "s": "Rojda",
      "t": "Ji ber vê yekê ye ku lorîkek bi kurdî dikare me ji nişka ve bibe zarokatiya me, lê heman wate bi zimanekî din wê bandorê nake.",
      "m": "Bu yüzdendir ki Kürtçe bir ninni bizi birden çocukluğumuza götürebilir, ama aynı anlam başka bir dilde aynı etkiyi yaratmaz.|That's why a Kurdish lullaby can suddenly carry us back to childhood, while the same meaning in another language doesn't have that effect.|Deshalb kann uns ein kurdisches Wiegenlied plötzlich in die Kindheit versetzen, während dieselbe Bedeutung in einer anderen Sprache nicht so wirkt.",
-     "at": 58.49
+     "at": 57.97
     },
     {
      "s": "Rojda",
      "t": "Xala herî girîng belkî ev e: zimanê duyem cihê yê yekem nagire. Mejî ne odeyeke teng e ku yek ziman ji bo yê din cih vala bike.",
      "m": "En önemli nokta belki de şu: ikinci dil birincinin yerini almaz. Beyin, bir dilin diğerine yer açması gereken dar bir oda değildir.|Perhaps the most important point: a second language doesn't replace the first. The brain isn't a cramped room where one language must make way for another.|Der vielleicht wichtigste Punkt: Die zweite Sprache verdrängt die erste nicht. Das Gehirn ist kein enges Zimmer, in dem eine Sprache für die andere Platz machen muss.",
-     "at": 67.49
+     "at": 66.97
     },
     {
      "s": "Rojda",
      "t": "Ji ber vê yekê, dê û bavên ku ditirsin ku kurdî zarokên wan li dibistanê paş bixe, dikarin rehet bin. Zimanê dayikê ne bar e, bingeh e.",
      "m": "Bu yüzden Kürtçenin çocuklarını okulda geri bırakacağından korkan anne babalar rahat olabilir. Ana dil bir yük değil, bir temeldir.|So parents who fear Kurdish will hold their children back at school can relax. The mother tongue is not a burden, it's a foundation.|Eltern, die fürchten, Kurdisch könnte ihre Kinder in der Schule zurückwerfen, können also beruhigt sein. Die Muttersprache ist keine Last, sondern ein Fundament.",
-     "at": 77.41
+     "at": 76.89
     },
     {
      "s": "Rojda",
      "t": "Pirsa min a dawî ji we: hûn bi kîjan zimanî xewnan dibînin? Û hûn bi kîjan zimanî dihejmêrin?",
      "m": "Size son sorum: hangi dilde rüya görüyorsunuz? Ve hangi dilde sayı sayıyorsunuz?|My last question to you: in which language do you dream? And in which language do you count?|Meine letzte Frage an Sie: In welcher Sprache träumen Sie? Und in welcher Sprache zählen Sie?",
-     "at": 87.81
+     "at": 87.29
     },
     {
      "s": "Rojda",
      "t": "Ez Rojda bûm. Spas ji bo guhdariya we. Heta bernameya bê, bi xatirê we.",
      "m": "Ben Rojda'ydım. Dinlediğiniz için teşekkürler. Bir sonraki programa kadar hoşça kalın.|This was Rojda. Thank you for listening. Until the next programme, goodbye.|Das war Rojda. Danke fürs Zuhören. Bis zur nächsten Sendung, auf Wiedersehen.",
-     "at": 95.01
+     "at": 94.49
     }
    ],
    "words": [
@@ -2671,7 +2671,7 @@
     }
    ],
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-c1-03.mp3",
-   "dur": 101.9
+   "dur": 101.4
   },
   {
    "id": "ckb-a1-01",
