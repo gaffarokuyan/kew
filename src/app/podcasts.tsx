@@ -84,7 +84,7 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
                   accessibilityLabel={`${t("podEp", { n: e.n })}. ${titleOf(e, sc)}. ${M(e.name)}${done ? ". " + t("podDoneTag") : ""}`}
                   style={({ pressed }) => ({ flexDirection: "row", gap: 14, alignItems: "center", padding: 12, borderRadius: 20, borderWidth: 1, borderColor: th.line, backgroundColor: th.surface,
                     boxShadow: pressed ? "0 1px 4px rgba(0,0,0,0.06)" : "0 4px 16px rgba(30,25,20,0.08)", opacity: pressed ? 0.88 : 1 })}>
-                  <PodCover e={e} w={84} h={84} r={16} photo={false} />
+                  <PodCover e={e} w={84} h={84} r={16} />
                   <View style={{ flex: 1, gap: 3 }}>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                       <View importantForAccessibility="no" style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: lc }} />

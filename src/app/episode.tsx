@@ -272,7 +272,7 @@ export default function EpisodeScreen() {
           {next ? (
             <Pressable onPress={() => router.replace({ pathname: "/episode", params: { id: next.id } })} accessibilityRole="button" accessibilityLabel={`${t("podNext")}: ${titleOf(next, sc)}`}
               style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 14, padding: 12, borderRadius: 20, borderWidth: 1, borderColor: th.line, backgroundColor: th.surface, opacity: pressed ? 0.88 : 1, boxShadow: "0 4px 16px rgba(30,25,20,0.08)" })}>
-              <PodCover e={next} w={72} h={72} r={14} photo={false} />
+              <PodCover e={next} w={72} h={72} r={14} />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.6, color: th.muted }}>{t("podNext").toUpperCase()}</Text>
                 <Text numberOfLines={2} style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 24, color: th.ink }}>{titleOf(next, sc)}</Text>

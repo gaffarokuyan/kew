@@ -10,7 +10,6 @@ import { levelCol, shade, useTheme } from "@/ui/theme";
  * Episode artwork. Uses the episode's `cover` image when the manifest has one (falls back if it fails to load),
  * otherwise draws a level-coloured gradient with a kilim medallion and a headphone mark.
  */
-/** `photo={false}` keeps the level-coloured art even when the episode has a cover photo (list thumbnails stay told apart by level). */
 export function PodCover({ e, w, h, r = 16, icon = true, photo = true, style }: { e: Episode; w: number | "100%"; h: number; r?: number; icon?: boolean; photo?: boolean; style?: StyleProp<ViewStyle> }) {
   const th = useTheme();
   const [bad, setBad] = useState(false);
