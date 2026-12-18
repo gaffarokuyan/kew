@@ -35,12 +35,13 @@ export function jujiNodes(sad = false, opt: { mood?: Mood; scarf?: boolean; halo
   ] : [];
   const open = mood === "excited";
   const beak: JNode[] = open ? [
-    { t: "path", p: { d: "M66.5 38 L84 39.5 L67 45.5Z", fill: C.mouth } },
-    { t: "path", p: { d: "M66 33.5 Q78 33 87 37 L66.8 39.5Z", fill: C.beak, ...line, strokeWidth: 2.2 } },
-    { t: "path", p: { d: "M67 43 Q76 43 82 45.5 Q75 49.5 67.5 47.5Z", fill: C.beakLow, ...line, strokeWidth: 2.2 } },
+    { t: "path", p: { d: "M47.699999999999996 41.7 Q51.5 52.7 55.300000000000004 41.7 Q51.5 46.7 47.699999999999996 41.7Z", fill: C.mouth, ...line, strokeWidth: 2 } },
+    { t: "path", p: { d: "M48.9 48.900000000000006 Q51.5 47.7 54.1 48.900000000000006 Q51.5 53.7 48.9 48.900000000000006Z", fill: C.beakLow, ...line, strokeWidth: 2 } },
+    { t: "path", p: { d: "M46.9 38.2 Q51.5 36.0 56.1 38.2 Q52.5 43.2 51.5 45.7 Q50.5 43.2 46.9 38.2Z", fill: C.beak, ...line, strokeWidth: 2.2 } },
   ] : [
-    { t: "path", p: { d: "M66 34.5 Q78 34 87 38.5 L66.6 40Z", fill: C.beak, ...line, strokeWidth: 2.2 } },
-    { t: "path", p: { d: "M66.6 40 L87 38.5 Q78 43.5 67 43.5Z", fill: mood === "sad" ? C.beak : C.beakLow, ...line, strokeWidth: 2.2 } },
+    { t: "path", p: { d: "M46.9 38.2 Q51.5 36.0 56.1 38.2 Q52.7 45.35 51.5 48.5 Q50.3 45.35 46.9 38.2Z", fill: C.beak, ...line, strokeWidth: 2.2 } },
+    { t: "path", p: { d: "M51.5 37.1 Q56.1 37.1 56.1 38.2 Q52.7 45.35 51.5 48.5Z", fill: mood === "sad" ? C.beak : C.beakLow } },
+    { t: "path", p: { d: "M46.9 38.2 Q51.5 36.0 56.1 38.2 Q52.7 45.35 51.5 48.5 Q50.3 45.35 46.9 38.2Z", fill: "none", ...line, strokeWidth: 2.2, k: "beakLine" } },
   ];
   const extras: JNode[] = [];
   if (open) extras.push({ t: "path", p: { d: "M88 18 v8 M84 22 h8", stroke: C.beak, strokeWidth: 2.6, strokeLinecap: "round", fill: "none" } });
@@ -63,7 +64,7 @@ export function jujiNodes(sad = false, opt: { mood?: Mood; scarf?: boolean; halo
     { t: "ellipse", p: { cx: 58, cy: 77, rx: 25.5, ry: 21.5, ...hp } },
     { t: "path", p: { d: "M45.6 44 H58.4 V60 H45.6Z", ...hp } },
     { t: "circle", p: { cx: hx, cy: hy, r: hr, ...hp } },
-    { t: "path", p: { d: open ? "M66 33.5 Q78 33 87 37 L82 45.5 Q75 49.5 67.5 47.5Z" : "M66 34.5 Q78 34 87 38.5 Q78 43.5 67 43.5Z", ...hp } },
+    { t: "path", p: { d: open ? "M46.9 38.2 Q51.5 36.0 56.1 38.2 L54.1 48.900000000000006 Q51.5 53.7 48.9 48.900000000000006Z" : "M46.9 38.2 Q51.5 36.0 56.1 38.2 Q52.7 45.35 51.5 48.5 Q50.3 45.35 46.9 38.2Z", ...hp } },
   ] : [];
   return [
     { t: "ellipse", p: { cx: 57, cy: 113, rx: 22, ry: 3.6, fill: C.shadow } },
@@ -84,8 +85,8 @@ export function jujiNodes(sad = false, opt: { mood?: Mood; scarf?: boolean; halo
     // head
     { t: "circle", p: { cx: hx, cy: hy, r: hr, fill: C.body, ...line } },
     { t: "path", p: { d: `M${hx - 10.5} ${hy - 9.5} Q${hx} ${hy - 19.5} ${hx + 10.5} ${hy - 9.5} Q${hx} ${hy - 6} ${hx - 10.5} ${hy - 9.5}Z`, fill: C.crest } },
-    { t: "ellipse", p: { cx: hx - 9.5, cy: hy + 6, rx: 2.8, ry: 1.8, fill: C.cheek } },
-    { t: "ellipse", p: { cx: hx + 8, cy: hy + 6.5, rx: 2.8, ry: 1.8, fill: C.cheek } },
+    { t: "ellipse", p: { cx: hx - 10.5, cy: hy + 5.5, rx: 2.6, ry: 1.8, fill: C.cheek } },
+    { t: "ellipse", p: { cx: hx + 9.5, cy: hy + 5.5, rx: 2.6, ry: 1.8, fill: C.cheek } },
     ...brows, ...eyes, ...beak, ...extras,
   ];
 }
@@ -95,9 +96,9 @@ const attr = (k: string) => k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 export function jujiSvg(sad = false, opts: { size?: number; mono?: string; noShadow?: boolean; viewBox?: string; mood?: Mood } = {}): string {
   const s = opts.size ?? 120;
   // mono: a one-colour silhouette with the eyes, nose and mouth cut out (Android themed icon)
-  const isFeature = (n: JNode) => n.t === "ellipse" && n.p.fill === JUJI_COL.ink; // the eyes
+  const isFeature = (n: JNode) => (n.t === "ellipse" && n.p.fill === JUJI_COL.ink) || n.p.k === "beakLine"; // the eyes and the beak outline
   const ser = (n: JNode, cut = false): string => {
-    const p = { ...n.p };
+    const p = { ...n.p }; delete p.k;
     if (opts.mono) { for (const k of ["fill", "stroke"]) if (p[k] && p[k] !== "none") p[k] = cut ? "#000" : "#fff"; delete p.opacity; }
     const a = Object.entries(p).map(([k, v]) => `${attr(k)}="${v}"`).join(" ");
     return n.c ? `<g ${a}>${n.c.map((c) => ser(c, cut)).join("")}</g>` : `<${n.t} ${a}/>`;

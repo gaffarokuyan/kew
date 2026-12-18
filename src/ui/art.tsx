@@ -23,7 +23,7 @@ export function Sun({ size = 34, color }: { size?: number; color?: string }) {
 }
 
 function jNode(n: JNode, k: number): React.ReactElement {
-  const { p } = n;
+  const { k: _k, ...p } = n.p;
   if (n.t === "circle") return <Circle key={k} {...p} />;
   if (n.t === "ellipse") return <Ellipse key={k} {...p} />;
   if (n.t === "g") return <G key={k} {...p}>{n.c?.map(jNode)}</G>;
