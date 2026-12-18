@@ -104,7 +104,8 @@ Test için Playwright kullanılabilir (localStorage `kew:v3` içine durum yazıp
 
 ## 4. Podcast
 
-- 32 bölüm: Kurmancî 20 (A1×5, A2×6, B1×2, B2×4, C1×3), Soranî 12 (A1×4, A2×4, B1×2, B2×2).
+- 38 bölüm: Kurmancî 20 (A1×5, A2×6, B1×2, B2×4, C1×3), Soranî 12 (A1×4, A2×4, B1×2, B2×2).
+- **İngilizce (Aralık 2026): "Avesta's Corner"**, A1/A2/B1 × 2 (eng-a1-01…eng-b1-02). Sunucu Avesta: Amed'li, Bristol'da İngilizce öğretmeni (kullanıcı seçti; önce Emma). Metin `tools/podcast/eng.py` (anlamlar yalnızca Türkçe), ses `tools/podcast/avesta_pod.py` (ElevenLabs "Alice" `Xb7hH8MSUJpSbSDYk0k2`, İngiliz aksanı, eleven_v4, hız A1 0.9 / A2 0.95 / B1 1.0, anahtar `~/.secrets/elevenlabs`). "it's Avesta" kalıbı "Esther" gibi duyuluyor: "I'm Avesta" / "this is Avesta" yaz. İngilizce kursta Podcast sekmesi bölüm varsa görünür; sunucu `hostOf()` (podcast.ts).
 - **Aralık 2026, Rojda radyo programları (Dengê Rojê):** kmr-b2-03/04, kmr-c1-01/02/03 tek kişilik monolog. Metin `tools/podcast/kmr3.py`, ses `tools/podcast/rojda_pod.py` (ses `YfuUMLPNh4PiwLxNOlJZ`, eleven_v4, ckb, Arap harfi `kuar.py`, bütün metin TEK istek, with-timestamps ile satır başları; anahtar `~/.secrets/elevenlabs3`). Podcast seviyesi C1 olabilir (`Episode.lvl: Level | "C1"`). Yeni bölüm eklemek: `tools/podcast/<kaynak>.py` → `dialog.py <id…>` → `add.py <kaynak>` (podcasts.json'a ekler, version'ı artırır). Özgün metinler, kelimeler ve 3 soruluk test.
 - Metinler: `tools/podcast/kmr.py`, `tools/podcast/ckb.py` (+ `ckb_lat.txt`: Mazdek ile Latin'e çevrilmiş satırlar).
 - Sesler gh-pages'te: `https://gaffarokuyan.github.io/kew/pod/<id>.mp3`. Uygulama sesi internetten çeker,

@@ -1,5 +1,5 @@
 {
- "version": 13,
+ "version": 14,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -4512,6 +4512,780 @@
     }
    ],
    "dur": 75.8
+  },
+  {
+   "id": "eng-a1-01",
+   "course": "eng",
+   "lvl": "A1",
+   "n": 1,
+   "title": "Hello, I'm Avesta!",
+   "name": "Merhaba, ben Avesta!",
+   "sub": "Tanışma · to be, have got",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-01.mp3",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello and welcome to Avesta's Corner! My name is Avesta.",
+     "m": "Merhaba, Avesta'nın Köşesi'ne hoş geldin! Benim adım Avesta.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "I'm twenty-eight years old. I'm Kurdish and I'm from Amed. Now I live in Bristol, a city in England.",
+     "m": "Yirmi sekiz yaşındayım. Kürdüm ve Amed'liyim. Şimdi İngiltere'de bir şehir olan Bristol'da yaşıyorum.",
+     "at": 5.25
+    },
+    {
+     "s": "Avesta",
+     "t": "I'm an English teacher. I love my job.",
+     "m": "Ben bir İngilizce öğretmeniyim. İşimi çok seviyorum.",
+     "at": 12.61
+    },
+    {
+     "s": "Avesta",
+     "t": "I have a small family. My mum is a nurse and my dad is a cook.",
+     "m": "Küçük bir ailem var. Annem hemşire, babam aşçı.",
+     "at": 15.73
+    },
+    {
+     "s": "Avesta",
+     "t": "I have one brother. His name is Baran. He is very funny.",
+     "m": "Bir erkek kardeşim var. Adı Baran. Çok komik biridir.",
+     "at": 20.37
+    },
+    {
+     "s": "Avesta",
+     "t": "I also have a cat. Her name is Biscuit, and she is orange.",
+     "m": "Bir de kedim var. Adı Bisküvi, turuncu renkli.",
+     "at": 25.17
+    },
+    {
+     "s": "Avesta",
+     "t": "I like tea, books and long walks. I don't like rainy days, but in England it rains a lot!",
+     "m": "Çayı, kitapları ve uzun yürüyüşleri severim. Yağmurlu günleri sevmem ama İngiltere'de çok yağmur yağar!",
+     "at": 29.89
+    },
+    {
+     "s": "Avesta",
+     "t": "Now it's your turn. What's your name? Where are you from?",
+     "m": "Şimdi sıra sende. Adın ne? Nerelisin?",
+     "at": 37.81
+    },
+    {
+     "s": "Avesta",
+     "t": "Say it out loud: My name is… I'm from…",
+     "m": "Yüksek sesle söyle: Benim adım… Ben …lıyım.",
+     "at": 41.97
+    },
+    {
+     "s": "Avesta",
+     "t": "Great job! See you next time. Bye!",
+     "m": "Harika! Bir dahaki sefere görüşürüz. Hoşça kal!",
+     "at": 46.45
+    }
+   ],
+   "words": [
+    [
+     "nurse",
+     "hemşire"
+    ],
+    [
+     "cook",
+     "aşçı"
+    ],
+    [
+     "brother",
+     "erkek kardeş"
+    ],
+    [
+     "funny",
+     "komik"
+    ],
+    [
+     "rainy",
+     "yağmurlu"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta nereli?",
+     "o": [
+      "Amed",
+      "Bristol",
+      "İstanbul"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'nın babası ne iş yapıyor?",
+     "o": [
+      "Aşçı",
+      "Öğretmen",
+      "Hemşire"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta neyi sevmiyor?",
+     "o": [
+      "Yağmurlu günleri",
+      "Çayı",
+      "Kitapları"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 50.3
+  },
+  {
+   "id": "eng-a1-02",
+   "course": "eng",
+   "lvl": "A1",
+   "n": 2,
+   "title": "My day",
+   "name": "Benim günüm",
+   "sub": "Günlük rutin · geniş zaman, saatler",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-02.mp3",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hi everyone, I'm Avesta! Today I want to tell you about my day.",
+     "m": "Herkese merhaba, ben Avesta! Bugün sana günümü anlatmak istiyorum.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "I get up at seven o'clock. First, I drink a big cup of tea.",
+     "m": "Saat yedide kalkarım. Önce büyük bir fincan çay içerim.",
+     "at": 5.57
+    },
+    {
+     "s": "Avesta",
+     "t": "Then I have a shower and I get dressed.",
+     "m": "Sonra duş alırım ve giyinirim.",
+     "at": 10.37
+    },
+    {
+     "s": "Avesta",
+     "t": "For breakfast, I usually eat eggs and toast.",
+     "m": "Kahvaltıda genellikle yumurta ve kızarmış ekmek yerim.",
+     "at": 13.17
+    },
+    {
+     "s": "Avesta",
+     "t": "I go to work by bus. The bus is slow, so I read a book.",
+     "m": "İşe otobüsle giderim. Otobüs yavaş, bu yüzden kitap okurum.",
+     "at": 16.45
+    },
+    {
+     "s": "Avesta",
+     "t": "I start work at nine. I teach English to children and adults.",
+     "m": "Dokuzda işe başlarım. Çocuklara ve yetişkinlere İngilizce öğretirim.",
+     "at": 21.33
+    },
+    {
+     "s": "Avesta",
+     "t": "At one o'clock I have lunch with my friends.",
+     "m": "Saat birde arkadaşlarımla öğle yemeği yerim.",
+     "at": 25.89
+    },
+    {
+     "s": "Avesta",
+     "t": "I finish work at five and I go home.",
+     "m": "Beşte işi bitiririm ve eve giderim.",
+     "at": 28.72
+    },
+    {
+     "s": "Avesta",
+     "t": "In the evening, I cook dinner and I play with my cat.",
+     "m": "Akşam yemek pişiririm ve kedimle oynarım.",
+     "at": 31.52
+    },
+    {
+     "s": "Avesta",
+     "t": "I go to bed at eleven. What time do you go to bed?",
+     "m": "On birde yatarım. Sen saat kaçta yatarsın?",
+     "at": 34.98
+    },
+    {
+     "s": "Avesta",
+     "t": "Thank you for listening. Have a lovely day!",
+     "m": "Dinlediğin için teşekkürler. Güzel bir gün geçir!",
+     "at": 38.77
+    }
+   ],
+   "words": [
+    [
+     "get up",
+     "kalkmak"
+    ],
+    [
+     "get dressed",
+     "giyinmek"
+    ],
+    [
+     "breakfast",
+     "kahvaltı"
+    ],
+    [
+     "lunch",
+     "öğle yemeği"
+    ],
+    [
+     "go to bed",
+     "yatmak"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta saat kaçta kalkıyor?",
+     "o": [
+      "Yedide",
+      "Sekizde",
+      "Dokuzda"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta işe nasıl gidiyor?",
+     "o": [
+      "Otobüsle",
+      "Bisikletle",
+      "Yürüyerek"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta akşam ne yapıyor?",
+     "o": [
+      "Yemek pişirip kedisiyle oynuyor",
+      "Spor salonuna gidiyor",
+      "Televizyon izliyor"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 42.3
+  },
+  {
+   "id": "eng-a2-01",
+   "course": "eng",
+   "lvl": "A2",
+   "n": 1,
+   "title": "A weekend in Istanbul",
+   "name": "İstanbul'da bir hafta sonu",
+   "sub": "Seyahat · geçmiş zaman (past simple)",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-01.mp3",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello, this is Avesta again! Last month, I visited Istanbul for the first time.",
+     "m": "Merhaba, yine ben Avesta! Geçen ay İstanbul'u ilk kez ziyaret ettim.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "I arrived on Friday evening. The city was so big and so beautiful!",
+     "m": "Cuma akşamı vardım. Şehir o kadar büyük ve o kadar güzeldi ki!",
+     "at": 6.69
+    },
+    {
+     "s": "Avesta",
+     "t": "On Saturday morning, I had a Turkish breakfast. There was cheese, olives, tomatoes, honey and, of course, lots of tea.",
+     "m": "Cumartesi sabahı Türk kahvaltısı yaptım. Peynir, zeytin, domates, bal ve tabii ki bolca çay vardı.",
+     "at": 12.53
+    },
+    {
+     "s": "Avesta",
+     "t": "After breakfast, I took a ferry across the Bosphorus. The view was amazing.",
+     "m": "Kahvaltıdan sonra Boğaz'ı vapurla geçtim. Manzara muhteşemdi.",
+     "at": 21.53
+    },
+    {
+     "s": "Avesta",
+     "t": "I fed the seagulls with simit. They were very hungry!",
+     "m": "Martıları simitle besledim. Çok açlardı!",
+     "at": 27.04
+    },
+    {
+     "s": "Avesta",
+     "t": "In the afternoon, I walked around the Grand Bazaar. I bought a small carpet for my flat.",
+     "m": "Öğleden sonra Kapalıçarşı'yı gezdim. Evim için küçük bir halı aldım.",
+     "at": 30.85
+    },
+    {
+     "s": "Avesta",
+     "t": "People were very kind and helpful everywhere.",
+     "m": "İnsanlar her yerde çok nazik ve yardımseverdi.",
+     "at": 36.45
+    },
+    {
+     "s": "Avesta",
+     "t": "On Sunday, it rained, so I went to a museum and then I ate baklava in a little café.",
+     "m": "Pazar günü yağmur yağdı, ben de bir müzeye gittim, sonra küçük bir kafede baklava yedim.",
+     "at": 39.57
+    },
+    {
+     "s": "Avesta",
+     "t": "I spoke Turkish with the shopkeepers and Kurdish with a taxi driver from Amed!",
+     "m": "Esnafla Türkçe, Amed'li bir taksi şoförüyle de Kürtçe konuştum!",
+     "at": 45.52
+    },
+    {
+     "s": "Avesta",
+     "t": "It was a short trip, but I want to go back soon. Where did you go last weekend?",
+     "m": "Kısa bir yolculuktu ama yakında tekrar gitmek istiyorum. Sen geçen hafta sonu nereye gittin?",
+     "at": 50.53
+    },
+    {
+     "s": "Avesta",
+     "t": "See you next time. Bye for now!",
+     "m": "Bir dahaki sefere görüşürüz. Şimdilik hoşça kal!",
+     "at": 55.73
+    }
+   ],
+   "words": [
+    [
+     "arrive",
+     "varmak"
+    ],
+    [
+     "ferry",
+     "vapur"
+    ],
+    [
+     "seagull",
+     "martı"
+    ],
+    [
+     "kind",
+     "nazik"
+    ],
+    [
+     "trip",
+     "yolculuk, gezi"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta Boğaz'ı nasıl geçti?",
+     "o": [
+      "Vapurla",
+      "Köprüden yürüyerek",
+      "Taksiyle"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta Kapalıçarşı'dan ne aldı?",
+     "o": [
+      "Küçük bir halı",
+      "Bir çanta",
+      "Çay bardakları"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Pazar günü hava nasıldı?",
+     "o": [
+      "Yağmurluydu",
+      "Güneşliydi",
+      "Karlıydı"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 58.7
+  },
+  {
+   "id": "eng-a2-02",
+   "course": "eng",
+   "lvl": "A2",
+   "n": 2,
+   "title": "At the market",
+   "name": "Pazarda",
+   "sub": "Alışveriş · would like, how much, some/any",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-02.mp3",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hi there, Avesta here! Every Saturday, I go to the market near my house.",
+     "m": "Merhaba, ben Avesta! Her cumartesi evimin yakınındaki pazara giderim.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "I love markets. They are noisy, colourful and full of life.",
+     "m": "Pazarları çok severim. Gürültülü, rengârenk ve hayat dolu.",
+     "at": 5.81
+    },
+    {
+     "s": "Avesta",
+     "t": "Today I need some vegetables, some fruit and a loaf of bread.",
+     "m": "Bugün biraz sebzeye, biraz meyveye ve bir somun ekmeğe ihtiyacım var.",
+     "at": 10.93
+    },
+    {
+     "s": "Avesta",
+     "t": "At the first stall, I ask: Excuse me, how much are the tomatoes?",
+     "m": "İlk tezgâhta sorarım: Afedersiniz, domatesler ne kadar?",
+     "at": 15.41
+    },
+    {
+     "s": "Avesta",
+     "t": "The seller says: Two pounds a kilo. They're very fresh today.",
+     "m": "Satıcı der ki: Kilosu iki sterlin. Bugün çok taze.",
+     "at": 20.21
+    },
+    {
+     "s": "Avesta",
+     "t": "I say: I'd like one kilo, please. And do you have any cucumbers?",
+     "m": "Ben derim ki: Bir kilo istiyorum lütfen. Salatalığınız var mı?",
+     "at": 24.53
+    },
+    {
+     "s": "Avesta",
+     "t": "Sorry, we don't have any cucumbers today, but we have some lovely peppers.",
+     "m": "Üzgünüm, bugün hiç salatalığımız yok ama çok güzel biberlerimiz var.",
+     "at": 29.57
+    },
+    {
+     "s": "Avesta",
+     "t": "Then I buy some strawberries. They're a bit expensive, but they smell wonderful.",
+     "m": "Sonra biraz çilek alırım. Biraz pahalılar ama harika kokuyorlar.",
+     "at": 34.37
+    },
+    {
+     "s": "Avesta",
+     "t": "Here are some useful phrases: How much is it? I'd like… Can I pay by card?",
+     "m": "İşte bazı faydalı kalıplar: Ne kadar? … istiyorum. Kartla ödeyebilir miyim?",
+     "at": 40.21
+    },
+    {
+     "s": "Avesta",
+     "t": "And always say thank you! A smile is free at every market.",
+     "m": "Ve her zaman teşekkür et! Her pazarda gülümseme bedavadır.",
+     "at": 46.77
+    },
+    {
+     "s": "Avesta",
+     "t": "That's all for today. Happy shopping!",
+     "m": "Bugünlük bu kadar. İyi alışverişler!",
+     "at": 51.65
+    }
+   ],
+   "words": [
+    [
+     "stall",
+     "tezgâh"
+    ],
+    [
+     "seller",
+     "satıcı"
+    ],
+    [
+     "fresh",
+     "taze"
+    ],
+    [
+     "expensive",
+     "pahalı"
+    ],
+    [
+     "pay by card",
+     "kartla ödemek"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Domatesin kilosu kaç sterlin?",
+     "o": [
+      "İki",
+      "Bir",
+      "Beş"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Satıcıda bugün ne yok?",
+     "o": [
+      "Salatalık",
+      "Biber",
+      "Domates"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'ya göre çilekler nasıl?",
+     "o": [
+      "Biraz pahalı ama harika kokuyor",
+      "Ucuz ve taze",
+      "Küçük ve ekşi"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 55.1
+  },
+  {
+   "id": "eng-b1-01",
+   "course": "eng",
+   "lvl": "B1",
+   "n": 1,
+   "title": "How I learned a new language",
+   "name": "Yeni bir dili nasıl öğrendim",
+   "sub": "Deneyim · present perfect, tavsiye verme",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-01.mp3",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello and welcome back to Avesta's Corner. Today's topic is close to my heart: learning a new language.",
+     "m": "Merhaba, Avesta'nın Köşesi'ne tekrar hoş geldin. Bugünün konusu kalbime çok yakın: yeni bir dil öğrenmek.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "I started learning English at school in Amed when I was twelve, and I've made a lot of mistakes along the way.",
+     "m": "İngilizce öğrenmeye on iki yaşında Amed'de okulda başladım ve bu yolda çok hata yaptım.",
+     "at": 8.53
+    },
+    {
+     "s": "Avesta",
+     "t": "At first, I tried to learn everything from grammar books. Honestly, it was boring, and I gave up after a month.",
+     "m": "İlk başta her şeyi dilbilgisi kitaplarından öğrenmeye çalıştım. Açıkçası sıkıcıydı ve bir ay sonra bıraktım.",
+     "at": 15.33
+    },
+    {
+     "s": "Avesta",
+     "t": "Then a friend gave me some advice: learn a little every day, and make it fun.",
+     "m": "Sonra bir arkadaşım bana bir tavsiye verdi: her gün biraz öğren ve bunu eğlenceli hâle getir.",
+     "at": 23.09
+    },
+    {
+     "s": "Avesta",
+     "t": "So I started listening to podcasts on the way to work, just like you're doing now.",
+     "m": "Ben de işe giderken podcast dinlemeye başladım, tıpkı şu an senin yaptığın gibi.",
+     "at": 28.93
+    },
+    {
+     "s": "Avesta",
+     "t": "I've also watched lots of English series with subtitles. You'd be surprised how much you can pick up.",
+     "m": "Bir sürü İngiliz dizisini de altyazıyla izledim. Ne kadar çok şey kapabildiğine şaşırırsın.",
+     "at": 33.97
+    },
+    {
+     "s": "Avesta",
+     "t": "The hardest part for me has been speaking. When I first moved to England, I was afraid of sounding silly.",
+     "m": "Benim için en zor kısım konuşmak oldu. İngiltere'ye ilk taşındığımda komik duruma düşmekten korkuyordum.",
+     "at": 40.29
+    },
+    {
+     "s": "Avesta",
+     "t": "But here's the secret: nobody cares about your mistakes as much as you do. People are just happy that you're trying.",
+     "m": "Ama işin sırrı şu: kimse senin hatalarını senin kadar umursamıyor. İnsanlar sadece denediğin için mutlu oluyor.",
+     "at": 46.93
+    },
+    {
+     "s": "Avesta",
+     "t": "If you want my advice, set a small goal, like five minutes a day, and don't break the chain.",
+     "m": "Tavsiyemi istersen küçük bir hedef koy, mesela günde beş dakika, ve zinciri kırma.",
+     "at": 54.69
+    },
+    {
+     "s": "Avesta",
+     "t": "Have you ever felt shy when speaking English? Remember, every expert was once a beginner.",
+     "m": "Hiç İngilizce konuşurken utandın mı? Unutma, her uzman bir zamanlar acemiydi.",
+     "at": 61.01
+    },
+    {
+     "s": "Avesta",
+     "t": "Thanks for listening, and keep going. See you next time!",
+     "m": "Dinlediğin için teşekkürler, devam et. Bir dahaki sefere görüşürüz!",
+     "at": 67.33
+    }
+   ],
+   "words": [
+    [
+     "give up",
+     "pes etmek, bırakmak"
+    ],
+    [
+     "advice",
+     "tavsiye"
+    ],
+    [
+     "pick up",
+     "(dili) kapmak, öğrenmek"
+    ],
+    [
+     "afraid of",
+     "…den korkmak"
+    ],
+    [
+     "break the chain",
+     "zinciri kırmak"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta İngilizce öğrenmeye nerede başladı?",
+     "o": [
+      "Amed'de okulda",
+      "Bristol'da",
+      "İstanbul'da"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'ya göre en zor kısım neydi?",
+     "o": [
+      "Konuşmak",
+      "Okumak",
+      "Dinlemek"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'nın tavsiyesi ne?",
+     "o": [
+      "Küçük bir hedef koyup her gün devam etmek",
+      "Sadece dilbilgisi kitabı okumak",
+      "Haftada bir kez çok çalışmak"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 71.9
+  },
+  {
+   "id": "eng-b1-02",
+   "course": "eng",
+   "lvl": "B1",
+   "n": 2,
+   "title": "Small habits, big changes",
+   "name": "Küçük alışkanlıklar, büyük değişimler",
+   "sub": "Alışkanlıklar · used to, should, fikir bildirme",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-02.mp3",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hi everyone, it's Avesta. Today I'd like to talk about something that has changed my life: small habits.",
+     "m": "Herkese merhaba, ben Avesta. Bugün hayatımı değiştiren bir şeyden bahsetmek istiyorum: küçük alışkanlıklar.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "A few years ago, I used to check my phone the moment I woke up. I used to feel stressed before I even got out of bed.",
+     "m": "Birkaç yıl önce uyanır uyanmaz telefonuma bakardım. Daha yataktan çıkmadan stresli hissederdim.",
+     "at": 8.45
+    },
+    {
+     "s": "Avesta",
+     "t": "Then I read that big changes rarely work, but tiny ones often do.",
+     "m": "Sonra büyük değişikliklerin nadiren işe yaradığını, küçük olanların ise çoğu zaman işe yaradığını okudum.",
+     "at": 16.05
+    },
+    {
+     "s": "Avesta",
+     "t": "So I decided to change just one thing. Now I leave my phone in the kitchen at night.",
+     "m": "Ben de sadece tek bir şeyi değiştirmeye karar verdim. Artık geceleri telefonumu mutfakta bırakıyorum.",
+     "at": 21.57
+    },
+    {
+     "s": "Avesta",
+     "t": "Instead, I drink a glass of water and read two pages of a book. That's all.",
+     "m": "Onun yerine bir bardak su içiyor ve bir kitaptan iki sayfa okuyorum. Hepsi bu.",
+     "at": 27.49
+    },
+    {
+     "s": "Avesta",
+     "t": "It doesn't sound like much, does it? But after a month, I felt calmer, and I'd finished three books.",
+     "m": "Pek bir şey gibi gelmiyor, değil mi? Ama bir ay sonra daha sakin hissediyordum ve üç kitap bitirmiştim.",
+     "at": 32.85
+    },
+    {
+     "s": "Avesta",
+     "t": "In my opinion, the trick is to make a habit so easy that you can't say no.",
+     "m": "Bence işin püf noktası, bir alışkanlığı hayır diyemeyeceğin kadar kolay yapmak.",
+     "at": 39.65
+    },
+    {
+     "s": "Avesta",
+     "t": "You should also link a new habit to an old one. For example: after I brush my teeth, I learn five new words.",
+     "m": "Yeni bir alışkanlığı eski bir alışkanlığa bağlaman da gerekir. Örneğin: dişlerimi fırçaladıktan sonra beş yeni kelime öğreniyorum.",
+     "at": 44.85
+    },
+    {
+     "s": "Avesta",
+     "t": "And don't be too hard on yourself. If you miss a day, just start again tomorrow.",
+     "m": "Ve kendine fazla yüklenme. Bir günü kaçırırsan yarın yeniden başla.",
+     "at": 52.69
+    },
+    {
+     "s": "Avesta",
+     "t": "So, here's my question for you: what's one tiny habit you could start today?",
+     "m": "O zaman sana sorum şu: bugün başlayabileceğin küçücük bir alışkanlık ne olabilir?",
+     "at": 58.13
+    },
+    {
+     "s": "Avesta",
+     "t": "Take care, and I'll see you in the next episode of Avesta's Corner.",
+     "m": "Kendine iyi bak, Avesta'nın Köşesi'nin bir sonraki bölümünde görüşürüz.",
+     "at": 63.97
+    }
+   ],
+   "words": [
+    [
+     "habit",
+     "alışkanlık"
+    ],
+    [
+     "used to",
+     "eskiden …rdı"
+    ],
+    [
+     "rarely",
+     "nadiren"
+    ],
+    [
+     "calm",
+     "sakin"
+    ],
+    [
+     "be hard on yourself",
+     "kendine yüklenmek"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta eskiden uyanır uyanmaz ne yapardı?",
+     "o": [
+      "Telefonuna bakardı",
+      "Koşuya çıkardı",
+      "Kahve içerdi"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta artık geceleri telefonunu nerede bırakıyor?",
+     "o": [
+      "Mutfakta",
+      "Yatağının yanında",
+      "İş yerinde"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'ya göre bir günü kaçırırsan ne yapmalısın?",
+     "o": [
+      "Yarın yeniden başlamalısın",
+      "Her şeyi bırakmalısın",
+      "İki katı çalışmalısın"
+     ],
+     "a": 0
+    }
+   ],
+   "dur": 69.0
   }
  ]
 }

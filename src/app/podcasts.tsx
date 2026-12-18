@@ -37,7 +37,7 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: tab ? 14 : 4, gap: 18, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         <View style={{ flexDirection: "row", gap: 14, alignItems: "center", padding: 16, borderRadius: 16, borderTopLeftRadius: 4, backgroundColor: th.panel }}>
           <Avatar name={hostOf(course)} size={56} />
-          <Text style={{ flex: 1, fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 21, color: th.panelInk }}>{t(hostOf(course) === "Emma" ? "podLeadEng" : "podLead")}</Text>
+          <Text style={{ flex: 1, fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 21, color: th.panelInk }}>{t(hostOf(course) === "Avesta" ? "podLeadEng" : "podLead")}</Text>
         </View>
         {!eps.length ? <Text style={{ fontFamily: F.italic, fontSize: TS.md, color: th.muted, textAlign: "center", paddingVertical: 30 }}>{t("podEmpty")}</Text> : null}
         {levels.length ? (

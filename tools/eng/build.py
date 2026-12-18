@@ -19,6 +19,7 @@ SRC = pathlib.Path(__file__).parent
 FILES = ["a1.txt", "a2.txt", "b1.txt"]
 
 CHARS = {
+    "Avesta": {"c": "#E5484D", "hair": "#2b1a12", "g": "f"},  # podcast sunucusu
     "Emma": {"c": "#d24d7a", "hair": "#c9852e", "g": "f"},
     "Tom": {"c": "#1c8fc7", "hair": "#6b3e1c", "g": "m"},
     "Mr Brown": {"c": "#5b6b7c", "hair": "#9a9a9a", "g": "m", "moust": 1},

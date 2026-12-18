@@ -41,8 +41,8 @@ export async function loadPods() {
 
 export const usePodsVersion = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => ver);
 export const episodesFor = (c: CourseId) => M.episodes.filter((e) => e.course === c).sort((a, b) => a.lvl.localeCompare(b.lvl) || a.n - b.n);
-/** Who presents a course's podcast: Juji the hedgehog (Kurdish), Emma (English). */
-export const hostOf = (c: CourseId) => (c === "eng" ? "Emma" : "Juji");
+/** Who presents a course's podcast: Juji the hedgehog (Kurdish), Avesta (English; from Amed, teaches in Bristol). */
+export const hostOf = (c: CourseId) => (c === "eng" ? "Avesta" : "Juji");
 export const episode = (id: string) => M.episodes.find((e) => e.id === id);
 /** Line being spoken at second `sec` (needs `at` timings). */
 export const lineAt = (e: Episode, sec: number) => { let k = -1; e.lines.forEach((l, i) => { if (l.at != null && l.at <= sec) k = i; }); return k; };

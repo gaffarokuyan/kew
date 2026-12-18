@@ -66,6 +66,11 @@ export function ucol(hex: string, th: Theme) {
     case "#d9822b": return th.ochre;
     case "#d24d7a": return th.sor;
     case "#138a87": return th.turq;
+    // English / German / Zazakî unit colours (older kilim set)
+    case "#2f6b4f": return th.sor;
+    case "#34488f": return th.sky;
+    case "#b83440": return th.turq;
+    case "#855700": return th.ochre;
     default: return hex;
   }
 }
