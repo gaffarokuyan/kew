@@ -20,6 +20,8 @@ const light = {
   panel: "#1F2A5A", panelInk: "#FFFFFF",
   cta: "#F5A524", ctaInk: "#1F2A5A", weave: "#D9850B",
   locked: "#DCE9F3", lockedDeep: "#8CA3BE", shadow: "rgba(31,42,90,0.12)", dark: false,
+  /* Word tiles: night-navy stone with a beak-gold rim (build exercise, flashcards). */
+  tile: "#1F2A5A", tileInk: "#FFD27A", tileRim: "#F5A524", tileEdge: "#B8721A",
 };
 const dark: typeof light = {
   bg: "#1F2A5A", surface: "#28356D", surface2: "#31407D", line: "#3D4D8B", line2: "#5465A3",
@@ -32,6 +34,7 @@ const dark: typeof light = {
   panel: "#17204A", panelInk: "#FFFFFF",
   cta: "#F5A524", ctaInk: "#1F2A5A", weave: "#F5A524",
   locked: "#2E3B74", lockedDeep: "#6576AE", shadow: "rgba(0,0,0,0.35)", dark: true,
+  tile: "#121A40", tileInk: "#FFD27A", tileRim: "#F5A524", tileEdge: "#9A5E10",
 };
 export type Theme = typeof light;
 export const useTheme = (): Theme => (useColorScheme() === "dark" ? dark : light);

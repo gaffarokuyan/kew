@@ -9,7 +9,7 @@ import { Diamond, Juji, KilimRule, Medallion } from "@/ui/art";
 import { CourseBadge } from "@/ui/CourseBadge";
 import { Icon } from "@/ui/icons";
 import { Btn, H2, Meter } from "@/ui/kit";
-import { F, levelCol, TS, useTheme } from "@/ui/theme";
+import { alpha, F, levelCol, TS, useTheme } from "@/ui/theme";
 
 const lvlPct = (l: string, s: State) => { const ns = NODES.filter((n) => SECTIONS[UNIT[n.unit].si].lvl === l); return ns.length ? Math.round((ns.filter((n) => s.done[n.id]).length / ns.length) * 100) : 0; };
 /** Level-mastery badges: b8 = A1, b9 = A2, b10 = B1, b11 = B2, b12 = C1 (only for levels present in the content). */
@@ -19,6 +19,38 @@ const BADGES: [string, (s: State) => number, number][] = [
   ["b5", (s) => s.stats.stories, 3], ["b6", (s) => s.xp, 1000], ["b7", (s) => s.stats.jumps, 1],
   ...LEVELS.filter((l) => LEVEL_BADGE[l]).map((l) => [LEVEL_BADGE[l], (s: State) => lvlPct(l, s), 100] as [string, (s: State) => number, number]),
 ];
+
+/** Last five weeks as a kilim-like grid: each day is a diamond, fuller gold the closer you came to the daily goal. */
+function Cal() {
+  const th = useTheme(); const s = getS(); const names = tArr("days");
+  const today = day(); const dow = (new Date(today + "T12:00").getDay() + 6) % 7; // Monday = 0
+  const start = dayAdd(today, -dow - 28);
+  const cells = [...Array(35)].map((_, i) => dayAdd(start, i));
+  const active = cells.filter((d) => (s.xpLog[d] || 0) > 0).length;
+  const fill = (v: number) => (!v ? "transparent" : v >= s.goal ? th.zer : v >= s.goal / 2 ? alpha(th.zer, 0.6) : alpha(th.zer, 0.3));
+  return (
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+        {[1, 2, 3, 4, 5, 6, 0].map((k) => <Text key={k} style={{ width: 36, textAlign: "center", fontFamily: F.bodyHeavy, fontSize: 11, color: th.muted }}>{names[k]}</Text>)}
+      </View>
+      {[0, 1, 2, 3, 4].map((r) => (
+        <View key={r} style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          {cells.slice(r * 7, r * 7 + 7).map((d) => { const v = s.xpLog[d] || 0, fut = d > today, isT = d === today; return (
+            <View key={d} accessible accessibilityLabel={`${d}: ${v} XP`} style={{ width: 36, height: 30, alignItems: "center", justifyContent: "center", opacity: fut ? 0.25 : 1 }}>
+              <View style={{ width: 20, height: 20, borderRadius: 4, transform: [{ rotate: "45deg" }], backgroundColor: fill(v), borderWidth: v ? 0 : 1.5, borderColor: isT ? th.ink : th.line2, ...(isT && v ? { borderWidth: 2, borderColor: th.ink } : {}) }} />
+            </View>); })}
+        </View>))}
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 2 }}>
+        <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.muted }}>{t("calDays", { n: active })}</Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <Text style={{ fontFamily: F.body, fontSize: 11, color: th.muted }}>{t("calLess")}</Text>
+          {[0, 3, 12, 99].map((v, i) => <View key={i} style={{ width: 10, height: 10, borderRadius: 2, transform: [{ rotate: "45deg" }], backgroundColor: fill(v ? (v === 99 ? s.goal : v === 12 ? s.goal / 2 : 1) : 0), borderWidth: v ? 0 : 1, borderColor: th.line2 }} />)}
+          <Text style={{ fontFamily: F.body, fontSize: 11, color: th.muted }}>{t("calMore")}</Text>
+        </View>
+      </View>
+    </View>
+  );
+}
 
 function Week() {
   const th = useTheme(); const s = getS();
@@ -108,6 +140,11 @@ export default function Profile() {
         </View>
         <Week />
         {Object.keys(s.xpLog).filter((d) => d >= dayAdd(day(), -6)).every((d) => !s.xpLog[d]) ? <Text style={{ fontFamily: F.body, fontSize: TS.sm, color: th.muted, textAlign: "center" }}>{t("weekEmpty")}</Text> : null}
+      </View>
+
+      <View style={{ gap: 10 }}>
+        <H2>{t("calTitle")}</H2>
+        <Cal />
       </View>
 
       <View style={{ gap: 4 }}>

@@ -65,6 +65,7 @@ export default function RootLayout() {
           <Stack.Screen name="episode" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="bridge" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="alpha" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="cards" options={{ animation: "slide_from_bottom" }} />
           <Stack.Screen name="culture" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="league" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="shop" options={{ animation: "slide_from_bottom" }} />

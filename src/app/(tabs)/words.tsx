@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { router } from "expo-router";
-import { SectionList, Text, TextInput, View } from "react-native";
+import { Pressable, SectionList, Text, TextInput, View } from "react-native";
 import { hasAudio } from "@/lib/audio";
 import { UNITS } from "@/lib/course";
 import { norm } from "@/lib/exercises";
@@ -8,15 +8,16 @@ import { M, t } from "@/lib/i18n";
 import { learned, useS, wordStrength } from "@/lib/store";
 import { Diamond, Juji, KilimRule } from "@/ui/art";
 import { Btn, PageHead, Spk } from "@/ui/kit";
+import { Icon } from "@/ui/icons";
 import { F, TS, ucol, useTheme } from "@/ui/theme";
 
 export default function Words() {
-  const th = useTheme(); const s = useS(); const [q, setQ] = useState("");
-  const lw = new Set(learned(s));
+  const th = useTheme(); const s = useS(); const [q, setQ] = useState(""); const [weak, setWeak] = useState(false);
+  const lw = new Set(learned(s)); const nWeak = [...lw].filter((k) => wordStrength(k, s) < 3).length;
   const sections = useMemo(() => {
     const seen = new Set<string>(); const v = norm(q);
-    return UNITS.map((u) => ({ ku: u.ku, name: M(u.name), col: u.col, data: u.words.filter((w) => lw.has(w[0]) && !seen.has(w[0]) && (seen.add(w[0]), true) && (!v || norm(w[0] + " " + M(w[1])).includes(v))) })).filter((x) => x.data.length);
-  }, [q, s]);
+    return UNITS.map((u) => ({ ku: u.ku, name: M(u.name), col: u.col, data: u.words.filter((w) => lw.has(w[0]) && !seen.has(w[0]) && (seen.add(w[0]), true) && (!weak || wordStrength(w[0], s) < 3) && (!v || norm(w[0] + " " + M(w[1])).includes(v))) })).filter((x) => x.data.length);
+  }, [q, s, weak]);
   if (!lw.size) return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 14, backgroundColor: th.bg }}>
       <Juji size={120} />
@@ -30,9 +31,18 @@ export default function Words() {
       contentContainerStyle={{ padding: 18, paddingBottom: 32, maxWidth: 560, width: "100%", alignSelf: "center" }}
       ListHeaderComponent={<View style={{ gap: 14, marginBottom: 4 }}>
         <PageHead title={t("words")} lead={t("wordsLead", { n: lw.size })} />
+        {lw.size >= 4 ? <Btn title={t("cardsStart")} kind="sky" icon={<Icon.cards size={20} color="#fff" />} onPress={() => router.push({ pathname: "/cards", params: weak ? { weak: "1" } : {} })} /> : null}
         <TextInput value={q} onChangeText={setQ} placeholder={t("search")} placeholderTextColor={th.faint} accessibilityLabel={t("search")}
           style={{ minHeight: 48, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 12, borderWidth: 1.5, borderColor: th.line2, backgroundColor: th.surface, color: th.ink, fontFamily: F.bodySemi, fontSize: 16 }} />
+        <View style={{ flexDirection: "row", gap: 8 }} accessibilityRole="tablist">
+          {[[false, t("fltAll")], [true, t("fltWeak", { n: nWeak })]].map(([k, lb]) => { const on = weak === k; return (
+            <Pressable key={String(k)} onPress={() => setWeak(k as boolean)} accessibilityRole="tab" accessibilityState={{ selected: on }}
+              style={{ minHeight: 40, paddingHorizontal: 16, justifyContent: "center", borderRadius: 20, borderWidth: 1.5, borderColor: on ? th.ink : th.line2, backgroundColor: on ? th.ink : th.surface }}>
+              <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: on ? th.bg : th.ink }}>{lb as string}</Text>
+            </Pressable>); })}
+        </View>
       </View>}
+      ListEmptyComponent={<Text style={{ marginTop: 24, fontFamily: F.italic, fontSize: TS.md, color: th.muted, textAlign: "center" }}>{t("noMatch")}</Text>}
       renderSectionHeader={({ section }) => (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 22, marginBottom: 2, paddingBottom: 8, borderBottomWidth: 1.5, borderColor: ucol(section.col, th) }}>
           <Diamond size={9} color={ucol(section.col, th)} />

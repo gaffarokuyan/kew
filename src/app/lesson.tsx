@@ -4,6 +4,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollVie
 import Animated, { Easing, FadeIn, FadeInDown, SlideInDown, SlideInRight, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming, ZoomIn } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { explain, unitTipFor } from "@/lib/explain";
+import { exampleFor } from "@/lib/example";
 import { hasPlus, PLUS_ENABLED } from "@/lib/plus";
 import { askReminder, scheduleReminders } from "@/lib/remind";
 import { hasAudio, speak, sfx, stopVoice } from "@/lib/audio";
@@ -348,7 +349,7 @@ function Exercise(p: ExP) {
 }
 
 function NewWord({ w }: { w: W }) {
-  const th = useTheme();
+  const th = useTheme(); const ex = exampleFor(w.ku);
   useEffect(() => { const tm = setTimeout(() => speak(w.ku), 250); markWord(w.ku, true); return () => clearTimeout(tm); }, [w.ku]);
   return (<>
     <Kind icon={<Icon.star size={18} color={th.zerDeep} />} label={t("newWord")} color={th.zerDeep} />
@@ -360,6 +361,14 @@ function NewWord({ w }: { w: W }) {
       <Text style={{ fontFamily: F.bodySemi, fontSize: 19, color: th.muted, textAlign: "center" }}>{mean(w)}</Text>
       {hasAudio(w.ku) ? <View style={{ flexDirection: "row", gap: 12 }}><Spk text={w.ku} size={52} /><Spk text={w.ku} slow size={52} /></View> : null}
     </Animated.View>
+    {ex ? <Animated.View entering={FadeInDown.delay(250).duration(300)} style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderStyle: "dashed", borderColor: th.line2 }}>
+      {hasAudio(ex[0]) ? <Spk text={ex[0]} size={40} /> : null}
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, letterSpacing: 0.4, color: th.muted }}>{t("example")}</Text>
+        <Text style={{ fontFamily: F.serif, fontSize: 19, lineHeight: 25, color: th.ink }}>{ex[0]}</Text>
+        <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 20, color: th.muted }}>{M(ex[1])}</Text>
+      </View>
+    </Animated.View> : null}
   </>);
 }
 
@@ -454,8 +463,8 @@ function Build({ e, locked, setAnswer }: P<"build">) {
   useEffect(() => { if (e.rev) { const tm = setTimeout(() => speak(e.prompt), 300); return () => clearTimeout(tm); } }, []);
   useEffect(() => { const str = picked.map((i) => toks[i].tk).join(" "); setAnswer({ val: picked.length ? str : null, get: () => ({ ok: norm(str) === norm(e.ans), ans: e.ans, ku: e.say, sentence: true }) }); }, [picked]);
   const Chip = ({ i, onPress, ghost }: { i: number; onPress: () => void; ghost?: boolean }) => (
-    <Pressable onPress={onPress} disabled={ghost || locked} accessibilityRole="button" accessibilityLabel={toks[i].tk} style={{ minHeight: 46, justifyContent: "center", paddingVertical: 8, paddingHorizontal: 14, borderRadius: 10, borderTopLeftRadius: 3, borderWidth: 1.5, borderBottomWidth: ghost ? 1.5 : 4, borderColor: ghost ? th.line : th.line2, backgroundColor: ghost ? th.surface2 : th.surface }}>
-      <Text style={{ fontFamily: e.rev ? F.bodySemi : F.serif, fontSize: e.rev ? 17 : 20, color: ghost ? "transparent" : th.ink }}>{toks[i].tk}</Text>
+    <Pressable onPress={onPress} disabled={ghost || locked} accessibilityRole="button" accessibilityLabel={toks[i].tk} style={({ pressed }) => ({ minHeight: 46, justifyContent: "center", paddingVertical: 8, paddingHorizontal: 14, borderRadius: 10, borderTopLeftRadius: 3, borderWidth: ghost ? 1.5 : 2, borderBottomWidth: ghost ? 1.5 : pressed ? 2 : 5, marginTop: pressed && !ghost ? 3 : 0, borderColor: ghost ? th.line : th.tileRim, borderBottomColor: ghost ? th.line : th.tileEdge, backgroundColor: ghost ? th.surface2 : th.tile })}>
+      <Text style={{ fontFamily: e.rev ? F.bodyHeavy : F.serif, fontSize: e.rev ? 17 : 20, color: ghost ? "transparent" : th.tileInk }}>{toks[i].tk}</Text>
     </Pressable>);
   return (<>
     <Kind icon={<Icon.chat size={18} color={th.keskDeep} />} label={e.rev ? t("toBase") : t("toKu")} />

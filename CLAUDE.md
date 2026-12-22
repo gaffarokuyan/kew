@@ -42,6 +42,7 @@ src/app/            Ekranlar (Expo Router). (tabs)/ = Öğren, Podcast (listen.t
   story.tsx read.tsx  Hikâye ve "Oku ve dinle"
   podcasts.tsx      Podcast listesi (üstte seviye seçici A1/A2, seçim store.podLvl'de)
   episode.tsx       Podcast oynatıcı (oynat/duraklat, ±10 sn, hız, satır takibi, sonda 3 soru)
+  cards.tsx         Kelime kartları (Aralık 2026): öğrenilen kelimelerden need() sırasıyla 12'lik deste; kartı çevir (lacivert-altın ön yüz, arkada anlam + örnek cümle), Biliyorum/Tekrar göster → markWord; kaçırılan kelime destenin sonuna bir kez daha gelir; sonda XP. Giriş: Kelimeler sekmesi (Hepsi/Zayıflar filtresi) ve Pratik
   shop.tsx          Mağaza (yalnızca elmas, gerçek para yok): çift XP 15 dk, sınırsız can 60 dk, can doldur, seri dondurma, Juji atkıları (art.tsx SCARVES), promosyon kodları (PROMO)
   onboarding.tsx    Karşılama (Juji, köşede 🌐 arayüz dili, Öğrenmeye başla / Giriş yap = yedek koduyla geri yükleme) → kurs → (Soranî alfabe) → Neden öğreniyorsun (store.why) → seviye → günlük hedef (dk) → hatırlatma (yalnız mobil) → başlangıç yeri → ilk ders
   plus.tsx          Juji Plus ekranı (ücretsiz/Plus tablosu, aylık/yıllık, 7 gün deneme). Fiyatlar yer tutucu; satın alma henüz bağlı değil
@@ -53,6 +54,7 @@ src/lib/
   audio.ts          speak(text): metni audioMap'te arar ve çalar; sfx
   speech.ts         Konuşma alıştırması: kayıt → Supabase "juji-stt" → kurdishtts STT (XHR ile, expo/fetch FormData göndermiyor)
   plus.ts           Juji Plus anahtarı: PLUS_ENABLED=false iken hiçbir şey kilitli değil ve Plus'a giriş noktası görünmez. Açmadan önce: Play ödeme hesabı, juji_plus_monthly/yearly (7 gün deneme) abonelikleri, RevenueCat (dev/EAS build), sunucu doğrulaması. Kilitler: sınırsız can (lesson.tsx), podcast indirme (episode.tsx)
+  example.ts        exampleFor(ku): kelimenin geçtiği en kısa örnek cümle (önce kendi ünitesi; Kurmancî ekleri -a/-ê/-ên/-an/-ek… kabul). Yeni kelime kartı ve kelime kartlarında
   podcast.ts        Podcast şeması + uzaktan manifest (gh-pages/podcasts.json, yüksek version kazanır)
   script.ts i18n.ts nodes.ts
 src/ui/             Tema, ikonlar, maskot çizimleri, ortak bileşenler, TopBar (kurs seçici), ScriptPicker
@@ -180,6 +182,8 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - İngilizce kursu: cevap karşılaştırmada kısaltmalar açılır (I'm = I am, doesn't = does not; exercises.ts `enNorm`). Konuşma alıştırması ve ses farkı pratiği bu kursta kapalı; köprü, kültür, podcast kartları gizli.
 - Web yayınında `_expo/` klasörü silinmez (eski parçalar kalsın, açık sekmeler bozulmasın); ErrorBoundary eski parça hatasında bir kez yeniler.
 - Tasarım: Quling paleti + kilim motifleri (sarı/kırmızı kilim ayraçları, köşesi küçük yuvarlatılmış kartlar). İkonlar `jujiSvg` ile üretilir (rsvg-convert).
+- Karolar (Aralık 2026, kullanıcının siyah-altın sorusu üzerine): siyah yerine lacivert + altın kenar, alttan koyu altın gölge (`th.tile/tileInk/tileRim/tileEdge`). Yalnızca kelime/harf karolarında (cümle kurma, kelime kartı ön yüzü); ana butonlar sarı kalır.
+- Profil: son 5 hafta takvimi (kilim baklavaları, hedefe yakınlığa göre altın dolgu).
 
 ---
 
