@@ -18,9 +18,11 @@ import { F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
 const AVESTA = require("../../assets/podcast/avesta-hero.jpg");
 const SHOW_HERO = require("../../assets/podcast/quling-hero.jpg");
+const DILAN = require("../../assets/podcast/dilan-hero.jpg");
 /** Show card per host: English is Avesta's Corner; the Kurdish courses show Quling in the studio (the voice host is still Juji). */
 const SHOWS = {
   Avesta: { img: AVESTA, title: "Avesta's Corner", lead: "podLeadEng", alt: "podHostPhoto" },
+  Dilan: { img: DILAN, title: "Kaffeepause mit Dilan", lead: "podLeadDeu", alt: "podDilanPhoto" },
   Juji: { img: SHOW_HERO, title: "Bi Quling re", lead: "podLead", alt: "podJujiPhoto" },
 };
 
@@ -35,7 +37,7 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
   const levels = Object.keys(groups);
   // default: the first level that still has an unheard episode
   const lvl = picked && groups[picked] ? picked : levels.find((l) => groups[l].some((e) => !pods[e.id])) ?? levels[0];
-  const show = SHOWS[hostOf(course) === "Avesta" ? "Avesta" : "Juji"];
+  const host = hostOf(course); const show = SHOWS[host === "Avesta" || host === "Dilan" ? host : "Juji"];
   const pick = (l: string) => { sfx("tap"); buzz("tap"); update((s) => { s.podLvl = { ...s.podLvl, [s.course]: l }; }); };
 
   return (

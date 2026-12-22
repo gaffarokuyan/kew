@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import { t, useLang } from "@/lib/i18n";
 import { Icon } from "@/ui/icons";
 import { TopBar } from "@/ui/TopBar";
+import { Comeback } from "@/ui/Comeback";
 import { Diamond } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { F, useTheme } from "@/ui/theme";
@@ -28,6 +29,7 @@ export default function TabsLayout() {
   const foreign = isForeign(course) && !episodesFor(course).length; // a foreign course shows Podcast once it has episodes
   const fresh = foreign ? 0 : episodesFor(course).filter((e) => e.audio && !heard[e.id]).length;
   return (
+    <>
     <Tabs
       screenOptions={{ header: () => <TopBar />, sceneStyle: { backgroundColor: th.bg } }}
       tabBar={({ state, navigateToTab }) => (
@@ -51,5 +53,7 @@ export default function TabsLayout() {
       )}>
       {TABS.map((x) => <Tabs.Screen key={x.name} name={x.name} />)}
     </Tabs>
+    <Comeback />
+    </>
   );
 }

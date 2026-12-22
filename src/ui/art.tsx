@@ -7,6 +7,7 @@ import { hogNodes } from "./hogArt";
 import { jujiNodes, type JNode, type Mood } from "./jujiArt";
 import { useTheme } from "./theme";
 const AVESTA_FACE = require("../../assets/podcast/avesta-face.jpg");
+const DILAN_FACE = require("../../assets/podcast/dilan-face.jpg");
 
 export function Sun({ size = 34, color }: { size?: number; color?: string }) {
   const th = useTheme(); const rays = 21, r1 = 28, r2 = 47; const pts: string[] = [];
@@ -91,6 +92,7 @@ export function Chest({ size = 80, open = false, lock = false }: { size?: number
 }
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
+  if (name === "Dilan") return <Image source={DILAN_FACE} accessibilityIgnoresInvertColors style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#CFE8F7" }} />;
   if (name === "Avesta") return <Image source={AVESTA_FACE} accessibilityIgnoresInvertColors style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#CFE8F7" }} />;
   if (name === "Juji") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#F3E3C4", alignItems: "center", justifyContent: "center", overflow: "hidden" }}><Hog size={size * 1.12} /></View>;
   if (name === "Rovî") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#ffe6cf", alignItems: "center", justifyContent: "center" }}><Text style={{ fontSize: size * 0.6 }}>🦊</Text></View>;

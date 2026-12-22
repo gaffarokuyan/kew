@@ -17,6 +17,7 @@ import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { Btn, confetti } from "@/ui/kit";
 import { PodCover } from "@/ui/PodCover";
+import { PodPuzzle } from "@/ui/PodPuzzle";
 import { alpha, F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
 const SPEEDS = [0.75, 1, 1.25];
@@ -37,8 +38,8 @@ export default function EpisodeScreen() {
   const [speed, setSpeed] = useState(1);
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [all, setAll] = useState(false);
-  const [phase, setPhase] = useState<"listen" | "quiz" | "done">("listen");
-  const [qi, setQi] = useState(0); const [gained, setGained] = useState(0); const [sel, setSel] = useState<number | null>(null); const [right, setRight] = useState(0);
+  const [phase, setPhase] = useState<"listen" | "quiz" | "puzzle" | "done">("listen");
+  const [qi, setQi] = useState(0); const [gained, setGained] = useState(0); const [sel, setSel] = useState<number | null>(null); const [right, setRight] = useState(0); const [puz, setPuz] = useState<[number, number]>([0, 0]);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null); const ys = useRef<number[]>([]); const linesY = useRef(0);
   const [barW, setBarW] = useState(1); const [drag, setDrag] = useState<number | null>(null);
 
@@ -70,10 +71,11 @@ export default function EpisodeScreen() {
     if (e.audio && l.at != null) { player.seekTo(l.at); if (!st.playing) player.play(); } else speak(l.t);
     setOpen((o) => { const n = new Set(o); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   };
-  const finish = () => {
+  const finish = (pr = 0, pn = 0) => {
     const first = !getS().pods[e.id];
     update((s) => { s.pods = { ...s.pods, [e.id]: Date.now() }; });
-    const xp = first ? 10 + right * 2 : 3 + right; setGained(xp); addXP(xp); sfx("win"); buzz("win"); confetti(); setPhase("done");
+    setPuz([pr, pn]);
+    const xp = (first ? 10 + right * 2 : 3 + right) + pr * 2; setGained(xp); addXP(xp); sfx("win"); buzz("win"); confetti(); setPhase("done");
   };
   const list = episodesFor(e.course); const next = list[list.findIndex((x) => x.id === e.id) + 1];
 
@@ -256,9 +258,11 @@ export default function EpisodeScreen() {
               <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: quiz[qi].opts[sel].ok ? th.keskDeep : th.sor }}>
                 {quiz[qi].opts[sel].ok ? t("podRight") : `${t("correctIs")} ${M(quiz[qi].opts.find((x) => x.ok)!.o)}`}
               </Text>
-              <Btn title={t("cont")} onPress={() => { setSel(null); if (qi + 1 >= quiz.length) finish(); else setQi(qi + 1); }} />
+              <Btn title={t("cont")} onPress={() => { setSel(null); if (qi + 1 >= quiz.length) setPhase("puzzle"); else setQi(qi + 1); }} />
             </View>) : null}
         </ScrollView>
+      ) : phase === "puzzle" ? (
+        <PodPuzzle e={e} color={lc} onDone={(r, n) => finish(r, n)} />
       ) : (
         <ScrollView contentContainerStyle={{ padding: 18, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center", alignItems: "stretch" }}>
           <View style={{ alignItems: "center", gap: 10, paddingTop: 16 }}>
@@ -268,6 +272,7 @@ export default function EpisodeScreen() {
               {quiz.map((_, k) => <View key={k} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: k < right ? th.kesk : th.line }} />)}
             </View>
             <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, color: th.muted }}>{t("podScore", { r: right, n: quiz.length })} · +{gained} XP</Text>
+            {puz[1] ? <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, color: th.muted }}>{t("puzScore", { r: puz[0], n: puz[1] })}</Text> : null}
           </View>
           {next ? (
             <Pressable onPress={() => router.replace({ pathname: "/episode", params: { id: next.id } })} accessibilityRole="button" accessibilityLabel={`${t("podNext")}: ${titleOf(next, sc)}`}

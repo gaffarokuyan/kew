@@ -14,9 +14,11 @@ import type { CourseId, Level, Meaning } from "./course";
  */
 export type PodLine = { s: string; t: string; m: Meaning; lat?: string; at?: number };
 export type Episode = {
-  id: string; course: CourseId; lvl: Level | "C1"; n: number; title: string; titleLat?: string; name: Meaning; sub: Meaning;
+  id: string; course: CourseId; lvl: Level; n: number; title: string; titleLat?: string; name: Meaning; sub: Meaning;
   audio: string | null; dur?: number; cover?: string; lines: PodLine[]; words: [string, Meaning, string?][];
   quiz: { q: Meaning; o: Meaning[]; a: number }[];
+  /** Grammar gaps for the «yap boz» step: sentence with ___, the answer, all options (answer first), meaning. */
+  gram?: { s: string; a: string; o: string[]; m: Meaning }[];
 };
 type Manifest = { version: number; episodes: Episode[] };
 
@@ -41,8 +43,8 @@ export async function loadPods() {
 
 export const usePodsVersion = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => ver);
 export const episodesFor = (c: CourseId) => M.episodes.filter((e) => e.course === c).sort((a, b) => a.lvl.localeCompare(b.lvl) || a.n - b.n);
-/** Who presents a course's podcast: Juji the hedgehog (Kurdish), Avesta (English; from Amed, teaches in Bristol). */
-export const hostOf = (c: CourseId) => (c === "eng" ? "Avesta" : "Juji");
+/** Who presents a course's podcast: Juji the hedgehog (Kurdish), Avesta (English; from Amed, teaches in Bristol), Dilan (German; from Amed, studies design in Berlin). */
+export const hostOf = (c: CourseId) => (c === "eng" ? "Avesta" : c === "deu" ? "Dilan" : "Juji");
 export const episode = (id: string) => M.episodes.find((e) => e.id === id);
 /** Line being spoken at second `sec` (needs `at` timings). */
 export const lineAt = (e: Episode, sec: number) => { let k = -1; e.lines.forEach((l, i) => { if (l.at != null && l.at <= sec) k = i; }); return k; };

@@ -1,0 +1,308 @@
+{
+ "kmr": {
+  "role": [
+   {"id": "cayxane", "title": "Li çayxaneyê|At the tea house|Im Teehaus", "npc": "Azad", "emoji": "🫖",
+    "steps": [
+     {"q": "Silav! Bi xêr hatî. Tu çi vedixwî?", "m": "Merhaba! Hoş geldin. Ne içersin?|Hi! Welcome. What will you drink?|Hallo! Willkommen. Was trinkst du?",
+      "o": [
+       {"t": "Çayek, ji kerema xwe.", "m": "Bir çay, lütfen.|A tea, please.|Einen Tee, bitte.", "ok": 1, "r": "Bi ser çavan!", "rm": "Baş üstüne!|Right away!|Sehr gern!"},
+       {"t": "Ez çay im.", "m": "Ben çayım.|I am tea.|Ich bin Tee.", "r": "Tu çay î? Wey! Ez ê te venexwim! 😄", "rm": "Sen çay mısın? Vay! Seni içmeyeceğim!|You're tea? Wow! I won't drink you!|Du bist Tee? Oh! Ich trinke dich nicht!"},
+       {"t": "Spas, ez baş im.", "m": "Teşekkürler, iyiyim.|Thanks, I'm fine.|Danke, mir geht's gut.", "r": "Kêfa min hat! Lê ez dipirsim tu çi vedixwî. 😄", "rm": "Sevindim! Ama ne içtiğini soruyorum.|Glad to hear! But I'm asking what you'll drink.|Schön! Aber ich frage, was du trinkst."}
+      ]},
+     {"q": "Bi şekir an bê şekir?", "m": "Şekerli mi, şekersiz mi?|With or without sugar?|Mit oder ohne Zucker?",
+      "o": [
+       {"t": "Bi du şekiran.", "m": "İki şekerli.|With two sugars.|Mit zwei Stück Zucker.", "ok": 1, "r": "Baş e, du şekir.", "rm": "Tamam, iki şeker.|OK, two sugars.|Gut, zwei Zucker."},
+       {"t": "Bi xwê, ji kerema xwe.", "m": "Tuzlu, lütfen.|With salt, please.|Mit Salz, bitte.", "r": "Bi xwê?! Çaya bi xwê tune, birako! 😂", "rm": "Tuzlu mu?! Tuzlu çay olmaz, kardeşim!|With salt?! There's no salty tea, brother!|Mit Salz?! Salzigen Tee gibt es nicht!"},
+       {"t": "Belê, belê.", "m": "Evet, evet.|Yes, yes.|Ja, ja.", "r": "Belê çi? Bi şekir an bê şekir? 🤔", "rm": "Evet ne? Şekerli mi şekersiz mi?|Yes what? With or without sugar?|Ja was? Mit oder ohne Zucker?"}
+      ]},
+     {"q": "Fermo, çaya te. Tiştek din?", "m": "Buyur, çayın. Başka bir şey?|Here's your tea. Anything else?|Bitte, dein Tee. Sonst noch etwas?",
+      "o": [
+       {"t": "Na, spas. Çiqas e?", "m": "Hayır, teşekkürler. Ne kadar?|No, thanks. How much is it?|Nein, danke. Wie viel kostet das?", "ok": 1, "r": "Pênc lîre ye.", "rm": "Beş lira.|Five lira.|Fünf Lira."},
+       {"t": "Erê, pênc kebab û pîzayek.", "m": "Evet, beş kebap ve bir pizza.|Yes, five kebabs and a pizza.|Ja, fünf Kebabs und eine Pizza.", "r": "Ev çayxane ye, ne xwaringeh! 😄", "rm": "Burası çayevi, lokanta değil!|This is a tea house, not a restaurant!|Das ist ein Teehaus, kein Restaurant!"},
+       {"t": "Ez ê li vir razêm.", "m": "Burada uyuyacağım.|I'll sleep here.|Ich schlafe hier.", "r": "Li vir? Na, na! Çayxane ne otêl e! 😂", "rm": "Burada mı? Yok, yok! Çayevi otel değil!|Here? No, no! A tea house isn't a hotel!|Hier? Nein! Ein Teehaus ist kein Hotel!"}
+      ]},
+     {"q": "Pênc lîre ye, ji kerema xwe.", "m": "Beş lira, lütfen.|Five lira, please.|Fünf Lira, bitte.",
+      "o": [
+       {"t": "Fermo. Destê te xweş be!", "m": "Buyur. Eline sağlık!|Here you go. Thank you for the tea!|Bitte. Danke, sehr lecker!", "ok": 1, "r": "Noşî can be! Dîsa were!", "rm": "Afiyet olsun! Yine gel!|Enjoy! Come again!|Guten Appetit! Komm wieder!"},
+       {"t": "Ez ê sibê bidim.", "m": "Yarın veririm.|I'll pay tomorrow.|Ich zahle morgen.", "r": "Sibê? Baş e, lê navê te li ser dîwêr dinivîsim! 😄", "rm": "Yarın mı? Peki, ama adını duvara yazıyorum!|Tomorrow? OK, but I'm writing your name on the wall!|Morgen? Gut, aber ich schreibe deinen Namen an die Wand!"},
+       {"t": "Çaya te pir xirab e.", "m": "Çayın çok kötü.|Your tea is very bad.|Dein Tee ist sehr schlecht.", "r": "Wey! Te du şekir xwestin û hîn jî xirab e? 😅", "rm": "Vay! İki şeker istedin, hâlâ mı kötü?|What! You asked for two sugars and it's still bad?|Was! Zwei Zucker und immer noch schlecht?"}
+      ]}
+    ]},
+   {"id": "bazar", "title": "Li bazarê|At the market|Auf dem Markt", "npc": "Firoşkar", "emoji": "🍎",
+    "steps": [
+     {"q": "Silav, keremke! Tu çi dixwazî?", "m": "Merhaba, buyur! Ne istiyorsun?|Hello, come in! What would you like?|Hallo, bitte! Was möchtest du?",
+      "o": [
+       {"t": "Kîloyek sêv dixwazim.", "m": "Bir kilo elma istiyorum.|I'd like a kilo of apples.|Ich möchte ein Kilo Äpfel.", "ok": 1, "r": "Sêvên min pir xweş in!", "rm": "Elmalarım çok güzel!|My apples are lovely!|Meine Äpfel sind sehr gut!"},
+       {"t": "Ez sêv im.", "m": "Ben elmayım.|I am an apple.|Ich bin ein Apfel.", "r": "Na, tu mirov î! 😄 Tu çi dixwazî?", "rm": "Hayır, sen insansın! Ne istiyorsun?|No, you're a person! What do you want?|Nein, du bist ein Mensch! Was willst du?"},
+       {"t": "Ez tiştekî naxwazim.", "m": "Hiçbir şey istemiyorum.|I don't want anything.|Ich will nichts.", "r": "Ma tu ji bo çi hatî bazarê? 🤔", "rm": "Peki pazara niye geldin?|Then why did you come to the market?|Warum bist du dann auf dem Markt?"}
+      ]},
+     {"q": "Kîloyek sêv bîst lîre ye.", "m": "Bir kilo elma yirmi lira.|A kilo of apples is twenty lira.|Ein Kilo Äpfel kostet zwanzig Lira.",
+      "o": [
+       {"t": "Pir biha ye! Panzdeh lîre?", "m": "Çok pahalı! On beş lira?|That's expensive! Fifteen lira?|Zu teuer! Fünfzehn Lira?", "ok": 1, "r": "Hmm… baş e, hejdeh lîre.", "rm": "Hmm… peki, on sekiz lira.|Hmm… OK, eighteen lira.|Hmm… gut, achtzehn Lira."},
+       {"t": "Bîst? Ez sed lîre didim!", "m": "Yirmi mi? Yüz lira veririm!|Twenty? I'll give a hundred!|Zwanzig? Ich gebe hundert!", "r": "Bi rastî? Were, her roj were! 😂", "rm": "Gerçekten mi? Gel, her gün gel!|Really? Come every day!|Wirklich? Komm jeden Tag!"},
+       {"t": "Sêv çi ye?", "m": "Elma ne?|What is an apple?|Was ist ein Apfel?", "r": "Sêv… ev tiştên sor in li ber te! 🍎", "rm": "Elma… önündeki şu kırmızı şeyler!|Apples… these red things in front of you!|Äpfel… die roten Dinger vor dir!"}
+      ]},
+     {"q": "Hejdeh lîre. Tiştek din?", "m": "On sekiz lira. Başka bir şey?|Eighteen lira. Anything else?|Achtzehn Lira. Sonst noch etwas?",
+      "o": [
+       {"t": "Erê, nîv kîlo tirî jî.", "m": "Evet, yarım kilo da üzüm.|Yes, half a kilo of grapes too.|Ja, noch ein halbes Kilo Trauben.", "ok": 1, "r": "Tiriyên Amedê ne, şîrîn in!", "rm": "Amed üzümü, tatlıdır!|Grapes from Amed, very sweet!|Trauben aus Amed, sehr süß!"},
+       {"t": "Erê, kerekî jî.", "m": "Evet, bir eşek de.|Yes, a donkey too.|Ja, und einen Esel.", "r": "Ez ker nafiroşim, ez fêkî difiroşim! 😄", "rm": "Ben eşek satmıyorum, meyve satıyorum!|I don't sell donkeys, I sell fruit!|Ich verkaufe keine Esel, nur Obst!"},
+       {"t": "Na, ez diçim xewê.", "m": "Hayır, uyumaya gidiyorum.|No, I'm going to sleep.|Nein, ich gehe schlafen.", "r": "Li bazarê? Here malê, birako! 😂", "rm": "Pazarda mı? Evine git, kardeşim!|At the market? Go home, brother!|Auf dem Markt? Geh nach Hause!"}
+      ]},
+     {"q": "Hemû bîst û pênc lîre ye.", "m": "Hepsi yirmi beş lira.|That's twenty-five lira in total.|Zusammen fünfundzwanzig Lira.",
+      "o": [
+       {"t": "Fermo. Xwedê bide te!", "m": "Buyur. Allah bereket versin!|Here you go. May God give you plenty!|Bitte schön. Gott segne dich!", "ok": 1, "r": "Xêra xwe bibîne! Bi xatirê te!", "rm": "Hayrını gör! Hoşça kal!|Enjoy! Goodbye!|Viel Freude damit! Tschüss!"},
+       {"t": "Pereyê min tune, lê ez ê stranekê bibêjim!", "m": "Param yok ama bir şarkı söyleyeceğim!|I have no money, but I'll sing a song!|Ich habe kein Geld, aber ich singe ein Lied!", "r": "Stran xweş e… lê pereyê sêvan hîn jî divê! 😂", "rm": "Şarkı güzel… ama elmaların parası yine lazım!|Nice song… but I still need the money!|Schönes Lied… aber das Geld brauche ich trotzdem!"},
+       {"t": "Bi xatirê te!", "m": "Hoşça kal!|Goodbye!|Tschüss!", "r": "Hey! Pere li ku ye?! 😱", "rm": "Hey! Para nerede?!|Hey! Where's the money?!|Hey! Wo ist das Geld?!"}
+      ]}
+    ]},
+   {"id": "bijisk", "title": "Li cem bijîşk|At the doctor|Beim Arzt", "npc": "Bijîşk", "emoji": "🩺",
+    "steps": [
+     {"q": "Silav, derbas be. Çi bûye?", "m": "Merhaba, geçmiş olsun. Ne oldu?|Hello, get well soon. What happened?|Hallo, gute Besserung. Was ist los?",
+      "o": [
+       {"t": "Serê min diêşe.", "m": "Başım ağrıyor.|I have a headache.|Ich habe Kopfschmerzen.", "ok": 1, "r": "Ax, ez fêm dikim.", "rm": "Ah, anlıyorum.|Ah, I see.|Ach, ich verstehe."},
+       {"t": "Ez pir baş im!", "m": "Çok iyiyim!|I'm very well!|Mir geht's super!", "r": "Ma tu çima hatî cem bijîşk? 😄", "rm": "O zaman niye doktora geldin?|Then why are you at the doctor's?|Warum bist du dann beim Arzt?"},
+       {"t": "Ez bijîşk im.", "m": "Ben doktorum.|I'm the doctor.|Ich bin der Arzt.", "r": "Na, bijîşk ez im! Rûne. 😅", "rm": "Hayır, doktor benim! Otur.|No, I'm the doctor! Sit down.|Nein, der Arzt bin ich! Setz dich."}
+      ]},
+     {"q": "Ji kengî ve?", "m": "Ne zamandan beri?|Since when?|Seit wann?",
+      "o": [
+       {"t": "Ji duh ve.", "m": "Dünden beri.|Since yesterday.|Seit gestern.", "ok": 1, "r": "Baş e, ne gelek e.", "rm": "Tamam, çok değil.|OK, not long.|Gut, nicht lange."},
+       {"t": "Ji sala 1990an ve.", "m": "1990 yılından beri.|Since 1990.|Seit 1990.", "r": "Sî sal?! Te çima zûtir nehat? 😂", "rm": "Otuz yıl mı?! Neden daha önce gelmedin?|Thirty years?! Why didn't you come sooner?|Dreißig Jahre?! Warum kommst du erst jetzt?"},
+       {"t": "Ji sibê ve.", "m": "Yarından beri.|Since tomorrow.|Seit morgen.", "r": "Sibê? Sibê hîn nehatiye! 🤔", "rm": "Yarın mı? Yarın daha gelmedi!|Tomorrow? Tomorrow hasn't come yet!|Morgen? Morgen ist noch nicht da!"}
+      ]},
+     {"q": "Tu gelek av vedixwî?", "m": "Çok su içiyor musun?|Do you drink a lot of water?|Trinkst du viel Wasser?",
+      "o": [
+       {"t": "Na, ez kêm av vedixwim.", "m": "Hayır, az su içiyorum.|No, I drink little water.|Nein, ich trinke wenig Wasser.", "ok": 1, "r": "Ji ber vê ye, belkî.", "rm": "Belki sebebi budur.|Maybe that's why.|Vielleicht liegt es daran."},
+       {"t": "Ez tenê qehweyê vedixwim, deh qedehan.", "m": "Sadece kahve içiyorum, on bardak.|I only drink coffee, ten cups.|Ich trinke nur Kaffee, zehn Tassen.", "r": "Deh qehwe?! Ji ber vê serê te diêşe! ☕", "rm": "On kahve mi?! Başın bu yüzden ağrıyor!|Ten coffees?! That's why your head hurts!|Zehn Kaffee?! Deshalb tut dein Kopf weh!"},
+       {"t": "Av çi ye?", "m": "Su ne?|What is water?|Was ist Wasser?", "r": "Ev tişta ku ji ezmên dibare! 🌧️", "rm": "Gökten yağan şey işte!|The thing that falls from the sky!|Das, was vom Himmel fällt!"}
+      ]},
+     {"q": "Gelek av vexwe û baş razê. Derbas be!", "m": "Bol su iç ve iyi uyu. Geçmiş olsun!|Drink lots of water and sleep well. Get well!|Trink viel Wasser und schlaf gut. Gute Besserung!",
+      "o": [
+       {"t": "Spas, bijîşk. Bi xatirê te.", "m": "Teşekkürler, doktor. Hoşça kalın.|Thank you, doctor. Goodbye.|Danke, Herr Doktor. Auf Wiedersehen.", "ok": 1, "r": "Bi xêr û silamet!", "rm": "Esen kal!|Take care!|Alles Gute!"},
+       {"t": "Baş e, ez ê niha li vir razêm.", "m": "Tamam, şimdi burada uyuyacağım.|OK, I'll sleep here now.|Gut, ich schlafe jetzt hier.", "r": "Li vir na, li mala xwe! 😄", "rm": "Burada değil, evinde!|Not here, at home!|Nicht hier, zu Hause!"},
+       {"t": "Baş e, ez ê gelek çay vexwim!", "m": "Tamam, bol çay içeceğim!|OK, I'll drink lots of tea!|Gut, ich trinke viel Tee!", "r": "Av, ne çay! 😅", "rm": "Su, çay değil!|Water, not tea!|Wasser, nicht Tee!"}
+      ]}
+    ]}
+  ],
+  "adv": [
+   {"id": "kilit", "title": "Kilîta winda|The lost key|Der verlorene Schlüssel", "emoji": "🔑", "start": "a",
+    "nodes": {
+     "a": {"tx": "Tu digihêjî mala xwe. Lê kilîta te tune! Tu çi dikî?", "m": "Evine varıyorsun. Ama anahtarın yok! Ne yaparsın?|You get home. But your key is gone! What do you do?|Du kommst nach Hause. Aber dein Schlüssel ist weg! Was tust du?",
+      "ch": [["Ez li çenteyê xwe dinêrim.", "Çantama bakıyorum.|I look in my bag.|Ich schaue in meine Tasche.", "b"], ["Ez ji cîranê xwe dipirsim.", "Komşuma soruyorum.|I ask my neighbour.|Ich frage meinen Nachbarn.", "c"]]},
+     "b": {"tx": "Di çenteyê te de nan, pirtûkek û pisîkek biçûk heye! 🐱 Pisîk dibêje: Miyaw!", "m": "Çantanda ekmek, bir kitap ve küçük bir kedi var! Kedi diyor ki: Miyav!|In your bag there's bread, a book and a little cat! The cat says: Meow!|In deiner Tasche sind Brot, ein Buch und eine kleine Katze! Die Katze sagt: Miau!",
+      "ch": [["Ez ji pisîkê dipirsim: Kilît li ku ye?", "Kediye soruyorum: Anahtar nerede?|I ask the cat: Where's the key?|Ich frage die Katze: Wo ist der Schlüssel?", "d"], ["Ez diçim cem cîranê xwe.", "Komşuma gidiyorum.|I go to my neighbour.|Ich gehe zu meinem Nachbarn.", "c"]]},
+     "c": {"tx": "Cîranê te Bapîr e. Ew dikene û dibêje: Kurê min, kilîta te li ser derî ye!", "m": "Komşun Bapîr. Gülüyor ve diyor ki: Evladım, anahtarın kapının üstünde!|Your neighbour is Grandpa. He laughs and says: My dear, your key is in the door!|Dein Nachbar ist Opa. Er lacht: Mein Kind, dein Schlüssel steckt in der Tür!",
+      "ch": [["Ez li derî dinêrim.", "Kapıya bakıyorum.|I look at the door.|Ich schaue zur Tür.", "e1"], ["Ez bawer nakim. Ez diçim cem polîsan.", "İnanmıyorum. Polise gidiyorum.|I don't believe it. I go to the police.|Ich glaube das nicht. Ich gehe zur Polizei.", "f"]]},
+     "d": {"tx": "Pisîk dimeşe û baxçe nîşan dide. Di bin kulîlkan de tiştek dibiriqe!", "m": "Kedi yürüyor ve bahçeyi gösteriyor. Çiçeklerin altında bir şey parlıyor!|The cat walks off and points to the garden. Something shines under the flowers!|Die Katze läuft los und zeigt auf den Garten. Unter den Blumen glänzt etwas!",
+      "ch": [["Ez dikolim.", "Kazıyorum.|I dig.|Ich grabe.", "e2"], ["Ez ditirsim. Ez diçim cem cîran.", "Korkuyorum. Komşuya gidiyorum.|I'm scared. I go to the neighbour.|Ich habe Angst. Ich gehe zum Nachbarn.", "c"]]},
+     "f": {"tx": "Polîs dikene: Heval, kilît li ser derî ye! Hemû kolan dikene. 😄", "m": "Polis gülüyor: Arkadaşım, anahtar kapının üstünde! Bütün sokak gülüyor.|The police officer laughs: Friend, the key is in the door! The whole street laughs.|Der Polizist lacht: Freund, der Schlüssel steckt in der Tür! Die ganze Straße lacht.",
+      "ch": [["Ez şerm dikim û diçim malê.", "Utanıyorum ve eve gidiyorum.|I'm embarrassed and go home.|Ich schäme mich und gehe heim.", "e1"]]},
+     "e1": {"tx": "Kilît li ser derî bû! Tu ketî malê. Dawî: Kilîta li ber çavan 😄", "m": "Anahtar kapının üstündeymiş! Eve girdin. Son: Göz önündeki anahtar|The key was in the door! You're home. Ending: The key in plain sight|Der Schlüssel steckte in der Tür! Du bist zu Hause. Ende: Der Schlüssel vor der Nase", "end": 2},
+     "e2": {"tx": "Te kilîta xwe û sindoqeke kevn a zêran dît! Pisîk dibe hevalê te yê herî baş. Dawî: Xezîneya pisîkê 🏆", "m": "Anahtarını ve eski bir altın sandığı buldun! Kedi en iyi arkadaşın oluyor. Son: Kedinin hazinesi|You found your key and an old chest of gold! The cat becomes your best friend. Ending: The cat's treasure|Du findest deinen Schlüssel und eine alte Goldtruhe! Die Katze wird deine beste Freundin. Ende: Der Schatz der Katze", "end": 3}
+    }}
+  ]
+ },
+ "eng": {
+  "role": [
+   {"id": "cafe", "title": "Kafede", "npc": "Barista", "emoji": "☕",
+    "steps": [
+     {"q": "Hi there! What can I get you?", "m": "Merhaba! Ne alırsın?",
+      "o": [
+       {"t": "A latte, please.", "m": "Bir latte, lütfen.", "ok": 1, "r": "Coming right up!", "rm": "Hemen geliyor!"},
+       {"t": "I am a latte.", "m": "Ben bir latteyim.", "r": "Nice to meet you, Latte! 😄", "rm": "Memnun oldum, Latte!"},
+       {"t": "I'm fine, thanks.", "m": "İyiyim, teşekkürler.", "r": "Great! But what would you like to drink? 😄", "rm": "Harika! Ama ne içmek istersin?"}
+      ]},
+     {"q": "Small, medium or large?", "m": "Küçük, orta mı, büyük mü?",
+      "o": [
+       {"t": "Medium, please.", "m": "Orta, lütfen.", "ok": 1, "r": "Medium it is.", "rm": "Orta olsun."},
+       {"t": "Extra large, in a bucket.", "m": "Ekstra büyük, kovayla.", "r": "A bucket? We only have cups, sorry! 😂", "rm": "Kova mı? Sadece bardağımız var, kusura bakma!"},
+       {"t": "Yes.", "m": "Evet.", "r": "Yes… which one? 🤔", "rm": "Evet… hangisi?"}
+      ]},
+     {"q": "Is that for here or to go?", "m": "Burada mı, götürmek için mi?",
+      "o": [
+       {"t": "To go, please.", "m": "Götürmek için, lütfen.", "ok": 1, "r": "No problem.", "rm": "Sorun değil."},
+       {"t": "It's for my cat.", "m": "Kedim için.", "r": "Lucky cat! But… here or to go? 😄", "rm": "Şanslı kedi! Ama… burada mı, götürmek mi?"},
+       {"t": "Go where?", "m": "Nereye gitmek?", "r": "I mean: will you drink it here or take it with you?", "rm": "Yani: burada mı içeceksin, yanına mı alacaksın?"}
+      ]},
+     {"q": "That's four pounds fifty.", "m": "Dört pound elli.",
+      "o": [
+       {"t": "Here you go. Thanks!", "m": "Buyurun. Teşekkürler!", "ok": 1, "r": "Thank you! Have a lovely day!", "rm": "Teşekkürler! İyi günler!"},
+       {"t": "Can I pay with a smile?", "m": "Gülümsemeyle ödeyebilir miyim?", "r": "Lovely smile, but the till prefers money! 😂", "rm": "Güzel gülümseme ama kasa parayı tercih ediyor!"},
+       {"t": "That's too cheap!", "m": "Bu çok ucuz!", "r": "Wow, our first happy customer ever! 😄", "rm": "Vay, ilk mutlu müşterimiz!"}
+      ]}
+    ]},
+   {"id": "interview", "title": "İş görüşmesi", "npc": "Manager", "emoji": "💼",
+    "steps": [
+     {"q": "So, tell me a little about yourself.", "m": "Biraz kendinden bahset.",
+      "o": [
+       {"t": "I'm a graphic designer with three years of experience.", "m": "Üç yıllık deneyimi olan bir grafik tasarımcıyım.", "ok": 1, "r": "Great, that's very relevant.", "rm": "Harika, bu çok uygun."},
+       {"t": "I like pizza and sleeping.", "m": "Pizzayı ve uyumayı severim.", "r": "Honest… but maybe not for an interview! 😄", "rm": "Dürüst… ama belki iş görüşmesi için değil!"},
+       {"t": "No, you go first.", "m": "Hayır, önce sen.", "r": "Well, I'm the interviewer, so… 😅", "rm": "Şey, görüşmeyi yapan benim, yani…"}
+      ]},
+     {"q": "Why do you want to work here?", "m": "Neden burada çalışmak istiyorsun?",
+      "o": [
+       {"t": "I love your projects and I want to grow.", "m": "Projelerinizi seviyorum ve gelişmek istiyorum.", "ok": 1, "r": "That's good to hear.", "rm": "Bunu duymak güzel."},
+       {"t": "My mum told me to.", "m": "Annem söyledi.", "r": "Say hello to your mum from us! 😂", "rm": "Annene bizden selam söyle!"},
+       {"t": "I don't, really.", "m": "Aslında istemiyorum.", "r": "Then… why are you here? 🤔", "rm": "O zaman… neden buradasın?"}
+      ]},
+     {"q": "What would you say is your biggest weakness?", "m": "En büyük zayıflığın ne?",
+      "o": [
+       {"t": "Sometimes I focus too much on details, but I'm working on it.", "m": "Bazen ayrıntılara fazla takılıyorum ama bunun üzerinde çalışıyorum.", "ok": 1, "r": "That's a fair answer.", "rm": "Makul bir cevap."},
+       {"t": "Chocolate.", "m": "Çikolata.", "r": "Fair enough. That's everyone's weakness! 🍫", "rm": "Haklısın. Herkesin zayıflığı bu!"},
+       {"t": "I have no weaknesses. I'm perfect.", "m": "Zayıflığım yok. Mükemmelim.", "r": "Hmm… maybe modesty? 😄", "rm": "Hmm… belki alçakgönüllülük?"}
+      ]},
+     {"q": "And when could you start?", "m": "Peki ne zaman başlayabilirsin?",
+      "o": [
+       {"t": "I could start next month.", "m": "Gelecek ay başlayabilirim.", "ok": 1, "r": "Perfect. We'll be in touch!", "rm": "Mükemmel. Size döneceğiz!"},
+       {"t": "Five minutes ago.", "m": "Beş dakika önce.", "r": "Time travel! Very impressive! 😂", "rm": "Zaman yolculuğu! Çok etkileyici!"},
+       {"t": "Never.", "m": "Asla.", "r": "That's… a very short career. 😅", "rm": "Bu… çok kısa bir kariyer."}
+      ]}
+    ]},
+   {"id": "airport", "title": "Havalimanında", "npc": "Agent", "emoji": "✈️",
+    "steps": [
+     {"q": "Good morning! Can I see your passport, please?", "m": "Günaydın! Pasaportunuzu görebilir miyim?",
+      "o": [
+       {"t": "Sure, here it is.", "m": "Tabii, buyurun.", "ok": 1, "r": "Thank you.", "rm": "Teşekkürler."},
+       {"t": "Passport? I have a library card!", "m": "Pasaport mu? Kütüphane kartım var!", "r": "Sadly, that won't fly. 😄", "rm": "Maalesef onunla uçamazsınız."},
+       {"t": "Good night!", "m": "İyi geceler!", "r": "It's morning… but good night to you too! 😅", "rm": "Sabah oldu… ama size de iyi geceler!"}
+      ]},
+     {"q": "Are you checking in any bags today?", "m": "Bugün bagaj verecek misiniz?",
+      "o": [
+       {"t": "Yes, just this suitcase.", "m": "Evet, sadece bu bavul.", "ok": 1, "r": "Lovely. Put it on the belt, please.", "rm": "Güzel. Banda koyun lütfen."},
+       {"t": "Just my grandmother.", "m": "Sadece büyükannem.", "r": "Grandmothers fly in seats, not with the bags! 😂", "rm": "Büyükanneler koltukta uçar, bagajda değil!"},
+       {"t": "What is a bag?", "m": "Çanta ne?", "r": "It's the thing you carry your clothes in! 🧳", "rm": "Kıyafetlerini taşıdığın şey!"}
+      ]},
+     {"q": "Would you like a window or an aisle seat?", "m": "Cam kenarı mı, koridor mu istersiniz?",
+      "o": [
+       {"t": "A window seat, please.", "m": "Cam kenarı, lütfen.", "ok": 1, "r": "Great, seat 14A.", "rm": "Harika, koltuk 14A."},
+       {"t": "On the wing, please.", "m": "Kanadın üstü, lütfen.", "r": "Not today, Superman! 😄", "rm": "Bugün olmaz, Süpermen!"},
+       {"t": "Both, please.", "m": "İkisi de, lütfen.", "r": "I'm afraid you only get one! 😅", "rm": "Korkarım sadece birini alabilirsiniz!"}
+      ]},
+     {"q": "Here's your boarding pass. Gate twelve. Have a nice flight!", "m": "Biniş kartınız. Kapı on iki. İyi uçuşlar!",
+      "o": [
+       {"t": "Thank you! Have a nice day.", "m": "Teşekkürler! İyi günler.", "ok": 1, "r": "You too!", "rm": "Size de!"},
+       {"t": "Can I fly the plane?", "m": "Uçağı ben kullanabilir miyim?", "r": "Our pilots would be very jealous! 😂", "rm": "Pilotlarımız çok kıskanırdı!"},
+       {"t": "Gate what?", "m": "Kapı kaç?", "r": "Gate twelve. One, two! 😄", "rm": "Kapı on iki. Bir, iki!"}
+      ]}
+    ]}
+  ],
+  "adv": [
+   {"id": "train", "title": "Son tren", "emoji": "🚉", "start": "a",
+    "nodes": {
+     "a": {"tx": "It's midnight. You missed the last train home. What do you do?", "m": "Gece yarısı. Eve giden son treni kaçırdın. Ne yaparsın?",
+      "ch": [["I call a taxi.", "Taksi çağırırım.", "b"], ["I ask the station guard for help.", "İstasyon görevlisinden yardım isterim.", "c"]]},
+     "b": {"tx": "The taxi driver says: That'll be eighty pounds, mate.", "m": "Taksici diyor ki: Seksen pound, dostum.",
+      "ch": [["Eighty?! No, thank you.", "Seksen mi?! Hayır, teşekkürler.", "c"], ["Fine. Let's go.", "Peki. Gidelim.", "e1"]]},
+     "c": {"tx": "The guard smiles: There's a night bus in ten minutes. Stop B, just outside.", "m": "Görevli gülümsüyor: On dakika sonra bir gece otobüsü var. B durağı, hemen dışarıda.",
+      "ch": [["I run to stop B.", "B durağına koşarım.", "d"], ["I wait inside where it's warm.", "İçeride, sıcakta beklerim.", "e3"]]},
+     "d": {"tx": "At stop B, you see an old friend from school!", "m": "B durağında okuldan eski bir arkadaşını görüyorsun!",
+      "ch": [["I say hi and sit next to them.", "Selam verip yanına otururum.", "e2"], ["I pretend I didn't see them.", "Görmemiş gibi yaparım.", "e4"]]},
+     "e1": {"tx": "You're home, but your wallet is crying. Ending: The expensive ride 💸", "m": "Evdesin ama cüzdanın ağlıyor. Son: Pahalı yolculuk", "end": 1},
+     "e2": {"tx": "You chat all the way home and make plans for the weekend. Ending: A lucky night 🌙", "m": "Eve kadar sohbet ediyor, hafta sonu için plan yapıyorsunuz. Son: Şanslı bir gece", "end": 3},
+     "e3": {"tx": "It's so warm that you fall asleep. You miss the bus! Ending: Station hotel 😴", "m": "O kadar sıcak ki uyuyakalıyorsun. Otobüsü kaçırıyorsun! Son: İstasyon oteli", "end": 1},
+     "e4": {"tx": "Your friend sits next to you anyway: Hey! Didn't you see me? Ending: Caught! 😅", "m": "Arkadaşın yine de yanına oturuyor: Hey! Beni görmedin mi? Son: Yakalandın!", "end": 2}
+    }}
+  ]
+ },
+ "deu": {
+  "role": [
+   {"id": "baecker", "title": "Fırında", "npc": "Bäckerin", "emoji": "🥐",
+    "steps": [
+     {"q": "Guten Morgen! Was darf es sein?", "m": "Günaydın! Ne arzu edersiniz?",
+      "o": [
+       {"t": "Zwei Brötchen, bitte.", "m": "İki küçük ekmek, lütfen.", "ok": 1, "r": "Gern!", "rm": "Memnuniyetle!"},
+       {"t": "Ich bin ein Brötchen.", "m": "Ben bir küçük ekmeğim.", "r": "Freut mich, Herr Brötchen! 😄", "rm": "Memnun oldum, Bay Ekmek!"},
+       {"t": "Gute Nacht!", "m": "İyi geceler!", "r": "Es ist Morgen… aber gute Nacht! 😅", "rm": "Sabah oldu… ama iyi geceler!"}
+      ]},
+     {"q": "Sonst noch etwas?", "m": "Başka bir şey?",
+      "o": [
+       {"t": "Ja, ein Stück Kuchen, bitte.", "m": "Evet, bir dilim kek, lütfen.", "ok": 1, "r": "Der Apfelkuchen ist heute sehr gut.", "rm": "Elmalı kek bugün çok güzel."},
+       {"t": "Ja, die ganze Bäckerei.", "m": "Evet, bütün fırını.", "r": "Die ganze Bäckerei? Haben Sie so viel Geld? 😂", "rm": "Bütün fırını mı? O kadar paranız var mı?"},
+       {"t": "Nein, ich habe Hunger.", "m": "Hayır, açım.", "r": "Dann kaufen Sie doch mehr! 😄", "rm": "O zaman daha çok alın!"}
+      ]},
+     {"q": "Zum Mitnehmen oder zum Hieressen?", "m": "Götürmek için mi, burada mı?",
+      "o": [
+       {"t": "Zum Mitnehmen, bitte.", "m": "Götürmek için, lütfen.", "ok": 1, "r": "Ich packe es Ihnen ein.", "rm": "Paketliyorum."},
+       {"t": "Im Bus.", "m": "Otobüste.", "r": "Na dann, guten Appetit im Bus! 😄", "rm": "O zaman otobüste afiyet olsun!"},
+       {"t": "Ich weiß nicht, wo ich bin.", "m": "Nerede olduğumu bilmiyorum.", "r": "Sie sind in der Bäckerei! 🥖", "rm": "Fırındasınız!"}
+      ]},
+     {"q": "Das macht vier Euro zwanzig.", "m": "Dört euro yirmi sent.",
+      "o": [
+       {"t": "Bitte schön. Schönen Tag noch!", "m": "Buyurun. İyi günler!", "ok": 1, "r": "Danke, Ihnen auch!", "rm": "Teşekkürler, size de!"},
+       {"t": "Kann ich mit Liebe bezahlen?", "m": "Sevgiyle ödeyebilir miyim?", "r": "Liebe ist schön, aber die Kasse will Euro! 😂", "rm": "Sevgi güzel ama kasa euro istiyor!"},
+       {"t": "Vierzig Euro? Zu teuer!", "m": "Kırk euro mu? Çok pahalı!", "r": "Nein, nein! VIER Euro zwanzig! 😅", "rm": "Hayır, hayır! DÖRT euro yirmi!"}
+      ]}
+    ]},
+   {"id": "wg", "title": "Ortak evde", "npc": "Lena", "emoji": "🏠",
+    "steps": [
+     {"q": "Hallo! Du bist bestimmt der neue Mitbewohner, oder?", "m": "Merhaba! Sen yeni ev arkadaşı olmalısın, değil mi?",
+      "o": [
+       {"t": "Ja, ich heiße Deniz. Freut mich!", "m": "Evet, adım Deniz. Memnun oldum!", "ok": 1, "r": "Mich auch! Ich bin Lena.", "rm": "Ben de! Ben Lena."},
+       {"t": "Nein, ich bin der Kühlschrank.", "m": "Hayır, ben buzdolabıyım.", "r": "Ein sprechender Kühlschrank! Toll! 😄", "rm": "Konuşan bir buzdolabı! Harika!"},
+       {"t": "Wer bist du? Raus hier!", "m": "Sen kimsin? Çık dışarı!", "r": "Äh… ich wohne hier! 😅", "rm": "Şey… ben burada oturuyorum!"}
+      ]},
+     {"q": "Hier ist die Küche. Wir putzen jeden Samstag.", "m": "Burası mutfak. Her cumartesi temizlik yapıyoruz.",
+      "o": [
+       {"t": "Okay, kein Problem. Ich helfe gern.", "m": "Tamam, sorun değil. Seve seve yardım ederim.", "ok": 1, "r": "Super, danke!", "rm": "Süper, teşekkürler!"},
+       {"t": "Putzen? Was ist das?", "m": "Temizlik mi? O ne?", "r": "Das lernst du hier ganz schnell! 😂", "rm": "Onu burada çabuk öğrenirsin!"},
+       {"t": "Ich putze nur an meinem Geburtstag.", "m": "Sadece doğum günümde temizlik yaparım.", "r": "Einmal im Jahr? Nein, nein! 😄", "rm": "Yılda bir mi? Yok, yok!"}
+      ]},
+     {"q": "Kochst du gern?", "m": "Yemek yapmayı sever misin?",
+      "o": [
+       {"t": "Ja, ich koche gern kurdisches Essen.", "m": "Evet, Kürt yemekleri yapmayı severim.", "ok": 1, "r": "Oh, lecker! Das möchte ich probieren.", "rm": "Ah, nefis! Tatmak isterim."},
+       {"t": "Ja, Wasser. Sehr gut sogar.", "m": "Evet, su. Hem de çok iyi.", "r": "Ein echter Meisterkoch! 😄", "rm": "Gerçek bir usta aşçı!"},
+       {"t": "Nein, ich esse nur den Kühlschrank leer.", "m": "Hayır, sadece buzdolabını boşaltırım.", "r": "Bitte nicht meinen Käse! 🧀", "rm": "Lütfen benim peynirimi değil!"}
+      ]},
+     {"q": "Super! Heute Abend kochen wir zusammen. Um sieben?", "m": "Süper! Bu akşam birlikte yemek yapalım. Yedide?",
+      "o": [
+       {"t": "Gern! Bis später.", "m": "Memnuniyetle! Sonra görüşürüz.", "ok": 1, "r": "Bis später!", "rm": "Görüşürüz!"},
+       {"t": "Um sieben Uhr morgens?", "m": "Sabah yedide mi?", "r": "Abendessen am Morgen? Komisch! 😂", "rm": "Sabah akşam yemeği mi? Garip!"},
+       {"t": "Nein, ich schlafe drei Tage.", "m": "Hayır, üç gün uyuyacağım.", "r": "Dann essen wir ohne dich! 😄", "rm": "O zaman sensiz yeriz!"}
+      ]}
+    ]},
+   {"id": "bahnhof", "title": "Garda", "npc": "Beamter", "emoji": "🚆",
+    "steps": [
+     {"q": "Guten Tag! Wohin möchten Sie fahren?", "m": "İyi günler! Nereye gitmek istiyorsunuz?",
+      "o": [
+       {"t": "Nach München, bitte.", "m": "Münih'e, lütfen.", "ok": 1, "r": "Gern.", "rm": "Memnuniyetle."},
+       {"t": "Zum Mond, bitte.", "m": "Aya, lütfen.", "r": "Leider fährt kein Zug zum Mond! 🚀", "rm": "Maalesef aya giden tren yok!"},
+       {"t": "Ich fahre nicht, ich laufe.", "m": "Gitmiyorum, yürüyorum.", "r": "Und warum sind Sie dann am Bahnhof? 🤔", "rm": "O zaman neden gardasınız?"}
+      ]},
+     {"q": "Einfach oder hin und zurück?", "m": "Tek yön mü, gidiş dönüş mü?",
+      "o": [
+       {"t": "Hin und zurück, bitte.", "m": "Gidiş dönüş, lütfen.", "ok": 1, "r": "Das macht achtzig Euro.", "rm": "Seksen euro tutuyor."},
+       {"t": "Nur hin. Ich bleibe für immer.", "m": "Sadece gidiş. Sonsuza kadar kalacağım.", "r": "Oh! Viel Glück in München! 😄", "rm": "Oo! Münih'te bol şans!"},
+       {"t": "Zurück und hin.", "m": "Dönüş ve gidiş.", "r": "Das ist… dasselbe! 😅", "rm": "Bu… aynı şey!"}
+      ]},
+     {"q": "Der Zug fährt um zehn Uhr fünfzehn von Gleis drei.", "m": "Tren on biri çeyrek geçe üçüncü perondan kalkıyor.",
+      "o": [
+       {"t": "Danke! Hat der Zug Verspätung?", "m": "Teşekkürler! Tren rötarlı mı?", "ok": 1, "r": "Im Moment nicht.", "rm": "Şu an değil."},
+       {"t": "Um zehn? Da schlafe ich noch.", "m": "Onda mı? O saatte hâlâ uyuyorum.", "r": "Dann nehmen Sie den nächsten! 😂", "rm": "O zaman bir sonrakine binin!"},
+       {"t": "Gleis was?", "m": "Peron kaç?", "r": "Gleis drei. Eins, zwei, drei! 😄", "rm": "Üçüncü peron. Bir, iki, üç!"}
+      ]},
+     {"q": "Gute Reise!", "m": "İyi yolculuklar!",
+      "o": [
+       {"t": "Vielen Dank! Schönen Tag noch!", "m": "Çok teşekkürler! İyi günler!", "ok": 1, "r": "Danke, gleichfalls!", "rm": "Teşekkürler, size de!"},
+       {"t": "Darf ich den Zug fahren?", "m": "Treni ben sürebilir miyim?", "r": "Nur mit Führerschein für Züge! 😄", "rm": "Sadece tren ehliyetiyle!"},
+       {"t": "Ich habe Angst vor Zügen.", "m": "Trenlerden korkuyorum.", "r": "Keine Sorge, Züge sind sehr sicher!", "rm": "Merak etmeyin, trenler çok güvenli!"}
+      ]}
+    ]}
+  ],
+  "adv": [
+   {"id": "hund", "title": "Kayıp köpek", "emoji": "🐶", "start": "a",
+    "nodes": {
+     "a": {"tx": "Im Park siehst du einen kleinen Hund. Er ist allein und hat Angst.", "m": "Parkta küçük bir köpek görüyorsun. Yalnız ve korkuyor.",
+      "ch": [["Ich rufe den Hund.", "Köpeği çağırırım.", "b"], ["Ich gehe weiter.", "Yürümeye devam ederim.", "e1"]]},
+     "b": {"tx": "Der Hund kommt. Am Halsband steht: Ich heiße Bello. Und eine Telefonnummer.", "m": "Köpek geliyor. Tasmasında yazıyor: Adım Bello. Bir de telefon numarası.",
+      "ch": [["Ich rufe die Nummer an.", "Numarayı ararım.", "c"], ["Ich nehme Bello mit nach Hause.", "Bello'yu eve götürürüm.", "d"]]},
+     "c": {"tx": "Eine Frau antwortet: Oh, danke! Ich komme sofort! Wo bist du?", "m": "Bir kadın cevap veriyor: Ah, teşekkürler! Hemen geliyorum! Neredesin?",
+      "ch": [["Im Park, neben dem Café.", "Parkta, kafenin yanında.", "e2"], ["Ich weiß es nicht genau.", "Tam bilmiyorum.", "f"]]},
+     "d": {"tx": "Zu Hause frisst Bello deine Schuhe. Alle! 👟", "m": "Evde Bello ayakkabılarını yiyor. Hepsini!",
+      "ch": [["Ich rufe jetzt doch die Nummer an.", "Yine de numarayı ararım.", "c"]]},
+     "f": {"tx": "Die Frau fragt: Siehst du einen großen Brunnen?", "m": "Kadın soruyor: Büyük bir çeşme görüyor musun?",
+      "ch": [["Ja, ich sehe den Brunnen!", "Evet, çeşmeyi görüyorum!", "e2"]]},
+     "e1": {"tx": "Du gehst weiter, aber du denkst den ganzen Tag an den kleinen Hund. Ende: Ein trauriger Tag 😢", "m": "Yürümeye devam ediyorsun ama bütün gün küçük köpeği düşünüyorsun. Son: Hüzünlü bir gün", "end": 1},
+     "e2": {"tx": "Die Frau umarmt Bello und lädt dich zum Kaffee ein. Ende: Eine neue Freundin ☕", "m": "Kadın Bello'ya sarılıyor ve seni kahveye davet ediyor. Son: Yeni bir arkadaş", "end": 3}
+    }}
+  ]
+ }
+}

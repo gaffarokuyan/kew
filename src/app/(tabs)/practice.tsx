@@ -6,10 +6,12 @@ import { speak, sfx } from "@/lib/audio";
 import { SAYINGS, isForeign } from "@/lib/course";
 import { M, t } from "@/lib/i18n";
 import { episodesFor, loadPods, usePodsVersion } from "@/lib/podcast";
-import { day, dueScore, learned, update, useS, wordStrength } from "@/lib/store";
+import { day, dayAdd, dueScore, learned, update, useS, wordStrength } from "@/lib/store";
 import { courseId, UNITS } from "@/lib/course";
 import { weekCard } from "@/lib/culture";
 import { myRank, TIERS } from "@/lib/league";
+import { gameWords, openChest, roles, todayChal } from "@/lib/fun";
+import { Juji } from "@/ui/art";
 import { Icon } from "@/ui/icons";
 import { KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
@@ -38,8 +40,16 @@ export default function Practice() {
     { id: "combo", tx: t("qCombo"), v: d.bestCombo, max: 5, g: 20, ic: <Icon.fire size={26} color={th.fire} /> },
   ];
   const lgRank = s.lgCache ? myRank(s.lgCache) : 0;
+  const gw = gameWords(s).length; const chal = todayChal(); const td = day();
+  const chalDone = s.fun?.chal === td, chalClaimed = s.fun?.claimed === td;
+  const chalTx = t(chal.k === "rain" ? "chalRain" : chal.k === "hang" ? "chalHang" : "chalRole", { n: chal.goal });
+  const goChal = () => { sfx("tap"); buzz("tap"); if (chal.k === "role") router.push("/scene"); else router.push(chal.k === "rain" ? "/rain" : "/hang"); };
+  const claimChest = () => { const r = openChest(); sfx("chest"); buzz("win"); confetti(); toast(t("gemsWon", { n: r.gems }) + (r.freeze ? " " + t("chestFreeze") : "")); };
   const modes: { k: string; c: string; ic: React.ReactNode; ti: string; su: string; dis: boolean; need?: number[] }[] = [
     { k: "league", c: th.zer, ic: <Icon.trophy size={26} color="#2E1F00" />, ti: t("lgTitle"), su: s.lg && s.lgCache && lgRank ? t("lgCardRank", { t: TIERS[s.lgCache.tier].ku, n: lgRank }) : t("lgCardSub"), dis: false },
+    ...(roles().length ? [{ k: "scene", c: th.sor, ic: <Text style={{ fontSize: 22 }}>🎭</Text>, ti: t("funTitle"), su: t("funSub"), dis: false }] : []),
+    { k: "rain", c: th.sky, ic: <Text style={{ fontSize: 22 }}>🌧️</Text>, ti: t("rain"), su: gw < 6 ? t("pNeedN", { n: 6 }) : t("rainSub"), dis: gw < 6, need: [gw, 6] },
+    { k: "hang", c: th.zer, ic: <Text style={{ fontSize: 22 }}>🔤</Text>, ti: t("hang"), su: gw < 6 ? t("pNeedN", { n: 6 }) : t("hangSub"), dis: gw < 6, need: [gw, 6] },
     { k: "weak", c: th.kesk, ic: <Icon.redo size={26} />, ti: t("pWords"), su: lw.length < 4 ? t("pNeed4") : due ? t("pWordsDue", { n: due }) : t("pWordsSub", { n: weak.length }), dis: lw.length < 4, need: [lw.length, 4] },
     { k: "cards", c: th.panel, ic: <Icon.cards size={26} color={th.tileInk} />, ti: t("cards"), su: lw.length < 4 ? t("pNeed4") : t("cardsSub"), dis: lw.length < 4, need: [lw.length, 4] },
     { k: "mistakes", c: th.sor, ic: <Icon.target size={26} color="#fff" />, ti: t("pMist"), su: t("pMistSub", { n: s.mistakes.length, m: s.msents.length }), dis: s.mistakes.length + s.msents.length < 2, need: [s.mistakes.length + s.msents.length, 2] },
@@ -67,6 +77,21 @@ export default function Practice() {
         </View>
       </Pressable> : null}
 
+      {/* Today's challenge: one game a day, a chest when it is done. */}
+      <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderColor: chalDone ? th.zer : th.line2, backgroundColor: chalDone ? th.zerSoft : th.surface, padding: 16, gap: 12 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+          <Juji size={64} mood={chalDone ? "excited" : "happy"} />
+          <View style={{ flex: 1, gap: 3 }}>
+            <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.muted, letterSpacing: 0.4 }}>{t("chalTitle")}</Text>
+            <Text style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 24, color: th.ink }}>{chalTx}</Text>
+            {(s.fun?.cs ?? 0) > 1 && s.fun?.chalLast && s.fun.chalLast >= dayAdd(td, -1) ? <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, color: th.fire }}>🔥 {t("chalStreak", { n: s.fun.cs ?? 0 })}</Text> : null}
+          </View>
+        </View>
+        {chalClaimed ? <Text style={{ fontFamily: F.bodySemi, color: th.muted, textAlign: "center" }}>{t("chalDone")}</Text>
+          : chalDone ? <Btn title={t("chalOpen")} kind="gold" icon={<Text style={{ fontSize: 18 }}>🎁</Text>} onPress={claimChest} />
+          : <Btn title={t("chalPlay")} onPress={goChal} disabled={chal.k !== "role" && gw < 6} />}
+      </View>
+
       <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
         <Ring p={d.xp / s.goal} />
         <View style={{ flex: 1 }}><H2>{t("dailyGoal")}</H2><Text style={{ fontFamily: F.bodySemi, color: th.muted }}>{d.xp} / {s.goal} XP, {t("lessonsN", { n: d.lessons })}</Text></View>
@@ -86,7 +111,7 @@ export default function Practice() {
 
       <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 12 }}>
         {modes.map((m) => (
-          <Pressable key={m.k} disabled={m.dis} onPress={() => { sfx("tap"); buzz("tap"); if (m.k === "read") router.push("/read"); else if (m.k === "cards") router.push("/cards"); else if (m.k === "league") router.push("/league"); else if (m.k === "pod") router.push("/podcasts"); else if (m.k === "bridge") router.push("/bridge"); else if (m.k === "culture") router.push("/culture"); else if (m.k === "alpha") router.push("/alpha"); else router.push({ pathname: "/lesson", params: { practice: m.k } }); }} accessibilityRole="button" accessibilityLabel={`${m.ti}. ${m.su}`} accessibilityState={{ disabled: m.dis }}
+          <Pressable key={m.k} disabled={m.dis} onPress={() => { sfx("tap"); buzz("tap"); if (m.k === "read") router.push("/read"); else if (m.k === "scene") router.push("/scene"); else if (m.k === "rain") router.push("/rain"); else if (m.k === "hang") router.push("/hang"); else if (m.k === "cards") router.push("/cards"); else if (m.k === "league") router.push("/league"); else if (m.k === "pod") router.push("/podcasts"); else if (m.k === "bridge") router.push("/bridge"); else if (m.k === "culture") router.push("/culture"); else if (m.k === "alpha") router.push("/alpha"); else router.push({ pathname: "/lesson", params: { practice: m.k } }); }} accessibilityRole="button" accessibilityLabel={`${m.ti}. ${m.su}`} accessibilityState={{ disabled: m.dis }}
             style={({ pressed }) => ({ width: "48.5%", minHeight: 140, padding: 14, gap: 6, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: m.dis ? 1.5 : pressed ? 1.5 : 4, marginTop: pressed && !m.dis ? 2.5 : 0, borderColor: th.line2, borderStyle: m.dis ? "dashed" : "solid", backgroundColor: m.dis ? th.bg : th.surface })}>
             <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
               <View style={{ width: 42, height: 42, borderRadius: 10, borderTopLeftRadius: 3, backgroundColor: m.dis ? th.line2 : m.c, alignItems: "center", justifyContent: "center" }}>{m.ic}</View>

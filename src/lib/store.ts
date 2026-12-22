@@ -53,6 +53,8 @@ export type State = {
   plus?: { until?: number; product?: string; trialUsed?: boolean };
   /** Cloud backup: recovery code (only its hash is on the server), auto on/off, last successful backup time. */
   backup?: { code: string; auto: boolean; at?: number };
+  /** Games: today's challenge done/claimed, challenge streak, best scores, scenes finished, adventure endings found, comeback gift day. */
+  fun?: { chal?: string; claimed?: string; cs?: number; chalLast?: string; best?: Record<string, number>; scenes?: Record<string, number>; ends?: Record<string, string[]>; back?: string };
   outfit?: string; owned?: string[]; boostUntil?: number; infUntil?: number; promo?: string[];
 };
 const DEF = (): State => ({
