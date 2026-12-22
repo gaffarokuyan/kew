@@ -1,0 +1,467 @@
+// Deutsch B1 — for Turkish speakers
+# B1 | Hayat ve ilişkiler | Präteritum ile anlatım, ilgi cümleleri, Konjunktiv II, edilgen, amaç
+
+## erinnern | Als ich klein war… | Anılar | #7A3D6B
+w: sich erinnern an = -i hatırlamak
+w: als = -dığında (geçmişte bir kez)
+w: wenn = -dığında (her seferinde)
+w: damals = o zamanlar
+w: erzählen = anlatmak
+w: kam = geldi (kommen)
+w: ging = gitti (gehen)
+w: sah = gördü (sehen)
+w: lebte = yaşadı (leben)
+w: die Kindheit = çocukluk
+w: die Erinnerung = anı | 💭
+s: Als ich klein war, lebten wir in Van. = Ben küçükken Van'da yaşıyorduk.
+s: Wenn es schneite, bauten wir einen Schneemann. = Kar yağdığında kardan adam yapardık.
+s: Ich erinnere mich gern an meine Kindheit. = Çocukluğumu severek hatırlarım.
+s: Damals gab es noch kein Internet. = O zamanlar henüz internet yoktu.
+s: Mein Opa erzählte jeden Abend Geschichten. = Dedem her akşam hikâyeler anlatırdı.
+s: Als er nach Hause kam, schlief ich schon. = O eve geldiğinde ben çoktan uyumuştum.
+s: Das ist eine schöne Erinnerung. = Bu güzel bir anı.
+t: als / wenn = Geçmişte tek bir olay ya da dönem için «als»: Als ich zehn war… Tekrarlanan olay için «wenn»: Immer wenn es regnete…
+t: Präteritum = Hikâye anlatırken: düzenli fiil + -te (lebte, spielte), düzensiz fiil gövde değiştirir (kam, ging, sah).
+n: Masallar Almancada «Es war einmal…» (Bir varmış bir yokmuş…) diye başlar ve hep Präteritum ile anlatılır.
+story: Opas Geschichten
+> Lena: Azad, woran erinnerst du dich aus deiner Kindheit? = Azad, çocukluğundan neyi hatırlıyorsun?
+> Azad: An meinen Opa. Wenn es dunkel wurde, erzählte er Geschichten. = Dedemi. Hava karardığında hikâyeler anlatırdı.
+> Lena: Was für Geschichten? = Ne tür hikâyeler?
+> Azad: Alte kurdische Märchen. Wir hörten immer ganz still zu. = Eski Kürt masalları. Hep sessizce dinlerdik. ? Dede ne anlatırdı? = Alte kurdische Märchen. Wir hörten immer ganz still zu. / Er erzählte nie Geschichten. / Moderne Filme aus dem Fernsehen.
+> Lena: Das klingt wunderschön. = Kulağa harika geliyor.
+
+## freunde | Der Freund, der… | İlgi cümleleri | #2F6B4F
+w: der Freund, der… = … olan arkadaş
+w: die Freundin, die… = … olan kız arkadaş
+w: das Buch, das… = … olan kitap
+w: die Leute, die… = … olan insanlar
+w: vertrauen = güvenmek
+w: zuverlässig = güvenilir
+w: ehrlich = dürüst
+w: sich verstehen = anlaşmak
+w: der Streit = kavga, tartışma
+w: sich versöhnen = barışmak
+w: die Beziehung = ilişki
+s: Ich habe einen Freund, der in Köln wohnt. = Köln'de oturan bir arkadaşım var.
+s: Das ist die Frau, die ich gestern getroffen habe. = Bu, dün tanıştığım kadın.
+s: Das Buch, das du mir geschenkt hast, ist toll. = Bana hediye ettiğin kitap harika.
+s: Wir verstehen uns sehr gut. = Çok iyi anlaşıyoruz.
+s: Einem ehrlichen Freund kann man vertrauen. = Dürüst bir arkadaşa güvenilebilir.
+s: Nach dem Streit haben wir uns versöhnt. = Tartışmadan sonra barıştık.
+s: Die Leute, mit denen ich arbeite, sind nett. = Birlikte çalıştığım insanlar kibar.
+t: der, die, das + fiil sonda = İlgi cümlesi: ilgi zamiri ismin cinsini alır, fiil sona gider: der Mann, der dort steht.
+t: mit dem, mit der, mit denen = Edatla: Die Freundin, mit der ich wohne… Çoğul Dativ: denen.
+n: Türkçede ilgi cümlesi isimden önce gelir (Köln'de oturan arkadaş); Almancada sonra gelir (der Freund, der in Köln wohnt).
+story: Ein echter Freund
+> Max: Lena, kennst du den Mann, der dort am Fenster sitzt? = Lena, orada pencerenin yanında oturan adamı tanıyor musun?
+> Lena: Ja, das ist Herr Weber, mit dem ich arbeite. = Evet, o birlikte çalıştığım Bay Weber.
+> Max: Ist er nett? = Kibar mı?
+> Lena: Sehr! Er ist ein Kollege, dem man vertrauen kann. = Çok! Güvenilebilecek bir iş arkadaşı. ? Lena Bay Weber hakkında ne diyor? = Sehr! Er ist ein Kollege, dem man vertrauen kann. / Nein, ich kenne ihn nicht. / Er ist mein Bruder.
+> Max: Das ist selten heute. = Bu bugünlerde nadir.
+
+## wg | Obwohl es eng ist… | Birlikte yaşamak | #34488F
+w: die WG (Wohngemeinschaft) = paylaşımlı ev
+w: der Mitbewohner = ev arkadaşı
+w: obwohl = -e rağmen
+w: trotzdem = yine de
+w: der Putzplan = temizlik planı | 🧹
+w: aufräumen = toplamak, düzenlemek
+w: abwaschen = bulaşık yıkamak
+w: der Müll = çöp | 🗑️
+w: rausbringen = dışarı çıkarmak
+w: teilen = paylaşmak
+w: laut = gürültülü
+s: Obwohl die Wohnung klein ist, wohnen wir gern hier. = Daire küçük olmasına rağmen burada oturmayı seviyoruz.
+s: Die Miete ist hoch, trotzdem bleibe ich. = Kira yüksek, yine de kalıyorum.
+s: Wer bringt heute den Müll raus? = Bugün çöpü kim çıkarıyor?
+s: Laut Putzplan bist du dran. = Temizlik planına göre sıra sende.
+s: Wir teilen uns die Küche. = Mutfağı paylaşıyoruz.
+s: Kannst du bitte abwaschen? = Bulaşıkları yıkayabilir misin lütfen?
+s: Mein Mitbewohner ist manchmal zu laut. = Ev arkadaşım bazen çok gürültücü.
+t: obwohl + fiil sonda = «-e rağmen» yan cümle: Obwohl ich müde bin, lerne ich.
+t: trotzdem + fiil = Ana cümle zarfı: Ich bin müde. Trotzdem lerne ich. «trotzdem»den hemen sonra fiil gelir.
+n: Almanya'da öğrenciler genellikle «WG»de yaşar; ev arkadaşı seçmek için «WG-Casting» bile yapılır.
+story: Der Putzplan
+> Lena: Max, laut Putzplan musst du heute den Müll rausbringen. = Max, temizlik planına göre bugün çöpü sen çıkarmalısın.
+> Max: Obwohl ich gestern schon abgewaschen habe? = Dün bulaşıkları zaten yıkamış olmama rağmen mi?
+> Lena: Ja, trotzdem. Plan ist Plan! = Evet, yine de. Plan plandır! ? Lena ne diyor? = Ja, trotzdem. Plan ist Plan! / Nein, ich mache das. / Azad bringt den Müll raus.
+> Max: Okay, okay. Aber morgen kochst du! = Tamam, tamam. Ama yarın sen yemek yaparsın!
+> Lena: Abgemacht! = Anlaştık!
+
+## wuensche | Ich hätte gern… | Dilekler | #E5484D
+w: würde = -erdi (Konjunktiv II)
+w: hätte = olsaydı (haben)
+w: wäre = olsaydı (sein)
+w: könnte = -ebilirdi
+w: der Wunsch = dilek | 🌠
+w: reich = zengin
+w: die Welt = dünya | 🌍
+w: wenn ich … wäre = eğer … olsaydım
+w: gern = memnuniyetle
+w: schade = yazık
+s: Wenn ich reich wäre, würde ich um die Welt reisen. = Zengin olsaydım dünyayı gezerdim.
+s: Ich hätte gern einen Kaffee. = Bir kahve alabilir miyim? (kibar)
+s: Wenn ich mehr Zeit hätte, würde ich Gitarre lernen. = Daha çok vaktim olsaydı gitar öğrenirdim.
+s: Könnten Sie mir bitte helfen? = Bana yardım edebilir misiniz lütfen?
+s: Das wäre schön! = Bu güzel olurdu!
+s: Ich würde gern Kurdisch lernen. = Kürtçe öğrenmek isterdim.
+s: Schade, dass du nicht kommen kannst. = Gelemiyor olman yazık.
+t: würde + Infinitiv = Hayal/olasılık: Ich würde kommen. Çoğu fiil için en kolay yol.
+t: wäre, hätte, könnte = «sein», «haben» ve modal fiiller kendi Konjunktiv II biçimini kullanır: Wenn ich Zeit hätte…
+n: Konjunktiv II kibarlık için de kullanılır: «Könnten Sie…?» «Kannst du…?» dan çok daha naziktir.
+story: Wenn ich im Lotto gewinnen würde…
+> Max: Was würdest du machen, wenn du im Lotto gewinnen würdest? = Piyango kazansan ne yapardın?
+> Lena: Ich würde ein Café in Barcelona eröffnen. Und du? = Barselona'da bir kafe açardım. Ya sen?
+> Max: Ich würde nicht mehr arbeiten! = Artık çalışmazdım!
+> Azad: Ich würde eine Schule in meinem Dorf bauen. = Köyümde bir okul yaptırırdım. ? Azad ne yapardı? = Ich würde eine Schule in meinem Dorf bauen. / Ich würde nicht mehr arbeiten. / Ich würde ein Auto kaufen.
+> Lena: Azad, du bist der Beste! = Azad, sen bir tanesin!
+
+## rat | An deiner Stelle… | Tavsiye vermek | #1F7A78
+w: der Rat = tavsiye | 💡
+w: raten = tavsiye etmek
+w: an deiner Stelle = senin yerinde olsam
+w: sollte = -meli (tavsiye)
+w: das Problem = sorun
+w: die Lösung = çözüm
+w: Sorgen machen = endişelenmek
+w: nervös = gergin
+w: die Prüfung = sınav | 📝
+w: probieren = denemek
+w: vorschlagen = önermek
+s: An deiner Stelle würde ich mit ihm sprechen. = Senin yerinde olsam onunla konuşurdum.
+s: Du solltest mehr schlafen. = Daha çok uyumalısın.
+s: Was rätst du mir? = Bana ne tavsiye edersin?
+s: Mach dir keine Sorgen! = Endişelenme!
+s: Ich schlage vor, dass wir zusammen lernen. = Birlikte çalışmamızı öneriyorum.
+s: Vor der Prüfung bin ich immer nervös. = Sınavdan önce hep gerginimdir.
+s: Probier es doch einfach! = Bir denesene!
+t: du solltest = «sollen»in Konjunktiv II'si yumuşak tavsiyedir: Du solltest… (…meli/malısın, bence).
+t: Wie wäre es mit…? = Öneri kalıbı: Wie wäre es mit einem Spaziergang? (Bir yürüyüşe ne dersin?)
+n: Almanlar tavsiye verirken doğrudandır; «Du solltest…» kaba değil, samimi sayılır.
+story: Prüfungsangst
+> Max: Morgen habe ich eine Prüfung und ich bin so nervös! = Yarın sınavım var ve çok gerginim!
+> Lena: Mach dir keine Sorgen. Du hast viel gelernt. = Endişelenme. Çok çalıştın.
+> Max: Was rätst du mir? = Bana ne tavsiye edersin?
+> Lena: An deiner Stelle würde ich heute früh schlafen gehen. = Senin yerinde olsam bugün erken yatardım. ? Lena ne tavsiye ediyor? = An deiner Stelle würde ich heute früh schlafen gehen. / Du solltest die ganze Nacht lernen. / Geh nicht zur Prüfung.
+> Max: Gute Idee. Danke! = İyi fikir. Teşekkürler!
+
+## passiv | Das Brot wird gebacken | Edilgen | #B8721A
+w: werden + Partizip = edilgen yapı
+w: wird gebacken = pişiriliyor
+w: wurde gebaut = inşa edildi
+w: von = tarafından
+w: das Brot = ekmek | 🍞
+w: die Brücke = köprü | 🌉
+w: herstellen = üretmek
+w: erfinden = icat etmek
+w: übersetzen = tercüme etmek
+w: reparieren = tamir etmek | 🔧
+w: man = (genel özne) insan
+s: Das Brot wird jeden Morgen frisch gebacken. = Ekmek her sabah taze pişiriliyor.
+s: Die Brücke wurde 1890 gebaut. = Köprü 1890'da inşa edildi.
+s: Das Buch wurde ins Kurdische übersetzt. = Kitap Kürtçeye çevrildi.
+s: Mein Fahrrad wird gerade repariert. = Bisikletim şu an tamir ediliyor.
+s: Das Telefon wurde von Bell erfunden. = Telefon Bell tarafından icat edildi.
+s: Hier wird Deutsch gesprochen. = Burada Almanca konuşulur.
+s: Man sagt, dass es morgen regnet. = Yarın yağmur yağacağı söyleniyor.
+t: werden + Partizip II = Şimdiki zaman edilgen: Das Auto wird repariert. Geçmiş: Das Auto wurde repariert.
+t: von + Dativ = Kim tarafından: Das Bild wurde von Picasso gemalt.
+n: Edilgen yerine çoğu zaman «man» kullanılır: Man spricht hier Deutsch = Hier wird Deutsch gesprochen.
+story: In der Bäckerei
+> Azad: Ist das Brot frisch? = Ekmek taze mi?
+> Kellner: Natürlich! Unser Brot wird jeden Morgen um vier Uhr gebacken. = Elbette! Ekmeğimiz her sabah saat dörtte pişiriliyor. ? Ekmek ne zaman pişiriliyor? = Natürlich! Unser Brot wird jeden Morgen um vier Uhr gebacken. / Das Brot wurde gestern gekauft. / Wir backen kein Brot.
+> Azad: Und die Torte? = Ya pasta?
+> Kellner: Die wird von meiner Frau gemacht. Nach einem alten Rezept. = O eşim tarafından yapılıyor. Eski bir tarife göre.
+> Azad: Dann nehme ich beides! = O zaman ikisini de alıyorum!
+
+## umwelt | Um die Umwelt zu schützen | Çevre | #2F6B4F
+w: die Umwelt = çevre | 🌱
+w: schützen = korumak
+w: um … zu = -mek için
+w: damit = -sın diye
+w: den Müll trennen = çöpleri ayırmak | ♻️
+w: das Plastik = plastik
+w: Energie sparen = enerji tasarrufu yapmak
+w: der Klimawandel = iklim değişikliği | 🌡️
+w: verschmutzen = kirletmek
+w: das Fahrrad = bisiklet | 🚲
+w: nachhaltig = sürdürülebilir
+s: Ich fahre Fahrrad, um die Umwelt zu schützen. = Çevreyi korumak için bisiklete biniyorum.
+s: Wir trennen den Müll, damit er recycelt werden kann. = Geri dönüştürülebilsin diye çöpleri ayırıyoruz.
+s: Der Klimawandel ist ein großes Problem. = İklim değişikliği büyük bir sorun.
+s: Man sollte weniger Plastik benutzen. = Daha az plastik kullanmalı.
+s: Mach das Licht aus, um Energie zu sparen! = Enerji tasarrufu için ışığı kapat!
+s: Die Flüsse werden immer mehr verschmutzt. = Nehirler giderek daha çok kirletiliyor.
+s: Nachhaltig leben ist nicht schwer. = Sürdürülebilir yaşamak zor değil.
+t: um … zu + Infinitiv = Özne aynıysa: Ich lerne, um Arzt zu werden.
+t: damit + fiil sonda = Özneler farklıysa: Ich erkläre es, damit du es verstehst.
+n: Almanya'da çöpler renklere göre ayrılır: sarı (plastik), mavi (kâğıt), kahverengi (organik), siyah (diğer).
+story: Müll trennen
+> Azad: Lena, warum gibt es hier vier Mülleimer? = Lena, burada neden dört çöp kutusu var?
+> Lena: Um den Müll zu trennen. Gelb ist für Plastik, blau für Papier. = Çöpü ayırmak için. Sarı plastik, mavi kâğıt için.
+> Azad: Und warum macht man das? = Peki bunu neden yapıyorsunuz?
+> Lena: Damit man ihn recyceln kann. Das ist gut für die Umwelt. = Geri dönüştürülebilsin diye. Bu çevre için iyi. ? Çöp neden ayrılıyor? = Damit man ihn recyceln kann. Das ist gut für die Umwelt. / Weil es Spaß macht. / Damit der Müll schwerer wird.
+> Azad: Das ist eine gute Idee. = Bu iyi bir fikir.
+
+## bildung | Wegen der Prüfung | Eğitim | #34488F
+w: die Ausbildung = meslek eğitimi
+w: das Studium = üniversite eğitimi | 🎓
+w: die Universität = üniversite
+w: das Fach = ders, bölüm
+w: wegen = yüzünden, -den dolayı
+w: trotz = -e rağmen
+w: während = sırasında
+w: das Zeugnis = karne, diploma
+w: sich bewerben = başvurmak
+w: bestehen = (sınavı) geçmek
+w: durchfallen = (sınavdan) kalmak
+s: Wegen der Prüfung konnte ich nicht kommen. = Sınav yüzünden gelemedim.
+s: Trotz des Regens sind wir gewandert. = Yağmura rağmen yürüyüş yaptık.
+s: Während des Studiums habe ich gearbeitet. = Üniversite sırasında çalıştım.
+s: Welches Fach studierst du? = Hangi bölümde okuyorsun?
+s: Ich habe die Prüfung bestanden! = Sınavı geçtim!
+s: Er ist leider durchgefallen. = Maalesef kaldı.
+s: Ich bewerbe mich um einen Studienplatz. = Üniversitede bir yer için başvuruyorum.
+t: wegen, trotz, während + Genitiv = Bu edatlar Genitiv ister: wegen des Wetters, trotz der Kälte. Konuşmada Dativ de duyulur.
+t: des / der (Genitiv) = Eril ve nötr: des Mannes, des Kindes (-s/-es eki). Dişil ve çoğul: der Frau, der Kinder.
+n: Almanya'da «Ausbildung» (çıraklık eğitimi) çok saygın bir yoldur: yarı okul, yarı işyeri, maaşlı.
+story: Bestanden!
+> Max: Lena! Ich habe die Prüfung bestanden! = Lena! Sınavı geçtim!
+> Lena: Glückwunsch! Trotz deiner Angst! = Tebrikler! Korkuna rağmen!
+> Max: Ja, wegen deines Rats! Ich habe früh geschlafen. = Evet, senin tavsiyen sayesinde! Erken yattım. ? Max neden başardı? = Ja, wegen deines Rats! Ich habe früh geschlafen. / Ich habe die ganze Nacht gelernt. / Ich bin durchgefallen.
+> Lena: Das müssen wir feiern! = Bunu kutlamalıyız!
+> Max: Ich lade dich ein! = Ben ısmarlıyorum!
+
+# B1 | Toplum ve dünya | İş başvurusu, haberler, kültür, para, teknoloji, fikir bildirmek
+
+## bewerbung | Ich frage mich, ob… | İş başvurusu | #7A3D6B
+w: die Bewerbung = başvuru | 📄
+w: der Lebenslauf = özgeçmiş
+w: das Vorstellungsgespräch = iş görüşmesi | 🤝
+w: die Stelle = pozisyon
+w: die Erfahrung = deneyim
+w: die Stärke = güçlü yön
+w: die Schwäche = zayıf yön
+w: ob = -ip -mediğini
+w: das Gehalt = maaş | 💶
+w: zuständig für = -den sorumlu
+w: zuverlässig = güvenilir
+s: Ich möchte mich um die Stelle bewerben. = Bu pozisyona başvurmak istiyorum.
+s: Können Sie mir sagen, wann das Gespräch ist? = Görüşmenin ne zaman olduğunu söyleyebilir misiniz?
+s: Ich frage mich, ob ich die Stelle bekomme. = İşi alıp almayacağımı merak ediyorum.
+s: Was sind Ihre Stärken? = Güçlü yönleriniz neler?
+s: Ich habe drei Jahre Erfahrung im Verkauf. = Satışta üç yıllık deneyimim var.
+s: Wissen Sie, wie hoch das Gehalt ist? = Maaşın ne kadar olduğunu biliyor musunuz?
+s: Ich war für den Kundenservice zuständig. = Müşteri hizmetlerinden sorumluydum.
+t: ob / wann / wie + fiil sonda = Dolaylı soru: Ich weiß nicht, ob er kommt. Können Sie mir sagen, wo der Bahnhof ist?
+t: Können Sie mir sagen, …? = Dolaylı soru doğrudan sorudan daha kibardır.
+n: Almanya'da özgeçmişe (Lebenslauf) genellikle fotoğraf eklenir ve tarih sırasına göre yazılır; ön yazıya «Anschreiben» denir.
+story: Das Vorstellungsgespräch
+> Herr Weber: Erzählen Sie etwas über sich. = Bize biraz kendinizden bahsedin.
+> Lena: Ich bin Grafikerin und habe fünf Jahre Erfahrung. = Grafikerim ve beş yıllık deneyimim var.
+> Herr Weber: Was ist Ihre größte Stärke? = En büyük güçlü yanınız nedir?
+> Lena: Ich bin kreativ und sehr zuverlässig. = Yaratıcıyım ve çok güvenilirim. ? Lena'nın güçlü yönleri neler? = Ich bin kreativ und sehr zuverlässig. / Ich bin oft zu spät. / Ich arbeite nicht gern im Team.
+> Lena: Darf ich fragen, wann Sie sich entscheiden? = Ne zaman karar vereceğinizi sorabilir miyim?
+
+## nachrichten | Nachdem er gegangen war | Haberler | #E5484D
+w: die Nachrichten = haberler | 📰
+w: die Zeitung = gazete
+w: berichten = haber vermek
+w: passieren = olmak (olay)
+w: der Unfall = kaza | 🚑
+w: verletzt = yaralı
+w: nachdem = -dikten sonra
+w: bevor = -meden önce
+w: hatte … gemacht = yapmıştı (Plusquamperfekt)
+w: die Polizei = polis | 🚓
+w: der Zeuge = tanık
+s: Was ist passiert? = Ne oldu?
+s: Nachdem er gefrühstückt hatte, ging er zur Arbeit. = Kahvaltı yaptıktan sonra işe gitti.
+s: Bevor die Polizei kam, war der Dieb schon weg. = Polis gelmeden önce hırsız çoktan gitmişti.
+s: Bei dem Unfall wurde niemand verletzt. = Kazada kimse yaralanmadı.
+s: Die Zeitung berichtet über das Hochwasser. = Gazete sel hakkında haber veriyor.
+s: Ich hatte die Nachricht schon gehört. = Haberi zaten duymuştum.
+s: Gibt es Zeugen? = Tanık var mı?
+t: hatte/war + Partizip II = Plusquamperfekt: geçmişteki bir olaydan daha önce olan: Ich hatte gegessen, als er kam.
+t: nachdem + Plusquamperfekt = «nachdem» ile önceki olay Plusquamperfekt'te: Nachdem ich gegessen hatte, schlief ich.
+n: Almanya'nın en bilinen akşam haberi «Tagesschau» 1952'den beri her akşam saat 20:00'de yayınlanır.
+story: Der Unfall
+> Lena: Hast du gehört, was an der Kreuzung passiert ist? = Kavşakta ne olduğunu duydun mu?
+> Max: Nein, was denn? = Hayır, ne oldu?
+> Lena: Ein Auto ist gegen eine Ampel gefahren. Nachdem es geregnet hatte, war die Straße sehr glatt. = Bir araba trafik ışığına çarptı. Yağmur yağdıktan sonra yol çok kaygandı.
+> Max: Oh nein! Wurde jemand verletzt? = Ah hayır! Yaralanan oldu mu?
+> Lena: Zum Glück nicht. = Neyse ki olmadı. ? Kazada yaralanan oldu mu? = Zum Glück nicht. / Ja, drei Personen. / Das weiß niemand.
+
+## beschwerde | Ich möchte mich beschweren | Şikâyet | #1C8FC7
+w: sich beschweren = şikâyet etmek
+w: die Beschwerde = şikâyet
+w: zurückgeben = iade etmek
+w: umtauschen = değiştirmek (ürün)
+w: das Geld zurück = para iadesi
+w: die Quittung = fiş | 🧾
+w: defekt = arızalı
+w: enttäuscht = hayal kırıklığına uğramış
+w: leider = maalesef
+w: die Lieferung = teslimat | 📦
+w: erstatten = geri ödemek
+s: Ich möchte mich beschweren. = Şikâyette bulunmak istiyorum.
+s: Der Fernseher ist leider defekt. = Televizyon maalesef arızalı.
+s: Kann ich das Gerät umtauschen? = Cihazı değiştirebilir miyim?
+s: Haben Sie die Quittung noch? = Fişiniz hâlâ duruyor mu?
+s: Ich hätte gern mein Geld zurück. = Paramı geri almak istiyorum.
+s: Die Lieferung ist zwei Wochen zu spät. = Teslimat iki hafta gecikti.
+s: Ich bin sehr enttäuscht. = Çok hayal kırıklığına uğradım.
+t: Ich hätte gern… = Kibar ama net istek: Ich hätte gern eine Lösung.
+t: zu + sıfat = «gereğinden fazla»: zu spät, zu teuer, zu laut.
+n: AB'de internetten alınan ürünü 14 gün içinde sebep göstermeden iade etme hakkın var («Widerrufsrecht»).
+story: Im Elektroladen
+> Azad: Guten Tag. Ich habe diese Kopfhörer gekauft, aber sie sind defekt. = İyi günler. Bu kulaklığı aldım ama arızalı.
+> Herr Weber: Haben Sie die Quittung? = Fişiniz var mı?
+> Azad: Ja, hier. Ich möchte sie umtauschen. = Evet, burada. Değiştirmek istiyorum.
+> Herr Weber: Kein Problem. Oder möchten Sie das Geld zurück? = Sorun değil. Yoksa paranızı mı geri istersiniz? ? Satıcı ne öneriyor? = Kein Problem. Oder möchten Sie das Geld zurück? / Das ist leider nicht möglich. / Sie müssen neue kaufen.
+> Azad: Nein, neue Kopfhörer sind gut. Danke! = Hayır, yeni kulaklık iyi. Teşekkürler!
+
+## kultur | Bevor wir essen… | Kültür ve gelenekler | #D9850B
+w: die Tradition = gelenek
+w: der Brauch = âdet
+w: das Fest = bayram, şenlik | 🎊
+w: Weihnachten = Noel | 🎄
+w: Ostern = Paskalya | 🥚
+w: Newroz = Newroz | 🔥
+w: das Feuer = ateş
+w: tanzen = dans etmek | 💃
+w: der Halay = halay
+w: üblich = olağan, alışılmış
+w: gemeinsam = birlikte
+s: Bevor wir essen, warten wir auf die Großeltern. = Yemekten önce büyükanne ve büyükbabayı bekleriz.
+s: Während des Festes tanzen alle gemeinsam. = Bayram boyunca herkes birlikte dans eder.
+s: An Newroz springen die Menschen über das Feuer. = Newroz'da insanlar ateşin üzerinden atlar.
+s: In Deutschland ist es üblich, pünktlich zu sein. = Almanya'da dakik olmak olağandır.
+s: Zu Weihnachten schmücken viele einen Baum. = Noel'de birçok kişi bir ağaç süsler.
+s: Welche Traditionen gibt es in deiner Familie? = Ailende hangi gelenekler var?
+s: Beim Halay halten sich alle an den Händen. = Halayda herkes el ele tutuşur.
+t: bevor / nachdem / während = Zaman bağlaçları yan cümle açar, fiil sona gider: Bevor ich schlafe, lese ich.
+t: es ist üblich, … zu = «… olağandır»: Es ist üblich, Schuhe auszuziehen.
+n: Almanya'da birinin evine girerken ayakkabı çıkarmak her yerde zorunlu değildir; ev sahibine sormak en iyisi.
+story: Newroz in Berlin
+> Max: Azad, was passiert am 21. März? = Azad, 21 Mart'ta ne oluyor?
+> Azad: Da feiern wir Newroz, das kurdische Neujahr. = O gün Kürt yeni yılı Newroz'u kutluyoruz.
+> Max: Was macht ihr da? = Ne yapıyorsunuz?
+> Azad: Wir machen ein Feuer und springen darüber. Danach tanzen alle Halay. = Ateş yakıp üzerinden atlıyoruz. Sonra herkes halay çekiyor. ? Newroz'da ne yapılıyor? = Wir machen ein Feuer und springen darüber. Danach tanzen alle Halay. / Wir schmücken einen Baum. / Wir suchen Ostereier.
+> Max: Darf ich mitkommen? = Ben de gelebilir miyim?
+
+## geld | Ich brauche nicht zu… | Para ve banka | #2F6B4F
+w: das Konto = hesap (banka) | 🏦
+w: überweisen = havale etmek
+w: abheben = (para) çekmek
+w: der Geldautomat = ATM | 🏧
+w: bar = nakit | 💵
+w: die Karte = kart | 💳
+w: die Rechnung = fatura
+w: Schulden = borç
+w: ausgeben = harcamak
+w: brauchen … zu = -mesi gerekmek
+w: es lohnt sich = değer
+s: Ich möchte ein Konto eröffnen. = Bir hesap açmak istiyorum.
+s: Kann ich mit Karte bezahlen? = Kartla ödeyebilir miyim?
+s: Ich muss Geld abheben. = Para çekmem gerekiyor.
+s: Du brauchst nicht bar zu bezahlen. = Nakit ödemen gerekmiyor.
+s: Ich habe die Miete schon überwiesen. = Kirayı zaten havale ettim.
+s: Ich gebe zu viel Geld für Kleidung aus. = Kıyafete çok para harcıyorum.
+s: Es lohnt sich, zu sparen. = Biriktirmeye değer.
+t: brauchen + nicht/nur + zu = «gerek yok»: Du brauchst nicht zu kommen. (= Du musst nicht kommen.)
+t: zu + Infinitiv = Birçok ifadeden sonra: Es ist wichtig, zu sparen. Ich habe keine Lust, zu warten.
+n: Almanlar nakit parayı çok sever; küçük dükkânlarda bugün bile «Nur Barzahlung» (sadece nakit) yazısı görebilirsin.
+story: Auf der Bank
+> Azad: Guten Tag, ich möchte ein Konto eröffnen. = İyi günler, bir hesap açmak istiyorum.
+> Frau Schmidt: Gern. Haben Sie Ihren Ausweis dabei? = Memnuniyetle. Kimliğiniz yanınızda mı?
+> Azad: Ja. Brauche ich auch eine Meldebescheinigung? = Evet. İkametgâh belgesine de ihtiyacım var mı?
+> Frau Schmidt: Ja, die brauchen Sie. Aber Sie brauchen nichts zu bezahlen. Das Konto ist kostenlos. = Evet, ona ihtiyacınız var. Ama hiçbir şey ödemeniz gerekmiyor. Hesap ücretsiz. ? Hesap açmak ne kadar? = Ja, die brauchen Sie. Aber Sie brauchen nichts zu bezahlen. Das Konto ist kostenlos. / Das kostet zehn Euro im Monat. / Sie können kein Konto eröffnen.
+> Azad: Perfekt! = Mükemmel!
+
+## gesund | Je mehr, desto besser | Sağlıklı yaşam | #E5484D
+w: gesund = sağlıklı | 🥗
+w: die Ernährung = beslenme
+w: sich bewegen = hareket etmek
+w: der Stress = stres
+w: je … desto = ne kadar … o kadar
+w: regelmäßig = düzenli
+w: vermeiden = kaçınmak
+w: der Zucker = şeker | 🍬
+w: das Gemüse = sebze | 🥦
+w: abnehmen = kilo vermek
+w: zunehmen = kilo almak
+s: Je mehr du dich bewegst, desto besser fühlst du dich. = Ne kadar çok hareket edersen o kadar iyi hissedersin.
+s: Ich versuche, Zucker zu vermeiden. = Şekerden kaçınmaya çalışıyorum.
+s: Gesunde Ernährung ist wichtig. = Sağlıklı beslenme önemli.
+s: Ich mache regelmäßig Sport. = Düzenli spor yapıyorum.
+s: Je früher du schläfst, desto fitter bist du. = Ne kadar erken uyursan o kadar zinde olursun.
+s: Viel Stress ist nicht gut für die Gesundheit. = Çok stres sağlık için iyi değil.
+s: Iss mehr Gemüse! = Daha çok sebze ye!
+t: je + Komparativ …, desto + Komparativ = «Ne kadar …, o kadar …»: Je älter, desto weiser. «je» yan cümlesinde fiil sona, «desto»dan sonra fiil hemen gelir.
+t: versuchen, … zu = «-meye çalışmak»: Ich versuche, weniger zu essen.
+n: Almanlar «Spaziergang» (kısa yürüyüş) sever; pazar öğleden sonraları parklar yürüyüşçülerle dolar.
+story: Neues Jahr, neues Leben
+> Lena: Ab heute lebe ich gesund! = Bugünden itibaren sağlıklı yaşıyorum!
+> Max: Wirklich? Was machst du anders? = Gerçekten mi? Ne değişiyor?
+> Lena: Ich esse mehr Gemüse und gehe jeden Tag spazieren. = Daha çok sebze yiyorum ve her gün yürüyüşe çıkıyorum.
+> Max: Je länger du das machst, desto leichter wird es. = Bunu ne kadar uzun yaparsan o kadar kolaylaşır. ? Max ne diyor? = Je länger du das machst, desto leichter wird es. / Das schaffst du nie. / Gemüse ist nicht gesund.
+> Lena: Hoffentlich! Aber heute Abend gibt es noch Pizza. = Umarım! Ama bu akşam hâlâ pizza var.
+
+## technik | Das wird sich ändern | Teknoloji ve gelecek | #34488F
+w: die Technik = teknoloji | 💻
+w: die künstliche Intelligenz = yapay zekâ | 🤖
+w: die Erfindung = icat
+w: entwickeln = geliştirmek
+w: sich verändern = değişmek
+w: wahrscheinlich = muhtemelen
+w: in Zukunft = gelecekte
+w: der Roboter = robot
+w: ersetzen = yerini almak
+w: abhängig von = -e bağımlı
+w: der Vorteil / der Nachteil = avantaj / dezavantaj
+s: In Zukunft werden Roboter viele Arbeiten machen. = Gelecekte robotlar birçok işi yapacak.
+s: Künstliche Intelligenz wird die Welt verändern. = Yapay zekâ dünyayı değiştirecek.
+s: Er wird wahrscheinlich schon schlafen. = Muhtemelen çoktan uyuyordur.
+s: Wir sind zu abhängig vom Handy. = Telefona çok bağımlıyız.
+s: Das hat Vorteile und Nachteile. = Bunun avantajları ve dezavantajları var.
+s: Können Maschinen Menschen ersetzen? = Makineler insanların yerini alabilir mi?
+s: Die Firma entwickelt eine neue App. = Şirket yeni bir uygulama geliştiriyor.
+t: werden + Infinitiv (Vermutung) = Tahmin: Er wird krank sein. (Hasta olmalı.) «wohl» ya da «wahrscheinlich» ile güçlenir.
+t: einerseits …, andererseits … = Bir yandan …, öte yandan: iki tarafı tartışmanın kalıbı.
+n: Almanya mühendislikte güçlü bir ülke: otomobil, matbaa (Gutenberg) ve ilk bilgisayarlardan biri (Zuse Z3) Alman icatlarıdır.
+story: Roboter in der Küche
+> Max: Glaubst du, dass Roboter in Zukunft für uns kochen werden? = Gelecekte robotların bizim için yemek yapacağına inanıyor musun?
+> Lena: Wahrscheinlich ja. Aber sie werden nie so gut kochen wie meine Oma! = Muhtemelen evet. Ama asla ninem kadar iyi yemek yapamayacaklar! ? Lena robotlar hakkında ne düşünüyor? = Wahrscheinlich ja. Aber sie werden nie so gut kochen wie meine Oma! / Roboter kochen besser als Menschen. / Das wird nie passieren.
+> Max: Haha, das stimmt! = Haha, doğru!
+> Lena: Einerseits ist Technik praktisch, andererseits fehlt die Liebe. = Bir yandan teknoloji pratik, öte yandan sevgi eksik.
+> Max: Schön gesagt. = Güzel söyledin.
+
+## meinung | Meiner Meinung nach… | Fikir bildirmek | #7A3D6B
+w: die Meinung = fikir, görüş | 🗣️
+w: meiner Meinung nach = bence
+w: ich bin der Meinung, dass = … görüşündeyim
+w: zustimmen = katılmak
+w: dagegen = karşı
+w: dafür = lehine, taraftar
+w: das Argument = argüman
+w: überzeugen = ikna etmek
+w: einerseits = bir yandan
+w: andererseits = öte yandan
+w: Da hast du recht. = Haklısın.
+s: Meiner Meinung nach ist das eine gute Idee. = Bence bu iyi bir fikir.
+s: Ich bin der Meinung, dass jeder eine Sprache lernen sollte. = Herkesin bir dil öğrenmesi gerektiği görüşündeyim.
+s: Da stimme ich dir zu. = Bu konuda sana katılıyorum.
+s: Ich bin dagegen, weil es zu teuer ist. = Karşıyım, çünkü çok pahalı.
+s: Das überzeugt mich nicht. = Bu beni ikna etmiyor.
+s: Einerseits hast du recht, andererseits ist es riskant. = Bir yandan haklısın, öte yandan riskli.
+s: Was hältst du davon? = Bu konuda ne düşünüyorsun?
+t: Was hältst du von …? = «… hakkında ne düşünüyorsun?» «halten von» = bir şey hakkında fikir sahibi olmak.
+t: Ich stimme dir zu / nicht zu. = «zustimmen» + Dativ: kime katılıyorsun? → dir, Ihnen, ihm.
+n: Almanlar tartışmayı sever ama kişisel almazlar; «Ich sehe das anders» (Ben farklı görüyorum) kibar bir itirazdır.
+story: Die Diskussion
+> Max: Was hältst du von Hausaufgaben am Wochenende? = Hafta sonu ödevi hakkında ne düşünüyorsun?
+> Lena: Meiner Meinung nach brauchen Schüler eine Pause. = Bence öğrencilerin bir molaya ihtiyacı var.
+> Max: Einerseits stimmt das. Andererseits lernt man durch Übung. = Bir yandan doğru. Öte yandan insan pratikle öğrenir.
+> Lena: Ja, aber Übung kann auch Spaß machen, zum Beispiel mit Spielen! = Evet, ama pratik eğlenceli de olabilir, mesela oyunlarla! ? Lena'ya göre pratik nasıl olabilir? = Ja, aber Übung kann auch Spaß machen, zum Beispiel mit Spielen! / Übung ist immer langweilig. / Man braucht keine Übung.
+> Max: Da hast du recht! = Bu konuda haklısın!

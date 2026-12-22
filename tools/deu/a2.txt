@@ -1,0 +1,471 @@
+// Deutsch A2 — for Turkish speakers
+# A2 | Geçmiş ve seyahat | Perfekt, war/hatte, yol tarifi, tren, otel, kutlamalar
+
+## urlaub | Was hast du gemacht? | Tatilde ne yaptın? | #2F6B4F
+w: der Urlaub = tatil | 🏖️
+w: gemacht = yapılmış (machen)
+w: gekauft = satın alınmış (kaufen)
+w: gesehen = görülmüş (sehen)
+w: gegessen = yenmiş (essen)
+w: getrunken = içilmiş (trinken)
+w: besucht = ziyaret edilmiş (besuchen)
+w: das Meer = deniz | 🌊
+w: der Strand = kumsal | 🏝️
+w: letzte Woche = geçen hafta
+w: gestern = dün
+w: das Foto = fotoğraf | 📷
+s: Was hast du im Urlaub gemacht? = Tatilde ne yaptın?
+s: Ich habe viele Fotos gemacht. = Çok fotoğraf çektim.
+s: Wir haben am Strand gegessen. = Kumsalda yemek yedik.
+s: Hast du das Meer gesehen? = Denizi gördün mü?
+s: Letzte Woche habe ich meine Oma besucht. = Geçen hafta ninemi ziyaret ettim.
+s: Gestern habe ich Tee getrunken. = Dün çay içtim.
+s: Ich habe ein Geschenk gekauft. = Bir hediye aldım.
+t: haben + Partizip II = Perfekt (konuşmadaki geçmiş zaman): Ich habe … gekauft. «haben» ikinci sırada, Partizip cümlenin sonunda.
+t: ge- … -t / ge- … -en = Düzenli fiiller: kaufen → gekauft. Düzensizler çoğu kez -en ile biter: sehen → gesehen, essen → gegessen.
+n: Almanlar konuşurken geçmişi çoğunlukla Perfekt ile anlatır; yazıda ve hikâyelerde Präteritum daha sık görülür.
+story: Zurück aus dem Urlaub
+> Lena: Hallo Max! Wie war dein Urlaub? = Selam Max! Tatilin nasıldı?
+> Max: Super! Ich war in Antalya. = Süperdi! Antalya'daydım.
+> Lena: Was hast du gemacht? = Ne yaptın?
+> Max: Ich habe jeden Tag im Meer gebadet. = Her gün denizde yüzdüm. ? Max her gün ne yaptı? = Ich habe jeden Tag im Meer gebadet. / Ich habe jeden Tag Tee getrunken. / Ich habe jeden Tag gearbeitet.
+> Lena: Toll! Hast du Fotos gemacht? = Harika! Fotoğraf çektin mi?
+> Max: Ja, sehr viele! = Evet, çok fazla!
+
+## reise | Ich bin geflogen | Yolculuk | #34488F
+w: fahren = (araçla) gitmek | 🚗
+w: gefahren = gidilmiş (fahren)
+w: fliegen = uçmak | ✈️
+w: geflogen = uçulmuş (fliegen)
+w: gehen = (yürüyerek) gitmek
+w: gegangen = gidilmiş (gehen)
+w: ankommen = varmak
+w: angekommen = varılmış
+w: der Flughafen = havalimanı | 🛫
+w: der Koffer = bavul | 🧳
+w: die Reise = yolculuk
+s: Ich bin nach Berlin geflogen. = Berlin'e uçtum.
+s: Wir sind mit dem Zug gefahren. = Trenle gittik.
+s: Wann bist du angekommen? = Ne zaman vardın?
+s: Er ist zu Fuß gegangen. = O yürüyerek gitti.
+s: Mein Koffer ist zu schwer. = Bavulum çok ağır.
+s: Die Reise hat sechs Stunden gedauert. = Yolculuk altı saat sürdü.
+s: Bist du schon einmal geflogen? = Hiç uçtun mu?
+t: sein + Partizip II = Hareket ve değişim fiilleri Perfekt'i «sein» ile kurar: Ich bin gefahren, er ist gekommen.
+t: angekommen = Ayrılan fiillerde «ge-» ortaya girer: ankommen → angekommen, einkaufen → eingekauft.
+n: «fahren» araçla, «gehen» yürüyerek gitmektir. Türkçedeki tek «gitmek» Almancada ikiye ayrılır.
+story: Am Flughafen
+> Azad: Lena! Hier bin ich! = Lena! Buradayım!
+> Lena: Willkommen in Berlin! Wann bist du angekommen? = Berlin'e hoş geldin! Ne zaman vardın?
+> Azad: Vor zehn Minuten. Der Flug war lang. = On dakika önce. Uçuş uzundu.
+> Lena: Wie viele Stunden bist du geflogen? = Kaç saat uçtun?
+> Azad: Vier Stunden. Und mein Koffer ist sehr schwer! = Dört saat. Bir de bavulum çok ağır! ? Azad'ın bavulu nasıl? = Vier Stunden. Und mein Koffer ist sehr schwer! / Vier Stunden. Mein Koffer ist weg. / Ich bin mit dem Zug gefahren.
+
+## bahnhof | Eine Fahrkarte, bitte | Garda | #B8721A
+w: der Bahnhof = tren garı | 🚉
+w: die Fahrkarte = bilet | 🎫
+w: das Gleis = peron
+w: der Zug = tren | 🚆
+w: abfahren = kalkmak
+w: umsteigen = aktarma yapmak
+w: die Verspätung = gecikme | ⏰
+w: hin und zurück = gidiş dönüş
+w: einfach = tek yön; kolay
+w: pünktlich = zamanında
+w: der Fahrplan = sefer tarifesi
+s: Eine Fahrkarte nach München, bitte. = Münih'e bir bilet lütfen.
+s: Einfach oder hin und zurück? = Tek yön mü, gidiş dönüş mü?
+s: Von welchem Gleis fährt der Zug ab? = Tren hangi perondan kalkıyor?
+s: Der Zug hat zwanzig Minuten Verspätung. = Trenin yirmi dakika rötarı var.
+s: Muss ich umsteigen? = Aktarma yapmam gerekiyor mu?
+s: Sie müssen in Frankfurt umsteigen. = Frankfurt'ta aktarma yapmanız gerekiyor.
+s: Der Zug ist pünktlich. = Tren zamanında.
+t: Von welchem Gleis? = «welch-» hangi demektir ve artikel gibi çekimlenir: welcher Zug, welche Fahrkarte, von welchem Gleis.
+t: Der Zug fährt um acht Uhr ab. = Ayrılan fiil: ön ek cümlenin sonuna gider: abfahren → Der Zug fährt … ab.
+n: Almanya'da trenler sık sık gecikir; Almanlar bunu bile şaka konusu yapar: «Die Bahn kommt… irgendwann.»
+story: Am Schalter
+> Max: Guten Tag. Eine Fahrkarte nach Hamburg, bitte. = İyi günler. Hamburg'a bir bilet lütfen.
+> Frau Schmidt: Einfach oder hin und zurück? = Tek yön mü, gidiş dönüş mü?
+> Max: Hin und zurück, bitte. Muss ich umsteigen? = Gidiş dönüş lütfen. Aktarma yapmam gerekiyor mu?
+> Frau Schmidt: Nein, der Zug fährt direkt. Gleis sieben. = Hayır, tren direkt gidiyor. Yedinci peron. ? Tren hangi perondan kalkıyor? = Nein, der Zug fährt direkt. Gleis sieben. / Ja, Sie müssen in Köln umsteigen. / Der Zug hat Verspätung.
+> Max: Vielen Dank! = Çok teşekkürler!
+
+## hotel | Ich habe reserviert | Otelde | #7A3D6B
+w: das Hotel = otel | 🏨
+w: das Zimmer = oda | 🛏️
+w: das Einzelzimmer = tek kişilik oda
+w: das Doppelzimmer = çift kişilik oda
+w: reservieren = rezervasyon yapmak
+w: die Nacht = gece | 🌙
+w: das Frühstück = kahvaltı | 🥐
+w: der Schlüssel = anahtar | 🔑
+w: die Rezeption = resepsiyon
+w: inklusive = dahil
+w: kaputt = bozuk
+s: Ich habe ein Zimmer reserviert. = Bir oda ayırttım.
+s: Für wie viele Nächte? = Kaç gece için?
+s: Ist das Frühstück inklusive? = Kahvaltı dahil mi?
+s: Hier ist Ihr Schlüssel. = Anahtarınız burada.
+s: Die Dusche ist kaputt. = Duş bozuk.
+s: Um wie viel Uhr gibt es Frühstück? = Kahvaltı saat kaçta?
+s: Ich möchte ein Doppelzimmer. = Çift kişilik bir oda istiyorum.
+t: Ich möchte … = «İstiyorum» demenin kibar yolu: Ich möchte ein Zimmer. «Ich will» kaba duyulabilir.
+t: es gibt = «var»: Es gibt Frühstück von sieben bis zehn Uhr. «es gibt» + Akkusativ.
+n: Almanya'da birçok otelde kahvaltı fiyata dahil değildir; rezervasyonda mutlaka sor: «Ist das Frühstück inklusive?»
+story: An der Rezeption
+> Azad: Guten Abend. Ich habe ein Zimmer reserviert. Mein Name ist Azad. = İyi akşamlar. Bir oda ayırttım. Adım Azad.
+> Herr Weber: Ja, ein Einzelzimmer für drei Nächte. = Evet, üç gecelik tek kişilik oda.
+> Azad: Ist das Frühstück inklusive? = Kahvaltı dahil mi?
+> Herr Weber: Ja, von sieben bis zehn Uhr. Hier ist Ihr Schlüssel. = Evet, yediden ona kadar. Anahtarınız burada. ? Kahvaltı ne zaman? = Ja, von sieben bis zehn Uhr. Hier ist Ihr Schlüssel. / Nein, das Frühstück kostet extra. / Das Zimmer ist kaputt.
+> Azad: Danke schön! = Çok teşekkürler!
+
+## war | Als Kind war ich… | Çocukken | #1F7A78
+w: war = idi (sein, geçmiş)
+w: hatte = vardı (haben, geçmiş)
+w: als Kind = çocukken | 🧒
+w: früher = eskiden
+w: das Dorf = köy | 🏡
+w: die Schule = okul | 🏫
+w: der Lehrer = öğretmen (erkek)
+w: die Lehrerin = öğretmen (kadın)
+w: streng = sert, katı
+w: glücklich = mutlu | 😊
+w: der Hund = köpek | 🐕
+s: Als Kind war ich sehr glücklich. = Çocukken çok mutluydum.
+s: Früher hatten wir einen Hund. = Eskiden bir köpeğimiz vardı.
+s: Meine Lehrerin war streng. = Öğretmenim sertti.
+s: Wir waren oft im Dorf. = Sık sık köydeydik.
+s: Hattest du viele Freunde? = Çok arkadaşın var mıydı?
+s: Das Wetter war schön. = Hava güzeldi.
+s: Ich hatte keine Zeit. = Vaktim yoktu.
+t: ich war, du warst, er war, wir waren = «sein» geçmişte Perfekt yerine çoğu kez Präteritum ile söylenir: Ich war müde.
+t: ich hatte, du hattest, wir hatten = «haben» da öyle: Ich hatte Hunger. «Ich habe Hunger gehabt» pek duyulmaz.
+n: «sein», «haben» ve modal fiiller konuşmada da Präteritum ile kullanılır: war, hatte, konnte, musste.
+story: Früher im Dorf
+> Lena: Azad, wo warst du als Kind? = Azad, çocukken neredeydin?
+> Azad: Ich war in einem kleinen Dorf. Wir hatten viele Tiere. = Küçük bir köydeydim. Çok hayvanımız vardı.
+> Lena: Hattest du auch einen Hund? = Bir köpeğin de var mıydı?
+> Azad: Ja! Er hieß Şêr. Er war mein bester Freund. = Evet! Adı Şêr'di. En iyi arkadaşımdı. ? Köpeğin adı neydi? = Ja! Er hieß Şêr. Er war mein bester Freund. / Nein, wir hatten keinen Hund. / Ja, er hieß Max.
+> Lena: Wie schön! = Ne güzel!
+
+## weg | Wie komme ich zum…? | Yol tarifi | #E5484D
+w: geradeaus = dümdüz | ⬆️
+w: links = sola, solda | ⬅️
+w: rechts = sağa, sağda | ➡️
+w: die Kreuzung = kavşak
+w: die Ampel = trafik ışığı | 🚦
+w: die Ecke = köşe
+w: neben = yanında
+w: gegenüber = karşısında
+w: zwischen = arasında
+w: die Apotheke = eczane | 💊
+w: die Post = postane | 📮
+s: Wie komme ich zum Bahnhof? = Gara nasıl gidebilirim?
+s: Gehen Sie geradeaus und dann links. = Düz gidin, sonra sola.
+s: An der Ampel gehen Sie rechts. = Işıkta sağa dönün.
+s: Die Apotheke ist neben der Post. = Eczane postanenin yanında.
+s: Das Café ist gegenüber vom Park. = Kafe parkın karşısında.
+s: Ist es weit von hier? = Buradan uzak mı?
+s: Nein, nur fünf Minuten zu Fuß. = Hayır, yürüyerek sadece beş dakika.
+t: zum / zur = Yön sorarken: zu + dem = zum (der Bahnhof → zum Bahnhof), zu + der = zur (die Post → zur Post).
+t: neben der Post = Yer bildiren edatlar (neben, an, in, zwischen) «nerede?» sorusunda Dativ ister: der → dem, die → der.
+n: Almanlar yol tarif ederken sık sık «ungefähr» (yaklaşık) der: Das sind ungefähr 200 Meter.
+story: Wo ist die Apotheke?
+> Azad: Entschuldigung, wie komme ich zur Apotheke? = Affedersiniz, eczaneye nasıl gidebilirim?
+> Frau Schmidt: Gehen Sie hier geradeaus bis zur Ampel. = Buradan ışığa kadar düz gidin.
+> Frau Schmidt: Dann links. Die Apotheke ist neben der Post. = Sonra sola. Eczane postanenin yanında. ? Eczane nerede? = Dann links. Die Apotheke ist neben der Post. / Dann rechts. Die Apotheke ist im Park. / Die Apotheke ist sehr weit.
+> Azad: Ist es weit? = Uzak mı?
+> Frau Schmidt: Nein, nur fünf Minuten. = Hayır, sadece beş dakika.
+
+## feiern | Herzlichen Glückwunsch! | Kutlamalar | #D9850B
+w: feiern = kutlamak | 🎉
+w: der Geburtstag = doğum günü | 🎂
+w: die Party = parti | 🥳
+w: einladen = davet etmek
+w: das Geschenk = hediye | 🎁
+w: schenken = hediye etmek
+w: der Kuchen = pasta | 🍰
+w: Herzlichen Glückwunsch! = Tebrikler! / Kutlu olsun!
+w: mir = bana
+w: dir = sana
+w: ihm = ona (erkek)
+w: ihr = ona (kadın)
+s: Herzlichen Glückwunsch zum Geburtstag! = Doğum günün kutlu olsun!
+s: Ich lade dich zu meiner Party ein. = Seni partime davet ediyorum.
+s: Was schenkst du ihr? = Ona ne hediye ediyorsun?
+s: Ich schenke ihm ein Buch. = Ona bir kitap hediye ediyorum.
+s: Der Kuchen schmeckt mir sehr gut. = Pasta çok hoşuma gidiyor.
+s: Wann feierst du deinen Geburtstag? = Doğum gününü ne zaman kutluyorsun?
+s: Danke für die Einladung! = Davet için teşekkürler!
+t: Ich schenke dir ein Buch. = Kime? → Dativ (dir), Ne? → Akkusativ (ein Buch). Kişi önce, şey sonra gelir.
+t: mir, dir, ihm, ihr, uns, euch, ihnen = Dativ zamirleri: Das gefällt mir. Ich helfe dir.
+n: Almanya'da doğum gününü kutlamak için tarihten önce «Alles Gute» demek uğursuz sayılır; bir gün önce kutlama yapılmaz!
+story: Die Party
+> Lena: Max, ich habe am Samstag Geburtstag. Ich lade dich ein! = Max, cumartesi doğum günüm. Seni davet ediyorum!
+> Max: Danke! Was wünschst du dir? = Teşekkürler! Ne istersin?
+> Lena: Nichts! Komm einfach und bring gute Laune mit. = Hiçbir şey! Sadece gel ve neşeni getir.
+> Max: Ich bringe einen Kuchen mit. = Bir pasta getiririm. ? Max ne getirecek? = Ich bringe einen Kuchen mit. / Ich schenke dir ein Buch. / Ich komme nicht.
+> Lena: Super, ich freue mich! = Süper, sevindim!
+
+## jahreszeit | Im Winter schneit es | Mevsimler | #1C8FC7
+w: der Frühling = ilkbahar | 🌸
+w: der Sommer = yaz | ☀️
+w: der Herbst = sonbahar | 🍂
+w: der Winter = kış | ❄️
+w: es regnet = yağmur yağıyor | 🌧️
+w: es schneit = kar yağıyor | 🌨️
+w: der Wind = rüzgâr | 💨
+w: warm = ılık, sıcak
+w: kalt = soğuk
+w: weil = çünkü
+w: lieber = tercihen, daha çok
+s: Im Winter schneit es oft. = Kışın sık sık kar yağar.
+s: Ich mag den Frühling, weil alles grün ist. = İlkbaharı seviyorum, çünkü her yer yeşil.
+s: Im Sommer ist es sehr heiß. = Yazın çok sıcak oluyor.
+s: Heute ist es windig und kalt. = Bugün rüzgârlı ve soğuk.
+s: Ich bleibe zu Hause, weil es regnet. = Evde kalıyorum, çünkü yağmur yağıyor.
+s: Welche Jahreszeit magst du am liebsten? = En çok hangi mevsimi seversin?
+s: Ich trinke lieber Tee im Winter. = Kışın daha çok çay içerim.
+t: weil + … + fiil sonda = «weil» yan cümle açar ve çekimli fiil en sona gider: …, weil es regnet.
+t: im Winter / im Sommer = Mevsimler ve aylar «im» ile: im Herbst, im Mai.
+n: «Es gibt kein schlechtes Wetter, nur falsche Kleidung» – Almanların sevdiği söz: kötü hava yoktur, yanlış kıyafet vardır.
+story: Lieblingsjahreszeit
+> Max: Azad, welche Jahreszeit magst du am liebsten? = Azad, en çok hangi mevsimi seversin?
+> Azad: Den Frühling, weil wir dann Newroz feiern. = İlkbaharı, çünkü o zaman Newroz'u kutluyoruz. ? Azad neden ilkbaharı seviyor? = Den Frühling, weil wir dann Newroz feiern. / Den Winter, weil es schneit. / Den Sommer, weil es heiß ist.
+> Max: Newroz? Was ist das? = Newroz mu? O ne?
+> Azad: Das kurdische Neujahr am 21. März. Mit Feuer und Musik! = 21 Mart'taki Kürt yeni yılı. Ateş ve müzikle!
+> Max: Das klingt schön! = Kulağa güzel geliyor!
+
+# A2 | Günlük hayat ve insanlar | Karşılaştırma, sıfat ekleri, iş, sağlık, ev, gelecek
+
+## kleidung | Welcher Pullover? | Giyim alışverişi | #7A3D6B
+w: der Pullover = kazak | 🧶
+w: die Hose = pantolon | 👖
+w: das Kleid = elbise | 👗
+w: die Schuhe = ayakkabılar | 👟
+w: die Größe = beden
+w: anprobieren = denemek (giysi)
+w: passen = uymak, olmak
+w: stehen = yakışmak
+w: die Umkleidekabine = deneme kabini
+w: teuer = pahalı | 💸
+w: billig = ucuz
+s: Kann ich den Pullover anprobieren? = Kazağı deneyebilir miyim?
+s: Welche Größe haben Sie? = Bedeniniz kaç?
+s: Die Hose passt mir nicht. = Pantolon bana olmuyor.
+s: Das rote Kleid steht dir gut. = Kırmızı elbise sana yakışıyor.
+s: Haben Sie das auch in Blau? = Bunun mavisi de var mı?
+s: Die schwarzen Schuhe sind zu teuer. = Siyah ayakkabılar çok pahalı.
+s: Ich nehme den grünen Pullover. = Yeşil kazağı alıyorum.
+t: der rote Pullover / den roten Pullover = Artikelden sonra sıfat -e ya da -en alır: Ich nehme den roten Pullover.
+t: Das steht dir. = «stehen» + Dativ = yakışmak: Die Farbe steht ihr gut.
+n: Almanya'da beden ölçüleri Türkiye'den farklı olabilir; deneme kabinine «Umkleidekabine» ya da kısaca «Kabine» denir.
+story: Im Geschäft
+> Lena: Wie findest du das rote Kleid? = Kırmızı elbiseyi nasıl buluyorsun?
+> Max: Schön! Probier es doch an. = Güzel! Bir denesene.
+> Lena: Hm, es passt mir nicht. Es ist zu klein. = Hm, bana olmuyor. Çok küçük.
+> Max: Nimm doch das blaue. Blau steht dir auch gut. = Mavisini al. Mavi de sana yakışıyor. ? Max ne öneriyor? = Nimm doch das blaue. Blau steht dir auch gut. / Kauf das rote Kleid. / Wir gehen nach Hause.
+> Lena: Gute Idee! = İyi fikir!
+
+## vergleich | Größer als… | Karşılaştırma | #2F6B4F
+w: groß – größer – am größten = büyük – daha büyük – en büyük
+w: klein – kleiner = küçük – daha küçük
+w: alt – älter = yaşlı/eski – daha yaşlı
+w: jung – jünger = genç – daha genç
+w: gut – besser – am besten = iyi – daha iyi – en iyi
+w: viel – mehr – am meisten = çok – daha çok – en çok
+w: gern – lieber – am liebsten = severek – daha çok – en çok
+w: als = -den daha (karşılaştırma)
+w: so … wie = … kadar
+w: schnell = hızlı | 🏃
+w: der Berg = dağ | ⛰️
+s: Berlin ist größer als München. = Berlin Münih'ten daha büyük.
+s: Mein Bruder ist älter als ich. = Erkek kardeşim benden büyük.
+s: Ich bin so groß wie mein Vater. = Babam kadar uzunum.
+s: Ararat ist der höchste Berg in der Türkei. = Ağrı Dağı Türkiye'nin en yüksek dağıdır.
+s: Kaffee trinke ich gern, aber Tee trinke ich lieber. = Kahveyi severim ama çayı daha çok severim.
+s: Wer läuft am schnellsten? = En hızlı kim koşuyor?
+s: Das ist viel besser! = Bu çok daha iyi!
+t: -er als = Karşılaştırma: sıfat + -er + als: schneller als, kleiner als. Kısa sıfatlar çoğu kez umlaut alır: alt → älter.
+t: am …-sten = En üstün: am schnellsten, am besten. İsimden önce: der höchste Berg.
+n: «gut, besser, am besten» ve «gern, lieber, am liebsten» düzensizdir; bunları ezberlemek gerekir.
+story: Wer ist schneller?
+> Max: Ich bin schneller als du! = Ben senden hızlıyım!
+> Azad: Nein! Ich laufe am schnellsten in unserer Klasse. = Hayır! Sınıfımızda en hızlı ben koşarım.
+> Max: Okay, dann laufen wir bis zum Baum! = Tamam, o zaman ağaca kadar koşalım!
+> Azad: Gewonnen! Ich bin doch schneller. = Kazandım! Gördün mü, ben daha hızlıyım. ? Yarışı kim kazandı? = Gewonnen! Ich bin doch schneller. / Du bist schneller als ich. / Wir sind so schnell wie Max.
+> Max: Na gut. Beim nächsten Mal gewinne ich! = Peki. Gelecek sefere ben kazanırım!
+
+## arbeit | Ich arbeite als… | İş hayatı | #34488F
+w: die Arbeit = iş | 💼
+w: arbeiten als = … olarak çalışmak
+w: der Kollege = iş arkadaşı (erkek)
+w: die Kollegin = iş arkadaşı (kadın)
+w: der Chef = patron
+w: das Büro = ofis | 🏢
+w: die Besprechung = toplantı
+w: verdienen = kazanmak (para)
+w: Feierabend = mesai bitişi
+w: dass = …dığını, …ki
+w: anstrengend = yorucu
+s: Ich arbeite als Krankenpfleger. = Hemşire olarak çalışıyorum.
+s: Meine Kollegen sind sehr nett. = İş arkadaşlarım çok kibar.
+s: Um neun Uhr habe ich eine Besprechung. = Saat dokuzda bir toplantım var.
+s: Ich finde, dass die Arbeit anstrengend ist. = Bence iş yorucu.
+s: Wann hast du heute Feierabend? = Bugün mesain ne zaman bitiyor?
+s: Mein Chef sagt, dass ich gut arbeite. = Patronum iyi çalıştığımı söylüyor.
+s: Ich arbeite gern im Team. = Ekip içinde çalışmayı severim.
+t: dass + … + fiil sonda = «dass» yan cümlesi: Ich glaube, dass er kommt. Çekimli fiil sona gider.
+t: als = Meslek: Ich arbeite als Lehrerin. Meslekten önce artikel kullanılmaz: Ich bin Ärztin.
+n: «Feierabend» (kelimesi kelimesine «kutlama akşamı») mesainin bittiği an; Almanlar «Schönen Feierabend!» diye vedalaşır.
+story: Der erste Arbeitstag
+> Herr Weber: Willkommen! Sie sind die neue Kollegin, oder? = Hoş geldiniz! Yeni iş arkadaşımız sizsiniz, değil mi?
+> Lena: Ja, ich heiße Lena. Ich arbeite als Grafikerin. = Evet, adım Lena. Grafiker olarak çalışıyorum.
+> Herr Weber: Um zehn haben wir eine Besprechung. = Onda bir toplantımız var.
+> Lena: Wann habe ich heute Feierabend? = Bugün mesaim ne zaman biter?
+> Herr Weber: Um fünf. Ich glaube, dass es Ihnen hier gefällt. = Beşte. Burayı seveceğinizi düşünüyorum. ? Lena'nın mesaisi ne zaman bitiyor? = Um fünf. Ich glaube, dass es Ihnen hier gefällt. / Um zehn haben wir eine Besprechung. / Sie arbeiten heute nicht.
+
+## arzt | Was fehlt Ihnen? | Doktorda | #E5484D
+w: der Arzt / die Ärztin = doktor | 🩺
+w: krank = hasta | 🤒
+w: das Fieber = ateş | 🌡️
+w: der Husten = öksürük
+w: Kopfschmerzen = baş ağrısı
+w: Halsschmerzen = boğaz ağrısı
+w: das Medikament = ilaç | 💊
+w: das Rezept = reçete
+w: sollen = -meli (tavsiye/emir)
+w: sich ausruhen = dinlenmek
+w: gute Besserung = geçmiş olsun
+s: Was fehlt Ihnen? = Neyiniz var?
+s: Ich habe Kopfschmerzen und Fieber. = Başım ağrıyor ve ateşim var.
+s: Seit wann haben Sie Husten? = Ne zamandan beri öksürüyorsunuz?
+s: Sie sollen viel Wasser trinken. = Bol su içmelisiniz.
+s: Nehmen Sie dreimal täglich eine Tablette. = Günde üç kez bir tablet alın.
+s: Ruh dich aus! = Dinlen!
+s: Gute Besserung! = Geçmiş olsun!
+t: seit + Dativ = «-den beri»: seit zwei Tagen, seit einer Woche.
+t: Nehmen Sie… / Nimm… = Emir kipi: Sie için fiil başa + Sie (Nehmen Sie!), du için fiil gövdesi (Nimm! Trink!).
+n: Almanya'da çoğu ilaç reçeteyle eczaneden (Apotheke) alınır; Drogerie'de ilaç satılmaz.
+story: In der Praxis
+> Ärztin: Guten Tag. Was fehlt Ihnen? = İyi günler. Neyiniz var?
+> Max: Ich habe Halsschmerzen und Fieber. = Boğazım ağrıyor ve ateşim var.
+> Ärztin: Seit wann? = Ne zamandan beri?
+> Max: Seit drei Tagen. = Üç günden beri. ? Max ne zamandan beri hasta? = Seit drei Tagen. / Seit einer Woche. / Seit heute Morgen.
+> Ärztin: Sie sollen zu Hause bleiben und viel Tee trinken. Gute Besserung! = Evde kalmalı ve bol çay içmelisiniz. Geçmiş olsun!
+
+## wohnung | Die Wohnung ist hell | Ev arama | #1F7A78
+w: die Wohnung = daire | 🏢
+w: mieten = kiralamak
+w: die Miete = kira | 💶
+w: das Wohnzimmer = oturma odası | 🛋️
+w: die Küche = mutfak | 🍳
+w: das Bad = banyo | 🛁
+w: der Balkon = balkon
+w: hell = aydınlık
+w: dunkel = karanlık
+w: ruhig = sakin
+w: legen = yatırmak, koymak
+w: liegen = yatmak, durmak
+s: Ich suche eine Wohnung in der Stadt. = Şehirde bir daire arıyorum.
+s: Wie hoch ist die Miete? = Kira ne kadar?
+s: Die Wohnung hat drei Zimmer und einen Balkon. = Dairenin üç odası ve bir balkonu var.
+s: Das Wohnzimmer ist hell und ruhig. = Oturma odası aydınlık ve sakin.
+s: Ich lege das Buch auf den Tisch. = Kitabı masanın üzerine koyuyorum.
+s: Das Buch liegt auf dem Tisch. = Kitap masanın üzerinde duruyor.
+s: Kann ich die Wohnung besichtigen? = Daireyi görebilir miyim?
+t: auf den Tisch / auf dem Tisch = Hareket (nereye?) → Akkusativ: auf den Tisch. Yer (nerede?) → Dativ: auf dem Tisch.
+t: legen / liegen = «legen» bir şeyi koymak (Akkusativ), «liegen» bir yerde durmak (Dativ). Aynı ikili: stellen/stehen, hängen/hängen.
+n: Almanya'da kira ilanlarında «Kaltmiete» ısınma hariç, «Warmmiete» ısınma dahil kiradır.
+story: Die Besichtigung
+> Herr Weber: Hier ist das Wohnzimmer. Es ist sehr hell. = Burası oturma odası. Çok aydınlık.
+> Azad: Schön! Und wo ist die Küche? = Güzel! Mutfak nerede?
+> Herr Weber: Neben dem Bad. Und hier ist der Balkon. = Banyonun yanında. Burası da balkon.
+> Azad: Wie hoch ist die Miete? = Kira ne kadar?
+> Herr Weber: 700 Euro warm. = Isınma dahil 700 euro. ? Kira ne kadar? = 700 Euro warm. / 700 Euro kalt. / Die Wohnung ist zu dunkel.
+
+## freizeit | Ich interessiere mich für… | Hobiler | #B8721A
+w: sich interessieren für = -e ilgi duymak
+w: sich freuen auf = -i dört gözle beklemek
+w: sich treffen = buluşmak
+w: sich ärgern über = -e kızmak
+w: die Freizeit = boş zaman
+w: das Konzert = konser | 🎵
+w: zeichnen = resim çizmek | ✏️
+w: wandern = doğa yürüyüşü yapmak | 🥾
+w: Gitarre spielen = gitar çalmak | 🎸
+w: das Spiel = oyun, maç | ⚽
+s: Ich interessiere mich für Musik. = Müzikle ilgileniyorum.
+s: Wir treffen uns am Wochenende. = Hafta sonu buluşuyoruz.
+s: Ich freue mich auf das Konzert. = Konseri dört gözle bekliyorum.
+s: Was machst du in deiner Freizeit? = Boş zamanında ne yaparsın?
+s: Am Sonntag gehen wir wandern. = Pazar günü yürüyüşe gidiyoruz.
+s: Er ärgert sich über das Spiel. = Maça kızıyor.
+s: Ich zeichne gern Tiere. = Hayvan çizmeyi severim.
+t: ich interessiere mich, du interessierst dich = Dönüşlü fiiller: mich, dich, sich, uns, euch, sich.
+t: sich freuen auf / über = «auf» gelecekteki bir şey için (heyecanla bekleme), «über» olmuş bir şeye sevinme.
+n: Almanya'da «Verein» (dernek, kulüp) kültürü çok güçlü: spor, müzik, yürüyüş… neredeyse herkes bir kulübe üyedir.
+story: Am Wochenende
+> Lena: Max, was machst du am Wochenende? = Max, hafta sonu ne yapıyorsun?
+> Max: Ich treffe mich mit Azad. Wir gehen wandern. = Azad'la buluşuyorum. Yürüyüşe gidiyoruz.
+> Lena: Toll! Ich interessiere mich auch fürs Wandern. = Harika! Ben de yürüyüşle ilgileniyorum.
+> Max: Dann komm doch mit! = O zaman sen de gel! ? Max ne öneriyor? = Dann komm doch mit! / Ich gehe allein. / Wir gehen ins Konzert.
+> Lena: Gern, ich freue mich darauf! = Seve seve, dört gözle bekliyorum!
+
+## handy | Ich konnte nicht anrufen | Telefon ve internet | #7A3D6B
+w: das Handy = cep telefonu | 📱
+w: anrufen = aramak (telefonla)
+w: die Nachricht = mesaj | 💬
+w: schicken = göndermek
+w: der Akku = batarya | 🔋
+w: leer = boş
+w: das WLAN = Wi-Fi | 📶
+w: das Passwort = şifre
+w: konnte = -ebildi (können, geçmiş)
+w: musste = zorunda kaldı (müssen, geçmiş)
+w: wollte = istedi (wollen, geçmiş)
+s: Mein Akku war leer, deshalb konnte ich nicht anrufen. = Bataryam bitmişti, o yüzden arayamadım.
+s: Schick mir eine Nachricht! = Bana mesaj at!
+s: Wie ist das WLAN-Passwort? = Wi-Fi şifresi ne?
+s: Ich musste lange warten. = Uzun süre beklemek zorunda kaldım.
+s: Wir wollten ins Kino gehen. = Sinemaya gitmek istedik.
+s: Kannst du mich später anrufen? = Beni sonra arayabilir misin?
+s: Ich habe deine Nachricht nicht gesehen. = Mesajını görmedim.
+t: konnte, musste, wollte, durfte = Modal fiiller geçmişte Präteritum ile: Ich konnte nicht kommen.
+t: deshalb + fiil = «o yüzden»: deshalb sonrası fiil hemen gelir: Deshalb konnte ich nicht kommen.
+n: Almanya'da birçok kafede «WLAN» ücretsizdir ama şifreyi sormak gerekir: «Haben Sie WLAN?»
+story: Wo warst du?
+> Lena: Max! Ich habe dich dreimal angerufen! = Max! Seni üç kez aradım!
+> Max: Sorry, mein Akku war leer. Ich konnte nicht antworten. = Kusura bakma, bataryam bitmişti. Cevap veremedim. ? Max neden cevap veremedi? = Sorry, mein Akku war leer. Ich konnte nicht antworten. / Ich wollte nicht antworten. / Ich habe kein Handy.
+> Lena: Wir wollten doch ins Kino gehen! = Hani sinemaya gidecektik!
+> Max: Ich weiß. Gehen wir morgen? = Biliyorum. Yarın gidelim mi?
+> Lena: Okay, aber lade dein Handy auf! = Tamam, ama telefonunu şarj et!
+
+## zukunft | Was wirst du machen? | Gelecek planları | #1C8FC7
+w: die Zukunft = gelecek | 🔮
+w: werden = olmak; -ecek (gelecek)
+w: der Plan = plan
+w: wenn = -ince, eğer
+w: studieren = üniversitede okumak | 🎓
+w: das Ausland = yurt dışı | 🌍
+w: der Traum = hayal, rüya
+w: nächstes Jahr = gelecek yıl
+w: bald = yakında
+w: vielleicht = belki
+w: sparen = biriktirmek | 🐷
+s: Was wirst du nach der Schule machen? = Okuldan sonra ne yapacaksın?
+s: Ich werde in Deutschland studieren. = Almanya'da üniversite okuyacağım.
+s: Wenn ich Geld habe, reise ich um die Welt. = Param olunca dünyayı gezeceğim.
+s: Nächstes Jahr ziehe ich um. = Gelecek yıl taşınıyorum.
+s: Mein Traum ist ein eigenes Café. = Hayalim kendi kafem.
+s: Vielleicht arbeite ich im Ausland. = Belki yurt dışında çalışırım.
+s: Ich spare für eine Reise. = Bir yolculuk için para biriktiriyorum.
+t: werden + Infinitiv = Gelecek zaman: Ich werde lernen. Ama Almanlar zaman zarfıyla çoğu kez şimdiki zamanı kullanır: Morgen fahre ich.
+t: Wenn ich Zeit habe, … = «wenn» yan cümlesi başta olursa ana cümle fiille başlar: Wenn es regnet, bleibe ich zu Hause.
+n: «werden» üç iş görür: gelecek (Ich werde kommen), olmak (Er wird Arzt) ve edilgen (Das Haus wird gebaut, B1'de).
+story: Träume
+> Lena: Azad, was ist dein Traum? = Azad, hayalin ne?
+> Azad: Ich werde Arzt. Dann gehe ich zurück und helfe in meinem Dorf. = Doktor olacağım. Sonra geri dönüp köyüme yardım edeceğim. ? Azad'ın hayali ne? = Ich werde Arzt. Dann gehe ich zurück und helfe in meinem Dorf. / Ich werde Lehrer in Berlin. / Ich mache ein Café auf.
+> Lena: Das ist ein schöner Traum. = Bu güzel bir hayal.
+> Azad: Und du? = Ya sen?
+> Lena: Wenn ich genug gespart habe, eröffne ich ein Café! = Yeterince biriktirince bir kafe açacağım!

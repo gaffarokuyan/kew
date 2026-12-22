@@ -79,6 +79,6 @@ export function ucol(hex: string, th: Theme) {
 }
 /** One colour per CEFR level, used on the path, in the profile and in onboarding. */
 export function levelCol(lvl: string, th: Theme) {
-  const m: Record<string, string> = { A1: th.sor, A2: th.sky, B1: th.plum, B2: th.turq, C1: th.ochre };
+  const m: Record<string, string> = { A1: th.sor, A2: th.sky, B1: th.plum, B2: th.turq, C1: th.ochre, C2: th.ink };
   return m[lvl] ?? th.walnut;
 }

@@ -34,7 +34,7 @@ SAYINGS = [
     ["Ende gut, alles gut.", "Sonu iyi biten her şey iyidir."],
     ["Viele Köche verderben den Brei.", "Bir gemide iki kaptan olmaz."],
 ]
-FILES = ["a1.txt"]
+FILES = ["a1.txt", "a2.txt", "b1.txt"]
 
 
 def build():

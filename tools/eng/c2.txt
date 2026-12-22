@@ -1,0 +1,284 @@
+// English C2 — for Turkish speakers
+# C2 | Ustalık | İnce anlam farkları, dilek kipi, akademik üslup, ileri deyimler ve öbek fiiller
+
+## nuance | Ostensibly fine | İnce anlam farkları | #1C8FC7
+w: ostensibly = görünüşte
+w: inadvertently = farkında olmadan
+w: arguably = tartışmaya açık olsa da, belki de
+w: notoriously = kötü şöhretiyle
+w: conspicuously = göze batacak şekilde
+w: reluctant = gönülsüz, isteksiz
+w: reticent = ağzı sıkı, içine kapanık
+w: candid = açık sözlü
+w: meticulous = titiz
+w: ambivalent = ikircikli, kararsız
+s: The meeting was ostensibly about budgets, but everyone knew it was about layoffs. = Toplantı görünüşte bütçeyle ilgiliydi ama herkes işten çıkarmalarla ilgili olduğunu biliyordu.
+s: I inadvertently deleted the whole folder. = Farkında olmadan bütün klasörü sildim.
+s: It is arguably the best novel of the decade. = Tartışmaya açık olsa da on yılın en iyi romanı olabilir.
+s: The city is notoriously expensive. = Şehir pahalılığıyla kötü bir üne sahip.
+s: She was conspicuously absent from the photo. = Fotoğrafta olmaması göze batıyordu.
+s: He is reticent about his past, but candid about his mistakes. = Geçmişi hakkında ağzı sıkı ama hataları konusunda açık sözlü.
+s: I feel ambivalent about moving abroad. = Yurt dışına taşınma konusunda ikircikliyim.
+t: reluctant / reticent = «reluctant» bir şeyi yapmaya isteksiz, «reticent» konuşmaya isteksiz demektir. Sık karıştırılır.
+t: arguably = Bir iddiayı yumuşatır ama savunur: «belki de … denebilir». Akademik ve gazete dilinde çok yaygındır.
+n: C2'de mesele yeni kelime değil, doğru tonu seçmektir: «thin», «slim», «skinny» ve «gaunt» aynı şey değildir.
+story: The interview
+> Sara: How did the interview go? = Görüşme nasıl geçti?
+> Tom: Ostensibly well. They smiled a lot. = Görünüşte iyi. Çok gülümsediler.
+> Sara: Ostensibly? That doesn't sound promising. = Görünüşte mi? Kulağa umut verici gelmiyor.
+> Tom: The manager was conspicuously silent when I mentioned salary. = Maaştan bahsettiğimde müdürün susması göze battı. ? Tom neden endişeli? = The manager was conspicuously silent when I mentioned salary. / They offered him the job immediately. / He forgot to go to the interview.
+> Sara: Ah. Well, silence can mean anything. = Ah. Neyse, sessizlik her anlama gelebilir.
+
+## subjunctive | Were it not for… | Dilek kipi ve resmî yapılar | #2F6B4F
+w: were it not for = … olmasaydı
+w: had I known = bilseydim
+w: should you need = ihtiyacınız olursa
+w: lest = … olmasın diye
+w: it is essential that = … olması şarttır
+w: I insist that he be = … olmasında ısrar ediyorum
+w: be that as it may = her ne olursa olsun
+w: so be it = öyle olsun
+w: come what may = ne olursa olsun
+w: suffice it to say = şu kadarını söylemek yeterli
+s: Were it not for your help, I would have failed. = Senin yardımın olmasaydı başaramazdım.
+s: Had I known, I would have called you. = Bilseydim seni arardım.
+s: Should you need anything, do not hesitate to ask. = Bir şeye ihtiyacınız olursa çekinmeden sorun.
+s: It is essential that every student be present. = Her öğrencinin hazır bulunması şarttır.
+s: He spoke quietly, lest he wake the baby. = Bebeği uyandırmasın diye sessizce konuştu.
+s: Be that as it may, we have to decide today. = Her ne olursa olsun, bugün karar vermeliyiz.
+s: Suffice it to say, the trip was a disaster. = Şu kadarını söyleyeyim, gezi tam bir felaketti.
+t: Had I known / Were I you / Should you… = «if» düşürülüp devrik yapı kurulur: If I had known → Had I known. Resmî ve yazılıdır.
+t: It is vital that he be… = Dilek kipi (subjunctive): insist, suggest, essential gibi kelimelerden sonra fiil yalın hâlde kalır: that she go, that he be.
+n: Subjunctive İngiliz İngilizcesinde «should» ile de kurulur: It is essential that every student should be present.
+story: The resignation
+> Mr Brown: I'll be frank. Had I known about the problem earlier, I would have acted. = Açık konuşacağım. Sorunu daha önce bilseydim harekete geçerdim.
+> Sara: Be that as it may, the damage is done. = Her ne olursa olsun, zarar verildi.
+> Mr Brown: Then I insist that the whole team be informed today. = O zaman bütün ekibin bugün bilgilendirilmesinde ısrar ediyorum. ? Bay Brown ne istiyor? = Then I insist that the whole team be informed today. / Then nobody should know about it. / Then I will resign immediately.
+> Sara: Agreed. And should anyone ask, we tell the truth. = Katılıyorum. Ve biri sorarsa, gerçeği söyleriz.
+> Mr Brown: Come what may. = Ne olursa olsun.
+
+## stance | It would appear that… | Akademik üslup | #B8721A
+w: it would appear that = görünüşe göre
+w: to a certain extent = bir dereceye kadar
+w: notwithstanding = -e rağmen
+w: hitherto = şimdiye kadar
+w: thereby = böylelikle
+w: albeit = her ne kadar … da olsa
+w: substantiate = kanıtlamak, temellendirmek
+w: corroborate = doğrulamak, desteklemek
+w: tentative = geçici, ihtiyatlı
+w: unprecedented = eşi benzeri görülmemiş
+s: It would appear that the results are inconclusive. = Görünüşe göre sonuçlar kesin değil.
+s: The theory is correct to a certain extent. = Teori bir dereceye kadar doğru.
+s: Notwithstanding these limitations, the study is valuable. = Bu sınırlılıklara rağmen çalışma değerli.
+s: The progress was real, albeit slow. = İlerleme gerçekti, yavaş da olsa.
+s: The new data corroborate our earlier findings. = Yeni veriler önceki bulgularımızı doğruluyor.
+s: The claim has not been substantiated. = İddia temellendirilmedi.
+s: This is an unprecedented situation. = Bu, eşi benzeri görülmemiş bir durum.
+t: It would appear / It could be argued = Akademik dil iddiaları yumuşatır (hedging); «It is true» yerine «It would appear to be true».
+t: albeit + sıfat/zarf = «… da olsa» anlamında kısa bir kayıt ekler: a small, albeit important, change.
+n: «data» akademik yazıda çoğul kabul edilir: the data are / the data show. Günlük dilde tekil de olur.
+story: Peer review
+> Avesta: What did the reviewers say about your paper? = Hakemler makalen hakkında ne dedi?
+> Tom: They said my conclusions were not fully substantiated. = Sonuçlarımın tam olarak temellendirilmediğini söylediler.
+> Avesta: That's quite common. Did they suggest anything? = Bu oldukça yaygın. Bir şey önerdiler mi?
+> Tom: More data, albeit from a smaller sample. = Daha fazla veri, küçük bir örneklemden de olsa. ? Hakemler ne önerdi? = More data, albeit from a smaller sample. / They rejected the paper completely. / They said it was perfect.
+> Avesta: Then it would appear you have some work to do! = O zaman görünüşe göre biraz işin var!
+
+## idioms2 | A storm in a teacup | İleri deyimler | #7A3D6B
+w: a storm in a teacup = bardakta fırtına
+w: to beat around the bush = lafı dolandırmak
+w: to bite the bullet = dişini sıkmak
+w: the elephant in the room = herkesin görüp konuşmadığı sorun
+w: to cut corners = işi baştan savma yapmak
+w: a blessing in disguise = her şerde bir hayır
+w: to call it a day = paydos etmek
+w: to sit on the fence = taraf tutmamak
+w: once in a blue moon = kırk yılda bir
+w: to add insult to injury = yaraya tuz basmak
+s: Stop beating around the bush and tell me the truth. = Lafı dolandırmayı bırak ve bana gerçeği söyle.
+s: The whole argument was a storm in a teacup. = Bütün tartışma bardakta fırtınaydı.
+s: Losing that job was a blessing in disguise. = O işi kaybetmek bir şerde hayırdı.
+s: Nobody mentioned the elephant in the room: the budget. = Kimse herkesin bildiği sorundan bahsetmedi: bütçe.
+s: We've done enough. Let's call it a day. = Yeterince yaptık. Paydos edelim.
+s: You can't sit on the fence forever. = Sonsuza kadar taraf tutmadan duramazsın.
+s: To add insult to injury, it started to rain. = Yaraya tuz basarcasına yağmur yağmaya başladı.
+t: deyimler kelime kelime çevrilmez = «bite the bullet» mermiyi ısırmak değil, zor bir şeye katlanmaktır. Bağlamdan öğrenmek en iyisi.
+t: to cut corners = Para ya da zamandan tasarruf için kuralları esnetmek; olumsuz bir anlamı vardır.
+n: Deyimleri aşırı kullanmak yapay durur; anadili İngilizce olanlar da konuşmada sadece bir iki tane kullanır.
+story: The project
+> Sara: Let's address the elephant in the room. We're behind schedule. = Herkesin bildiği sorunu konuşalım. Programın gerisindeyiz.
+> Tom: I know. Should we cut corners to finish on time? = Biliyorum. Zamanında bitirmek için işi baştan savma mı yapalım?
+> Sara: No. We'll have to bite the bullet and ask for more time. = Hayır. Dişimizi sıkıp daha fazla zaman istemek zorundayız. ? Sara ne yapmak istiyor? = No. We'll have to bite the bullet and ask for more time. / Yes, let's cut corners. / Let's cancel the project.
+> Tom: The client won't be happy. = Müşteri mutlu olmayacak.
+> Sara: Maybe it'll be a blessing in disguise. A better product takes time. = Belki bir şerde hayır olur. Daha iyi bir ürün zaman alır.
+
+## phrasal | It boils down to… | İleri öbek fiiller | #1F7A78
+w: boil down to = özünde … olmak
+w: come across as = … izlenimi vermek
+w: gloss over = üstünden geçmek, geçiştirmek
+w: brush up on = tazelemek (bilgi)
+w: iron out = pürüzleri gidermek
+w: chip in = katkıda bulunmak
+w: phase out = yavaş yavaş kaldırmak
+w: weigh up = tartmak (seçenekleri)
+w: stem from = -den kaynaklanmak
+w: fall through = suya düşmek
+s: It all boils down to trust. = Her şey özünde güvene dayanıyor.
+s: He comes across as arrogant, but he's actually shy. = Kibirli izlenimi veriyor ama aslında utangaç.
+s: The report glosses over the real problems. = Rapor asıl sorunları geçiştiriyor.
+s: I need to brush up on my French before the trip. = Gezi öncesi Fransızcamı tazelemem gerek.
+s: We still have a few details to iron out. = Hâlâ gidermemiz gereken birkaç pürüz var.
+s: The deal fell through at the last minute. = Anlaşma son dakikada suya düştü.
+s: Her anxiety stems from a bad experience. = Kaygısı kötü bir deneyimden kaynaklanıyor.
+t: ayrılabilir / ayrılamaz = «iron out the details» ya da «iron the details out» olur; ama «stem from» ayrılmaz.
+t: come across as + sıfat = Başkalarına nasıl göründüğünü anlatır: You come across as very confident.
+n: Öbek fiiller konuşmada Latince kökenli kelimelerden daha doğal durur: «find out» > «discover», «put off» > «postpone».
+story: Moving abroad
+> Avesta: So, are you moving to Canada or not? = Eee, Kanada'ya taşınıyor musun, taşınmıyor musun?
+> Tom: I'm still weighing it up. The job offer almost fell through. = Hâlâ tartıyorum. İş teklifi neredeyse suya düşüyordu.
+> Avesta: What happened? = Ne oldu?
+> Tom: Some visa issues, but we ironed them out. = Bazı vize sorunları, ama pürüzleri giderdik. ? Vize sorunlarına ne oldu? = Some visa issues, but we ironed them out. / The visa was rejected. / He never applied for a visa.
+> Avesta: Then it boils down to one question: do you want to go? = O zaman mesele tek bir soruya dayanıyor: gitmek istiyor musun?
+
+# C2 | Söz sanatı | Retorik, eşdizimler, mizah, müzakere, edebî dil
+
+## rhetoric | Not bad at all | Retorik ve üslup | #E5484D
+w: understatement = olduğundan hafif söyleme
+w: irony = ironi
+w: rhetorical question = cevap beklenmeyen soru
+w: the rule of three = üçleme kuralı
+w: hyperbole = abartma
+w: a figure of speech = söz sanatı
+w: to emphasise = vurgulamak
+w: litotes = olumsuzla olumlu anlatım (not bad = iyi)
+w: eloquent = belagatli, etkili konuşan
+w: persuasive = ikna edici
+s: "It's a bit chilly," he said, at minus thirty degrees. = Eksi otuz derecede «biraz serin» dedi.
+s: Who doesn't want to be happy? = Kim mutlu olmak istemez ki?
+s: Government of the people, by the people, for the people. = Halkın, halk tarafından, halk için yönetimi.
+s: I've told you a million times! = Sana milyon kere söyledim!
+s: Her speech was eloquent and deeply persuasive. = Konuşması etkileyici ve derinden ikna ediciydi.
+s: That's not a bad idea at all. = Hiç de kötü bir fikir değil.
+s: Isn't it ironic that the fire station burned down? = İtfaiye binasının yanması ironik değil mi?
+t: understatement = İngilizlerin en sevdiği üslup: büyük bir şeyi küçük söylemek. «Not ideal» çoğu zaman «felaket» demektir.
+t: the rule of three = Üçlü sıralamalar akılda kalır ve ritmiktir: «veni, vidi, vici», «blood, sweat and tears».
+n: «It's not bad» İngiliz İngilizcesinde gerçekten iyi bir şey demek olabilir; tonlamaya dikkat et.
+story: A very British storm
+> Tom: How was your camping trip? = Kamp gezin nasıldı?
+> Mr Brown: Oh, a little damp. = Ah, biraz nemliydi.
+> Tom: A little damp? There was a flood! Your tent floated away! = Biraz nemli mi? Sel oldu! Çadırın yüzüp gitti! ? Bay Brown'ın cevabı ne tür bir ifade? = A little damp? There was a flood! Your tent floated away! / It was perfect weather. / He didn't go camping.
+> Mr Brown: Well, yes. Not ideal, I suppose. = Şey, evet. Pek ideal değildi sanırım.
+> Tom: The master of understatement! = Hafife alma ustası!
+
+## collocations | A heavy smoker | Eşdizimler | #2F6B4F
+w: heavy rain = şiddetli yağmur
+w: a heavy smoker = tiryaki
+w: strong coffee = sert kahve
+w: a bitter disappointment = acı bir hayal kırıklığı
+w: a narrow escape = kıl payı kurtuluş
+w: to make a decision = karar vermek
+w: to do research = araştırma yapmak
+w: to pay attention = dikkat etmek
+w: deeply regret = derin pişmanlık duymak
+w: utterly ridiculous = tamamen saçma
+s: We had a narrow escape on the motorway. = Otoyolda kıl payı kurtulduk.
+s: Losing the final was a bitter disappointment. = Finali kaybetmek acı bir hayal kırıklığıydı.
+s: I deeply regret what I said. = Söylediklerimden derin pişmanlık duyuyorum.
+s: That idea is utterly ridiculous. = O fikir tamamen saçma.
+s: She's doing research on climate migration. = İklim göçü üzerine araştırma yapıyor.
+s: Please pay attention to the details. = Lütfen ayrıntılara dikkat edin.
+s: Heavy rain is expected this afternoon. = Bu öğleden sonra şiddetli yağmur bekleniyor.
+t: make / do = «make» bir şey üretmek (make a cake, make a mistake), «do» bir işi yerine getirmek (do homework, do research). Türkçe «yapmak» ikisini karşılar.
+t: deeply / utterly / highly = Belirli zarflar belirli sıfatlarla gelir: highly unlikely, utterly ridiculous, deeply moved. «Very» her yere uyar ama sıradandır.
+n: Anadili İngilizce olanı en çok eşdizimler ele verir: «strong rain» anlaşılır ama yanlıştır; doğrusu «heavy rain».
+story: Close call
+> Sara: You look pale. What happened? = Solgun görünüyorsun. Ne oldu?
+> Tom: I had a narrow escape. A car nearly hit my bike. = Kıl payı kurtuldum. Bir araba bisikletime neredeyse çarpıyordu.
+> Sara: Were you paying attention? = Dikkat ediyor muydun?
+> Tom: Yes! The driver was looking at his phone. = Evet! Sürücü telefonuna bakıyordu. ? Kaza neden neredeyse oluyordu? = Yes! The driver was looking at his phone. / Tom was riding too fast. / It was raining heavily.
+> Sara: That's utterly irresponsible. I'm glad you're fine. = Bu tamamen sorumsuzca. İyi olduğuna sevindim.
+
+## humour | That's a pun intended | Mizah ve kelime oyunu | #D9850B
+w: a pun = cinas, kelime oyunu
+w: no pun intended = kelime oyunu kastetmedim
+w: deadpan = yüz ifadesi değişmeden (şaka)
+w: tongue-in-cheek = yarı şaka, ironik
+w: a punchline = esprinin can alıcı noktası
+w: to pull someone's leg = birine şaka yapmak
+w: dry humour = kuru mizah
+w: self-deprecating = kendiyle dalga geçen
+w: banter = takılma, şakalaşma
+w: to crack a joke = espri yapmak
+s: I'm reading a book about anti-gravity. It's impossible to put down. = Yerçekimsizlik üzerine bir kitap okuyorum. Elimden bırakamıyorum.
+s: Are you pulling my leg? = Benimle dalga mı geçiyorsun?
+s: His dry humour isn't for everyone. = Kuru mizahı herkese göre değil.
+s: The review was clearly tongue-in-cheek. = Eleştiri açıkça yarı şakaydı.
+s: She cracked a joke to break the ice. = Buzları kırmak için bir espri yaptı.
+s: There's a lot of friendly banter in our office. = Ofisimizde çok fazla dostça takılma var.
+s: He delivered the punchline completely deadpan. = Esprinin can alıcı kısmını hiç gülmeden söyledi.
+t: pun = Kelime oyunu, bir kelimenin iki anlamını kullanır: «put down» hem yere koymak hem de (kitabı) bırakmak.
+t: self-deprecating humour = İngiliz kültüründe kendinle dalga geçmek alçakgönüllülük göstergesidir.
+n: Bir dili gerçekten bildiğinin işareti: o dildeki esprilere gülebilmek. Kelime oyunları en zor seviyedir.
+story: Banter
+> Tom: I used to be a banker, but I lost interest. = Eskiden bankacıydım ama ilgimi kaybettim.
+> Sara: Was that a pun? = Bu bir kelime oyunu muydu?
+> Tom: "Interest" also means the money a bank pays. = «Interest» bankanın ödediği faiz anlamına da geliyor. ? Esprideki «interest» ne demek? = "Interest" also means the money a bank pays. / He really hated his job. / It means the bank closed.
+> Sara: That was terrible. I love it. = Berbattı. Bayıldım.
+> Tom: Thank you, I'll be here all week. = Teşekkürler, bütün hafta buradayım.
+
+## negotiate | Let's meet halfway | Müzakere ve tartışma | #34488F
+w: to meet halfway = orta yolu bulmak
+w: a compromise = uzlaşma
+w: a deal-breaker = anlaşmayı bozacak şart
+w: leverage = koz, avantaj
+w: to concede = kabul etmek (bir noktayı)
+w: a counter-offer = karşı teklif
+w: non-negotiable = pazarlığa kapalı
+w: to play devil's advocate = şeytanın avukatlığını yapmak
+w: to rebut = çürütmek
+w: a valid point = geçerli bir nokta
+s: I'm willing to meet you halfway. = Seninle orta yolu bulmaya hazırım.
+s: Flexible hours are a deal-breaker for me. = Esnek saatler benim için olmazsa olmaz.
+s: I concede that the price is high, but the quality is unmatched. = Fiyatın yüksek olduğunu kabul ediyorum ama kalitesi eşsiz.
+s: Let me play devil's advocate for a moment. = Bir dakikalığına şeytanın avukatlığını yapayım.
+s: That's a valid point, but it doesn't change the facts. = Bu geçerli bir nokta ama gerçekleri değiştirmiyor.
+s: We made a counter-offer of ten percent. = Yüzde onluk bir karşı teklif yaptık.
+s: Safety standards are non-negotiable. = Güvenlik standartları pazarlığa kapalı.
+t: I concede that…, but… = Önce karşı tarafın haklı olduğu noktayı kabul etmek, sonra kendi argümanını sunmak ikna edicidir.
+t: That's a valid point, however… = Kibar itiraz kalıbı. «You're wrong» yerine kullanılır.
+n: Müzakerede «we» demek işbirliği hissi yaratır: «How can we solve this?» «How will you fix this?»dan daha etkilidir.
+story: The salary talk
+> Mr Brown: We can offer you forty thousand. = Size kırk bin teklif edebiliriz.
+> Sara: I appreciate that, but given my experience, I was expecting fifty. = Teşekkür ederim ama deneyimim göz önüne alınırsa elli bekliyordum.
+> Mr Brown: Fifty is beyond our budget. = Elli bütçemizi aşıyor.
+> Sara: Then perhaps we can meet halfway, with two extra days of remote work? = O zaman belki iki gün fazladan uzaktan çalışmayla orta yolu bulabiliriz? ? Sara ne öneriyor? = Then perhaps we can meet halfway, with two extra days of remote work? / Then I'll accept forty thousand. / Then I'm leaving.
+> Mr Brown: That's a valid point. Let me see what I can do. = Bu geçerli bir nokta. Ne yapabileceğime bakayım.
+
+## literary | Time stood still | Edebî dil | #7A3D6B
+w: a metaphor = mecaz, eğretileme
+w: a simile = benzetme
+w: imagery = imgelem
+w: foreshadowing = önceden sezdirme
+w: the narrator = anlatıcı
+w: melancholy = hüzün, melankoli
+w: to linger = oyalanmak, sürüp gitmek
+w: ethereal = uhrevi, havai, büyülü
+w: to whisper = fısıldamak
+w: dusk = alacakaranlık
+s: Time stood still when she walked in. = O içeri girdiğinde zaman durdu.
+s: His voice was as soft as falling snow. = Sesi yağan kar kadar yumuşaktı.
+s: The smell of bread lingered in the empty kitchen. = Ekmek kokusu boş mutfakta asılı kaldı.
+s: At dusk, the mountains turned the colour of rust. = Alacakaranlıkta dağlar pas rengine büründü.
+s: A strange melancholy hung over the village. = Köyün üzerinde tuhaf bir hüzün asılıydı.
+s: The narrator, we later learn, cannot be trusted. = Anlatıcıya, sonradan öğreniriz ki, güvenilemez.
+s: The wind whispered secrets through the trees. = Rüzgâr ağaçların arasından sırlar fısıldadı.
+t: simile / metaphor = Benzetme «like» ya da «as» kullanır (as soft as snow); mecaz doğrudan söyler (Time is a thief).
+t: personification = Kişileştirme: cansıza insan özelliği vermek: The wind whispered.
+n: İngiliz edebiyatı okumaya başlamak için iyi bir yol: kısa öyküler. Katherine Mansfield ve Roald Dahl'ın öyküleri C1–C2 için idealdir.
+story: The book club
+> Avesta: What did you think of the ending? = Sonu hakkında ne düşündün?
+> Sara: Haunting. The last image lingered for days. = Ürkütücü güzellikte. Son imge günlerce aklımda kaldı.
+> Avesta: Did you notice the foreshadowing in chapter one? = Birinci bölümdeki önceden sezdirmeyi fark ettin mi?
+> Sara: The broken clock! Time literally stood still for her. = Kırık saat! Onun için zaman kelimenin tam anlamıyla durmuştu. ? Birinci bölümdeki ipucu neydi? = The broken clock! Time literally stood still for her. / A letter from her mother. / There was no foreshadowing.
+> Avesta: Exactly. Brilliant writing. = Aynen. Harika bir yazım.

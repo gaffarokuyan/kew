@@ -16,7 +16,7 @@ import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = pathlib.Path(__file__).parent
-FILES = ["a1.txt", "a2.txt", "b1.txt", "b2.txt", "c1.txt"]
+FILES = ["a1.txt", "a2.txt", "b1.txt", "b2.txt", "c1.txt", "c2.txt"]
 
 CHARS = {
     "Avesta": {"c": "#E5484D", "hair": "#2b1a12", "g": "f"},  # podcast sunucusu

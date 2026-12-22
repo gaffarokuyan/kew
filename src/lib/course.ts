@@ -12,7 +12,7 @@ export type Unit = {
   id: string; ku: string; col: string; name: Meaning; words: WordRow[]; sents: SentRow[];
   tips?: [string, Meaning][]; note?: Meaning; story?: { title: string; lines: StoryLine[] }; si: number;
 };
-export type Level = "A1" | "A2" | "B1" | "B2" | "C1";
+export type Level = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 export type Section = { lvl: Level; name: Meaning; sub: Meaning; units: Omit<Unit, "si">[] };
 export type Char = { c: string; hair: string; g: "m" | "f"; scarf?: string; moust?: number };
 export type NodeT = { id: string; unit: string; ui: number; type: "learn" | "sent" | "story" | "chest"; range?: [number, number]; k?: number };
