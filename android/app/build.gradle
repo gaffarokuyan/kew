@@ -92,8 +92,8 @@ android {
         applicationId 'com.okuyanstudio.jujilang'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 10
-        versionName "1.0.9"
+        versionCode 11
+        versionName "1.1.0"
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
     }
@@ -105,10 +105,12 @@ android {
             keyPassword 'android'
         }
         release {
-            storeFile file(JUJI_STORE_FILE)
-            storePassword JUJI_STORE_PASSWORD
-            keyAlias JUJI_KEY_ALIAS
-            keyPassword JUJI_KEY_PASSWORD
+            if (project.hasProperty('JUJI_STORE_FILE')) {
+                storeFile file(JUJI_STORE_FILE)
+                storePassword JUJI_STORE_PASSWORD
+                keyAlias JUJI_KEY_ALIAS
+                keyPassword JUJI_KEY_PASSWORD
+            }
         }
     }
     buildTypes {
@@ -118,7 +120,8 @@ android {
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.release
+            // no key on this machine -> an unsigned bundle, to be signed later with jarsigner
+            signingConfig project.hasProperty('JUJI_STORE_FILE') ? signingConfigs.release : null
             def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'
             shrinkResources enableShrinkResources.toBoolean()
             minifyEnabled enableMinifyInReleaseBuilds
