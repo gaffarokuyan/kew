@@ -4,11 +4,11 @@ import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { speak, sfx } from "@/lib/audio";
-import { courseId, META, NODES, SECTIONS, uniqueWords, UNIT, UNITS, type Level, type NodeT, type Unit } from "@/lib/course";
+import { courseId, isForeign, META, NODES, SECTIONS, uniqueWords, UNIT, UNITS, type Level, type NodeT, type Unit } from "@/lib/course";
 import { M, t } from "@/lib/i18n";
 import { nodeTitle } from "@/lib/nodes";
 import { firstOpen, getS, isDone, unlocked, update, useS } from "@/lib/store";
-import { Chest, Diamond, Juji, KilimRule, Medallion } from "@/ui/art";
+import { Chest, Diamond, Juji, LiveJuji, KilimRule, Medallion } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { WovenNow } from "@/ui/Kilim";
@@ -252,8 +252,8 @@ function PathDeco({ side, juji, color, seed }: { side: number; juji: boolean; co
   useEffect(() => { y.value = juji ? withRepeat(withSequence(withTiming(-5, { duration: 900 }), withTiming(0, { duration: 900 })), -1) : 0; }, [juji, y]);
   const bob = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
   return (
-    <View pointerEvents="none" importantForAccessibility="no-hide-descendants" style={{ position: "absolute", top: juji ? -6 : 10, [side > 0 ? "right" : "left"]: 6 }}>
-      {juji ? <Animated.View style={bob}><Juji size={104} /></Animated.View>
+    <View pointerEvents={juji ? "box-none" : "none"} style={{ position: "absolute", top: juji ? -6 : 10, [side > 0 ? "right" : "left"]: 6 }}>
+      {juji ? <Animated.View style={bob}><LiveJuji size={116} onHello={() => { buzz("ok"); if (!isForeign()) speak("Silav"); }} /></Animated.View>
         : <View style={{ opacity: 0.32 }}><Medallion size={78} color={color} accent={th.zer} seed={seed} core={false} /></View>}
     </View>
   );

@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Svg, { Circle, Ellipse, G, Path, Polygon, Rect } from "react-native-svg";
-import { Image, type StyleProp, Text, View, type ViewStyle } from "react-native";
+import { Image, Pressable, type StyleProp, Text, View, type ViewStyle } from "react-native";
 import { CHARS } from "@/lib/course";
 import { useStore } from "@/lib/store";
 import { hogNodes } from "./hogArt";
@@ -44,12 +44,12 @@ export const SCARVES: Record<string, { c: [string, string, string]; cost: number
 const SCARF_SRC = ["#B83440", "#8C2230", "#E3A72F"];
 
 export function Juji({ size = 120, sad = false, scarf, mood, head }: { size?: number; sad?: boolean; scarf?: string; mood?: Mood; head?: boolean }) {
-  const mine = useStore((s) => s.outfit); const th = useTheme(); const halo = th.dark && !head ? "#CFE8F7" : undefined;
+  const mine = useStore((s) => s.outfit);
   // The plain crane matches the brand sheet; a scarf shows only once one is chosen (or previewed in the shop).
   const key = scarf ?? mine ?? "nar";
   const wear = scarf !== undefined || (!!mine && mine !== "nar");
   const nodes = useMemo(() => {
-    const base = jujiNodes(sad, { mood, scarf: wear, halo });
+    const base = jujiNodes(sad, { mood, scarf: wear });
     const to = SCARVES[key]?.c; if (!wear || !to || key === "nar") return base;
     const swap = (n: JNode): JNode => {
       const p = { ...n.p } as Record<string, unknown>;
@@ -57,12 +57,23 @@ export function Juji({ size = 120, sad = false, scarf, mood, head }: { size?: nu
       return { ...n, p: p as JNode["p"], c: n.c?.map(swap) };
     };
     return base.map(swap);
-  }, [sad, mood, wear, key, halo]);
+  }, [sad, mood, wear, key]);
   return (
-    <Svg width={size} height={size} viewBox={head ? "26 8 66 66" : "0 0 120 120"} accessibilityLabel="Quling" importantForAccessibility="no-hide-descendants">
+    <Svg width={size} height={size} viewBox={head ? "34 1 52 52" : "0 0 120 120"} accessibilityLabel="Quling" importantForAccessibility="no-hide-descendants">
       {nodes.map(jNode)}
     </Svg>
   );
+}
+
+/** Quling alive: blinks now and then, and when tapped throws up the wings and says hello. */
+export function LiveJuji({ size, onHello }: { size: number; onHello?: () => void }) {
+  const [mood, setMood] = useState<Mood>("idle");
+  useEffect(() => {
+    if (mood === "excited") { const tm = setTimeout(() => setMood("idle"), 1500); return () => clearTimeout(tm); }
+    const tm = setTimeout(() => setMood(mood === "blink" ? "idle" : "blink"), mood === "blink" ? 130 : 2400 + Math.random() * 2600);
+    return () => clearTimeout(tm);
+  }, [mood]);
+  return <Pressable onPress={() => { setMood("excited"); onHello?.(); }} accessibilityRole="button" accessibilityLabel="Quling"><Juji size={size} mood={mood} /></Pressable>;
 }
 
 const HOG = hogNodes(false);
