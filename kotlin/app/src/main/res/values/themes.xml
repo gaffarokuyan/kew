@@ -1,0 +1,4 @@
+<resources>
+    <style name="Quling" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/sky</item></style>
+    <style name="Quling.Splash" parent="Theme.SplashScreen"><item name="windowSplashScreenBackground">@color/sky</item><item name="windowSplashScreenAnimatedIcon">@drawable/ic_fg</item><item name="postSplashScreenTheme">@style/Quling</item></style>
+</resources>

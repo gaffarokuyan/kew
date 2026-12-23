@@ -1,0 +1,2 @@
+-keepclassmembers class com.okuyanstudio.jujilang.** { *** Companion; }
+-keepclasseswithmembers class com.okuyanstudio.jujilang.** { kotlinx.serialization.KSerializer serializer(...); }
