@@ -12,7 +12,7 @@ import { update, useStore } from "@/lib/store";
 import { KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
-import { H2 } from "@/ui/kit";
+import { H2, ScreenHead } from "@/ui/kit";
 import { PodCover } from "@/ui/PodCover";
 import { F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
@@ -42,10 +42,7 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
 
   return (
     <SafeAreaView edges={tab ? [] : undefined} style={{ flex: 1, backgroundColor: th.bg }}>
-      {tab ? null : <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, height: 60 }}>
-        <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("podTitle")}</Text>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
-      </View>}
+      {tab ? null : <ScreenHead title={t("podTitle")} />}
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: tab ? 14 : 4, gap: 18, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         {/* the show card: the host's studio picture with the show name over it */}
         <View style={{ width: "100%", aspectRatio: 16 / 9, minHeight: 200, borderRadius: 22, overflow: "hidden", backgroundColor: th.panel, boxShadow: "0 10px 30px rgba(31,42,90,0.22)" }}>

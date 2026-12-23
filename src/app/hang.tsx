@@ -54,7 +54,7 @@ export default function Hang() {
   };
 
   const head = (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 18, height: 60 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 8, paddingRight: 18, height: 60, maxWidth: 576, width: "100%", alignSelf: "center" }}>
       <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
       <View style={{ flex: 1 }}><Meter pct={(Math.min(i + (state === "play" ? 0 : 1), words.length) / Math.max(1, words.length)) * 100} h={10} color={th.zer} /></View>
     </View>

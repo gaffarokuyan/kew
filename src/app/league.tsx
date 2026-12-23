@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Platform, Pressable, ScrollView, Share, Text, TextInput, View } from "react-native";
 import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
@@ -10,7 +9,7 @@ import { useStore } from "@/lib/store";
 import { Diamond, KilimRule, Medallion } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
-import { Btn, H2, toast } from "@/ui/kit";
+import { Btn, H2, toast, ScreenHead } from "@/ui/kit";
 import { F, TS, useTheme } from "@/ui/theme";
 
 const left = (ends: number) => {
@@ -48,10 +47,7 @@ export default function League() {
   };
 
   const head = (
-    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, height: 60 }}>
-      <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("lgTitle")}</Text>
-      <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
-    </View>);
+    <ScreenHead title={t("lgTitle")} />);
 
   if (!lg) return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>

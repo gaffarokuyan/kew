@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
@@ -9,7 +8,7 @@ import { MAXH, update, useS } from "@/lib/store";
 import { Juji, KilimRule, SCARVES } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
-import { Btn, confetti, toast } from "@/ui/kit";
+import { Btn, confetti, toast, ScreenHead } from "@/ui/kit";
 import { F, TS, useTheme } from "@/ui/theme";
 
 /** One-time promo codes (case-insensitive) → gems. Share them on social media, Newroz, etc. */
@@ -40,13 +39,10 @@ export default function Shop() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>
-      <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: 12, height: 58, gap: 8 }}>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
-        <Text accessibilityRole="header" style={{ flex: 1, fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("shop")}</Text>
+      <ScreenHead title={t("shop")} right={
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingRight: 8 }} accessible accessibilityLabel={t("gemsAria", { n: s.gems })}>
           <Icon.gem size={22} color={th.sky} /><Animated.Text key={s.gems} entering={ZoomIn.springify().damping(10)} style={{ fontFamily: F.bodyHeavy, fontSize: 18, color: th.skyDeep }}>{s.gems}</Animated.Text>
-        </View>
-      </View>
+        </View>} />
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 18, paddingTop: 4, gap: 14, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         {/* hero: how gems are earned */}
         <View style={{ borderRadius: 18, borderTopLeftRadius: 4, backgroundColor: th.panel, overflow: "hidden" }}>

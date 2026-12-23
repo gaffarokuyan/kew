@@ -19,7 +19,7 @@ function Stat({ onPress, children, label }: { onPress: () => void; children: Rea
   const th = useTheme();
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={6}
-      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: 8, borderRadius: 10, backgroundColor: pressed ? th.surface2 : "transparent" })}>
+      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, height: 40, minWidth: 64, justifyContent: "center", paddingLeft: 9, paddingRight: 12, borderRadius: 13, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: pressed ? 1.5 : 3.5, marginTop: pressed ? 2 : 0, borderColor: th.line, backgroundColor: th.surface })}>
       {children}
     </Pressable>
   );
@@ -34,15 +34,15 @@ export function TopBar() {
   const days = [...Array(7)].map((_, i) => dayAdd(day(), i - 6));
   const buy = (cost: number, fn: () => void, msg: string) => { if (s.gems < cost) return toast(t("notEnough")); update((x) => { x.gems -= cost; fn(); }); sfx("chest"); setShop(false); toast(msg); };
   return (
-    <View style={{ paddingTop: ins.top, backgroundColor: th.bg, borderBottomWidth: 1, borderColor: th.line }}>
+    <View style={{ paddingTop: ins.top, backgroundColor: th.bg }}>
       {/* Duolingo-style bar: course badge + three counters, evenly spaced so nothing overlaps on narrow phones. */}
-      <View style={{ height: 58, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 14, maxWidth: 640, width: "100%", alignSelf: "center" }}>
+      <View style={{ height: 58, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 14, maxWidth: 640, width: "100%", alignSelf: "center" }}>
         <Pressable onPress={() => { sfx("tap"); setCourse(true); }} accessibilityRole="button" accessibilityLabel={`${t("course")}: ${COURSES.find((c) => c.id === s.course)?.name ?? "Kurmancî"}`} hitSlop={8}
-          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 2, minHeight: 44, paddingHorizontal: 4, borderRadius: 10, backgroundColor: pressed ? th.surface2 : "transparent" })}>
-          <CourseBadge id={s.course} size={30} />
-          <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, color: th.muted }}>▾</Text>
+          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, minHeight: 44, paddingHorizontal: 4, marginRight: "auto", borderRadius: 10, backgroundColor: pressed ? th.surface2 : "transparent" })}>
+          <CourseBadge id={s.course} size={34} />
+          <Icon.down size={15} color={th.muted} />
         </Pressable>
-        <Stat onPress={() => setStreak(true)} label={t("streakAria", { n: s.streak })}><Icon.fire size={22} color={s.last === day() ? th.fire : th.faint} />{num(s.streak, s.last === day() ? th.fire : th.muted)}</Stat>
+        <Stat onPress={() => setStreak(true)} label={t("streakAria", { n: s.streak })}><Icon.fire size={22} color={s.last === day() ? th.fire : th.faint} cold={s.last !== day()} />{num(s.streak, s.last === day() ? th.fire : th.muted)}</Stat>
         <Stat onPress={() => router.push("/shop")} label={t("gemsAria", { n: s.gems })}><Icon.gem size={21} color={th.sky} />{num(s.gems, th.skyDeep)}</Stat>
         <Stat onPress={() => setShop(true)} label={t("heartsAria", { n: s.hearts })}><Icon.heart size={22} color={th.sor} />{num(s.hearts, th.sorDeep)}</Stat>
       </View>

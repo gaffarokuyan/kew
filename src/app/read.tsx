@@ -10,7 +10,7 @@ import { addXP, getS } from "@/lib/store";
 import { KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
-import { Btn, confetti } from "@/ui/kit";
+import { Btn, confetti, ScreenHead } from "@/ui/kit";
 import { F, TS, useTheme } from "@/ui/theme";
 
 /** Comprehensible input: a short text made from the sentences of a unit the learner already knows, read and heard as one passage. */
@@ -37,10 +37,7 @@ export default function Read() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, height: 60 }}>
-        <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("readTitle")}</Text>
-        <Pressable onPress={close} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
-      </View>
+      <ScreenHead title={t("readTitle")} onClose={close} />
       <ScrollView contentContainerStyle={{ padding: 18, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         {qi < 0 ? (<>
           <Text style={{ fontFamily: F.display, fontSize: 30, color: th.ink }}>{unit.ku}</Text>

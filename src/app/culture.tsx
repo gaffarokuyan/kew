@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -10,8 +9,7 @@ import { M, t } from "@/lib/i18n";
 import { addXP, update, useStore } from "@/lib/store";
 import { KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
-import { Icon } from "@/ui/icons";
-import { Btn, confetti } from "@/ui/kit";
+import { Btn, confetti, ScreenHead } from "@/ui/kit";
 import { F, TS, useTheme } from "@/ui/theme";
 
 type Card = CultureCard;
@@ -35,10 +33,7 @@ export default function Culture() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, height: 60 }}>
-        <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("cultTitle")}</Text>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
-      </View>
+      <ScreenHead title={t("cultTitle")} />
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: 4, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         {step === "read" ? (
           <Animated.View key={card.id} entering={FadeInDown.duration(260)} style={{ gap: 14 }}>
@@ -47,7 +42,7 @@ export default function Culture() {
               <View style={{ padding: 18, gap: 8 }}>
                 <Text style={{ fontFamily: F.body, fontSize: TS.xs, color: "rgba(255,255,255,0.75)" }}>{card === weekCard() ? t("cultWeek") : t("cultTitle")}</Text>
                 <Text style={{ fontFamily: F.display, fontSize: 30, lineHeight: 36, color: th.panelInk }}>{card.title}</Text>
-                <Text style={{ fontFamily: F.italicBold, fontSize: TS.lg, color: th.zer }}>{card.ku}</Text>
+                {card.ku !== card.title ? <Text style={{ fontFamily: F.italicBold, fontSize: TS.lg, color: th.zer }}>{card.ku}</Text> : null}
               </View>
             </View>
             <Text style={{ fontFamily: F.body, fontSize: 18, lineHeight: 29, color: th.ink }}>{M(card.text)}</Text>

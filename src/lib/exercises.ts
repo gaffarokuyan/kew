@@ -12,7 +12,7 @@ export type Ex =
   | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean }
   | { t: "fill"; s: SentRow; j: number; opts: string[]; ans: string }
   | { t: "type"; w: W }
-  | { t: "speak"; w: W; sent?: boolean }
+  | { t: "speak"; w: W; sent?: boolean; recall?: boolean }
   | { t: "recall"; w: W }
   | { t: "tip"; unit: string }
   | { t: "sound"; w: W; opts: [string, string]; ans: string; letters: boolean }
@@ -112,6 +112,14 @@ export function genSent(n: NodeT, voice: boolean): Ex[] {
     if (ss.length) { const s = pick(ss, 1)[0]; out.splice(Math.min(out.length, 3 + Math.floor(Math.random() * 5)), 0, { t: "speak", w: { ku: s[0], m: s[1], pic: null }, sent: true }); }
   }
   return out;
+}
+/** «Söyle bakalım»: only the meaning is shown and the learner says it in Kurdish. For people who understand but do not dare to speak. */
+export function genSpeak(keys: string[], n = 8): Ex[] {
+  const ws = keys.map((k) => WORD[k]).filter((w) => w && hasAudio(w.ku) && ["A1", "A2"].includes(SECTIONS[UNIT[w.unit!]?.si]?.lvl)) as W[];
+  const known = new Set(ws.map((w) => w.unit));
+  const sents = UNITS.filter((u) => known.has(u.id)).flatMap((u) => u.sents).filter((s) => hasAudio(s[0]) && s[0].split(" ").length <= 5);
+  const words = pick(ws, Math.min(ws.length, n - Math.min(3, sents.length)));
+  return [...words.map((w): Ex => ({ t: "speak", w, recall: true })), ...pick(sents, n - words.length).map((s): Ex => ({ t: "speak", w: { ku: s[0], m: s[1], pic: null }, sent: true, recall: true }))];
 }
 export function genReview(keys: string[], voice: boolean, listenOnly = false, n = 99, strong: (k: string) => number = () => 0): Ex[] {
   const ex: Ex[] = []; const ws = keys.map((k) => WORD[k]).filter(Boolean) as Word[];

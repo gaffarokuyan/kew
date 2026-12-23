@@ -44,6 +44,7 @@ src/app/            Ekranlar (Expo Router). (tabs)/ = Öğren, Podcast (listen.t
   episode.tsx       Podcast oynatıcı (oynat/duraklat, ±10 sn, hız, satır takibi, sonda 3 soru)
   cards.tsx         Kelime kartları (Aralık 2026): öğrenilen kelimelerden need() sırasıyla 12'lik deste; kartı çevir (lacivert-altın ön yüz, arkada anlam + örnek cümle), Biliyorum/Tekrar göster → markWord; kaçırılan kelime destenin sonuna bir kez daha gelir; sonda XP. Giriş: Kelimeler sekmesi (Hepsi/Zayıflar filtresi) ve Pratik
   scene.tsx         Sahneler (Aralık 2026): rol yapma (?role=id, NPC + 3 cevap, yanlışlar komik tepki verir, ilk denemede doğrular puan) ve seçmeli macera (?adv=id, dallanan düğümler, sonlar 1–3 yıldız, bulunan sonlar s.fun.ends). İçerik src/content/fun.json (kmr/eng/deu; kmr anlamları "tr|en|de", eng/deu Türkçe)
+  kilim.tsx         «Kilimim» (Aralık 2026): her ünite bir dokuma sırası, en yeni üstte; sıraya dokununca motifin anlamı; «Kilimimi paylaş» 1080×1350 PNG üretir (KilimPoster, en yeni 20 sıra). Profil kartından, ünite sandığından açılır
   rain.tsx hang.tsx Kelime yağmuru (düşen 3 kelimeden doğruyu yakala, 3 can) ve Harf avı (öğrenilen kelimeyi harf harf bul, 6 hak, 5 kelime). Kelimeler fun.ts gameWords()
   shop.tsx          Mağaza (yalnızca elmas, gerçek para yok): çift XP 15 dk, sınırsız can 60 dk, can doldur, seri dondurma, Juji atkıları (art.tsx SCARVES), promosyon kodları (PROMO)
   onboarding.tsx    Karşılama (Juji, köşede 🌐 arayüz dili, Öğrenmeye başla / Giriş yap = yedek koduyla geri yükleme) → kurs → (Soranî alfabe) → Neden öğreniyorsun (store.why) → seviye → günlük hedef (dk) → hatırlatma (yalnız mobil) → başlangıç yeri → ilk ders
@@ -59,9 +60,13 @@ src/lib/
   fun.ts            Oyun yardımcıları: günün meydan okuması (todayChal: rain≥10 / hang≥3 / role≥3, sırayla), funResult, openChest (15–40 elmas, %20 seri dondurma), geri dönüş hediyesi (2+ gün yoksa +30 elmas ve dolu can, src/ui/Comeback.tsx, sekmelerde)
   example.ts        exampleFor(ku): kelimenin geçtiği en kısa örnek cümle (önce kendi ünitesi; Kurmancî ekleri -a/-ê/-ên/-an/-ek… kabul). Yeni kelime kartı ve kelime kartlarında
   podcast.ts        Podcast şeması + uzaktan manifest (gh-pages/podcasts.json, yüksek version kazanır)
+  kilim.ts          8 motif (ilmek ilmek bitmap: göz, koçboynuzu, su yolu, muska, yıldız, tarak, bereket, pıtrak; ünite sırasına göre), bandPaths, unitPct, loom(). Durum saklamaz, s.done'dan türetilir
+  share.ts          sharePng: web'de paylaş/indir; share.native.ts expo-sharing (yeni APK ister)
   script.ts i18n.ts nodes.ts
 src/ui/             Tema, ikonlar, maskot çizimleri, ortak bileşenler, TopBar (kurs seçici), ScriptPicker
   CourseBadge.tsx   Kurs rozeti (renkli kilim baklavası + KU/SO/KI/EN/DE) ve CourseRow; üst bar, ayarlar, profil
+  Kilim.tsx         KilimBand (from→pct dokuma animasyonu), Loom, KilimCard (profil), WovenNow (ders/hikâye sonu), KilimPoster
+  Sky.tsx           Öğren yolunun arkası: saate göre güneş (koyu modda ay ve yıldız), dağlar, ara sıra uçan turnalar (hareketi azalt açıksa yok)
   Speaker.tsx       Ayakta duran konuşan karakterler (Person, CHARS renkleriyle) ve GlossText: kelimeye dokununca anlamı (WORD'den, en uzun 3 kelimelik ifade önce)
 src/content/
   course.json course_zza.json course_ckb.json   Kurs içerikleri
@@ -187,6 +192,9 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - Web yayınında `_expo/` klasörü silinmez (eski parçalar kalsın, açık sekmeler bozulmasın); ErrorBoundary eski parça hatasında bir kez yeniler.
 - Tasarım: Quling paleti + kilim motifleri (sarı/kırmızı kilim ayraçları, köşesi küçük yuvarlatılmış kartlar). İkonlar `jujiSvg` ile üretilir (rsvg-convert).
 - Karolar (Aralık 2026, kullanıcının siyah-altın sorusu üzerine): siyah yerine lacivert + altın kenar, alttan koyu altın gölge (`th.tile/tileInk/tileRim/tileEdge`). Yalnızca kelime/harf karolarında (cümle kurma, kelime kartı ön yüzü); ana butonlar sarı kalır.
+- Aralık 2026 tasarım turu: alt barda seçili sekmenin arkasında kayan sarı baklava; üst barda beyaz sayaç kutuları; Öğren'de duraklar arası dokuma ip (altın = biten); Pratik gruplu (Oyna = renkli karolar; Tekrar et / Dinle ve oku / Keşfet = liste kartları); arayüzde emoji yerine `Icon`. Açılan bütün ekranların başlığı `ScreenHead` (kapat solda).
+- «Söyle bakalım» (`/lesson?practice=speak`, genSpeak): yalnızca anlam görünür, kullanıcı Kürtçesini söyler; yalnız Kurmancî. "Anlıyorum ama konuşamıyorum" diyenler için.
+- Kotlin'e geçiş soruldu; öneri: React Native'de kalınsın (animasyonlar zaten yerel iş parçacığında, tek kod Android/iPhone/web). Ana ekran widget'ı gerekirse yalnız o parça Kotlin.
 - Profil: son 5 hafta takvimi (kilim baklavaları, hedefe yakınlığa göre altın dolgu).
 
 ---

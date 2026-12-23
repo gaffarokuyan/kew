@@ -1,7 +1,7 @@
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import Animated, { Easing, FadeIn, FadeInDown, SlideInDown, SlideInRight, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming, ZoomIn } from "react-native-reanimated";
+import Animated, { Easing, FadeIn, FadeInDown, SlideInDown, SlideInRight, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming, ZoomIn } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { explain, unitTipFor } from "@/lib/explain";
 import { exampleFor } from "@/lib/example";
@@ -12,21 +12,23 @@ import { altForms, arOf, CKB_KEYS, isRtl, latSub } from "@/lib/script";
 import { closeness, micAllowed, PASS, pauseSpeak, recMode, recognize, REC_OPTS, SttError } from "@/lib/speech";
 import { useAudioRecorder } from "expo-audio";
 import { courseId, NODE, NODES, UNIT, UNITS, WORD } from "@/lib/course";
-import { buildEx, genJump, genLegend, genLearn, genMistakes, genReview, genSent, genSounds, lev, mean, norm, pick, shuffle, type Ex, type W } from "@/lib/exercises";
+import { buildEx, genJump, genLegend, genLearn, genMistakes, genReview, genSent, genSounds, genSpeak, lev, mean, norm, pick, shuffle, type Ex, type W } from "@/lib/exercises";
+import { unitPct } from "@/lib/kilim";
 import { M, t, tArr, locale } from "@/lib/i18n";
 import { addXP, day, dayAdd, need, getS, learned, markSent, markWord, MAXH, update, useS, wordStrength } from "@/lib/store";
 import { Hog, Juji, KilimRule, Medallion, Sun } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
+import { WovenNow } from "@/ui/Kilim";
 import { Btn, confetti, Lead, Pic, Sheet, Spk, Title } from "@/ui/kit";
 import { GlossText, Person, speakerFor } from "@/ui/Speaker";
 import { WeekDots } from "@/ui/TopBar";
 import { F, TS, useTheme } from "@/ui/theme";
 
-type Kind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds";
+type Kind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds" | "speak";
 type Info = { given?: string | null; pi?: number; heard?: string; said?: boolean; ok: boolean; ans?: string; mean?: string | null; ku?: string; typo?: boolean; match?: boolean; slip?: boolean; sentence?: boolean };
 type Ans = { val: string | null; get: () => Info };
-type Phase = { p: "play" } | { p: "done"; xp: number; acc: number; secs: number; gems: number; goalHit: boolean; streakUp: boolean } | { p: "fail" } | { p: "streak" } | { p: "jumpPass" } | { p: "jumpFail" } | { p: "legendPass" } | { p: "legendFail" };
+type Phase = { p: "play" } | { p: "done"; xp: number; acc: number; secs: number; gems: number; goalHit: boolean; streakUp: boolean; weave?: { unit: string; from: number; to: number } } | { p: "fail" } | { p: "streak" } | { p: "jumpPass" } | { p: "jumpFail" } | { p: "legendPass" } | { p: "legendFail" };
 
 const voiceOn = () => getS().set.voice;
 const now = () => Date.now();
@@ -47,6 +49,7 @@ function build(params: { node?: string; practice?: string; jump?: string; legend
   }
   const kind = (params.practice || "weak") as Kind; const lw = learned();
   if (kind === "sounds") return { kind, exs: genSounds(10), id: null, practice: true, xp: 10 };
+  if (kind === "speak") return { kind, exs: genSpeak(lw), id: null, practice: true, xp: 15 };
   if (kind === "mistakes") return { kind, exs: genMistakes([...s.mistakes], [...s.msents], v), id: null, practice: true, xp: 10 };
   // spaced repetition: most overdue words first
   let ws = [...lw].sort((a, b) => need(b) - need(a) || wordStrength(a) - wordStrength(b) || Math.random() - 0.5).slice(0, 8);
@@ -124,6 +127,7 @@ function Lesson({ params }: { params: LP }) {
     const R = Rf.current; stopVoice();
     const secs = Math.round((now() - R.t0) / 1000), acc = Math.min(100, Math.round((R.first / Math.max(1, graded)) * 100));
     const xp = init.xp + (R.mistakes === 0 ? 5 : 0) + (R.best >= 5 ? 3 : 0); const before = getS().daily.xp;
+    const unit = init.id ? NODE[init.id].unit : null, from = unit ? unitPct(unit) : 0;
     const streakUp = addXP(xp);
     let gems = init.practice ? 0 : 5 + (R.mistakes === 0 ? 5 : 0);
     update((x) => {
@@ -133,7 +137,7 @@ function Lesson({ params }: { params: LP }) {
       if (init.kind === "mistakes") x.mistakes = x.mistakes.filter((k) => R.wrong.has(k));
     });
     sfx("win"); buzz("win"); confetti();
-    setPhase({ p: "done", xp, acc, secs, gems, goalHit: before < getS().goal && getS().daily.xp >= getS().goal, streakUp });
+    setPhase({ p: "done", xp, acc, secs, gems, goalHit: before < getS().goal && getS().daily.xp >= getS().goal, streakUp, ...(unit && unitPct(unit) > from ? { weave: { unit, from, to: unitPct(unit) } } : {}) });
   };
   const finishJump = (pass: boolean) => {
     stopVoice();
@@ -157,6 +161,7 @@ function Lesson({ params }: { params: LP }) {
   const close = () => { stopVoice(); router.back(); };
   /** «Can't speak now»: drop every speaking exercise for this lesson and pause them for 15 minutes. */
   const skipSpeak = () => {
+    if (init.kind === "speak") return close(); // nothing else is left in a speaking round
     pauseSpeak(); setVerdict(null); setAnswer(null); setStep((x) => x + 1);
     const q = queue.slice(1).filter((x) => x.t !== "speak"); setDone((d) => d + 1 + (queue.length - 1 - q.length));
     if (!q.length) return isJump ? finishJump(true) : finish();
@@ -183,7 +188,7 @@ function Lesson({ params }: { params: LP }) {
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }} accessible accessibilityLabel={inf ? "∞" : t("heartsAria", { n: heartLabel })}><Icon.heart size={22} color={inf ? th.sky : th.sor} /><Text style={{ fontFamily: F.bodyHeavy, fontSize: 17, color: inf ? th.skyDeep : th.sorDeep }}>{heartLabel}</Text></View>
         </View>
         <ScrollView contentContainerStyle={{ padding: 18, gap: 18, flexGrow: 1, maxWidth: 560, width: "100%", alignSelf: "center" }} keyboardShouldPersistTaps="handled">
-          <Animated.View key={step} entering={SlideInRight.duration(260).easing(Easing.out(Easing.cubic))} style={{ gap: 18 }}>
+          <Animated.View key={step} entering={SlideInRight.duration(260).easing(Easing.out(Easing.cubic))} style={e.t === "new" || e.t === "tip" ? { gap: 18, flexGrow: 1, justifyContent: "center", paddingBottom: 30 } : { gap: 18 }}>
             <Exercise e={e} locked={locked} setAnswer={setAnswer} judge={judge} verdict={verdict} lose={loseLife} skip={skipSpeak} />
           </Animated.View>
         </ScrollView>
@@ -548,9 +553,11 @@ function SpeakEx({ e, locked, judge, skip }: P<"speak">) {
   const [st, setSt] = useState<"idle" | "rec" | "busy">("idle");
   const [msg, setMsg] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pulse = useSharedValue(1);
+  const pulse = useSharedValue(1); const wave = useSharedValue(0); const [peek, setPeek] = useState(!e.recall);
   const ring = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
-  useEffect(() => { const tm = setTimeout(() => speak(w.ku), 300); return () => { clearTimeout(tm); if (timer.current) clearTimeout(timer.current); try { if (rec.isRecording) rec.stop(); } catch {} recMode(false); }; }, []);
+  const ripple = useAnimatedStyle(() => ({ opacity: (1 - wave.value) * 0.45, transform: [{ scale: 1 + wave.value * 0.75 }] }));
+  useEffect(() => { wave.value = st === "rec" ? withRepeat(withTiming(1, { duration: 1100, easing: Easing.out(Easing.quad) }), -1) : 0; }, [st, wave]);
+  useEffect(() => { const tm = setTimeout(() => { if (!e.recall) speak(w.ku); }, 300); return () => { clearTimeout(tm); if (timer.current) clearTimeout(timer.current); try { if (rec.isRecording) rec.stop(); } catch {} recMode(false); }; }, []);
 
   const stop = async () => {
     if (timer.current) { clearTimeout(timer.current); timer.current = null; }
@@ -586,11 +593,17 @@ function SpeakEx({ e, locked, judge, skip }: P<"speak">) {
   };
   const bg = st === "rec" ? th.sor : th.kesk;
   return (<>
-    <Kind icon={<Icon.mic size={18} color={th.keskDeep} />} label={e.sent ? t("shadowKind") : t("sayIt")} />
-    <JujiSays text={w.ku} />
-    <Text style={{ fontFamily: F.bodySemi, fontSize: 17, color: th.muted, textAlign: "center" }}>{mean(w)}</Text>
+    <Kind icon={<Icon.mic size={18} color={th.keskDeep} />} label={e.recall ? t("pSpeak") : e.sent ? t("shadowKind") : t("sayIt")} />
+    {e.recall ? <>
+      <Q>{t("howSayQ", { w: mean(w) })}</Q>
+      {peek || locked ? <JujiSays text={w.ku} /> : <Btn title={t("speakPeek")} kind="ghost" icon={<Icon.spk size={20} color={th.ink} />} onPress={() => { setPeek(true); speak(w.ku); }} style={{ alignSelf: "center" }} />}
+    </> : <>
+      <JujiSays text={w.ku} />
+      <Text style={{ fontFamily: F.bodySemi, fontSize: 17, color: th.muted, textAlign: "center" }}>{mean(w)}</Text>
+    </>}
     <View style={{ alignItems: "center", gap: 12, paddingVertical: 8 }}>
       <Animated.View style={ring}>
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: 112, height: 112, borderRadius: 40, borderTopLeftRadius: 14, backgroundColor: th.sor }, ripple]} />
         <Pressable onPress={start} disabled={locked || st === "busy"} accessibilityRole="button" accessibilityLabel={st === "rec" ? t("sayStop") : t("sayTap")}
           style={({ pressed }) => ({ width: 112, height: 112, borderRadius: 40, borderTopLeftRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: bg, borderBottomWidth: pressed ? 0 : 6, borderColor: "rgba(0,0,0,0.22)", marginTop: pressed ? 6 : 0 })}>
           {st === "busy" ? <ActivityIndicator color="#fff" size="large" /> : <Icon.mic size={54} />}
@@ -704,8 +717,8 @@ function ResultView({ phase, practice, kind, jumpUnit, close, setPhase }: { phas
   const pctPre = locale() === "tr" ? "%" : "", pctSuf = locale() === "tr" ? "" : "%";
   return wrap(<>
     <Animated.View entering={ZoomIn.springify().damping(12)} style={{ alignItems: "center", justifyContent: "center" }}>
-      <Medallion size={170} color={th.zer} accent={th.sor} core={false} />
-      <View style={{ position: "absolute" }}><Sun size={74} color={th.zer} /></View>
+      <Medallion size={phase.weave ? 132 : 170} color={th.zer} accent={th.sor} core={false} />
+      <View style={{ position: "absolute" }}><Sun size={phase.weave ? 58 : 74} color={th.zer} /></View>
     </Animated.View>
     <Title>{practice ? t("practiceDone") : phase.acc === 100 ? t("perfect") : t("lessonDone")}</Title>
     <Lead>{(phase.goalHit ? t("goalHit") + " " : "") + (practice ? t("heartWon") : phase.gems ? t("gemsEarned", { n: phase.gems }) : "")}</Lead>
@@ -714,6 +727,7 @@ function ResultView({ phase, practice, kind, jumpUnit, close, setPhase }: { phas
       {tile(t("accuracy"), th.kesk, <CountUp to={phase.acc} prefix={pctPre} suffix={pctSuf} style={{ ...big, color: th.keskDeep }} />)}
       {tile(t("time"), th.sky, <Text style={{ ...big, color: th.skyDeep }}>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</Text>)}
     </Animated.View>
+    {phase.weave && UNIT[phase.weave.unit] ? <WovenNow unit={UNIT[phase.weave.unit]} from={phase.weave.from} to={phase.weave.to} /> : null}
     {Platform.OS !== "web" && !s.remind && s.stats.lessons >= 1 ? (
       <Animated.View entering={FadeInDown.delay(500).duration(380)} style={{ alignSelf: "stretch", gap: 8, padding: 14, borderRadius: 14, borderTopLeftRadius: 4, backgroundColor: th.surface, borderWidth: 1.5, borderColor: th.line2 }}>
         <Text style={{ fontFamily: F.serif, fontSize: TS.lg, color: th.ink }}>{t("remindAsk")}</Text>

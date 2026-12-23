@@ -10,7 +10,7 @@ import { addXP } from "@/lib/store";
 import { KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
-import { Btn, confetti, H2, Meter } from "@/ui/kit";
+import { Btn, confetti, H2, Meter, ScreenHead } from "@/ui/kit";
 import { F, TS, useTheme } from "@/ui/theme";
 
 type Row = { m: string; lvl: string; topic: string; kmr: string; ckb: string; ckbLat: string; zza: string | null };
@@ -41,7 +41,7 @@ export default function Bridge() {
     const cur = quiz[Math.min(qi, quiz.length - 1)];
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 18, height: 60 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 8, paddingRight: 18, height: 60, maxWidth: 576, width: "100%", alignSelf: "center" }}>
           <Pressable onPress={() => setQuiz(null)} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
           <View style={{ flex: 1 }}><Meter pct={(qi / quiz.length) * 100} h={8} /></View>
         </View>
@@ -77,10 +77,7 @@ export default function Bridge() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, height: 60 }}>
-        <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("bridgeTitle")}</Text>
-        <Pressable onPress={close} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
-      </View>
+      <ScreenHead title={t("bridgeTitle")} onClose={close} />
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: 4, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center" }} keyboardShouldPersistTaps="handled">
         <Text style={{ fontFamily: F.body, fontSize: TS.md, lineHeight: 22, color: th.muted }}>{t("bridgeLead", { n: ROWS.length })}</Text>
         <Btn title={t("bridgeStart")} kind="sky" upper={false} onPress={start} />

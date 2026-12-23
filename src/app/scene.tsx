@@ -21,7 +21,7 @@ const say = (s: string) => { if (isForeign() || hasAudio(s)) speak(s); };
 function Head({ pct, title }: { pct?: number; title?: string }) {
   const th = useTheme();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 18, height: 60 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 8, paddingRight: 18, height: 60, maxWidth: 576, width: "100%", alignSelf: "center" }}>
       <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
       {pct != null ? <View style={{ flex: 1 }}><Meter pct={pct} h={10} color={th.zer} /></View>
         : <Text accessibilityRole="header" style={{ flex: 1, fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{title}</Text>}

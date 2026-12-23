@@ -11,12 +11,14 @@ import { firstOpen, getS, isDone, unlocked, update, useS } from "@/lib/store";
 import { Chest, Diamond, Juji, KilimRule, Medallion } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
+import { WovenNow } from "@/ui/Kilim";
 import { Btn, confetti, Sheet, Spk, toast } from "@/ui/kit";
+import { Sky } from "@/ui/Sky";
 import { alpha, F, levelCol, shade, TS, ucol, useTheme } from "@/ui/theme";
 
 type Row =
   | { k: "lvl"; lvl: Level } | { k: "sec"; si: number }
-  | { k: "unit"; u: Unit; ui: number; first: boolean } | { k: "node"; n: NodeT; off: number; deco?: boolean } | { k: "end" };
+  | { k: "unit"; u: Unit; ui: number; first: boolean } | { k: "node"; n: NodeT; off: number; prev?: number; next?: number; deco?: boolean } | { k: "end" };
 /* Fixed row heights let the list jump straight to the current lesson. */
 const H = { lvl: 172, sec: 96, unit: 72, node: 108, end: 250 } as const;
 const OFFS = [0, -50, -76, -50, 0, 50, 76, 50];
@@ -30,7 +32,8 @@ function buildRows(): Row[] {
     sec.units.forEach((u0, j) => {
       const ui = UNITS.findIndex((x) => x.id === u0.id); const u = UNITS[ui];
       rows.push({ k: "unit", u, ui, first: si === 0 && j === 0 }); k = 0;
-      NODES.filter((n) => n.unit === u.id).forEach((n) => { const off = OFFS[k++ % OFFS.length]; rows.push({ k: "node", n, off, deco: Math.abs(off) === 76 && k <= 4 }); });
+      const ns = NODES.filter((n) => n.unit === u.id); const at = (i: number) => (ns[i] ? OFFS[i % OFFS.length] : undefined);
+      ns.forEach((n) => { const off = OFFS[k++ % OFFS.length]; rows.push({ k: "node", n, off, prev: at(k - 2), next: at(k), deco: Math.abs(off) === 76 && k <= 4 }); });
     });
   });
   rows.push({ k: "end" });
@@ -64,7 +67,10 @@ export default function Learn() {
   useFocusEffect(useCallback(() => {
     const target = firstOpen();
     const i = ROWS.findIndex((r) => r.k === "node" && r.n.id === target?.id);
-    if (i > 2) setTimeout(() => list.current?.scrollToOffset({ offset: Math.max(0, OFFSETS[i].offset - 300), animated: false }), 30);
+    if (i < 0) return;
+    // Rest with the current unit's first stop just under the banner, so the banner names the unit you are in; deeper stops sit mid-screen.
+    const ui = ROWS.findIndex((r) => r.k === "unit" && r.u.id === target?.unit); const top = ui > 2 ? OFFSETS[ui].offset + 62 : 0;
+    setTimeout(() => list.current?.scrollToOffset({ offset: Math.max(top, OFFSETS[i].offset - 300), animated: false }), 30);
   }, []));
 
   const openNode = (n: NodeT) => {
@@ -120,7 +126,7 @@ export default function Learn() {
         </View>
       );
     }
-    if (r.k === "node") return <PathNode n={r.n} off={r.off} cur={cur?.id === r.n.id} here={cur?.unit === r.n.unit} deco={!!r.deco} onPress={() => openNode(r.n)} />;
+    if (r.k === "node") return <PathNode n={r.n} off={r.off} prev={r.prev} next={r.next} cur={cur?.id === r.n.id} here={cur?.unit === r.n.unit} deco={!!r.deco} onPress={() => openNode(r.n)} />;
     return (
       <View style={{ height: H.end, alignItems: "center", justifyContent: "center", gap: 10 }}>
         <KilimRule color={th.zer} h={10} seed={41} style={{ width: 160, alignSelf: "center" }} />
@@ -135,13 +141,14 @@ export default function Learn() {
   const bCol = bOpen ? ucol(bu.col, th) : th.lockedDeep;
   return (
     <View style={{ flex: 1, backgroundColor: th.bg }}>
+      <Sky />
       <FlatList ref={list} data={rows()} renderItem={render} keyExtractor={(r, i) => r.k + i} extraData={s}
         getItemLayout={(_, i) => ({ ...OFFSETS[i], index: i })}
         onScroll={(e) => { const id = unitAt(e.nativeEvent.contentOffset.y); if (id !== topUnit) setTopUnit(id); }} scrollEventThrottle={64}
         contentContainerStyle={{ paddingHorizontal: 16, paddingTop: BANNER + 14, paddingBottom: 30, maxWidth: 560, width: "100%", alignSelf: "center" }}
         initialNumToRender={20} windowSize={9} />
       {/* sticky unit banner, as in the reference apps: always shows the unit under the reader's thumb */}
-      <View style={{ position: "absolute", top: 8, left: 0, right: 0, paddingHorizontal: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
+      <View style={{ position: "absolute", top: 0, paddingTop: 8, left: 0, right: 0, backgroundColor: th.bg, paddingHorizontal: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         <View style={{ height: BANNER - 12, flexDirection: "row", alignItems: "stretch", borderRadius: 14, borderTopLeftRadius: 6, backgroundColor: bCol, borderBottomWidth: 4, borderColor: shade(bCol, 0.7), overflow: "hidden" }}>
           <KilimRule color="rgba(255,255,255,0.22)" h={9} lines={false} seed={UNITS.indexOf(bu) + 5} style={{ position: "absolute", left: 10, right: 72, bottom: 4 }} />
           <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: 16, paddingBottom: 6 }}>
@@ -171,15 +178,34 @@ function ProgressLozenge({ pct, color }: { pct: number; color: string }) {
   );
 }
 
-function PathNode({ n, off, cur, here, deco, onPress }: { n: NodeT; off: number; cur: boolean; here: boolean; deco: boolean; onPress: () => void }) {
+/** The woven cord between stops. Each row draws its own two halves (so the list can recycle rows); gold where you have been. */
+function Cord({ off, prev, next, up, down }: { off: number; prev?: number; next?: number; up: boolean; down: boolean }) {
+  const th = useTheme(); const C = 150, x = C + off, h = H.node / 2;
+  const half = (o: number, dir: 1 | -1) => { const m = C + (off + o) / 2, y = (d: number) => h + dir * d; return `M${x} ${h}C${x} ${y(h / 2)} ${(x + m) / 2} ${y(h * 0.75)} ${m} ${y(h)}`; };
+  const cord = (d: string, on: boolean) => (<>
+    <Path d={d} fill="none" stroke={on ? shade(th.zer, 0.78) : th.line2} strokeOpacity={on ? 1 : 0.6} strokeWidth={13} />
+    <Path d={d} fill="none" stroke={on ? th.zer : th.locked} strokeWidth={9} />
+    <Path d={d} fill="none" stroke={on ? "#FFF4DC" : th.line2} strokeWidth={5} strokeDasharray="2.5 7" />
+  </>);
+  return (
+    <Svg width={C * 2} height={H.node} pointerEvents="none" style={{ position: "absolute", top: 0, left: "50%", marginLeft: -C }}>
+      {next != null ? cord(half(next, 1), down) : null}
+      {prev != null ? cord(half(prev, -1), up) : null}
+    </Svg>
+  );
+}
+
+function PathNode({ n, off, prev, next, cur, here, deco, onPress }: { n: NodeT; off: number; prev?: number; next?: number; cur: boolean; here: boolean; deco: boolean; onPress: () => void }) {
   const th = useTheme(); const s = useS(); const u = UNIT[n.unit];
   const dn = isDone(n.id, s), un = unlocked(n.id, s);
   const bob = useSharedValue(0);
   useEffect(() => { bob.value = cur ? withRepeat(withSequence(withTiming(off > 0 ? 4 : -4, { duration: 650 }), withTiming(0, { duration: 650 })), -1) : 0; }, [cur, bob, off]);
   const tip = useAnimatedStyle(() => ({ transform: [{ translateX: bob.value }] }));
   const label = `${u.ku}: ${nodeTitle(n)}`;
+  const cord = <Cord off={off} prev={prev} next={next} up={un} down={dn} />;
   if (n.type === "chest") return (
     <View style={{ height: H.node, alignItems: "center", justifyContent: "center" }}>
+      {cord}
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={{ transform: [{ translateX: off }] }}>
         <Chest size={78} open={dn} lock={!un} />
         {dn ? <View style={{ position: "absolute", top: -14, right: -10, width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", backgroundColor: s.legend?.[n.unit] ? th.zer : th.surface, borderWidth: 2, borderColor: th.zer }}><Icon.crown size={18} color={s.legend?.[n.unit] ? "#fff" : th.zerDeep} /></View> : null}
@@ -194,6 +220,7 @@ function PathNode({ n, off, cur, here, deco, onPress }: { n: NodeT; off: number;
   const sq = 60; // side of the lozenge before rotation; its diagonal is ~85px
   return (
     <View style={{ height: H.node, alignItems: "center", justifyContent: "center" }}>
+      {cord}
       {deco ? <PathDeco side={off < 0 ? 1 : -1} juji={here} color={uc} seed={n.ui} /> : null}
       <View style={{ width: 88, height: 88, transform: [{ translateX: off }] }}>
         {/* "Start" flag sits beside the stop, on the side with more room, so it never covers a unit heading. */}
@@ -240,13 +267,15 @@ function NodeSheets({ sheet, close }: { sheet: null | { type: string; id: string
     const u = UNIT[sheet.id.split(":")[0]];
     return (
       <Sheet visible center onClose={close}>
-        <View style={{ alignItems: "center" }}><Chest size={140} open /></View>
+        <View style={{ alignItems: "center" }}><Chest size={120} open /></View>
         <Text style={{ fontFamily: F.display, fontSize: TS.xl + 2, color: th.ink, textAlign: "center" }}>{t("gemsWon", { n: sheet.gems! })}</Text>
         <Text style={{ fontFamily: F.body, color: th.muted, textAlign: "center" }}>{t("chestText")}</Text>
         <View style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 12, borderRadius: 14, borderTopLeftRadius: 4, backgroundColor: alpha(ucol(u.col, th), 0.13) }}>
-          <Juji size={56} />
+          <Juji size={56} mood="excited" />
           <View style={{ flex: 1 }}><Text style={{ fontFamily: F.serif, fontSize: TS.md + 1, color: th.ink }}>{t("unitDone", { u: u.ku })}</Text><Text style={{ fontFamily: F.body, color: th.muted, fontSize: 13 }}>{t("unitDoneText")}</Text></View>
         </View>
+        <WovenNow unit={u} from={0} to={1} />
+        <Btn title={t("kilim")} kind="ghost" onPress={() => { close(); router.push("/kilim"); }} />
         <Btn title={t("cont")} onPress={close} />
       </Sheet>
     );

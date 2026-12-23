@@ -55,7 +55,7 @@ export default function Cards() {
   const restart = () => { setDeck(makeDeck(p.weak === "1")); setI(0); setKnown(0); setAgain([]); setDone(false); setFlip(false); rot.set(0); };
 
   const head = (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 18, height: 60 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 8, paddingRight: 18, height: 60, maxWidth: 576, width: "100%", alignSelf: "center" }}>
       <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
       <View style={{ flex: 1 }}><Meter pct={deck.length ? ((done ? deck.length : i) / deck.length) * 100 : 0} h={10} color={th.zer} /></View>
       <Text style={{ fontFamily: F.bodyHeavy, color: th.muted, fontVariant: ["tabular-nums"], minWidth: 48, textAlign: "right" }}>{t("cardsOf", { i: Math.min(i + 1, deck.length), n: deck.length })}</Text>
@@ -83,7 +83,7 @@ export default function Cards() {
     <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>
       {head}
       <View style={{ flex: 1, padding: 18, maxWidth: 520, width: "100%", alignSelf: "center" }}>
-        <Pressable onPress={turn} accessibilityRole="button" accessibilityLabel={flip ? `${ku}: ${w ? M(w.m) : ""}` : `${ku}. ${t("cardsTap")}`} style={{ flex: 1, maxHeight: 460 }}>
+        <Pressable onPress={turn} accessibilityRole="button" accessibilityLabel={flip ? `${ku}: ${w ? M(w.m) : ""}` : `${ku}. ${t("cardsTap")}`} style={{ flex: 1, maxHeight: 600 }}>
           {/* Front: the Kurdish word on a navy-and-gold tile. */}
           <Animated.View style={[face, front, { backgroundColor: th.tile, borderColor: th.tileRim, borderBottomColor: th.tileEdge }]}>
             <KilimRule color={th.tileRim} accent={th.sor} h={10} seed={ku.length * 5} style={{ position: "absolute", top: 22, left: 22, right: 22, width: undefined }} />
@@ -105,9 +105,11 @@ export default function Cards() {
           </Animated.View>
         </Pressable>
       </View>
-      <View style={{ padding: 16, paddingTop: 4, flexDirection: "row", gap: 12, maxWidth: 560, width: "100%", alignSelf: "center", opacity: flip ? 1 : 0.4 }} pointerEvents={flip ? "auto" : "none"}>
-        <Btn title={t("cardsAgain")} kind="bad" style={{ flex: 1 }} icon={<Icon.redo size={18} color="#fff" />} onPress={() => next(false)} disabled={!flip} />
-        <Btn title={t("cardsKnow")} color={th.kesk} style={{ flex: 1 }} icon={<Icon.check size={18} color="#fff" />} onPress={() => next(true)} disabled={!flip} />
+      <View style={{ padding: 16, paddingTop: 4, flexDirection: "row", gap: 12, maxWidth: 560, width: "100%", alignSelf: "center" }}>
+        {flip ? <>
+          <Btn title={t("cardsAgain")} kind="bad" style={{ flex: 1 }} icon={<Icon.redo size={18} color="#fff" />} onPress={() => next(false)} />
+          <Btn title={t("cardsKnow")} color={th.kesk} style={{ flex: 1 }} icon={<Icon.check size={18} color="#fff" />} onPress={() => next(true)} />
+        </> : <Btn title={t("cardsFlip")} style={{ flex: 1 }} onPress={turn} />}
       </View>
     </SafeAreaView>
   );

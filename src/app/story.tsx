@@ -7,11 +7,13 @@ import { latSub } from "@/lib/script";
 import { hasAudio, speak, sfx, stopVoice } from "@/lib/audio";
 import { NODE, UNIT } from "@/lib/course";
 import { shuffle } from "@/lib/exercises";
+import { unitPct } from "@/lib/kilim";
 import { M, t } from "@/lib/i18n";
 import { addXP, getS, update } from "@/lib/store";
 import { Avatar, KilimRule, Medallion, Sun } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
+import { WovenNow } from "@/ui/Kilim";
 import { Btn, confetti, toast } from "@/ui/kit";
 import { F, TS, useTheme } from "@/ui/theme";
 
@@ -27,7 +29,7 @@ function Story({ node }: { node: string }) {
   const n = NODE[node]; const st = UNIT[n.unit].story!;
   const me = st.lines.find((l) => l[3])?.[0];
   const [i, setI] = useState(1); const [sel, setSel] = useState<string | null>(null); const [wrong, setWrong] = useState<string[]>([]);
-  const [done, setDone] = useState<null | { xp: number; streakUp: boolean }>(null);
+  const [done, setDone] = useState<null | { xp: number; streakUp: boolean; from: number; to: number }>(null);
   const mistakes = useRef(0); const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const shown = st.lines.slice(0, i), cur = st.lines[i], q = cur?.[3];
   const opts = useMemo(() => (q ? shuffle(q.options) : []), [i]);
@@ -36,9 +38,9 @@ function Story({ node }: { node: string }) {
 
   const finish = () => {
     stopVoice(); const xp = 15 + (mistakes.current === 0 ? 5 : 0);
-    const streakUp = addXP(xp);
+    const streakUp = addXP(xp); const from = unitPct(n.unit);
     update((x) => { x.done[n.id] = true; x.stats.stories++; x.stats.lessons++; x.daily.lessons++; if (mistakes.current === 0) x.stats.perfect++; });
-    sfx("win"); buzz("win"); confetti(); setDone({ xp, streakUp });
+    sfx("win"); buzz("win"); confetti(); setDone({ xp, streakUp, from, to: unitPct(n.unit) });
   };
   const check = () => {
     if (!q || !sel) return;
@@ -54,6 +56,7 @@ function Story({ node }: { node: string }) {
       </View>
       <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xxl, color: th.ink, textAlign: "center" }}>{t("lessonDone")}</Text>
       <Text style={{ fontFamily: F.display, fontSize: TS.xl, color: th.zerDeep }}>+{done.xp} XP</Text>
+      {done.to > done.from ? <WovenNow unit={UNIT[n.unit]} from={done.from} to={done.to} /> : null}
       <Btn title={t("contOn")} onPress={() => router.back()} style={{ alignSelf: "stretch" }} />
     </SafeAreaView>
   );

@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Dimensions, Modal, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 import Animated, { Easing, FadeIn, FadeOut, SlideInDown, SlideOutDown, useAnimatedStyle, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
@@ -55,6 +56,20 @@ export function Meter({ pct, color, h = 12 }: { pct: number; color?: string; h?:
   return (
     <View style={{ height: h, borderRadius: h / 2, backgroundColor: th.surface2, overflow: "hidden" }}>
       <View style={{ width: `${Math.max(0, Math.min(100, pct))}%`, height: "100%", borderRadius: h / 2, backgroundColor: color ?? th.zer }} />
+    </View>
+  );
+}
+
+/* ---------- screen header ---------- */
+/** Header for every pushed screen: close on the left, where the thumb and the lesson screen already expect it. */
+export function ScreenHead({ title, onClose, right }: { title: string; onClose?: () => void; right?: ReactNode }) {
+  const th = useTheme();
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingLeft: 8, paddingRight: 18, height: 60, maxWidth: 576, width: "100%", alignSelf: "center" }}>
+      <Pressable onPress={onClose ?? (() => (router.canGoBack() ? router.back() : router.replace("/")))} accessibilityRole="button" accessibilityLabel={t("close")}
+        style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? th.surface2 : "transparent" })}><Icon.x size={24} color={th.muted} /></Pressable>
+      <Text accessibilityRole="header" numberOfLines={1} style={{ flex: 1, fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{title}</Text>
+      {right}
     </View>
   );
 }

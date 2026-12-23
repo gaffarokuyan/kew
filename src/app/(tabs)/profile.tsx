@@ -5,9 +5,10 @@ import { COURSES, LEVELS, NODES, SECTIONS, UNIT, UNITS } from "@/lib/course";
 import { myRank, TIERS } from "@/lib/league";
 import { LANGS, t, t2, tArr } from "@/lib/i18n";
 import { day, dayAdd, getS, learned, useS, type State } from "@/lib/store";
-import { Diamond, Juji, KilimRule, Medallion } from "@/ui/art";
+import { Diamond, Juji, Medallion } from "@/ui/art";
 import { CourseBadge } from "@/ui/CourseBadge";
 import { Icon } from "@/ui/icons";
+import { KilimCard } from "@/ui/Kilim";
 import { Btn, H2, Meter } from "@/ui/kit";
 import { alpha, F, levelCol, TS, useTheme } from "@/ui/theme";
 
@@ -62,7 +63,7 @@ function Week() {
       <Line x1={pad} x2={W - pad} y1={gy} y2={gy} stroke={th.zer} strokeWidth={1.5} strokeDasharray="2 4" strokeLinecap="round" />
       {vals.map((v, i) => { const h = (v / max) * (H - 48), x = pad + i * (bw + gap), y = H - 24 - h; return (
         <Svg key={i}>
-          <Rect x={x} y={v ? y : H - 28} width={bw} height={v ? Math.max(h, 4) : 4} rx={2} fill={v ? (i === 6 ? th.kesk : th.keskSoft) : th.line2} />
+          <Rect x={x} y={v ? y : H - 28} width={bw} height={v ? Math.max(h, 4) : 4} rx={2} fill={v ? (v >= s.goal ? th.zer : alpha(th.sky, th.dark ? 1 : 0.75)) : th.line2} />
           {v ? <SvgText x={x + bw / 2} y={y - 5} fontSize={11} fontFamily="Nunito_800ExtraBold" textAnchor="middle" fill={th.ink}>{String(v)}</SvgText> : null}
           <SvgText x={x + bw / 2} y={H - 7} fontSize={11} fontFamily={i === 6 ? "Nunito_800ExtraBold" : "Nunito_700Bold"} textAnchor="middle" fill={i === 6 ? th.ink : th.muted}>{names[new Date(days[i] + "T12:00").getDay()]}</SvgText>
         </Svg>); })}
@@ -106,6 +107,8 @@ export default function Profile() {
         {stat(<Icon.trophy size={22} color={th.sky} />, `${units}/${UNITS.length}`, t("kUnits"), true)}
       </View>
 
+      <KilimCard onPress={() => router.push("/kilim")} />
+
       <Pressable onPress={() => router.push("/league")} accessibilityRole="button" accessibilityLabel={t("lgTitle")}
         style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 14, padding: 14, borderRadius: 16, borderTopLeftRadius: 4, backgroundColor: th.panel, opacity: pressed ? 0.92 : 1 })}>
         <Medallion size={58} color={TIERS[s.lgCache?.tier ?? 0].c} accent={th.zer} seed={(s.lgCache?.tier ?? 0) + 2} />
@@ -115,7 +118,7 @@ export default function Profile() {
             {s.lg && s.lgCache ? `${myRank(s.lgCache) ? t("lgRank", { n: myRank(s.lgCache) }) + " · " : ""}${t("lgFriendsN", { n: s.lgCache.friends.length })}` : t("lgCardSub")}
           </Text>
         </View>
-        <Text style={{ fontFamily: F.bodyHeavy, fontSize: 22, color: th.zer }}>›</Text>
+        <Icon.next size={22} color={th.zer} />
       </Pressable>
 
       <View style={{ gap: 12 }}>
@@ -127,8 +130,6 @@ export default function Profile() {
             <Text style={{ width: 46, textAlign: "right", fontFamily: F.bodyHeavy, color: th.muted, fontVariant: ["tabular-nums"] }}>{p}%</Text>
           </View>); })}
       </View>
-
-      <KilimRule color={th.line2} accent={th.zer} h={10} seed={19} />
 
       <View style={{ gap: 6 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
@@ -147,21 +148,24 @@ export default function Profile() {
         <Cal />
       </View>
 
-      <View style={{ gap: 4 }}>
-        <H2>{t("badges")}</H2>
-        {BADGES.map(([k, f, max], i) => { const v = f(s), got = v >= max, [nm, ds] = t2(k); return (
-          <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderColor: th.line }}>
-            <View style={{ width: 46, height: 46, alignItems: "center", justifyContent: "center" }}>
-              <View style={{ position: "absolute", width: 32, height: 32, borderRadius: 7, transform: [{ rotate: "45deg" }], backgroundColor: got ? th.zer : "transparent", borderWidth: got ? 0 : 1.5, borderColor: th.line2 }} />
-              <View>{got ? <Icon.trophy size={20} color="#2E1F00" /> : <Diamond size={8} color={th.line2} />}</View>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: F.serif, fontSize: TS.md + 1, color: got ? th.ink : th.muted }}>{nm}</Text>
-              <Text style={{ fontFamily: F.body, fontSize: TS.xs, color: th.muted }}>{ds}</Text>
-              {!got ? <View style={{ marginTop: 6 }}><Meter pct={(Math.min(v, max) / max) * 100} h={6} color={th.zer} /></View> : null}
-            </View>
-            {got ? <Icon.check size={20} color={th.keskDeep} /> : <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.muted, fontVariant: ["tabular-nums"] }}>{Math.min(v, max)}/{max}</Text>}
-          </View>); })}
+      <View style={{ gap: 12 }}>
+        <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" }}>
+          <H2>{t("badges")}</H2>
+          <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.muted, fontVariant: ["tabular-nums"] }}>{BADGES.filter(([, f, max]) => f(s) >= max).length}/{BADGES.length}</Text>
+        </View>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+          {BADGES.map(([k, f, max]) => { const v = Math.min(f(s), max), got = v >= max, [nm, ds] = t2(k); return (
+            <View key={k} accessible accessibilityLabel={`${nm}. ${ds}. ${got ? "✓" : `${v}/${max}`}`}
+              style={{ flexBasis: "30%", flexGrow: 1, maxWidth: "32%", paddingVertical: 14, paddingHorizontal: 8, alignItems: "center", gap: 6, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderColor: got ? th.zer : th.line, backgroundColor: got ? th.zerSoft : th.surface }}>
+              <View style={{ width: 50, height: 50, alignItems: "center", justifyContent: "center" }}>
+                <View style={{ position: "absolute", width: 34, height: 34, borderRadius: 7, transform: [{ rotate: "45deg" }], backgroundColor: got ? th.zer : th.surface2, borderWidth: got ? 0 : 1.5, borderColor: th.line2 }} />
+                <View>{got ? <Icon.trophy size={21} color="#2E1F00" /> : <Diamond size={9} color={th.line2} />}</View>
+              </View>
+              <Text numberOfLines={2} style={{ fontFamily: F.serif, fontSize: TS.sm, lineHeight: 18, color: th.ink, textAlign: "center" }}>{nm}</Text>
+              <Text numberOfLines={3} style={{ fontFamily: F.bodySemi, fontSize: 12, lineHeight: 15, color: th.muted, textAlign: "center" }}>{ds}</Text>
+              {got ? null : <View style={{ alignSelf: "stretch", marginTop: "auto", gap: 3 }}><Meter pct={(v / max) * 100} h={5} /><Text style={{ fontFamily: F.bodyHeavy, fontSize: 11, color: th.muted, textAlign: "center", fontVariant: ["tabular-nums"] }}>{v}/{max}</Text></View>}
+            </View>); })}
+        </View>
       </View>
       <Btn title={t("settings")} kind="ghost" icon={<Icon.gear size={20} color={th.ink} />} onPress={() => router.push("/settings")} />
     </ScrollView>

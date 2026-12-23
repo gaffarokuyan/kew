@@ -9,7 +9,7 @@ import { coursesFor, FOREIGN, isForeign, type CourseId, type Script } from "@/li
 import { BackupCard } from "@/ui/BackupCard";
 import { CourseRow } from "@/ui/CourseBadge";
 import { Icon } from "@/ui/icons";
-import { Btn, toast } from "@/ui/kit";
+import { Btn, toast, ScreenHead } from "@/ui/kit";
 import { askReminder, scheduleReminders } from "@/lib/remind";
 import { AUDIO } from "@/content/audioMap";
 import { F, TS, useTheme } from "@/ui/theme";
@@ -46,10 +46,7 @@ export default function Settings() {
   const th = useTheme(); const s = useS(); const [armed, setArmed] = useState(false);
   return (
     <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: th.bg }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, height: 64, maxWidth: 560, width: "100%", alignSelf: "center" }}>
-        <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xxl, color: th.ink }}>{t("settings")}</Text>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon.x size={24} color={th.muted} /></Pressable>
-      </View>
+      <ScreenHead title={t("settings")} />
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: 6, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         <Card title={t("course")}>
           <View style={{ gap: 10 }}>
