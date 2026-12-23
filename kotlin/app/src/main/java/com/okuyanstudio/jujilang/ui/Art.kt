@@ -49,8 +49,8 @@ class Art(val box: List<Float>, private val nodes: List<N>) {
         operator fun contains(k: String) = k in raw
         operator fun get(k: String): Art = made.getOrPut(k) { val o = raw[k]?.jsonObject ?: error("art $k"); Art(o["v"]!!.jsonArray.map { it.jsonPrimitive.float }, nodes(o["n"]!!)) }
         val scarves by lazy { raw["scarves"]!!.jsonObject.map { (k, v) -> v.jsonObject.let { o -> Scarf(k, o["c"]!!.jsonArray.map { parse(it.jsonPrimitive.content) }, o["cost"]!!.jsonPrimitive.int, o["ku"]!!.jsonPrimitive.content, o["m"]!!.jsonPrimitive.content) } } }
-        /** CSS colour: #rgb, #rrggbb or #rrggbbaa. */
-        fun parse(s: String) = cols.getOrPut(s) { val h = s.removePrefix("#"); when (h.length) { 3 -> Color(0xFF000000 or h.map { "$it$it" }.joinToString("").toLong(16)); 8 -> Color((h.takeLast(2) + h.take(6)).toLong(16)); 6 -> Color(0xFF000000 or h.toLong(16)); else -> when (s) { "white" -> Color.White; else -> Color.Black } } }
+        /** CSS colour: #rgb, #rrggbb, #rrggbbaa or rgba(r,g,b,a). */
+        fun parse(s: String) = cols.getOrPut(s) { if (s.startsWith("rgba(")) { val v = s.drop(5).dropLast(1).split(",").map { it.trim().toFloat() }; return@getOrPut Color(v[0] / 255, v[1] / 255, v[2] / 255, v[3]) }; val h = s.removePrefix("#"); when (h.length) { 3 -> Color(0xFF000000 or h.map { "$it$it" }.joinToString("").toLong(16)); 8 -> Color((h.takeLast(2) + h.take(6)).toLong(16)); 6 -> Color(0xFF000000 or h.toLong(16)); else -> when (s) { "white" -> Color.White; else -> Color.Black } } }
         private fun nodes(e: JsonElement): List<N> = e.jsonArray.map { it.jsonObject }.map { o ->
             fun f(k: String, d: Float) = o[k]?.jsonPrimitive?.float ?: d
             if ("tf" in o) G(matrix(o["tf"]!!.jsonPrimitive.content), nodes(o["c"]!!))
@@ -72,9 +72,9 @@ class Scarf(val id: String, val c: List<Color>, val cost: Int, val ku: String, v
 @Composable fun Crane(size: Number, mood: String = "idle", modifier: Modifier = Modifier, scarf: String? = null) {
     val key = scarf ?: Quling.s.outfit ?: "nar"; val wear = scarf != null || key != "nar"
     val swap = remember(key) { val to = Art.scarves.firstOrNull { it.id == key }?.c ?: emptyList(); listOf("#B83440", "#8C2230", "#E3A72F").zip(to).toMap() }
-    Draw("q.$mood" + if (wear) ".scarf" else "", modifier.size(size.toFloat().dp).semantics { contentDescription = "Quling" }, swap = if (wear) swap else emptyMap())
+    Draw("q.$mood" + (if (wear) ".scarf" else "") + if (th.dark) ".d" else "", modifier.size(size.toFloat().dp).semantics { contentDescription = "Quling" }, swap = if (wear) swap else emptyMap())
 }
-/** Quling alive: breathes, blinks now and then, and throws up the wings when tapped. */
+/** Quling alive: breathes, blinks now and then, and hops when tapped. */
 @Composable fun LiveCrane(size: Number, modifier: Modifier = Modifier, base: String = "idle", onHello: () -> Unit = {}) {
     var mood by remember { mutableStateOf(base) }
     LaunchedEffect(mood) { if (mood == "excited" && base != "excited") { delay(1500); mood = base } else if (mood == "blink") { delay(130); mood = base } else { delay(2400L + Random.nextLong(2600)); mood = "blink" } }

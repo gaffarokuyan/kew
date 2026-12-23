@@ -47,7 +47,8 @@ const put = (name, el) => { const s = svgOf(el); if (!s) throw new Error("no svg
 const { Icon } = load(root + "/src/ui/icons.tsx"), art = load(root + "/src/ui/art.tsx"), sp = load(root + "/src/ui/Speaker.tsx");
 for (const k of Object.keys(Icon)) put("i." + k, Icon[k]({ color: "@c", bg: "@b" }));
 put("i.fireCold", Icon.fire({ color: "@c", cold: true }));
-for (const mood of ["idle", "happy", "excited", "sad", "blink"]) { put("q." + mood, art.Juji({ mood })); put("q." + mood + ".scarf", art.Juji({ mood, scarf: "nar" })); }
+for (dark of [false, true]) for (const mood of ["idle", "happy", "excited", "sad", "blink"]) { const d = dark ? ".d" : ""; put("q." + mood + d, art.Juji({ mood })); put("q." + mood + ".scarf" + d, art.Juji({ mood, scarf: "nar" })); }
+dark = false;
 put("hog", art.Hog({})); put("sun", art.Sun({ color: "@c" }));
 for (dark of [false, true]) for (const [k, p] of [["shut", {}], ["open", { open: true }], ["lock", { lock: true }]]) put(`chest.${k}.${dark ? "d" : "l"}`, art.Chest(p));
 for (const name of Object.keys(CHARS).filter((x) => !["Juji", "Rovî", "Avesta", "Dilan"].includes(x)).concat("?")) { put("p." + name, sp.Person({ name })); put("a." + name, art.Avatar({ name })); }
