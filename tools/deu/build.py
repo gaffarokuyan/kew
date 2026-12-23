@@ -95,7 +95,7 @@ def build():
                     row.append({"q": q.strip(), "options": opts})
                     if opts[0] != en.strip():
                         problems.append(f"{where} first option must equal the line")
-                if who.strip() not in CHARS and who.strip() not in ("Juji", "Azad", "Rojda", "Berfîn"):
+                if who.strip() not in CHARS and who.strip() not in ("Quling", "Azad", "Rojda", "Berfîn"):
                     problems.append(f"{where} unknown speaker {who}")
                 story["lines"].append(row)
             else:

@@ -81,7 +81,7 @@ object Course {
         node = nodes.associateBy { it.id }; nodesOf = nodes.groupBy { it.unit.id }
         sayings = sents(d["SAYINGS"]); levels = sections.map { it.lvl }.distinct()
         val base = if (id == "kmr") emptySet() else read(ctx, "course.json").jsonObject["CHARS"]!!.jsonObject.keys
-        people = (base + d["CHARS"]?.jsonObject?.keys.orEmpty()).filter { it != "Juji" && it != "Rovî" }
+        people = (base + d["CHARS"]?.jsonObject?.keys.orEmpty()).filter { it != "Quling" && it != "Rovî" }
         rev++
     }
 

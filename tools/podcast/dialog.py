@@ -1,4 +1,4 @@
-"""Juji podcast voicing — DEVIR NOTU method (approved): eleven_v4, seed 11, no emotion tags (emotion only from
+"""Quling podcast voicing — DEVIR NOTU method (approved): eleven_v4, seed 11, no emotion tags (emotion only from
 punctuation), each line voiced in one piece per speaker, trimmed at -50 dB, 0.35 s gaps, loudnorm I=-15. Checked with Scribe.
   python3 dialog.py kmr-b1-01   -> audio_dlg/<id>.mp3 + .json {dur, at[]} + report
 Key: ~/.secrets/elevenlabs
@@ -10,11 +10,11 @@ KEY = open(os.path.expanduser("~/.secrets/elevenlabs2")).read().strip()  # secon
 JUJI = ("FXS3fBVvI7yVKp6Mb7tt", 0.5)       # Abdulgaffar Kurmancî, re-cloned in account 2 from published episodes
 GASPAR = ("nMvZRihyU408YNgNXHuX", 0.4)
 VOICES = {
-  "kmr": {"Juji": JUJI, "Bapîr": GASPAR,
+  "kmr": {"Quling": JUJI, "Bapîr": GASPAR,
           "Serhed": ("o6DjmHKOpp1EIXr9c1sX", 0.5),          # clone of Kurdish TTS kurmanji_236
           "Hêvî": ("Y0FL32HstFJujswqZkYq", 0.5),            # clone of Kurdish TTS kurmanji_233
           "Dapîr": ("UOxKeHS7lixzgw35mtAR", 0.5)},          # Grandma Titina (yaşlı kadın; eski: 0M3917teU4Y57BvDVCKx klon)
-  "ckb": {"Juji": JUJI, "Bapîr": GASPAR, "Firoşkar": GASPAR,
+  "ckb": {"Quling": JUJI, "Bapîr": GASPAR, "Firoşkar": GASPAR,
           "Rojda": ("HH9ubp9uAYdLPBMO6n2q", 0.5),           # re-clone (account 2) of the sorani_986 clone
           "Azad": ("2G9E0UrnyPqgqTkliuZa", 0.5),            # re-clone (account 2) of the sorani_1 clone
           "Şêrko": ("fe4xdBYsCMesuM8vo8y9", 0.5),           # clone of Kurdish TTS sorani_85
@@ -22,7 +22,7 @@ VOICES = {
           "Bijîşk": ("9UoAU5im7Rl44J2IvBHU", 0.5)},   # Ülgen
 }
 GAP = 0.35
-FIX = {("kmr-b1-01", 0): "Silav hevalno! Ez Jûjî me, û ev podkasta asta B1 ye. Îro du mêvanên me hene: Bapîr û Dapîr!",
+FIX = {("kmr-b1-01", 0): "Silav hevalno! Ez Quling me, û ev podkasta asta B1 ye. Îro du mêvanên me hene: Bapîr û Dapîr!",
        ("kmr-b1-01", 2): "ئاخ، lawo... Wê demê, em her havîn bi pez û dewarên xwe re derdiketin zozanan.",  # "Ax" Latin harfle "eks" okunuyor
        ("kmr-b1-01", 12): "Bapîr, her tim wisa dibêje... lê ew, ji xewa sibê jî pir hez dike!",
        ("ckb-a1-01", 5): "تۆ، خوێندکاریت؟", ("ckb-a2-01", 8): "ئەمڕۆش، نەورۆز هەر وایە؟"}
@@ -60,7 +60,7 @@ eps = {e["id"]: e for f in SRC for e in json.load(open(f))["episodes"]}
 for eid in sys.argv[1:]:
     e = eps[eid]
     def one(il):
-        i, l = il; c = e["course"]; v, st = VOICES[c][l["s"]]; text = FIX.get((eid, i), l["t"]).replace("ژوژی", "ژووژی")
+        i, l = il; c = e["course"]; v, st = VOICES[c][l["s"]]; text = FIX.get((eid, i), l["t"])
         p = tts(text, v, st, f"{C}{eid}_{i:02d}.mp3"); said = stt(p, c); sc = score(said, l["t"])
         if sc < 0.8:  # one more take with another seed, keep the better one
             p2 = tts(text, v, st, f"{C}{eid}_{i:02d}b.mp3", seed=23); said2 = stt(p2, c); sc2 = score(said2, l["t"])

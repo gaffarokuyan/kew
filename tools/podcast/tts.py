@@ -3,10 +3,10 @@
 import json, hashlib, os, subprocess, sys
 D = "/home/claude/kew_pod/"; KEY = open("/home/claude/.ktts3").read().strip()
 # Pronunciation comes from Kurdish TTS v4; the timbre is then converted with ElevenLabs speech-to-speech
-# (women -> Ülgen, Juji and men -> Yunus C), the same way as the Demsal lesson video.
-V = {"kmr": {"Juji": ("kurmanji_233", "v4"), "F": ("kurmanji_236", "v4"), "M": ("kurmanji_236", "v4")},
-     "ckb": {"Juji": ("sorani_1", "v4"), "F": ("sorani_986", "v4"), "M": ("sorani_986", "v4")}}
-EL = {"F": "9UoAU5im7Rl44J2IvBHU", "M": "aB3kjBYXGX3jTKxg1bsE", "Juji": "aB3kjBYXGX3jTKxg1bsE"}
+# (women -> Ülgen, Quling and men -> Yunus C), the same way as the Demsal lesson video.
+V = {"kmr": {"Quling": ("kurmanji_233", "v4"), "F": ("kurmanji_236", "v4"), "M": ("kurmanji_236", "v4")},
+     "ckb": {"Quling": ("sorani_1", "v4"), "F": ("sorani_986", "v4"), "M": ("sorani_986", "v4")}}
+EL = {"F": "9UoAU5im7Rl44J2IvBHU", "M": "aB3kjBYXGX3jTKxg1bsE", "Quling": "aB3kjBYXGX3jTKxg1bsE"}
 ELKEY = open("/home/claude/.k3").read().strip()
 def sts(src, voice):
     out = f"{D}cache/el_{voice[:6]}_{os.path.basename(src)[:-4]}.wav"
@@ -49,7 +49,7 @@ for e in json.load(open(D + c + ".json"))["episodes"]:
     if only and e["id"] not in only: continue
     at, t, parts = [], 0.6, []
     for l in e["lines"]:
-        role = "Juji" if l["s"] == "Juji" else "F" if l["s"] in FEM else "M"
+        role = "Quling" if l["s"] == "Quling" else "F" if l["s"] in FEM else "M"
         spk, mv = V[c][role]
         p = sts(clip(l["t"], spk, mv), EL[role]); at.append(round(t, 2)); parts.append(p); t += dur(p) + GAP
     lst = D + "cache/list.txt"; sil = D + "cache/sil.wav"; lead = D + "cache/lead.wav"

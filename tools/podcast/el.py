@@ -1,4 +1,4 @@
-"""Juji podcast voicing with ElevenLabs eleven_v4 (SESLENDIRME.md method).
+"""Quling podcast voicing with ElevenLabs eleven_v4 (SESLENDIRME.md method).
 Each line gets an English emotion tag; text is tried in Latin first, and when Scribe (kmr) hears it badly
 the line is retried in Arabic-script Kurmancî and the better take is kept.
   python3 el.py kmr-a1-01 kmr-a1-02   -> audio_el/<id>.mp3 + .json {dur, at[]} + report
@@ -8,7 +8,7 @@ import concurrent.futures as cf, difflib, json, os, re, subprocess, sys, unicode
 D = "/home/claude/kew_pod/"; OUT = D + "audio_el/"; C = D + "cache_el/"
 KEY = open(os.path.expanduser("~/.secrets/elevenlabs2")).read().strip()  # .k3 ran out of credits
 # one ElevenLabs voice per character
-VOICE = {"Juji": "oPC5I9GKjMReiaM29gjY",      # Gökçe Deniz: young, fun, energetic
+VOICE = {"Quling": "oPC5I9GKjMReiaM29gjY",      # Gökçe Deniz: young, fun, energetic
          "Rojda": "9UoAU5im7Rl44J2IvBHU",     # Ülgen
          "Berfîn": "9UoAU5im7Rl44J2IvBHU",    # Ülgen
          "Azad": "aB3kjBYXGX3jTKxg1bsE",      # Yunus C
@@ -57,7 +57,7 @@ TAGS = {
                "[tired, unwell]", "[gentle, reassuring]", "[clear, instructive]", "[hopeful, unwell]", "[kind but firm]",
                "[grateful, tired]", "[caring, warm]"],
 }
-SAY = {"Juji": "Jûjî", "ژوژی": "ژووژی"}  # how names should be read
+SAY = {}  # how names should be read
 # per-line reading hints for words the model gets wrong (episode, line index) -> text actually sent
 FIX = {("kmr-a1-02", 3): "Navê xwiş-ka te çi ye?", ("kmr-a1-02", 10): "Na! Kalikê min li gund dijî. Em havînan diçin cem wî.",
        ("kmr-a1-03", 1): "Fê-ki-yên teze! Sêv! Ti-rî! Hi-nar!", ("kmr-a1-03", 6): "Baş e, kîloyek hinar jî bi-de min.",

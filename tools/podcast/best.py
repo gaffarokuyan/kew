@@ -8,7 +8,7 @@ eps = {e["id"]: e for c in ("kmr", "ckb") for e in json.load(open(D + c + ".json
 pick = json.load(open(D + "pick.json")) if os.path.exists(D + "pick.json") else {}
 def job(li):
     eid, i = li; l = eps[eid]["lines"][i]; ckb = eid.startswith("ckb"); v = VOICE[l["s"]]; tag = TAGS[eid][i]
-    plain = l["t"].replace("Juji", "Jûjî") if not ckb else l["t"]
+    plain = l["t"]
     variants = [("ar", plain), ("lat", l.get("lat"))] if ckb else [("lat", plain), ("ar", to_arabic(plain))]
     for n in range(2):
         for how, txt in variants:

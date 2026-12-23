@@ -47,8 +47,8 @@ export function Person({ name, size = 110 }: { name: string; size?: number }) {
 
 /** Picks a speaker for a sentence: same sentence → same person, from the course's own cast first. */
 export function speakerFor(text: string) {
-  const names = Object.keys(CHARS).filter((n) => !["Juji", "Rovî"].includes(n));
-  if (!names.length) return "Juji";
+  const names = Object.keys(CHARS).filter((n) => !["Quling", "Rovî"].includes(n));
+  if (!names.length) return "Quling";
   let h = 0; for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return names[h % names.length];
 }

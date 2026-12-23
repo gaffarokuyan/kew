@@ -49,9 +49,9 @@ for (const k of Object.keys(Icon)) put("i." + k, Icon[k]({ color: "@c", bg: "@b"
 put("i.fireCold", Icon.fire({ color: "@c", cold: true }));
 for (dark of [false, true]) for (const mood of ["idle", "happy", "excited", "sad", "blink"]) { const d = dark ? ".d" : ""; put("q." + mood + d, art.Juji({ mood })); put("q." + mood + ".scarf" + d, art.Juji({ mood, scarf: "nar" })); }
 dark = false;
-put("hog", art.Hog({})); put("sun", art.Sun({ color: "@c" }));
+put("sun", art.Sun({ color: "@c" }));
 for (dark of [false, true]) for (const [k, p] of [["shut", {}], ["open", { open: true }], ["lock", { lock: true }]]) put(`chest.${k}.${dark ? "d" : "l"}`, art.Chest(p));
-for (const name of Object.keys(CHARS).filter((x) => !["Juji", "Rovî", "Avesta", "Dilan"].includes(x)).concat("?")) { put("p." + name, sp.Person({ name })); put("a." + name, art.Avatar({ name })); }
+for (const name of Object.keys(CHARS).filter((x) => !["Quling", "Rovî", "Avesta", "Dilan"].includes(x)).concat("?")) { put("p." + name, sp.Person({ name })); put("a." + name, art.Avatar({ name })); }
 out.scarves = art.SCARVES;
 fs.writeFileSync(root + "/kotlin/app/src/main/assets/art.json", JSON.stringify(out));
 console.log(Object.keys(out).length, "drawings", (JSON.stringify(out).length / 1024).toFixed(0) + " KB");

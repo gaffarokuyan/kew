@@ -40,7 +40,7 @@ object Podcasts {
     }
     fun of(course: String) = all.filter { it.course == course }.sortedWith(compareBy({ it.lvl }, { it.n }))
     fun byId(id: String) = all.firstOrNull { it.id == id }
-    fun host(course: String) = when (course) { "eng" -> "Avesta"; "deu" -> "Dilan"; else -> "Juji" }
+    fun host(course: String) = when (course) { "eng" -> "Avesta"; "deu" -> "Dilan"; else -> "Quling" }
     fun clock(s: Double) = "%d:%02d".format((s / 60).toInt(), (s % 60).toInt())
 
     private fun file(e: Episode) = File(Quling.ctx.filesDir, "pod/${e.id}.mp3")

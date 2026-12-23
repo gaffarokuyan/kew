@@ -1,4 +1,4 @@
-# Juji (maskot: Juji kirpi) — Kurmancî (native)
+# Quling (maskot: turna Quling) — Kurmancî (native)
 
 Expo SDK 58 · React Native 0.88 · Expo Router · expo-audio · Reanimated · react-native-svg
 

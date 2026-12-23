@@ -1,36 +1,36 @@
 {
- "version": 25,
+ "version": 26,
  "episodes": [
   {
    "id": "kmr-a1-01",
    "course": "kmr",
    "lvl": "A1",
    "n": 1,
-   "title": "Silav, ez Juji me!",
-   "name": "Merhaba, ben Juji!|Hi, I am Juji!|Hallo, ich bin Juji!",
+   "title": "Silav, ez Quling me!",
+   "name": "Merhaba, ben Quling!|Hi, I am Quling!|Hallo, ich bin Quling!",
    "sub": "Selamlaşma ve tanışma|Greetings and introductions|Begrüßung und Vorstellung",
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-01.mp3",
    "lines": [
     {
-     "s": "Juji",
-     "t": "Silav hevalno! Ez Juji me. Ev podkasta me ye.",
-     "m": "Merhaba arkadaşlar! Ben Juji. Bu bizim podcastimiz.|Hi friends! I am Juji. This is our podcast.|Hallo Freunde! Ich bin Juji. Das ist unser Podcast.",
+     "s": "Quling",
+     "t": "Silav hevalno! Ez Quling me. Ev podkasta me ye.",
+     "m": "Merhaba arkadaşlar! Ben Quling. Bu bizim podcastimiz.|Hi friends! I am Quling. This is our podcast.|Hallo Freunde! Ich bin Quling. Das ist unser Podcast.",
      "at": 0.6
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro mêvanê me Rojda ye. Silav Rojda!",
      "m": "Bugün konuğumuz Rojda. Merhaba Rojda!|Today our guest is Rojda. Hi Rojda!|Heute ist Rojda unser Gast. Hallo Rojda!",
      "at": 5.1
     },
     {
      "s": "Rojda",
-     "t": "Silav Juji! Tu çawa yî?",
-     "m": "Merhaba Juji! Nasılsın?|Hi Juji! How are you?|Hallo Juji! Wie geht es dir?",
+     "t": "Silav Quling! Tu çawa yî?",
+     "m": "Merhaba Quling! Nasılsın?|Hi Quling! How are you?|Hallo Quling! Wie geht es dir?",
      "at": 8.78
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ez baş im, spas. Tu çawa yî?",
      "m": "İyiyim, teşekkürler. Sen nasılsın?|I am fine, thanks. How are you?|Mir geht es gut, danke. Und dir?",
      "at": 11.53
@@ -42,7 +42,7 @@
      "at": 14.8
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu xwendekar î?",
      "m": "Öğrenci misin?|Are you a student?|Bist du Studentin?",
      "at": 17.76
@@ -54,7 +54,7 @@
      "at": 19.53
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu kîjan zimanan dizanî?",
      "m": "Hangi dilleri biliyorsun?|Which languages do you know?|Welche Sprachen kannst du?",
      "at": 23.74
@@ -66,7 +66,7 @@
      "at": 26.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Pir baş! Spas ji bo hatina te, Rojda.",
      "m": "Çok güzel! Geldiğin için teşekkürler, Rojda.|Very good! Thanks for coming, Rojda.|Sehr gut! Danke, dass du gekommen bist, Rojda.",
      "at": 30.51
@@ -78,7 +78,7 @@
      "at": 34.63
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Oxir be! Heta podkasta din, xatirê we.",
      "m": "Güle güle! Bir sonraki podcaste kadar hoşça kalın.|Goodbye! Until the next podcast, take care.|Auf Wiedersehen! Bis zum nächsten Podcast.",
      "at": 37.47
@@ -149,7 +149,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav! Îro Azad bi me re ye. Azad, malbata te çend kes e?",
      "m": "Merhaba! Bugün Azad bizimle. Azad, ailen kaç kişi?|Hi! Today Azad is with us. Azad, how many people are in your family?|Hallo! Heute ist Azad bei uns. Azad, wie groß ist deine Familie?",
      "at": 0.6
@@ -167,7 +167,7 @@
      "at": 8.44
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Navê xwişka te çi ye?",
      "m": "Kız kardeşinin adı ne?|What is your sister's name?|Wie heißt deine Schwester?",
      "at": 13.71
@@ -179,7 +179,7 @@
      "at": 16.29
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Birayê te mezin e an biçûk e?",
      "m": "Erkek kardeşin büyük mü küçük mü?|Is your brother older or younger?|Ist dein Bruder älter oder jünger?",
      "at": 19.77
@@ -191,7 +191,7 @@
      "at": 23.18
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Hûn li ku dijîn?",
      "m": "Siz nerede yaşıyorsunuz?|Where do you live?|Wo wohnt ihr?",
      "at": 26.88
@@ -203,7 +203,7 @@
      "at": 29.0
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Kalikê te jî bi we re dijî?",
      "m": "Deden de sizinle mi yaşıyor?|Does your grandfather live with you too?|Wohnt dein Opa auch bei euch?",
      "at": 33.44
@@ -215,7 +215,7 @@
      "at": 36.09
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Malbateke xweş! Spas Azad.",
      "m": "Güzel bir aile! Teşekkürler Azad.|A lovely family! Thanks, Azad.|Eine schöne Familie! Danke, Azad.",
      "at": 40.75
@@ -286,7 +286,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-03.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro em li sûka Amedê ne. Dengê sûkê tê!",
      "m": "Bugün Amed çarşısındayız. Çarşının sesi geliyor!|Today we are at the Amed market. You can hear the market!|Heute sind wir auf dem Markt in Amed. Man hört den Markt!",
      "at": 0.6
@@ -346,7 +346,7 @@
      "at": 30.4
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Gotinên vê podkastê: bi çiqas e, kîlo, teze, şîrîn. Hûn dikarin li sûkê bi kar bînin!",
      "m": "Bu bölümün sözleri: ne kadar, kilo, taze, tatlı. Çarşıda kullanabilirsiniz!|Words of this episode: how much, kilo, fresh, sweet. Use them at the market!|Wörter dieser Folge: wie viel, Kilo, frisch, süß. Benutzt sie auf dem Markt!",
      "at": 33.1
@@ -417,19 +417,19 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-04.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Sibe baş! Ez birçî me. Dema taştê ye!",
      "m": "Günaydın! Acıktım. Kahvaltı zamanı!|Good morning! I am hungry. It is breakfast time!|Guten Morgen! Ich habe Hunger. Zeit fürs Frühstück!",
      "at": 0.6
     },
     {
      "s": "Dayik",
-     "t": "Juji, were! Taştê amade ye.",
-     "m": "Juji, gel! Kahvaltı hazır.|Juji, come! Breakfast is ready.|Juji, komm! Das Frühstück ist fertig.",
+     "t": "Quling, were! Taştê amade ye.",
+     "m": "Quling, gel! Kahvaltı hazır.|Quling, come! Breakfast is ready.|Quling, komm! Das Frühstück ist fertig.",
      "at": 4.99
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Li ser sifrê çi heye?",
      "m": "Sofrada ne var?|What is on the table?|Was ist auf dem Tisch?",
      "at": 8.13
@@ -441,7 +441,7 @@
      "at": 10.34
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ax, hingiv! Ez ji hingiv pir hez dikim.",
      "m": "Ah, bal! Balı çok severim.|Oh, honey! I love honey.|Oh, Honig! Ich liebe Honig.",
      "at": 15.16
@@ -453,7 +453,7 @@
      "at": 19.5
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Çay, ji kerema xwe. Bi şekir.",
      "m": "Çay lütfen. Şekerli.|Tea, please. With sugar.|Tee, bitte. Mit Zucker.",
      "at": 21.8
@@ -465,7 +465,7 @@
      "at": 24.98
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Destê te sax be, dayê. Pir xweş e!",
      "m": "Eline sağlık, anne. Çok güzel!|Bless your hands, mum. It is delicious!|Danke, Mama. Es ist köstlich!",
      "at": 27.65
@@ -477,7 +477,7 @@
      "at": 31.35
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Hûn jî bibêjin: destê te sax be! Ev gotin piştî xwarinê tê gotin.",
      "m": "Siz de söyleyin: eline sağlık! Bu söz yemekten sonra söylenir.|You say it too: destê te sax be! It is said after a meal.|Sagt es auch: destê te sax be! Man sagt es nach dem Essen.",
      "at": 34.05
@@ -507,7 +507,7 @@
    ],
    "quiz": [
     {
-     "q": "Juji ne içiyor?|What does Juji drink?|Was trinkt Juji?",
+     "q": "Quling ne içiyor?|What does Quling drink?|Was trinkt Quling?",
      "o": [
       "Şekerli çay|Tea with sugar|Tee mit Zucker",
       "Süt|Milk|Milch",
@@ -516,7 +516,7 @@
      "a": 0
     },
     {
-     "q": "Juji neyi çok seviyor?|What does Juji love?|Was liebt Juji?",
+     "q": "Quling neyi çok seviyor?|What does Quling love?|Was liebt Quling?",
      "o": [
       "Balı|Honey|Honig",
       "Peyniri|Cheese|Käse",
@@ -548,7 +548,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-05.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Berfîn, roja te çawa derbas dibe?",
      "m": "Berfîn, günün nasıl geçiyor?|Berfîn, how does your day go?|Berfîn, wie verläuft dein Tag?",
      "at": 0.6
@@ -566,7 +566,7 @@
      "at": 6.24
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu kengî diçî dibistanê?",
      "m": "Okula ne zaman gidersin?|When do you go to school?|Wann gehst du zur Schule?",
      "at": 10.07
@@ -578,7 +578,7 @@
      "at": 12.38
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Piştî dibistanê tu çi dikî?",
      "m": "Okuldan sonra ne yaparsın?|What do you do after school?|Was machst du nach der Schule?",
      "at": 17.56
@@ -590,7 +590,7 @@
      "at": 20.26
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Êvaran jî?",
      "m": "Akşamları da?|And in the evenings?|Und abends?",
      "at": 24.17
@@ -602,15 +602,15 @@
      "at": 26.26
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu saet çendan radizê?",
      "m": "Saat kaçta yatarsın?|What time do you go to bed?|Um wie viel Uhr gehst du schlafen?",
      "at": 30.59
     },
     {
      "s": "Berfîn",
-     "t": "Saet dehan. Şev baş, Juji!",
-     "m": "Saat onda. İyi geceler, Juji!|At ten. Good night, Juji!|Um zehn. Gute Nacht, Juji!",
+     "t": "Saet dehan. Şev baş, Quling!",
+     "m": "Saat onda. İyi geceler, Quling!|At ten. Good night, Quling!|Um zehn. Gute Nacht, Quling!",
      "at": 32.98
     }
    ],
@@ -679,13 +679,13 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-01.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Bihar hat! Hewa germ dibe û çiya kesk dibin.",
      "m": "Bahar geldi! Hava ısınıyor, dağlar yeşilleniyor.|Spring has come! It is getting warm and the mountains turn green.|Der Frühling ist da! Es wird warm und die Berge werden grün.",
      "at": 0.6
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Mêvanê me Bapîr e. Bapîr, li gund bihar çawa bû?",
      "m": "Konuğumuz dede. Dede, köyde bahar nasıldı?|Our guest is Grandpa. Grandpa, what was spring like in the village?|Unser Gast ist Opa. Opa, wie war der Frühling im Dorf?",
      "at": 4.83
@@ -703,7 +703,7 @@
      "at": 13.93
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Newroz çawa derbas dibû?",
      "m": "Newroz nasıl geçerdi?|How was Newroz celebrated?|Wie wurde Newroz gefeiert?",
      "at": 17.56
@@ -721,7 +721,7 @@
      "at": 24.72
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro jî Newroz bi heman coşê tê pîroz kirin.",
      "m": "Bugün de Newroz aynı coşkuyla kutlanıyor.|Today Newroz is still celebrated with the same joy.|Auch heute wird Newroz mit derselben Freude gefeiert.",
      "at": 29.7
@@ -733,7 +733,7 @@
      "at": 33.37
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Newroza we pîroz be!",
      "m": "Newrozunuz kutlu olsun!|Happy Newroz!|Frohes Newroz!",
      "at": 37.85
@@ -804,7 +804,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Azad, tu hefteya borî çûbû Wanê. Rêwîtî çawa bû?",
      "m": "Azad, geçen hafta Wana gitmiştin. Yolculuk nasıldı?|Azad, you went to Wan last week. How was the trip?|Azad, du warst letzte Woche in Wan. Wie war die Reise?",
      "at": 0.6
@@ -816,7 +816,7 @@
      "at": 5.1
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Te li Wanê çi dît?",
      "m": "Wanda ne gördün?|What did you see in Wan?|Was hast du in Wan gesehen?",
      "at": 9.83
@@ -834,7 +834,7 @@
      "at": 16.72
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Te taştêya Wanê xwar?",
      "m": "Wan kahvaltısını yedin mi?|Did you eat a Wan breakfast?|Hast du ein Wan-Frühstück gegessen?",
      "at": 19.62
@@ -846,7 +846,7 @@
      "at": 21.88
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu li ku mayî?",
      "m": "Nerede kaldın?|Where did you stay?|Wo hast du übernachtet?",
      "at": 27.02
@@ -858,7 +858,7 @@
      "at": 28.76
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu dîsa diçî?",
      "m": "Yine gidecek misin?|Will you go again?|Fährst du wieder hin?",
      "at": 32.68
@@ -935,7 +935,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-03.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro em li nexweşxaneyê ne. Rojda nexweş e.",
      "m": "Bugün hastanedeyiz. Rojda hasta.|Today we are at the hospital. Rojda is ill.|Heute sind wir im Krankenhaus. Rojda ist krank.",
      "at": 0.6
@@ -995,7 +995,7 @@
      "at": 31.48
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Derbas be, Rojda! Gava kesek nexweş be, em dibêjin: derbas be.",
      "m": "Geçmiş olsun, Rojda! Biri hasta olunca «derbas be» deriz.|Get well, Rojda! When someone is ill, we say «derbas be».|Gute Besserung, Rojda! Wenn jemand krank ist, sagen wir «derbas be».",
      "at": 34.81
@@ -1066,7 +1066,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-04.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro mijara me dengbêj in. Bapîr, dengbêj kî ne?",
      "m": "Bugünün konusu dengbêjler. Dede, dengbêjler kimdir?|Today's topic is dengbêj. Grandpa, who are the dengbêj?|Unser Thema heute: Dengbêj. Opa, wer sind die Dengbêj?",
      "at": 0.6
@@ -1078,7 +1078,7 @@
      "at": 5.09
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Stranên wan li ser çi ne?",
      "m": "Şarkıları ne hakkında?|What are their songs about?|Worüber singen sie?",
      "at": 11.43
@@ -1096,7 +1096,7 @@
      "at": 19.11
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Dengbêj stranan ji ku hîn dibûn?",
      "m": "Dengbêjler şarkıları nereden öğrenirdi?|Where did dengbêj learn their songs?|Wo lernten die Dengbêj ihre Lieder?",
      "at": 26.09
@@ -1108,7 +1108,7 @@
      "at": 29.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro jî dengbêj hene?",
      "m": "Bugün de dengbêj var mı?|Are there still dengbêj today?|Gibt es heute noch Dengbêj?",
      "at": 36.01
@@ -1120,7 +1120,7 @@
      "at": 38.39
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Gava hûn biçin Amedê, serdana Mala Dengbêjan bikin!",
      "m": "Amede giderseniz Dengbêjler Evini ziyaret edin!|If you go to Amed, visit the House of Dengbêj!|Wenn ihr nach Amed fahrt, besucht das Haus der Dengbêj!",
      "at": 44.11
@@ -1191,7 +1191,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-05.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Havîn nêzîk e! Berfîn, Azad, planên we çi ne?",
      "m": "Yaz yaklaşıyor! Berfîn, Azad, planlarınız ne?|Summer is near! Berfîn, Azad, what are your plans?|Der Sommer kommt! Berfîn, Azad, was habt ihr vor?",
      "at": 0.6
@@ -1203,7 +1203,7 @@
      "at": 5.34
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu ê çi bikî li gund?",
      "m": "Köyde ne yapacaksın?|What will you do in the village?|Was wirst du im Dorf machen?",
      "at": 10.4
@@ -1221,7 +1221,7 @@
      "at": 16.18
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Pir baş! Hûn ê biçin deryayê jî?",
      "m": "Çok güzel! Denize de gidecek misiniz?|Great! Will you go to the sea too?|Super! Fahrt ihr auch ans Meer?",
      "at": 20.24
@@ -1239,19 +1239,19 @@
      "at": 27.85
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ez ê jî her hefte podkasteke nû çêkim. Hûn ê guhdarî bikin?",
      "m": "Ben de her hafta yeni bir podcast yapacağım. Dinleyecek misiniz?|And I will make a new podcast every week. Will you listen?|Und ich mache jede Woche einen neuen Podcast. Hört ihr zu?",
      "at": 32.38
     },
     {
      "s": "Azad",
-     "t": "Bê guman, Juji!",
-     "m": "Elbette, Juji!|Of course, Juji!|Natürlich, Juji!",
+     "t": "Bê guman, Quling!",
+     "m": "Elbette, Quling!|Of course, Quling!|Natürlich, Quling!",
      "at": 37.1
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Havîneke xweş ji we re! Bi xatirê we.",
      "m": "Size güzel bir yaz! Hoşça kalın.|Have a nice summer! Goodbye.|Einen schönen Sommer! Tschüss.",
      "at": 39.68
@@ -1322,7 +1322,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-06.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav hevalno! Îro em li otogara Amedê ne. Hêvî dixwaze biçe Wanê.",
      "m": "Merhaba arkadaşlar! Bugün Amed otogarındayız. Hêvî Wan'a gitmek istiyor.|Hi friends! Today we are at the Amed bus station. Hêvî wants to go to Wan.|Hallo Freunde! Heute sind wir am Busbahnhof von Amed. Hêvî möchte nach Wan fahren.",
      "at": 0.5
@@ -1388,7 +1388,7 @@
      "at": 45.11
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "We bihîst? Bilêt, kursî, platform, rêwîtî. Rêwîtiya we jî xweş be! Bi xatirê we!",
      "m": "Duydunuz mu? Bilet, koltuk, peron, yolculuk. Sizin de yolculuğunuz güzel olsun! Hoşça kalın!|Did you hear? Ticket, seat, platform, trip. Have a nice trip too! Goodbye!|Habt ihr gehört? Fahrkarte, Sitz, Bussteig, Reise. Gute Reise auch euch! Tschüss!",
      "at": 49.02
@@ -1459,13 +1459,13 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b1-01.mp3",
    "lines": [
     {
-     "s": "Juji",
-     "t": "Silav hevalno! Ez Juji me, û ev podkasta asta B1 ye. Îro du mêvanên me hene: Bapîr û Dapîr!",
-     "m": "Merhaba arkadaşlar! Ben Juji, bu da B1 seviyesi podcasti. Bugün iki konuğumuz var: Dede ve Nine!|Hi friends! I am Juji, and this is the B1 podcast. Today we have two guests: Grandpa and Grandma!|Hallo Freunde! Ich bin Juji, und das ist der B1-Podcast. Heute haben wir zwei Gäste: Opa und Oma!",
+     "s": "Quling",
+     "t": "Silav hevalno! Ez Quling me, û ev podkasta asta B1 ye. Îro du mêvanên me hene: Bapîr û Dapîr!",
+     "m": "Merhaba arkadaşlar! Ben Quling, bu da B1 seviyesi podcasti. Bugün iki konuğumuz var: Dede ve Nine!|Hi friends! I am Quling, and this is the B1 podcast. Today we have two guests: Grandpa and Grandma!|Hallo Freunde! Ich bin Quling, und das ist der B1-Podcast. Heute haben wir zwei Gäste: Opa und Oma!",
      "at": 0.5
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Bapîr, dema tu ciwan bûyî, havîn li gundê we çawa derbas dibûn?",
      "m": "Dede, sen gençken köyünüzde yazlar nasıl geçerdi?|Grandpa, when you were young, how did summers go in your village?|Opa, wie verliefen die Sommer in eurem Dorf, als du jung warst?",
      "at": 9.23
@@ -1483,7 +1483,7 @@
      "at": 20.01
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Hûn çiqas li wir diman?",
      "m": "Orada ne kadar kalırdınız?|How long did you stay there?|Wie lange bliebt ihr dort?",
      "at": 26.09
@@ -1501,7 +1501,7 @@
      "at": 33.44
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ma tiştek heye ku hûn niha bêriya wî dikin?",
      "m": "Şimdi özlediğiniz bir şey var mı?|Is there something you miss now?|Gibt es etwas, das ihr jetzt vermisst?",
      "at": 41.15
@@ -1519,7 +1519,7 @@
      "at": 52.55
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Eger îro hûn ciwan bûna, hûn ê dîsa biçûna zozanan?",
      "m": "Bugün genç olsaydınız yine yaylaya gider miydiniz?|If you were young today, would you go to the pastures again?|Wenn ihr heute jung wärt, würdet ihr wieder auf die Sommerweiden gehen?",
      "at": 58.62
@@ -1543,7 +1543,7 @@
      "at": 73.52
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Spas ji bo çîrokên we. Hevalno, hûn jî ji kal û pîrên xwe bipirsin: wan havîn çawa derbas dikirin? Heta podkasta din, xatirê we!",
      "m": "Hikâyeleriniz için teşekkürler. Arkadaşlar, siz de büyüklerinize sorun: yazları nasıl geçirirlerdi? Bir sonraki podcaste kadar hoşça kalın!|Thanks for your stories. Friends, ask your grandparents too: how did they spend their summers? Until the next podcast, goodbye!|Danke für eure Geschichten. Freunde, fragt auch eure Großeltern: Wie haben sie ihre Sommer verbracht? Bis zum nächsten Podcast, tschüss!",
      "at": 77.36
@@ -1618,7 +1618,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b1-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav hevalno! Îro em li Mala Dengbêjan a Amedê ne. Hêvî bi Bapîr re diaxive.",
      "m": "Merhaba arkadaşlar! Bugün Amed'deki Dengbêjler Evi'ndeyiz. Hêvî, Dede ile konuşuyor.|Hi friends! Today we are at the House of Dengbêjs in Amed. Hêvî is talking with Grandpa.|Hallo Freunde! Heute sind wir im Haus der Dengbêj in Amed. Hêvî spricht mit Opa.",
      "at": 0.5
@@ -1684,7 +1684,7 @@
      "at": 51.77
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Mala Dengbêjan her roj vekirî ye. Hûn jî serdana wê bikin! Bi xatirê we!",
      "m": "Dengbêjler Evi her gün açık. Siz de ziyaret edin! Hoşça kalın!|The House of Dengbêjs is open every day. Visit it too! Goodbye!|Das Haus der Dengbêj ist jeden Tag geöffnet. Besucht es auch! Tschüss!",
      "at": 55.85
@@ -1755,7 +1755,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b2-01.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav! Mijara me ya îro: Kurdî di dinyaya dîjîtal de. Serhed bernamenûs e, Hêvî jî mamosteya kurdî ye.",
      "m": "Merhaba! Bugünkü konumuz: dijital dünyada Kürtçe. Serhed yazılımcı, Hêvî de Kürtçe öğretmeni.|Hi! Today's topic: Kurdish in the digital world. Serhed is a programmer and Hêvî is a Kurdish teacher.|Hallo! Unser heutiges Thema: Kurdisch in der digitalen Welt. Serhed ist Programmierer und Hêvî Kurdischlehrerin.",
      "at": 0.5
@@ -1773,7 +1773,7 @@
      "at": 19.72
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Li gorî te çima wisa ye?",
      "m": "Sence neden böyle?|Why is that, in your view?|Warum ist das deiner Meinung nach so?",
      "at": 28.49
@@ -1803,7 +1803,7 @@
      "at": 54.26
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Yanî teknolojî dikare rûmeta zimên jî zêde bike?",
      "m": "Yani teknoloji dilin itibarını da artırabilir mi?|So technology can also raise the prestige of a language?|Kann Technik also auch das Ansehen einer Sprache steigern?",
      "at": 62.54
@@ -1821,7 +1821,7 @@
      "at": 73.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ji îro pê ve, mesajên xwe bi kurdî binivîsin! Bi xatirê we!",
      "m": "Bugünden itibaren mesajlarınızı Kürtçe yazın! Hoşça kalın!|From today on, write your messages in Kurdish! Goodbye!|Schreibt ab heute eure Nachrichten auf Kurdisch! Tschüss!",
      "at": 78.7
@@ -1892,7 +1892,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b2-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav hevalno. Îro çîrokeke dilşewat lê hêvîbexş heye. Dapîra Hêviyê dê behsa koçberiya xwe bike.",
      "m": "Merhaba arkadaşlar. Bugün yürek yakan ama umut veren bir hikâye var. Hêvî'nin ninesi göçünü anlatacak.|Hi friends. Today there is a heartbreaking but hopeful story. Hêvî's grandmother will tell us about her migration.|Hallo Freunde. Heute gibt es eine bewegende, aber hoffnungsvolle Geschichte. Hêvîs Oma erzählt von ihrer Migration.",
      "at": 0.5
@@ -1928,7 +1928,7 @@
      "at": 30.09
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Li bajêr jiyan çawa bû?",
      "m": "Şehirde hayat nasıldı?|What was life like in the city?|Wie war das Leben in der Stadt?",
      "at": 37.01
@@ -1958,7 +1958,7 @@
      "at": 59.58
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Koçberî rê diguherîne, lê bîranîn û ziman bi me re dimînin. Bi xatirê we!",
      "m": "Göç yolu değiştirir, ama hatıralar ve dil bizimle kalır. Hoşça kalın!|Migration changes the road, but memories and language stay with us. Goodbye!|Migration verändert den Weg, aber Erinnerungen und Sprache bleiben bei uns. Tschüss!",
      "at": 64.86
@@ -2678,20 +2678,20 @@
    "course": "ckb",
    "lvl": "A1",
    "n": 1,
-   "title": "سڵاو، من ژوژیم!",
-   "name": "Merhaba, ben Juji!|Hi, I am Juji!|Hallo, ich bin Juji!",
+   "title": "سڵاو، من قولینگم!",
+   "name": "Merhaba, ben Quling!|Hi, I am Quling!|Hallo, ich bin Quling!",
    "sub": "Selamlaşma ve tanışma|Greetings and introductions|Begrüßung und Vorstellung",
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-01.mp3",
    "lines": [
     {
-     "s": "Juji",
-     "t": "سڵاو هاوڕێیان! من ژوژیم. ئەمە پۆدکاستەکەمانە.",
-     "m": "Merhaba arkadaşlar! Ben Juji. Bu bizim podcastimiz.|Hi friends! I am Juji. This is our podcast.|Hallo Freunde! Ich bin Juji. Das ist unser Podcast.",
-     "lat": "Sillaw hawrrêyan! Min Jujim. Eme podkastekemane.",
+     "s": "Quling",
+     "t": "سڵاو هاوڕێیان! من قولینگم. ئەمە پۆدکاستەکەمانە.",
+     "m": "Merhaba arkadaşlar! Ben Quling. Bu bizim podcastimiz.|Hi friends! I am Quling. This is our podcast.|Hallo Freunde! Ich bin Quling. Das ist unser Podcast.",
+     "lat": "Sillaw hawrrêyan! Min Qulingim. Eme podkastekemane.",
      "at": 0.5
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئەمڕۆ میوانەکەمان ڕۆژدایە. سڵاو ڕۆژدا!",
      "m": "Bugün konuğumuz Rojda. Merhaba Rojda!|Today our guest is Rojda. Hi Rojda!|Heute ist Rojda unser Gast. Hallo Rojda!",
      "lat": "Emrro mîwanekeman Rojdaye. Sillaw Rojda!",
@@ -2699,13 +2699,13 @@
     },
     {
      "s": "Rojda",
-     "t": "سڵاو ژوژی! چۆنی؟",
-     "m": "Merhaba Juji! Nasılsın?|Hi Juji! How are you?|Hallo Juji! Wie geht es dir?",
-     "lat": "Sillaw Juji! Çonî?",
+     "t": "سڵاو قولینگ! چۆنی؟",
+     "m": "Merhaba Quling! Nasılsın?|Hi Quling! How are you?|Hallo Quling! Wie geht es dir?",
+     "lat": "Sillaw Quling! Çonî?",
      "at": 8.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "من باشم، سوپاس. تۆ چۆنی؟",
      "m": "İyiyim, teşekkürler. Sen nasılsın?|I am fine, thanks. How are you?|Mir geht es gut, danke. Und dir?",
      "lat": "Min başim, supas. To çonî?",
@@ -2719,7 +2719,7 @@
      "at": 13.4
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "تۆ خوێندکاریت؟",
      "m": "Öğrenci misin?|Are you a student?|Bist du Studentin?",
      "lat": "To xwêndikarît?",
@@ -2733,7 +2733,7 @@
      "at": 18.62
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "چ زمانێک دەزانیت؟",
      "m": "Hangi dilleri biliyorsun?|Which languages do you know?|Welche Sprachen kannst du?",
      "lat": "Çi zimanêk dezanît?",
@@ -2747,7 +2747,7 @@
      "at": 24.33
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "زۆر باشە! سوپاس بۆ هاتنت، ڕۆژدا.",
      "m": "Çok güzel! Geldiğin için teşekkürler, Rojda.|Very good! Thanks for coming, Rojda.|Sehr gut! Danke, dass du gekommen bist, Rojda.",
      "lat": "Zor başe! Supas bo hatnit, Rojda.",
@@ -2761,7 +2761,7 @@
      "at": 31.36
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "خوات لەگەڵ! تا پۆدکاستی داهاتوو، ماڵئاوا.",
      "m": "Güle güle! Bir sonraki podcaste kadar hoşça kalın.|Goodbye! Until the next podcast, take care.|Auf Wiedersehen! Bis zum nächsten Podcast.",
      "lat": "Xwat legell! Ta podkastî dahatû, mallawa.",
@@ -2824,7 +2824,7 @@
      "a": 0
     }
    ],
-   "titleLat": "Sillaw, min Jujim!",
+   "titleLat": "Sillaw, min Qulingim!",
    "dur": 37.8,
    "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-rojda.jpg"
   },
@@ -2839,7 +2839,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو! ئەمڕۆ ئازاد لەگەڵمانە. ئازاد، خێزانەکەتان چەند کەسن؟",
      "m": "Merhaba! Bugün Azad bizimle. Azad, aileniz kaç kişi?|Hi! Today Azad is with us. Azad, how many people are in your family?|Hallo! Heute ist Azad bei uns. Azad, wie groß ist eure Familie?",
      "lat": "Sillaw! Emrro Azad legellmane. Azad, xêzaneketan çend kesin?",
@@ -2860,7 +2860,7 @@
      "at": 7.48
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ناوی خوشکەکەت چییە؟",
      "m": "Kız kardeşinin adı ne?|What is your sister's name?|Wie heißt deine Schwester?",
      "lat": "Nawî xuşkeket çîye?",
@@ -2874,7 +2874,7 @@
      "at": 13.98
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "براکەت گەورەیە یان بچووکە؟",
      "m": "Erkek kardeşin büyük mü küçük mü?|Is your brother older or younger?|Ist dein Bruder älter oder jünger?",
      "lat": "Biraket gewreye yan biçûke?",
@@ -2888,7 +2888,7 @@
      "at": 19.55
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئێوە لە کوێ دەژین؟",
      "m": "Siz nerede yaşıyorsunuz?|Where do you live?|Wo wohnt ihr?",
      "lat": "Êwe le kwê dejîn?",
@@ -2902,7 +2902,7 @@
      "at": 25.08
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "باپیرت لەگەڵتان دەژی؟",
      "m": "Deden sizinle mi yaşıyor?|Does your grandfather live with you?|Wohnt dein Opa bei euch?",
      "lat": "Bapîrt legelltan dejî?",
@@ -2916,7 +2916,7 @@
      "at": 32.39
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "خێزانێکی خۆشە! سوپاس ئازاد.",
      "m": "Güzel bir aile! Teşekkürler Azad.|A lovely family! Thanks, Azad.|Eine schöne Familie! Danke, Azad.",
      "lat": "Xêzanêkî xoşe! Supas Azad.",
@@ -2994,7 +2994,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-03.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئەمڕۆ لە بازاڕی هەولێرین. بازاڕ زۆر قەرەباڵغە!",
      "m": "Bugün Hewlêr çarşısındayız. Çarşı çok kalabalık!|Today we are at the Hewlêr market. It is very crowded!|Heute sind wir auf dem Markt in Hewlêr. Es ist sehr voll!",
      "lat": "Emrro le bazarrî Hewlêrîn. Bazarr zor qereballxe!",
@@ -3150,7 +3150,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-04.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو هاوڕێیان! ئەمڕۆ ڕۆژدا سواری تاکسی دەبێت. با گوێ بگرین!",
      "lat": "Sillaw hawrrêyan! Emrro Rojda swarî taksî debêt. Ba gwê bigirîn!",
      "m": "Merhaba arkadaşlar! Bugün Rojda taksiye biniyor. Haydi dinleyelim!|Hi friends! Today Rojda is taking a taxi. Let's listen!|Hallo Freunde! Heute fährt Rojda Taxi. Hören wir zu!",
@@ -3227,7 +3227,7 @@
      "at": 32.13
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "بیستتان؟ لای ڕاست، لای چەپ، بوەستە. ئەم وشانە لە تاکسیدا زۆر بەکەڵکن. خوات لەگەڵ!",
      "lat": "Bîstitan? Lay rast, lay çep, bweste. Em wişane le taksîda zor bekellkin. Xwat legell!",
      "m": "Duydunuz mu? Sağ, sol, dur. Bu kelimeler takside çok işe yarar. Hoşça kalın!|Did you hear? Right, left, stop. These words are very useful in a taxi. Goodbye!|Habt ihr gehört? Rechts, links, halt. Diese Wörter sind im Taxi sehr nützlich. Tschüss!",
@@ -3304,14 +3304,14 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-01.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "بەهار هات! هەوا گەرم دەبێت و چیاکان سەوز دەبن.",
      "m": "Bahar geldi! Hava ısınıyor, dağlar yeşilleniyor.|Spring has come! It is getting warm and the mountains turn green.|Der Frühling ist da! Es wird warm und die Berge werden grün.",
      "lat": "Behar hat! Hewa germ debêt û çyakan sewz debin.",
      "at": 0.5
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "میوانەکەمان باپیرەیە. باپیرە، کاتێک تۆ منداڵ بوویت، نەورۆز چۆن بوو؟",
      "m": "Konuğumuz dede. Dede, sen çocukken Newroz nasıldı?|Our guest is Grandpa. Grandpa, what was Newroz like when you were a child?|Unser Gast ist Opa. Opa, wie war Newroz, als du ein Kind warst?",
      "lat": "Mîwanekeman bapîreye. Bapîre, katêk to mindall bûyt, Newroz çon bû?",
@@ -3332,7 +3332,7 @@
      "at": 15.47
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "چیتان لەگەڵ خۆتان دەبرد؟",
      "m": "Yanınızda ne götürürdünüz?|What did you take with you?|Was habt ihr mitgenommen?",
      "lat": "Çîtan legell xotan debird?",
@@ -3346,7 +3346,7 @@
      "at": 19.96
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "گۆرانیتان دەگوت و هەڵدەپەڕین؟",
      "m": "Şarkı söyleyip halay çeker miydiniz?|Did you sing and dance?|Habt ihr gesungen und getanzt?",
      "lat": "Goranîtan degut û helldeperrîn?",
@@ -3360,7 +3360,7 @@
      "at": 25.73
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئەمڕۆش نەورۆز هەر وایە؟",
      "m": "Bugün de Newroz böyle mi?|Is Newroz still like that today?|Ist Newroz heute noch so?",
      "lat": "Emrroş Newroz her waye?",
@@ -3381,7 +3381,7 @@
      "at": 36.45
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "نەورۆزتان پیرۆز بێت!",
      "m": "Newrozunuz kutlu olsun!|Happy Newroz!|Frohes Newroz!",
      "lat": "Newroztan pîroz bêt!",
@@ -3459,7 +3459,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئازاد، هەفتەی ڕابردوو چوویت بۆ سلێمانی. گەشتەکە چۆن بوو؟",
      "m": "Azad, geçen hafta Silêmanîye gittin. Yolculuk nasıldı?|Azad, you went to Silêmanî last week. How was the trip?|Azad, du warst letzte Woche in Silêmanî. Wie war die Reise?",
      "lat": "Azad, heftey rabirdû çûyt bo Silêmanî. Geşteke çon bû?",
@@ -3473,7 +3473,7 @@
      "at": 4.72
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "لە سلێمانی چیت بینی؟",
      "m": "Silêmanîde ne gördün?|What did you see in Silêmanî?|Was hast du in Silêmanî gesehen?",
      "lat": "Le Silêmanî çît bînî?",
@@ -3494,7 +3494,7 @@
      "at": 15.12
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "چیت خوارد؟",
      "m": "Ne yedin?|What did you eat?|Was hast du gegessen?",
      "lat": "Çît xward?",
@@ -3508,7 +3508,7 @@
      "at": 21.58
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "لە کوێ مایتەوە؟",
      "m": "Nerede kaldın?|Where did you stay?|Wo hast du übernachtet?",
      "lat": "Le kwê maytewe?",
@@ -3522,7 +3522,7 @@
      "at": 27.15
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "دووبارە دەچیتەوە؟",
      "m": "Yine gidecek misin?|Will you go again?|Fährst du wieder hin?",
      "lat": "Dûbare deçîtewe?",
@@ -3607,7 +3607,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-03.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئەمڕۆ لە نەخۆشخانەین. ڕۆژدا نەخۆشە.",
      "m": "Bugün hastanedeyiz. Rojda hasta.|Today we are at the hospital. Rojda is ill.|Heute sind wir im Krankenhaus. Rojda ist krank.",
      "lat": "Emrro le nexoşxaneyn. Rojda nexoşe.",
@@ -3677,7 +3677,7 @@
      "at": 27.38
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سەلامەت بیت، ڕۆژدا! کاتێک کەسێک نەخۆشە، دەڵێین: سەلامەت بیت.",
      "m": "Geçmiş olsun, Rojda! Biri hasta olunca «selamet bît» deriz.|Get well, Rojda! When someone is ill, we say «selamet bît».|Gute Besserung, Rojda! Wenn jemand krank ist, sagen wir «selamet bît».",
      "lat": "Selamet bît, Rojda! Katêk kesêk nexoşe, dellêyn: selamet bît.",
@@ -3756,7 +3756,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-04.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو! ئەمڕۆ لە چێشتخانەداین. پوورە نازدار فێری ئازاد دەکات دۆڵمە دروست بکات.",
      "lat": "Sillaw! Emrro le çêştixanedayin. Pûre Nazdar fêrî Azad dekat dollme dirust bikat.",
      "m": "Merhaba! Bugün mutfaktayız. Nazdar teyze Azad'a dolma yapmayı öğretiyor.|Hello! Today we are in the kitchen. Aunt Nazdar is teaching Azad to make dolma.|Hallo! Heute sind wir in der Küche. Tante Nazdar bringt Azad bei, Dolma zu machen.",
@@ -3833,7 +3833,7 @@
      "at": 43.66
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "نۆشی گیانتان بێت! ئێوەش ئەمڕۆ چیتان لێنا؟ بۆمان بنووسن. خوات لەگەڵ!",
      "lat": "Noşî gyantan bêt! Êweş emrro çîtan lêna? Boman binûsin. Xwat legell!",
      "m": "Afiyet olsun! Siz bugün ne pişirdiniz? Bize yazın. Hoşça kalın!|Enjoy your meal! What did you cook today? Write to us. Goodbye!|Guten Appetit! Was habt ihr heute gekocht? Schreibt uns. Tschüss!",
@@ -3911,21 +3911,21 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b1-01.mp3",
    "lines": [
     {
-     "s": "Juji",
-     "t": "سڵاو هاوڕێیان! من ژووژیم. ئەمڕۆ ڕۆژدا لەگەڵمانە، و باسی زارەکانی کوردی دەکەین.",
-     "lat": "Sillaw hawrrêyan! Min Juji m. Emrro Rojda legellmane, û basî zarekanî kurdî dekeyn.",
-     "m": "Merhaba arkadaşlar! Ben Juji. Bugün Rojda bizimle, Kürtçenin lehçelerini konuşacağız.|Hi friends! I'm Juji. Today Rojda is with us, and we'll talk about the dialects of Kurdish.|Hallo Freunde! Ich bin Juji. Heute ist Rojda bei uns, und wir sprechen über die kurdischen Dialekte.",
+     "s": "Quling",
+     "t": "سڵاو هاوڕێیان! من قولینگم. ئەمڕۆ ڕۆژدا لەگەڵمانە، و باسی زارەکانی کوردی دەکەین.",
+     "lat": "Sillaw hawrrêyan! Min Qulingim. Emrro Rojda legellmane, û basî zarekanî kurdî dekeyn.",
+     "m": "Merhaba arkadaşlar! Ben Quling. Bugün Rojda bizimle, Kürtçenin lehçelerini konuşacağız.|Hi friends! I'm Quling. Today Rojda is with us, and we'll talk about the dialects of Kurdish.|Hallo Freunde! Ich bin Quling. Heute ist Rojda bei uns, und wir sprechen über die kurdischen Dialekte.",
      "at": 0.5
     },
     {
      "s": "Rojda",
-     "t": "سڵاو ژووژی! من خەڵکی سلێمانیم و بە سۆرانی قسە دەکەم.",
-     "lat": "Sillaw Juji! Min xellkî Silêmanîm û be Soranî qse dekem.",
-     "m": "Merhaba Juji! Ben Silêmanîliyim ve Soranî konuşuyorum.|Hi Juji! I'm from Silêmanî and I speak Soranî.|Hallo Juji! Ich komme aus Silêmanî und spreche Soranî.",
+     "t": "سڵاو قولینگ! من خەڵکی سلێمانیم و بە سۆرانی قسە دەکەم.",
+     "lat": "Sillaw Quling! Min xellkî Silêmanîm û be Soranî qse dekem.",
+     "m": "Merhaba Quling! Ben Silêmanîliyim ve Soranî konuşuyorum.|Hi Quling! I'm from Silêmanî and I speak Soranî.|Hallo Quling! Ich komme aus Silêmanî und spreche Soranî.",
      "at": 7.08
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "منیش بە کرمانجی قسە دەکەم. ئایا لە یەکتر تێدەگەین؟",
      "lat": "Minîş be Kirmancî qse dekem. Aya le yektir têdegeyn?",
      "m": "Ben de Kurmancî konuşuyorum. Birbirimizi anlıyor muyuz?|I speak Kurmancî. Do we understand each other?|Ich spreche Kurmancî. Verstehen wir uns?",
@@ -3939,7 +3939,7 @@
      "at": 15.9
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "بەڵام هەندێک جیاوازیش هەیە. ئێمە دەڵێین «ئاڤ»، ئێوە دەڵێن «ئاو».",
      "lat": "Bellam hendêk cyawazîş heye. Ême dellêyn «av», êwe dellên «aw».",
      "m": "Ama bazı farklar da var. Biz «av» diyoruz, siz «aw» diyorsunuz.|But there are some differences too. We say «av», you say «aw».|Aber es gibt auch Unterschiede. Wir sagen «av», ihr sagt «aw».",
@@ -3953,7 +3953,7 @@
      "at": 27.49
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کاتێک یەکەم جار سۆرانیم بیست، هەندێک وشەم تێنەدەگەیشت.",
      "lat": "Katêk yekem car Soranîm bîst, hendêk wişem tênedegeyşt.",
      "m": "Soranîyi ilk duyduğumda bazı kelimeleri anlamıyordum.|When I first heard Soranî, I didn't understand some words.|Als ich zum ersten Mal Soranî hörte, verstand ich einige Wörter nicht.",
@@ -3967,7 +3967,7 @@
      "at": 38.71
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "تۆ چۆن کرمانجی فێربوویت؟",
      "lat": "To çon Kirmancî fêrbûyt?",
      "m": "Sen Kurmancîyi nasıl öğrendin?|How did you learn Kurmancî?|Wie hast du Kurmancî gelernt?",
@@ -3981,7 +3981,7 @@
      "at": 46.26
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کەواتە مۆسیقا پردێکە لە نێوان زارەکاندا.",
      "lat": "Kewate mosîqa pirdêke le nêwan zarekanda.",
      "m": "Demek müzik lehçeler arasında bir köprü.|So music is a bridge between the dialects.|Musik ist also eine Brücke zwischen den Dialekten.",
@@ -3995,7 +3995,7 @@
      "at": 55.62
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سوپاس ڕۆژدا! هاوڕێیان، لە بەشی «پردی زارەکان»دا زیاتر فێر ببن. خوات لەگەڵ!",
      "lat": "Supas Rojda! Hawrrêyan, le beşî «Pirdî zarekan»da zyatir fêr bibin. Xwat legell!",
      "m": "Teşekkürler Rojda! Arkadaşlar, «Lehçe köprüsü» bölümünde daha fazlasını öğrenin. Hoşça kalın!|Thanks, Rojda! Friends, learn more in the «Dialect bridge» section. Goodbye!|Danke, Rojda! Freunde, mehr lernt ihr im Bereich «Dialekt-Brücke». Tschüss!",
@@ -4073,7 +4073,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b1-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو گوێگرانی ئازیز! ئەمڕۆ نازدار، ڕۆژنامەنووسی گەنج، لەگەڵ باپیرێکی سلێمانی قسە دەکات.",
      "lat": "Sillaw gwêgranî azîz! Emrro Nazdar, rojnamenûsî genc, legell bapîrêkî Silêmanî qse dekat.",
      "m": "Merhaba sevgili dinleyiciler! Bugün genç gazeteci Nazdar, Silêmanîli bir dedeyle konuşuyor.|Hello dear listeners! Today young journalist Nazdar talks with a grandfather from Silêmanî.|Hallo, liebe Zuhörer! Heute spricht die junge Journalistin Nazdar mit einem Großvater aus Silêmanî.",
@@ -4157,7 +4157,7 @@
      "at": 53.12
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئێوەش بیرەوەرییەکتان لە بازاڕی شارەکەتان هەیە؟ بۆمان بنووسن. خوات لەگەڵ!",
      "lat": "Êweş bîrewerîyektan le bazarrî şareketan heye? Boman binûsin. Xwat legell!",
      "m": "Sizin de şehrinizin çarşısından bir anınız var mı? Bize yazın. Hoşça kalın!|Do you have a memory of your city's bazaar? Write to us. Goodbye!|Habt ihr eine Erinnerung an den Basar eurer Stadt? Schreibt uns. Tschüss!",
@@ -4235,7 +4235,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b2-01.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو! ئەمڕۆ پرسیارێکی گرنگمان هەیە: کار کردن لە ماڵەوە باشترە یان لە نووسینگە؟",
      "lat": "Sillaw! Emrro pirsyarêkî giringman heye: kar kirdin le mallewe baştire yan le nûsînge?",
      "m": "Merhaba! Bugün önemli bir sorumuz var: evden çalışmak mı daha iyi, ofiste mi?|Hello! Today we have an important question: is it better to work from home or in the office?|Hallo! Heute haben wir eine wichtige Frage: Ist es besser, von zu Hause oder im Büro zu arbeiten?",
@@ -4256,7 +4256,7 @@
      "at": 13.1
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئازاد، تۆ چەند ساڵە لە ماڵەوە کار دەکەیت؟",
      "lat": "Azad, to çend salle le mallewe kar dekeyt?",
      "m": "Azad, kaç yıldır evden çalışıyorsun?|Azad, how many years have you been working from home?|Azad, seit wie vielen Jahren arbeitest du von zu Hause?",
@@ -4277,7 +4277,7 @@
      "at": 28.08
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کەواتە کێشەکە چییە؟ پەیوەندی یان کات؟",
      "lat": "Kewate kêşeke çîye? Peywendî yan kat?",
      "m": "Peki asıl sorun ne? İletişim mi, zaman mı?|So what is the problem? Communication or time?|Was ist also das Problem? Kommunikation oder Zeit?",
@@ -4298,7 +4298,7 @@
      "at": 45.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کەواتە ڕەنگە باشترین ڕێگا تێکەڵکردنی هەردووکیان بێت.",
      "lat": "Kewate renge baştirîn rêga têkellkirdinî herdûkyan bêt.",
      "m": "O zaman belki en iyi yol ikisini birleştirmektir.|So maybe the best way is to combine both.|Dann ist vielleicht der beste Weg, beides zu verbinden.",
@@ -4319,7 +4319,7 @@
      "at": 59.93
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سوپاس بۆ ئەم گفتوگۆیە. ئێوەش بۆمان بنووسن: ئێوە چی هەڵدەبژێرن؟ خوات لەگەڵ!",
      "lat": "Supas bo em giftugoye. Êweş boman binûsin: êwe çî helldebijêrin? Xwat legell!",
      "m": "Bu sohbet için teşekkürler. Siz de bize yazın: siz hangisini seçerdiniz? Hoşça kalın!|Thanks for this discussion. Write to us too: what would you choose? Goodbye!|Danke für dieses Gespräch. Schreibt uns auch: Was würdet ihr wählen? Tschüss!",
@@ -4397,7 +4397,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b2-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو! بابەتی ئەمڕۆمان گرنگە: منداڵان و مۆبایل. شێرکۆ، تۆ باوکی دوو منداڵیت، بۆچوونت چییە؟",
      "lat": "Sillaw! Babetî emrroman giringe: mindallan û mobayl. Şêrko, to bawkî dû mindallît, boçûnt çîye?",
      "m": "Merhaba! Bugünkü konumuz önemli: çocuklar ve cep telefonu. Şêrko, sen iki çocuk babasısın, görüşün ne?|Hello! Today's topic is important: children and phones. Şêrko, you're a father of two, what's your view?|Hallo! Unser heutiges Thema ist wichtig: Kinder und Handys. Şêrko, du bist Vater von zwei Kindern, was meinst du?",
@@ -4418,7 +4418,7 @@
      "at": 15.7
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "واتە قەدەغەکردن چارەسەر نییە؟",
      "lat": "Wate qedexekirdin çareser nîye?",
      "m": "Yani yasaklamak çözüm değil mi?|So banning isn't the solution?|Verbieten ist also keine Lösung?",
@@ -4439,7 +4439,7 @@
      "at": 35.1
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "یاسایەکی جوانە! ئەی ئەپی پەروەردەیی چی؟ بۆ نموونە ئەپی فێربوونی زمان.",
      "lat": "Yasayekî cwane! Ey epî perwerdeyî çî? Bo nimûne epî fêrbûnî ziman.",
      "m": "Güzel bir kural! Peki eğitici uygulamalar? Mesela dil öğrenme uygulaması.|A nice rule! And educational apps? For example a language-learning app.|Eine schöne Regel! Und Lern-Apps? Zum Beispiel eine Sprachlern-App.",
@@ -4467,14 +4467,14 @@
      "at": 59.11
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کەواتە ئەنجامەکەمان: کات دیاری بکە، پێکەوە بەکاری بهێنن، و یاری دەرەوە لەبیر مەکە.",
      "lat": "Kewate encamekeman: kat dyarî bike, pêkewe bekarî bihênin, û yarî derewe lebîr meke.",
      "m": "O zaman sonucumuz: süre belirle, birlikte kullanın ve dışarıda oyunu unutma.|So our conclusion: set a time limit, use it together, and don't forget outdoor play.|Unser Fazit also: Zeit festlegen, gemeinsam nutzen und das Spielen draußen nicht vergessen.",
      "at": 63.3
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئێوە لە ماڵەوە چ یاسایەکتان هەیە؟ بۆمان بنووسن. خوات لەگەڵ!",
      "lat": "Êwe le mallewe çi yasayektan heye? Boman binûsin. Xwat legell!",
      "m": "Sizin evde hangi kuralınız var? Bize yazın. Hoşça kalın!|What rule do you have at home? Write to us. Goodbye!|Welche Regel habt ihr zu Hause? Schreibt uns. Tschüss!",

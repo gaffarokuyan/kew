@@ -150,11 +150,11 @@ private val tipsShown = HashSet<String>()
 @Composable private fun Say(text: String, wait: Long = 300) = LaunchedEffect(Unit) { delay(wait); Sound.speak(text) }
 @Composable private fun Spks(ku: String, big: Int = 76, small: Int = 56) = Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally), Alignment.Bottom) { Spk(ku, size = big); Spk(ku, true, small) }
 /** The same sentence is always said by the same person, from the course's own cast. */
-fun speakerFor(text: String): String { val p = Course.people; if (p.isEmpty()) return "Juji"; var h = 0L; for (c in text) h = (h * 31 + c.code) and 0xFFFFFFFFL; return p[(h % p.size).toInt()] }
+fun speakerFor(text: String): String { val p = Course.people; if (p.isEmpty()) return "Quling"; var h = 0L; for (c in text) h = (h * 31 + c.code) and 0xFFFFFFFFL; return p[(h % p.size).toInt()] }
 
 /** Someone says a line in a speech bubble. */
 @Composable fun Says(text: String, voice: Boolean = true, who: String? = null, gloss: Boolean = false) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.Bottom) {
-    if (who == null) Crane(104) else if (who == "Juji") Draw("hog", Modifier.size(96.dp)) else Box(Modifier.width(92.dp), Alignment.Center) { Person(who, 122) }
+    if (who == null || who == "Quling") Crane(104) else Box(Modifier.width(92.dp), Alignment.Center) { Person(who, 122) }
     val s = th.surface; val b = th.line2
     Box(Modifier.weight(1f).padding(bottom = 26.dp).drawBehind { val u = density; val r = CornerRadius(16 * u); drawRoundRect(b, cornerRadius = r); val y = size.height - 22 * u; drawPath(lozenge(1 * u, y, 9 * u), b); drawPath(lozenge(2.6f * u, y, 8.6f * u), s); drawRoundRect(s, Offset(1.5f * u, 1.5f * u), Size(size.width - 3 * u, size.height - 3 * u), CornerRadius(14.5f * u)) }.padding(14.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { if (voice) Spk(text, size = 42); Column { if (gloss && voice && !Course.rtl) Gloss(text) else T(text, if (voice) F.serif else F.heavy, if (voice) 22 else 19, line = if (voice) 30 else 25); Course.latin(text)?.let { T(it, F.italic, 15, th.muted) } } }

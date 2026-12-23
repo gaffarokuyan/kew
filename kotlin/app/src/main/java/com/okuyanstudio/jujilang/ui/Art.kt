@@ -91,7 +91,7 @@ class Scarf(val id: String, val c: List<Color>, val cost: Int, val ku: String, v
     val d = size.toFloat().dp; val m = modifier.size(d).clip(CircleShape)
     when (name) {
         "Avesta", "Dilan" -> Photo("podcast/${name.lowercase()}-face.jpg", m)
-        "Juji" -> Box(m.background(Color(0xFFF3E3C4)), Alignment.Center) { Draw("hog", Modifier.requiredSize(d * 1.12f)) }
+        "Quling" -> Box(m.background(Color(0xFFF9D48A)), Alignment.Center) { Draw("q.idle", Modifier.requiredSize(d * 1.82f).offset(y = d * .29f)) } // head and neck
         "Rovî" -> Box(m.background(Color(0xFFFFE6CF)), Alignment.Center) { T("🦊", F.body, size.toFloat() * .55f) }
         else -> Draw(if ("a.$name" in Art) "a.$name" else "a.?", m)
     }

@@ -16,7 +16,7 @@ import { buildEx, genDaily, genJump, genLegend, genLearn, genMistakes, genReview
 import { unitPct } from "@/lib/kilim";
 import { M, t, tArr, locale } from "@/lib/i18n";
 import { addXP, day, dayAdd, need, getS, learned, markSent, markWord, MAXH, update, useS, wordStrength } from "@/lib/store";
-import { Hog, Juji, KilimRule, Medallion, Sun } from "@/ui/art";
+import { Juji, KilimRule, Medallion, Sun } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { WovenNow } from "@/ui/Kilim";
@@ -297,7 +297,7 @@ function JujiSays({ text, voice = true, who, gloss }: { text: string; voice?: bo
   const th = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, zIndex: 5 }}>
-      {who && who !== "Juji" ? <View style={{ width: 96, alignItems: "center" }}><Person name={who} size={118} /></View> : who === "Juji" ? <Hog size={96} /> : <Juji size={96} />}
+      {who && who !== "Quling" ? <View style={{ width: 96, alignItems: "center" }}><Person name={who} size={118} /></View> : <Juji size={96} />}
       <View style={{ flex: 1, marginBottom: 24 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10, padding: 14, borderRadius: 16, borderBottomLeftRadius: 4, borderWidth: 1.5, borderColor: th.line2, backgroundColor: th.surface }}>
           {voice && hasAudio(text) ? <Spk text={text} size={40} /> : null}
