@@ -208,3 +208,19 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - İngilizce B2/C1 ders sesleri (ElevenLabs kotası yenilenince `tools/eng/voice.py`).
 - Juji Plus'ı açmak (kullanıcı kararı: altyapı hazır, Play'de yayın ve ilk birkaç yüz kullanıcıdan sonra). Dersler her zaman ücretsiz kalacak.
 - Play Console: gizlilik sayfası (mikrofon), Data safety formu, kapalı test için AAB yükleme — kullanıcı yapar.
+
+---
+
+## 9. Kotlin / Jetpack Compose sürümü (`kotlin/`, Aralık 2026)
+
+Kullanıcının isteğiyle uygulamanın tamamı Kotlin'le de yazıldı. React Native uygulaması yerinde duruyor; web sürümü hâlâ ondan çıkar.
+
+- Kendi Gradle projesi: `cd kotlin && ./gradlew :app:assembleDebug`. Yalnız Compose foundation (Material yok), ses için MediaPlayer/SoundPool, sürüm 2.0.0 / 11. Debug paketi `….jujilang.kotlin`, Play sürümünün yanına kurulur. Release imzası ayarlı **değil** (§3'teki anahtar gerekir).
+- **İçerik kopyalanmaz:** `src/content/*.json`, `assets/` ve `audioMap*.ts` doğrudan depo kökünden okunur (`app/build.gradle.kts`). İçerik tek yerde değişir, iki uygulamaya da gider.
+- Çizimler `node tools/kotlin/art.cjs` ile TS kaynağından (`jujiArt.ts`, `Icon`, `hogArt.ts`…) `app/src/main/assets/art.json`a üretilir. Maskot veya ikon değişince yeniden çalıştır.
+- `data/` mantık (Course, Store, Exercises, Sound, Podcasts, Net, Remind, Play), `ui/` tema ve parçalar (Kit, Art, Kilim), `screens/` ekranlar. Durum biçimi `kew:v3` ile aynı; aynı paket adıyla güncellenirse eski ilerlemeyi AsyncStorage'dan (RKStorage) alır, yedek kodları da ortaktır.
+- Kotlin'de `fun f() = ifade; sonraki` aynı satırda derlenmez; `fun`dan sonra satır atla.
+- Test: `./gradlew :app:recordRoborazziDebug` → `LogicTest` (kurslar, ders oturumu, seri, canlar, metin anahtarları) ve `ShotTest` (her ekran açık/koyu, `app/build/shots/`). Yeni ekran = `SHOTS`'a satır, dokunma gerekiyorsa `STEPS`.
+- Maven Central 404/429 verirse: `~/.gradle/init.d/` içinde depo adresini `https://maven-central.storage-download.googleapis.com/maven2/` yap.
+- **Gerçek telefonda henüz denenmedi:** mikrofonla konuşma, bildirim, paylaşma, podcast çalma/indirme, eski uygulamadan ilerleme aktarma.
+- Henüz taşınmayan: Juji Plus ekranı (zaten kapalı).

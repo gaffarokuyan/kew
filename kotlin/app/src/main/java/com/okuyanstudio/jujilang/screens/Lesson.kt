@@ -97,8 +97,9 @@ class Session(r: Route.Lesson) {
 }
 
 /* ================= screen ================= */
+/** For tests: the lesson on screen. */ internal var lastSession: Session? = null
 @Composable fun LessonScreen(r: Route.Lesson) {
-    val l = remember(r) { Session(r) }; var quit by remember { mutableStateOf(false) }; DisposableEffect(l) { onDispose { Sound.stop(); Speech.cancel() } }
+    val l = remember(r) { Session(r).also { lastSession = it } }; var quit by remember { mutableStateOf(false) }; DisposableEffect(l) { onDispose { Sound.stop(); Speech.cancel() } }
     if (l.end != null) return ResultView(l); BackHandler { quit = true }; val e = l.ex ?: return
     Page {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(6.dp, 0.dp, 16.dp, 0.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
@@ -183,7 +184,7 @@ internal fun st(judged: Boolean, right: Boolean, sel: Boolean) = if (judged) (if
         is Ex.Pick -> { KindTag("chat", t("howSay")); Q(t("howSayQ", "w" to mean(e.w))); Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { e.opts.forEachIndexed { i, o -> Opt(o, i, st(judged, norm(o) == norm(e.w.ku), o == sel), true) { choose(o) { Info(norm(o) == norm(e.w.ku), e.w.ku, mean(e.w), e.w.ku) }; if (free) Sound.speak(o) } } } }
         is Ex.Mean -> { Say(e.w.ku); val new = remember { e.w.ku !in Quling.s.words }; if (new) KindTag("star", t("newWord"), th.plum); KindTag("chat", t("whatMeans")); Says(e.w.ku); Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { e.opts.forEachIndexed { i, o -> Opt(o, i, st(judged, norm(o) == norm(mean(e.w)), o == sel), false) { choose(o) { Info(norm(o) == norm(mean(e.w)), mean(e.w), null, e.w.ku) } } } } }
         is Ex.Listen -> { Say(e.w.ku); KindTag("ear", t("hearSelect")); Spks(e.w.ku, 88, 62); Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { e.opts.forEachIndexed { i, o -> Opt(o, i, st(judged, norm(o) == norm(e.w.ku), o == sel), true) { choose(o) { Info(norm(o) == norm(e.w.ku), e.w.ku, mean(e.w), e.w.ku) } } } } }
-        is Ex.Pic -> { KindTag("star", t("picSelect")); Q(t("whichQ", "w" to mean(e.w))); e.cards.chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { r.forEach { c -> Big(c.ku, st(judged, c.ku == e.w.ku, c.ku == sel), 152, Modifier.weight(1f), { if (free) Sound.speak(c.ku); choose(c.ku) { Info(c.ku == e.w.ku, e.w.ku, mean(e.w), e.w.ku) } }) { Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) { Pic(c.pic, 66); T(c.ku, F.serif, 19, align = TextAlign.Center) } } }; if (r.size == 1) Spacer(Modifier.weight(1f)) } } }
+        is Ex.Pic -> { KindTag("star", t("pickPic")); Q(t("whichIs", "w" to mean(e.w))); e.cards.chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { r.forEach { c -> Big(c.ku, st(judged, c.ku == e.w.ku, c.ku == sel), 152, Modifier.weight(1f), { if (free) Sound.speak(c.ku); choose(c.ku) { Info(c.ku == e.w.ku, e.w.ku, mean(e.w), e.w.ku) } }) { Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) { Pic(c.pic, 66); T(c.ku, F.serif, 19, align = TextAlign.Center) } } }; if (r.size == 1) Spacer(Modifier.weight(1f)) } } }
         is Ex.Match -> MatchEx(e, l, free)
         is Ex.Build -> BuildEx(e, l, free)
         is Ex.Fill -> { val toks = remember { e.s.ku.split(" ") }; val c = th.skyDeep; KindTag("chat", t("fill")); T(M(e.s.m), F.semi, 18, th.muted, 25)

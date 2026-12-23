@@ -38,7 +38,7 @@ import kotlin.random.Random
 /* ---------- text ---------- */
 @Composable fun T(s: String, f: FontFamily = F.body, size: Number = 16, c: Color = th.ink, line: Number? = null, align: TextAlign = TextAlign.Unspecified, max: Int = Int.MAX_VALUE, modifier: Modifier = Modifier) =
     BasicText(s, modifier, type(f, size, c, line).copy(textAlign = align, textDirection = TextDirection.Content), maxLines = max, overflow = TextOverflow.Ellipsis)
-@Composable fun T(s: AnnotatedString, f: FontFamily = F.body, size: Number = 16, c: Color = th.ink, line: Number? = null, align: TextAlign = TextAlign.Unspecified, modifier: Modifier = Modifier) = BasicText(s, modifier, type(f, size, c, line).copy(textAlign = align, textDirection = TextDirection.Content))
+@Composable fun T(s: AnnotatedString, f: FontFamily = F.body, size: Number = 16, c: Color = th.ink, line: Number? = null, align: TextAlign = TextAlign.Unspecified, max: Int = Int.MAX_VALUE, modifier: Modifier = Modifier) = BasicText(s, modifier, type(f, size, c, line).copy(textAlign = align, textDirection = TextDirection.Content), maxLines = max, overflow = TextOverflow.Ellipsis)
 @Composable fun H2(s: String, c: Color = th.ink) = T(s, F.display, 22, c, 28, modifier = Modifier.semantics { heading() })
 @Composable fun Title(s: String, c: Color = th.ink, size: Number = 34) = T(s, F.display, size, c, size.toFloat() * 1.12f, TextAlign.Center, modifier = Modifier.semantics { heading() })
 @Composable fun Lead(s: String, align: TextAlign = TextAlign.Center) { if (s.isNotBlank()) T(s, F.semi, 16, th.muted, 24, align, modifier = Modifier.widthIn(max = 360.dp)) }
@@ -66,7 +66,7 @@ enum class Kind { Primary, Ghost, Sky, Bad, Gold, Good }
 @Composable fun Btn(title: String, modifier: Modifier = Modifier.fillMaxWidth(), kind: Kind = Kind.Primary, enabled: Boolean = true, icon: String? = null, color: Color? = null, ink: Color? = null, onClick: () -> Unit) {
     val bg = when { !enabled -> th.surface2; color != null -> color; else -> when (kind) { Kind.Sky -> th.sky; Kind.Bad -> th.sor; Kind.Gold -> th.zer; Kind.Ghost -> th.surface; Kind.Good -> th.kesk; else -> th.cta } }
     val fg = when { !enabled -> th.faint; ink != null -> ink; kind == Kind.Ghost -> th.ink; color == null && (kind == Kind.Gold || kind == Kind.Primary) -> th.ctaInk; else -> Color.White }
-    Lip({ Sound.sfx("tap"); onClick() }, modifier.heightIn(min = 56.dp), bg, if (kind == Kind.Ghost) th.line2 else if (!enabled) th.line else null, if (!enabled) th.line else if (kind == Kind.Ghost) th.line2 else bg.shade(), RoundedCornerShape(14.dp), if (enabled) 4 else 1, 2, enabled, PaddingValues(18.dp, 11.dp), Alignment.Center) {
+    Lip({ Sound.sfx("tap"); onClick() }, modifier.heightIn(min = 56.dp), bg, if (kind == Kind.Ghost) th.line2 else if (!enabled) th.line else null, if (!enabled) th.line else if (kind == Kind.Ghost) th.line2 else bg.shade(), RoundedCornerShape(14.dp), if (enabled) 4 else 1, 2, enabled, PaddingValues(12.dp, 11.dp), Alignment.Center) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { if (icon != null) Ic(icon, 20, fg, bg); T(title, F.heavy, 17, fg, align = TextAlign.Center) }
     }
 }
@@ -75,10 +75,10 @@ enum class Kind { Primary, Ghost, Sky, Bad, Gold, Good }
     Lip({ Sound.speak(text, slow, who) }, Modifier.size(s.dp, (s + 3).dp), th.sky, null, th.sky.shade(.66f), cut(s * .32f, s * .18f), 3, pad = PaddingValues(0.dp), align = Alignment.Center, label = t(if (slow) "slow" else "listen")) { Ic(if (slow) "turtle" else "spk", s * .5f, Color.White, th.sky) } }
 
 /** Picture for a word: emoji, number or colour swatch. */
-@Composable fun Pic(p: String?, size: Number = 56) { val s = size.toFloat(); when {
+@Composable fun Pic(p: String?, size: Number = 56, digit: Color = th.sky) { val s = size.toFloat(); when {
     p == null -> {}
     p.startsWith("#") -> Box(Modifier.size(s.dp).clip(RoundedCornerShape((s / 4).dp)).background(Art.parse(p)).border(2.dp, Color.Black.a(.12f), RoundedCornerShape((s / 4).dp)))
-    p.all { it.isDigit() } -> T(p, F.display, s * .7f, th.sky, s)
+    p.all { it.isDigit() } -> T(p, F.display, s * .7f, digit, s)
     else -> T(p, F.body, s * .8f, line = s * 1.05f)
 } }
 @Composable fun Meter(pct: Float, c: Color = th.zer, h: Number = 12, modifier: Modifier = Modifier) { val w by animateFloatAsState(pct.coerceIn(0f, 1f), spring(.8f, 200f), label = "meter"); val back = th.surface2

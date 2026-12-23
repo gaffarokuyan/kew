@@ -45,7 +45,7 @@ android {
     buildFeatures { compose = true }
     sourceSets["main"].assets.srcDirs("src/main/assets", File(repo, "assets"), File(repo, "src/content"), gen)
     androidResources { ignoreAssetsPatterns += listOf("!*.ts", "!*.ttf", "!icon.png", "!android-icon*", "!splash-icon.png", "!favicon.png", "!notification-icon.png") }
-    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "3g"; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("robolectric.pixelCopyRenderMode", "hardware") } } }
+    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "2g"; it.maxParallelForks = 3; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("robolectric.pixelCopyRenderMode", "hardware") } } }
 }
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 tasks.named("preBuild") { dependsOn(audioMaps) }

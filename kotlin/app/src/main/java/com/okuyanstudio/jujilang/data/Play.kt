@@ -25,7 +25,8 @@ data class Chal(val k: String, val goal: Int)
 
 object Play {
     private inline fun <reified T> file(name: String): T = Quling.json.decodeFromJsonElement(Course.read(Quling.ctx, name))
-    private val sets by lazy { file<Map<String, FunSet>>("fun.json") }
+    // The teapot emoji is missing on older phones.
+    private val sets by lazy { file<Map<String, FunSet>>("fun.json").mapValues { (_, f) -> f.copy(role = f.role.map { if (it.emoji == "\uD83E\uDED6") it.copy(emoji = "☕") else it }) } }
     val culture by lazy { file<List<CultureCard>>("culture.json") }
     val bridge by lazy { file<BridgeData>("bridge.json") }
     val alpha by lazy { file<AlphaData>("alpha.json") }

@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.startSync(); lifecycleScope.launch { League.sync(true); Podcasts.refresh() }
         setContent { QulingTheme { Root() } }
     }
-    override fun onStart() { super.onStart(); Quling.tick()?.let { Fx.toast(t("frozen", "n" to it)) }; lifecycleScope.launch { Podcasts.refresh() } }
+    override fun onStart() { super.onStart(); Quling.tick()?.let { Fx.toast(t("freezeUsed", "n" to it)) }; lifecycleScope.launch { Podcasts.refresh() } }
     override fun onStop() { Quling.flush(); Reminders.schedule(this); super.onStop() }
 }
 

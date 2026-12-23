@@ -1,3 +1,4 @@
+/* global __dirname */
 /*
  * Exports the app's vector artwork (mascot, icons, people, chest) from the React Native sources to
  * kotlin/app/src/main/assets/art.json, so both apps are drawn from the same files. Run: node tools/kotlin/art.cjs
