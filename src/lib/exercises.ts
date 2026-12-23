@@ -2,6 +2,7 @@ import { ALLWORDS, courseId, NODE, SECTIONS, UNIT, UNITS, WORD, type NodeT, type
 import { M, locale } from "./i18n";
 import { hasAudio } from "./audio";
 import { speakOn } from "./speech";
+import { getS, learned, need } from "./store";
 
 export type W = { ku: string; m: string; pic: string | null; unit?: string };
 export type Ex =
@@ -70,10 +71,10 @@ const canSpeak = (u: Unit) => (courseId() === "kmr" || courseId() === "ckb") && 
 /** Recall: produce the word from its meaning (stronger memory than picking from options). */
 const recallEx = (w: W): Ex => ({ t: "recall", w });
 
-export function genLearn(n: NodeT, voice: boolean, known: Record<string, unknown>): Ex[] {
+export function genLearn(n: NodeT, voice: boolean, known: Record<string, { seen: number }>): Ex[] {
   const u = UNIT[n.unit], [a, b] = n.range!, pool = u.words.map(toW), fresh = pool.slice(a, b), prev = pool.slice(0, a);
   const head: Ex[] = [], ex: Ex[] = [];
-  fresh.forEach((w, i) => { if (!known[w.ku]) head.push({ t: "new", w }); head.push(i % 2 ? mcrEx(w, pool) : mcEx(w, pool)); });
+  fresh.forEach((w, i) => { if (!known[w.ku]?.seen) head.push({ t: "new", w }); head.push(i % 2 ? mcrEx(w, pool) : mcEx(w, pool)); });
   const picd = fresh.concat(prev).filter((w) => w.pic);
   if (picd.length) { const w = pick(picd, 1)[0], others = pick(pool.filter((x) => x.pic && x.ku !== w.ku), 3); if (others.length >= 2) ex.push({ t: "pic", w, cards: shuffle([w, ...others]) }); }
   const mixd = shuffle(fresh.concat(pick(prev, 2)));
@@ -163,6 +164,32 @@ export function genMistakes(words: string[], sents: string[], voice: boolean): E
   });
   const wex = genReview(words.slice(-8), voice);
   return ex.concat(shuffle(wex)).slice(0, 14);
+}
+
+/** What today's review is made of: words first saved but never practised, then the most overdue, then missed sentences. */
+export function dailyPlan() {
+  const s = getS(), lw = learned(s);
+  const fresh = lw.filter((k) => !s.words[k].seen).slice(0, 3);
+  const old = lw.filter((k) => s.words[k].seen).sort((a, b) => need(b) - need(a) || s.words[a].s - s.words[b].s).slice(0, 6 - fresh.length);
+  const row = (ku: string) => { for (const u of UNITS) { const x = u.sents.find((y) => y[0] === ku); if (x) return { u, s: x }; } return null; };
+  const sents = [...s.msents].reverse().map(row).filter(Boolean).slice(0, 3) as { u: Unit; s: SentRow }[];
+  return { fresh, old, sents };
+}
+/** «Günün tekrarı»: words about to be forgotten, sentences that went wrong and a little listening. About three minutes. */
+export function genDaily(voice: boolean): Ex[] {
+  const { fresh, old, sents } = dailyPlan(), s = getS(), lw = learned(s).map((k) => WORD[k] as W); const own = new Set([...fresh, ...old]);
+  const head = fresh.flatMap((k): Ex[] => { const w = WORD[k] as W; return [{ t: "new", w }, mcrEx(w, lw.length > 5 ? lw : (ALLWORDS as W[]))]; });
+  const ex: Ex[] = [...fresh.map((k) => recallEx(WORD[k] as W)), ...genReview(old, voice, false, 99, (k) => s.words[k]?.s ?? 0).filter((x) => x.t !== "match")];
+  sents.forEach(({ u, s: r }) => ex.push(buildEx(r, u)));
+  // sentences of units whose sentence stop is finished: one to build when nothing went wrong lately, one to write down by ear
+  const done = UNITS.filter((u) => s.done[`${u.id}:s`]);
+  if (!sents.length && done.length) { const u = pick(done, 1)[0]; if (u.sents.length) ex.push(buildEx(pick(u.sents, 1)[0], u)); }
+  if (voice) {
+    const say = pick(done, 6).flatMap((u) => u.sents).filter((x) => hasAudio(x[0]) && x[0].split(" ").length <= 5);
+    if (say.length) { const x = pick(say, 1)[0]; ex.push({ t: "type", w: { ku: x[0], m: x[1], pic: null } }); }
+    pick(learned(s).filter((k) => !own.has(k) && hasAudio(k)), 2).forEach((k) => { const w = WORD[k] as W; ex.push(lsEx(w, ALLWORDS.filter((x) => x.unit === w.unit) as W[])); });
+  }
+  return head.concat(shuffle(ex));
 }
 
 /* ---------- sound contrasts (letters Turkish speakers merge) ---------- */

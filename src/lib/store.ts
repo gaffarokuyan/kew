@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { LeagueState } from "@/lib/league";
 import { useSyncExternalStore } from "react";
-import { ARB, LAT, loadCourse, NODES, NODE_INDEX, WORD, type CourseId, type Script } from "./course";
+import { addMine, ARB, LAT, loadCourse, NODES, NODE_INDEX, WORD, type CourseId, type MyWord, type Script } from "./course";
 
 export const MAXH = 5;
 export const HEART_MS = 30 * 60 * 1000;
@@ -55,6 +55,8 @@ export type State = {
   backup?: { code: string; auto: boolean; at?: number };
   /** Games: today's challenge done/claimed, challenge streak, best scores, scenes finished, adventure endings found, comeback gift day. */
   fun?: { chal?: string; claimed?: string; cs?: number; chalLast?: string; best?: Record<string, number>; scenes?: Record<string, number>; ends?: Record<string, string[]>; back?: string };
+  /** Words saved from podcasts (all courses) and the daily review: last day done, days in a row. */
+  mine?: MyWord[]; rev?: { d: string; n: number };
   outfit?: string; owned?: string[]; boostUntil?: number; infUntil?: number; promo?: string[];
 };
 const DEF = (): State => ({
@@ -95,7 +97,7 @@ export async function hydrate() {
       S = { ...d, ...s, set: { ...d.set, ...(s.set || {}) }, daily: { ...d.daily, ...(s.daily || {}) }, stats: { ...d.stats, ...(s.stats || {}) } };
     }
   } catch {}
-  loadCourse(S.course || "kmr", S.ckbScript || "both");
+  loadCourse(S.course || "kmr", S.ckbScript || "both"); addMine(S.mine);
   return tick();
 }
 /** Replace the whole state with a restored backup (merged over defaults like hydrate), then persist. */
@@ -103,7 +105,7 @@ export function replaceState(raw: Partial<State>) {
   const d = DEF();
   const r = raw as State;
   S = { ...d, ...r, set: { ...d.set, ...(r.set || {}) }, daily: { ...d.daily, ...(r.daily || {}) }, stats: { ...d.stats, ...(r.stats || {}) } } as State;
-  loadCourse(S.course || "kmr", S.ckbScript || "both");
+  loadCourse(S.course || "kmr", S.ckbScript || "both"); addMine(S.mine);
   update(() => {});
 }
 /** Change the Soranî alphabet. Progress is keyed by the shown text, so re-key it between Arabic and Latin. */
@@ -117,7 +119,7 @@ export function setCkbScript(m: Script) {
       s.words = Object.fromEntries(Object.entries(s.words).map(([k, v]) => [f(k), v]));
       s.mistakes = s.mistakes.map(f); s.msents = s.msents.map(f);
     }
-    loadCourse("ckb", m);
+    loadCourse("ckb", m); addMine(s.mine);
   });
 }
 /** Switch the course being learnt: stash this course's progress and restore the other one's. */
@@ -128,7 +130,7 @@ export function switchCourse(id: CourseId) {
     const p = s.saved[id];
     s.done = p?.done ?? {}; s.words = p?.words ?? {}; s.mistakes = p?.mistakes ?? []; s.msents = p?.msents ?? []; s.level = p?.level ?? 0;
     delete s.saved[id]; s.course = id;
-    loadCourse(id, s.ckbScript || "both");
+    loadCourse(id, s.ckbScript || "both"); addMine(s.mine);
   });
 }
 export async function resetAll() {

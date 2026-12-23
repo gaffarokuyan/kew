@@ -24,7 +24,7 @@ abstract class Shots(private val name: String) {
     fun shoot() {
         val dark = name.endsWith("-d"); RuntimeEnvironment.setQualifiers("+w412dp-h892dp-" + (if (dark) "night" else "notnight") + "-xhdpi")
         val (set, ms) = SHOTS[name.removeSuffix("-d")]!!; Fx.msg = null; Fx.burst = 0; Nav.stack.clear(); Nav.stack.add(Route.Tabs); Nav.tab = 0; player("kmr", 6); set()
-        c.mainClock.autoAdvance = false; c.setContent { QulingTheme(dark) { Root() } }; pass(ms); STEPS[name.removeSuffix("-d")]?.invoke(object : Hand { override fun tap(s: String, ms: Long) { this@Shots.tap(s); pass(ms) }; override fun down(px: Float) { c.onAllNodes(androidx.compose.ui.test.hasScrollAction())[0].performTouchInput { swipeUp(bottom * .6f, maxOf(1f, bottom * .6f - px), 300) }; pass(900) }; override fun pass(ms: Long) = this@Shots.pass(ms) }); c.waitForIdle()
+        c.mainClock.autoAdvance = false; c.setContent { QulingTheme(dark) { Root() } }; pass(ms); STEPS[name.removeSuffix("-d")]?.invoke(object : Hand { override fun tap(s: String, ms: Long) { this@Shots.tap(s); pass(ms) }; override fun down(px: Float) { c.onAllNodes(androidx.compose.ui.test.hasScrollAction())[0].performTouchInput { swipeUp(bottom * .6f, maxOf(1f, bottom * .6f - px), 300) }; pass(900) }; override fun link(s: String) { c.onAllNodes(androidx.compose.ui.test.hasText(s, true), true)[0].let { n -> n.performFirstLinkClick() }; pass(900) }; override fun pass(ms: Long) = this@Shots.pass(ms) }); c.waitForIdle()
         captureScreenRoboImage("build/shots/$name.png")
     }
 }
@@ -50,9 +50,11 @@ val SHOTS: Map<String, Pair<() -> Any, Long>> = linkedMapOf(
     "story-q" to ({ Nav.stack.add(Route.Story(Course.nodes.first { it.type == Stop.STORY }.id)) } to 1000L), "card-back" to (go(Route.Cards()) to 1000L), "role-right" to ({ Nav.stack.add(Route.Scene(role = Play.roles[0].id)) } to 1000L), "role-wrong" to ({ Nav.stack.add(Route.Scene(role = Play.roles[0].id)) } to 1000L),
     "pod-quiz" to ({ Nav.stack.add(Route.Episode(Podcasts.of("kmr")[0].id)) } to 1000L), "letter" to ({ player("ckb", 2); Nav.stack.add(Route.Alpha) } to 1000L),
     "result" to ({ Nav.stack.add(Route.Lesson(Course.nodesOf[Course.units[5].id]!![2].id)) } to 1000L), "fail" to ({ Quling.update { it.copy(hearts = 1) }; Nav.stack.add(Route.Lesson(Course.nodesOf[Course.units[5].id]!![2].id)) } to 1000L), "pod-puzzle" to ({ Nav.stack.add(Route.Episode(Podcasts.of("kmr")[0].id)) } to 1000L),
+    "review-done" to ({ Quling.update { it.copy(rev = Rev(today(), 4)) }; Nav.tab = 2 } to 1200L), "daily" to ({ MyWords.save(Known("mijar", "konu|topic|Thema"), Podcasts.of("kmr")[0]); Nav.stack.add(Route.Lesson(practice = "daily")) } to 1200L), "words-pod" to ({ MyWords.save(Known("mijar", "konu|topic|Thema"), Podcasts.of("kmr")[0]); Nav.tab = 3 } to 1200L),
+    "pod-word" to ({ Quling.update { it.copy(words = emptyMap()) }; Nav.stack.add(Route.Episode(Podcasts.of("kmr")[0].id)) } to 1000L), "pod-saved" to ({ Quling.update { it.copy(words = emptyMap()) }; Nav.stack.add(Route.Episode(Podcasts.of("kmr")[0].id)) } to 1000L), "pod-lines" to ({ Nav.stack.add(Route.Episode(Podcasts.of("kmr")[0].id)) } to 1000L), "pod-ckb" to ({ player("ckb", 1); Nav.stack.add(Route.Episode(Podcasts.of("ckb")[0].id)) } to 1000L), "pod-cards" to ({ Nav.stack.add(Route.Episode(Podcasts.of("kmr")[0].id)) } to 1000L),
     "onb-course" to (fresh to 800L), "onb-why" to (fresh to 800L), "onb-level" to (fresh to 800L), "onb-lang" to (fresh to 800L), "onb-ready" to (fresh to 800L), "onb-restore" to (fresh to 800L),
 )
-interface Hand { fun tap(s: String, ms: Long = 900); fun down(px: Float); fun pass(ms: Long) }
+interface Hand { fun link(s: String); fun tap(s: String, ms: Long = 900); fun down(px: Float); fun pass(ms: Long) }
 /** What a finger does before the picture is taken. */
 val STEPS: Map<String, Hand.() -> Unit> = mapOf(
     "practice-2" to { down(1300f) }, "profile-2" to { down(1300f) }, "profile-3" to { down(1300f); down(1300f) }, "settings-2" to { down(1300f) }, "shop-2" to { down(1300f) }, "home-far" to { down(1300f); down(1300f) },
@@ -61,6 +63,7 @@ val STEPS: Map<String, Hand.() -> Unit> = mapOf(
     "story-q" to { repeat(4) { runCatching { tap("Devam") } } }, "card-back" to { tap("Kartı çevir") }, "role-right" to { tap(Play.roles[0].steps[0].o.first { it.ok == 1 }.t, 1200) }, "role-wrong" to { tap(Play.roles[0].steps[0].o.first { it.ok != 1 }.t, 1200) },
     "onb-course" to { tap("Öğrenmeye başla", 3000) }, "onb-why" to { tap("Öğrenmeye başla"); tap("~Kurmancî", 3000) }, "onb-level" to { tap("Öğrenmeye başla"); tap("~Kurmancî"); tap("~" + t("why_roots"), 3000) }, "onb-lang" to { tap("~TR") },
     "onb-ready" to { tap("Öğrenmeye başla"); tap("~Kurmancî"); tap("~" + t("why_roots")); tap("~" + t2("lvl0").first); tap(t("setGoal")); tap(t("onbRemLater"), 1500) }, "onb-restore" to { tap("~Giriş yap", 3000) },
+    "pod-word" to { down(300f); link("Silav hevalno") }, "pod-saved" to { down(300f); link("Silav hevalno"); tap("~Tekrar listeme ekle") }, "pod-lines" to { tap("Cümle cümle") }, "pod-ckb" to { down(500f) }, "pod-cards" to { repeat(9) { down(1000f) } },
     "pod-quiz" to { repeat(9) { down(1000f) }; tap("~Teste geç") }, "result" to { play(true); pass(2600) }, "fail" to { play(false); pass(1500) }, "pod-puzzle" to { repeat(9) { down(1000f) }; tap("~Teste geç"); Podcasts.of("kmr")[0].quiz.forEach { tap(M(it.o[it.a])); tap("Devam") } }, "letter" to { tap("~پ") },
 )
 private fun play(ok: Boolean) { val l = lastSession!!; var i = 0; while (l.end == null && i++ < 200) { if (l.ex !is Ex.New && l.ex !is Ex.Tip) l.judge(Info(ok, "x")); l.next() } }

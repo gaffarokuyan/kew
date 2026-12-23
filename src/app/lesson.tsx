@@ -12,7 +12,7 @@ import { altForms, arOf, CKB_KEYS, isRtl, latSub } from "@/lib/script";
 import { closeness, micAllowed, PASS, pauseSpeak, recMode, recognize, REC_OPTS, SttError } from "@/lib/speech";
 import { useAudioRecorder } from "expo-audio";
 import { courseId, NODE, NODES, UNIT, UNITS, WORD } from "@/lib/course";
-import { buildEx, genJump, genLegend, genLearn, genMistakes, genReview, genSent, genSounds, genSpeak, lev, mean, norm, pick, shuffle, type Ex, type W } from "@/lib/exercises";
+import { buildEx, genDaily, genJump, genLegend, genLearn, genMistakes, genReview, genSent, genSounds, genSpeak, lev, mean, norm, pick, shuffle, type Ex, type W } from "@/lib/exercises";
 import { unitPct } from "@/lib/kilim";
 import { M, t, tArr, locale } from "@/lib/i18n";
 import { addXP, day, dayAdd, need, getS, learned, markSent, markWord, MAXH, update, useS, wordStrength } from "@/lib/store";
@@ -25,7 +25,7 @@ import { GlossText, Person, speakerFor } from "@/ui/Speaker";
 import { WeekDots } from "@/ui/TopBar";
 import { F, TS, useTheme } from "@/ui/theme";
 
-type Kind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds" | "speak";
+type Kind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds" | "speak" | "daily";
 type Info = { given?: string | null; pi?: number; heard?: string; said?: boolean; ok: boolean; ans?: string; mean?: string | null; ku?: string; typo?: boolean; match?: boolean; slip?: boolean; sentence?: boolean };
 type Ans = { val: string | null; get: () => Info };
 type Phase = { p: "play" } | { p: "done"; xp: number; acc: number; secs: number; gems: number; goalHit: boolean; streakUp: boolean; weave?: { unit: string; from: number; to: number } } | { p: "fail" } | { p: "streak" } | { p: "jumpPass" } | { p: "jumpFail" } | { p: "legendPass" } | { p: "legendFail" };
@@ -49,6 +49,7 @@ function build(params: { node?: string; practice?: string; jump?: string; legend
   }
   const kind = (params.practice || "weak") as Kind; const lw = learned();
   if (kind === "sounds") return { kind, exs: genSounds(10), id: null, practice: true, xp: 10 };
+  if (kind === "daily") return { kind, exs: genDaily(v), id: null, practice: true, xp: 15 };
   if (kind === "speak") return { kind, exs: genSpeak(lw), id: null, practice: true, xp: 15 };
   if (kind === "mistakes") return { kind, exs: genMistakes([...s.mistakes], [...s.msents], v), id: null, practice: true, xp: 10 };
   // spaced repetition: most overdue words first
@@ -129,11 +130,13 @@ function Lesson({ params }: { params: LP }) {
     const xp = init.xp + (R.mistakes === 0 ? 5 : 0) + (R.best >= 5 ? 3 : 0); const before = getS().daily.xp;
     const unit = init.id ? NODE[init.id].unit : null, from = unit ? unitPct(unit) : 0;
     const streakUp = addXP(xp);
-    let gems = init.practice ? 0 : 5 + (R.mistakes === 0 ? 5 : 0);
+    const td = day(), firstRev = init.kind === "daily" && getS().rev?.d !== td;
+    let gems = firstRev ? 10 : init.practice ? 0 : 5 + (R.mistakes === 0 ? 5 : 0);
     update((x) => {
       x.daily.lessons++; x.stats.lessons++; if (R.mistakes === 0) x.stats.perfect++;
       if (init.id) { if (x.done[init.id]) gems = 0; x.done[init.id] = true; }
       x.gems += gems; if (init.practice) x.hearts = Math.min(MAXH, x.hearts + 1);
+      if (firstRev) x.rev = { d: td, n: x.rev?.d === dayAdd(td, -1) ? x.rev.n + 1 : 1 };
       if (init.kind === "mistakes") x.mistakes = x.mistakes.filter((k) => R.wrong.has(k));
     });
     sfx("win"); buzz("win"); confetti();

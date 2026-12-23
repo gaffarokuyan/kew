@@ -5,6 +5,7 @@ import { hasAudio } from "@/lib/audio";
 import { UNITS } from "@/lib/course";
 import { norm } from "@/lib/exercises";
 import { M, t } from "@/lib/i18n";
+import { myWords } from "@/lib/mywords";
 import { learned, useS, wordStrength } from "@/lib/store";
 import { Diamond, Juji, KilimRule } from "@/ui/art";
 import { Btn, PageHead, Spk } from "@/ui/kit";
@@ -16,7 +17,9 @@ export default function Words() {
   const lw = new Set(learned(s)); const nWeak = [...lw].filter((k) => wordStrength(k, s) < 3).length;
   const sections = useMemo(() => {
     const seen = new Set<string>(); const v = norm(q);
-    return UNITS.map((u) => ({ ku: u.ku, name: M(u.name), col: u.col, data: u.words.filter((w) => lw.has(w[0]) && !seen.has(w[0]) && (seen.add(w[0]), true) && (!weak || wordStrength(w[0], s) < 3) && (!v || norm(w[0] + " " + M(w[1])).includes(v))) })).filter((x) => x.data.length);
+    const keep = (k: string, m: string) => lw.has(k) && !seen.has(k) && (seen.add(k), true) && (!weak || wordStrength(k, s) < 3) && (!v || norm(k + " " + M(m)).includes(v));
+    const pod = { ku: t("wFromPod"), name: t("wFromPodSub"), col: "#1c8fc7", data: myWords().filter((w) => keep(w.ku, w.m)).map((w): [string, string] => [w.ku, w.m]) };
+    return [pod, ...UNITS.map((u) => ({ ku: u.ku, name: M(u.name), col: u.col, data: u.words.filter((w) => keep(w[0], w[1])).map((w): [string, string] => [w[0], w[1]]) }))].filter((x) => x.data.length);
   }, [q, s, weak]);
   if (!lw.size) return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 14, backgroundColor: th.bg }}>

@@ -19,6 +19,8 @@ import java.io.File
     val lines: List<PodLine>, val words: List<JsonArray> = emptyList(), val quiz: List<PodQuiz> = emptyList(), val gram: List<PodGap> = emptyList()) {
     fun word(i: Int, k: Int) = words[i].getOrNull(k)?.jsonPrimitive?.contentOrNull
     fun shownTitle(script: String?) = if (script == "lat" && titleLat != null) titleLat else title
+    /** Where line [i] ends: where the next one starts, or the end of the recording. */
+    fun lineEnd(i: Int, dur: Double) = lines.drop(i + 1).firstNotNullOfOrNull { it.at } ?: maxOf(0.0, dur - .2)
     fun lineAt(sec: Double) = lines.indexOfLast { it.at != null && it.at <= sec }
 }
 @Serializable data class PodManifest(val version: Int, val episodes: List<Episode>)

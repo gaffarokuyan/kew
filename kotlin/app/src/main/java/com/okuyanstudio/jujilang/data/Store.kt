@@ -39,6 +39,7 @@ const val DAY_MS = 86_400_000L
     val culture: Map<String, Long>? = null, val remind: Remind? = null, val legend: Map<String, Long> = emptyMap(), val lg: LeagueId? = null, val lgCache: JsonElement? = null, val tips: Map<String, Boolean> = emptyMap(),
     val why: String? = null, val plus: JsonElement? = null, val backup: JsonElement? = null, val `fun`: Fun = Fun(), val outfit: String? = null, val owned: List<String> = emptyList(),
     val boostUntil: Long = 0, val infUntil: Long = 0, val promo: List<String> = emptyList(),
+    /** Words saved from podcasts (all courses) and the daily review. */ val mine: List<MyWord> = emptyList(), val rev: Rev? = null,
 )
 
 fun today(): String = LocalDate.now().toString()
@@ -57,7 +58,7 @@ object Quling {
         ctx = c.applicationContext
         val raw = runCatching { file.takeIf { it.exists() }?.readText() ?: fromReactNative(ctx) }.getOrNull()
         s = raw?.let { runCatching { json.decodeFromString<State>(it) }.getOrNull() } ?: State()
-        Strings.load(ctx); Course.load(ctx, s.course, s.ckbScript ?: "both"); tick()
+        Strings.load(ctx); Course.load(ctx, s.course, s.ckbScript ?: "both"); Course.addMine(s.mine); tick()
     }
     /** First start after updating from the React Native app: take over its progress. */
     private fun fromReactNative(c: Context): String? {
@@ -71,7 +72,7 @@ object Quling {
     /** Write at once (app going to the background). */
     fun flush() { val snap = s; saving?.cancel(); io.launch { write(snap) } }
     private fun write(x: State) { runCatching { val tmp = File(ctx.filesDir, "state.tmp"); tmp.writeText(json.encodeToString(State.serializer(), x)); tmp.renameTo(file) } }
-    fun replace(x: State) { s = x; Course.load(ctx, x.course, x.ckbScript ?: "both"); update { it } }
+    fun replace(x: State) { s = x; Course.load(ctx, x.course, x.ckbScript ?: "both"); Course.addMine(s.mine); update { it } }
     fun reset() { val lang = s.lang; replace(State(lang = lang)) }
 
     fun switchCourse(id: String) {
@@ -80,7 +81,7 @@ object Quling {
             val p = x.saved[id] ?: Prog()
             x.copy(saved = x.saved - id + (x.course to Prog(x.done, x.words, x.mistakes, x.msents, x.level)), done = p.done, words = p.words, mistakes = p.mistakes, msents = p.msents, level = p.level, course = id)
         }
-        Course.load(ctx, id, s.ckbScript ?: "both")
+        Course.load(ctx, id, s.ckbScript ?: "both"); Course.addMine(s.mine)
     }
     /** Change the Soranî alphabet. Progress is keyed by the shown text, so it is re-keyed between Arabic and Latin. */
     fun setScript(m: String) {
@@ -88,7 +89,7 @@ object Quling {
         if (s.course != "ckb") return update { it.copy(ckbScript = m) }
         val f: (String) -> String = { k -> (if (toLat) Course.lat[k] else if (toAr) Course.arb[k] else null) ?: k }
         update { x -> x.copy(ckbScript = m, words = x.words.mapKeys { f(it.key) }, mistakes = x.mistakes.map(f), msents = x.msents.map(f)) }
-        Course.load(ctx, "ckb", m)
+        Course.load(ctx, "ckb", m); Course.addMine(s.mine)
     }
 
     /** Refill hearts, roll the day, spend streak freezes. Returns the streak a freeze has just saved, if any. */

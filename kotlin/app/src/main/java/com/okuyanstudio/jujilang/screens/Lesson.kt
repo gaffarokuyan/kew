@@ -36,7 +36,7 @@ enum class End { FAIL, DONE, STREAK, JUMP_PASS, JUMP_FAIL, LEGEND_PASS, LEGEND_F
 class Session(r: Route.Lesson) {
     val node = r.node?.let { Course.node[it] }; val kind = if (r.legend != null) "legend" else if (r.jump != null) "jump" else if (node != null) "node" else r.practice ?: "weak"
     val unit = (r.jump ?: r.legend)?.let { Course.unit[it] }; val practice = kind !in listOf("legend", "jump", "node"); val test = kind == "jump" || kind == "legend"
-    private val baseXp = if (kind == "speak") 15 else 10
+    private val baseXp = if (kind == "speak" || kind == "daily") 15 else 10
     var queue by mutableStateOf(build()); private set
     val total = queue.size; private val graded = queue.count { it !is Ex.New && it !is Ex.Tip }
     var done by mutableIntStateOf(0); private set; var step by mutableIntStateOf(0); private set; var verdict by mutableStateOf<Info?>(null); private set; var answer by mutableStateOf<Ans?>(null)
@@ -53,7 +53,7 @@ class Session(r: Route.Lesson) {
             val exs = Gen.learn(node).toMutableList(); val own = node.unit.words.map { it.ku }.toSet(); val due = Quling.learned(s).filter { it !in own && Quling.need(it) >= 1 }.sortedByDescending { Quling.need(it) }.take(2)
             if (due.isNotEmpty()) exs.addAll(maxOf(1, exs.size - 2), Gen.review(due, n = due.size) { Quling.strength(it) }); return exs }
         val known = Quling.learned(s); return when (kind) {
-            "sounds" -> Gen.sounds(10); "speak" -> Gen.speak(known); "mistakes" -> Gen.mistakes(s.mistakes, s.msents)
+            "daily" -> Gen.daily(); "sounds" -> Gen.sounds(10); "speak" -> Gen.speak(known); "mistakes" -> Gen.mistakes(s.mistakes, s.msents)
             "sprint" -> List(3) { Ex.Match(known.mapNotNull { Course.word[it] }.pick(5)) }
             else -> Gen.review(known.shuffled().sortedWith(compareBy({ -Quling.need(it) }, { Quling.strength(it) })).take(8), kind == "listen") { Quling.strength(it) }
         }
@@ -82,7 +82,8 @@ class Session(r: Route.Lesson) {
     }
     private fun finish() {
         Sound.stop(); val clean = mistakes == 0; val xp = baseXp + (if (clean) 5 else 0) + if (best >= 5) 3 else 0; val before = Quling.s.daily.xp; val u = node?.unit; val from = u?.let { Quling.pct(it.id) } ?: 0f; val up = Quling.addXP(xp)
-        val gems = if (practice || Quling.s.done[node?.id] == true) 0 else if (clean) 10 else 5
+        val td = today(); val firstRev = kind == "daily" && Quling.s.rev?.d != td; if (firstRev) Quling.update { it.copy(rev = Rev(td, if (it.rev?.d == dayAdd(td, -1)) it.rev.n + 1 else 1)) }
+        val gems = if (firstRev) 10 else if (practice || Quling.s.done[node?.id] == true) 0 else if (clean) 10 else 5
         Quling.update { x -> x.copy(daily = x.daily.copy(lessons = x.daily.lessons + 1), stats = x.stats.copy(lessons = x.stats.lessons + 1, perfect = x.stats.perfect + if (clean) 1 else 0), done = if (node != null) x.done + (node.id to true) else x.done, gems = x.gems + gems, hearts = if (practice) minOf(MAXH, x.hearts + 1) else x.hearts, mistakes = if (kind == "mistakes") x.mistakes.filter { it in wrong } else x.mistakes) }
         val to = u?.let { Quling.pct(it.id) } ?: 0f; val s = Quling.s
         result = Done(xp, minOf(100, first * 100 / maxOf(1, graded)), ((System.currentTimeMillis() - t0) / 1000).toInt(), gems, before < s.goal && s.daily.xp >= s.goal, up, if (u != null && to > from) Triple(u, from, to) else null)

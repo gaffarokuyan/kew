@@ -31,21 +31,21 @@ private val TABS = listOf(Tab(0, "learn", "path"), Tab(1, "podTab", "pod"), Tab(
     Column(Modifier.fillMaxSize().background(th.bg)) {
         TopBar()
         Box(Modifier.weight(1f)) { keep.SaveableStateProvider("${Nav.tab}-${s.course}") { when (Nav.tab) { 0 -> Learn(); 1 -> PodShelf(); 2 -> Practice(); 3 -> WordsTab(); else -> Profile() } } }
-        TabBar(vis, fresh)
+        val review = remember(s.words, s.rev, s.course) { s.rev?.d != today() && Quling.learned(s).size >= 4 }; TabBar(vis, fresh, review)
     }
     var away by remember { mutableIntStateOf(Play.daysAway()) }
     if (away > 0) { val take = { Play.takeBack(); Sound.sfx("chest"); Fx.confetti(); away = 0 }
         Sheet(take, center = true) { Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) { Crane(130, "excited"); Rule(accent = th.sor); Title(t("backTitle")); T(t("backText", "n" to Play.BACK_GEMS, "d" to away), F.body, 17, th.muted, 23, TextAlign.Center) }; Btn(t("backTake"), kind = Kind.Gold, icon = "gift", onClick = take) } }
 }
 /** Bottom bar with a gold lozenge that slides behind the chosen tab. */
-@Composable private fun TabBar(vis: List<Tab>, fresh: Boolean) {
+@Composable private fun TabBar(vis: List<Tab>, fresh: Boolean, review: Boolean) {
     val i = vis.indexOfFirst { it.id == Nav.tab }.coerceAtLeast(0); val x by animateFloatAsState(i.toFloat(), spring(.62f, 260f), label = "tab"); val line = th.line; val gold = th.zer
     Column(Modifier.fillMaxWidth().background(th.surface).drawBehind { drawRect(line, size = size.copy(height = 1.5f * density)) }.navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(8.dp, 0.dp, 8.dp, 7.dp).drawBehind { val cell = size.width / vis.size; val cx = cell * (x + .5f); val r = 25.5f * density
             fun loz(y: Float, c: Color) = drawPath(lozenge(cx, y, r), c, style = androidx.compose.ui.graphics.drawscope.Fill).also { drawPath(lozenge(cx, y, r), c, style = Stroke(5 * density, join = StrokeJoin.Round)) }
             scale(.86f, Offset(cx, 24 * density)) { loz(27 * density, gold.shade()); loz(23.5f * density, gold) } }) {
             vis.forEach { b -> val on = b.id == Nav.tab; Column(Modifier.weight(1f).heightIn(min = 66.dp).semantics(true) { contentDescription = t(b.label); selected = on; role = androidx.compose.ui.semantics.Role.Tab }.tap(t(b.label)) { Sound.sfx("tap"); Nav.tab = b.id }, Arrangement.Top, Alignment.CenterHorizontally) {
-                Box(Modifier.height(48.dp), Alignment.Center) { val up by animateFloatAsState(if (on) 1f else 0f, spring(.5f, 400f), label = "up"); Box(Modifier.graphicsLayer { scaleX = 1 + up * .08f; scaleY = scaleX }) { Ic(b.icon, 26, if (on) th.ctaInk else th.faint, if (on) th.zer else th.surface) }; if (b.id == 1 && fresh && !on) Diamond(11, th.sor, modifier = Modifier.align(Alignment.TopEnd).offset(6.dp, 7.dp)) }
+                Box(Modifier.height(48.dp), Alignment.Center) { val up by animateFloatAsState(if (on) 1f else 0f, spring(.5f, 400f), label = "up"); Box(Modifier.graphicsLayer { scaleX = 1 + up * .08f; scaleY = scaleX }) { Ic(b.icon, 26, if (on) th.ctaInk else th.faint, if (on) th.zer else th.surface) }; if ((b.id == 1 && fresh || b.id == 2 && review) && !on) Diamond(11, th.sor, modifier = Modifier.align(Alignment.TopEnd).offset(6.dp, 7.dp)) }
                 T(t(b.label), if (on) F.heavy else F.body, 12, if (on) th.ink else th.muted, max = 1, modifier = Modifier.clearAndSetSemantics {})
             } }
         }

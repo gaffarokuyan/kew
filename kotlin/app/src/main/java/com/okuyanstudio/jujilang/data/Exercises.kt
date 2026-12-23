@@ -45,7 +45,7 @@ object Gen {
 
     fun learn(n: Node): List<Ex> {
         val u = n.unit; val pool = u.words; val fresh = pool.slice(n.range); val prev = pool.take(n.range.first); val head = ArrayList<Ex>(); val ex = ArrayList<Ex>()
-        fresh.forEachIndexed { i, w -> if (w.ku !in Quling.s.words) head += Ex.New(w); head += if (i % 2 == 1) meanEx(w, pool) else pickEx(w, pool) }
+        fresh.forEachIndexed { i, w -> if ((Quling.s.words[w.ku]?.seen ?: 0) == 0) head += Ex.New(w); head += if (i % 2 == 1) meanEx(w, pool) else pickEx(w, pool) }
         (fresh + prev).filter { it.pic != null }.randomOrNull()?.let { w -> val o = pool.filter { it.pic != null && it.ku != w.ku }.pick(3); if (o.size >= 2) ex += Ex.Pic(w, (o + w).shuffled()) }
         val mixed = (fresh + prev.pick(2)).shuffled()
         if (voice) mixed.filter { heard(it.ku) }.take(2).forEach { ex += listenEx(it, pool) }
@@ -74,7 +74,7 @@ object Gen {
     }
     /** «Söyle bakalım»: only the meaning is shown and the learner says it. */
     fun speak(keys: List<String>, n: Int = 8): List<Ex> {
-        val ws = keys.mapNotNull { Course.word[it] }.filter { heard(it.ku) && Course.level(Course.unit[it.unit]!!) in listOf("A1", "A2") }; val known = ws.map { it.unit }.toSet()
+        val ws = keys.mapNotNull { Course.word[it] }.filter { heard(it.ku) && Course.unit[it.unit]?.let(Course::level) in listOf("A1", "A2") }; val known = ws.map { it.unit }.toSet()
         val ss = Course.units.filter { it.id in known }.flatMap { it.sents }.filter { heard(it.ku) && it.ku.split(" ").size <= 5 }
         val a = ws.pick(minOf(ws.size, n - minOf(3, ss.size)))
         return a.map { Ex.Speak(it, recall = true) } + ss.pick(n - a.size).map { Ex.Speak(Word(it.ku, it.m), sent = true, recall = true) }
@@ -82,7 +82,7 @@ object Gen {
     fun review(keys: List<String>, listenOnly: Boolean = false, n: Int = 99, strong: (String) -> Int = { 0 }): List<Ex> {
         val ws = keys.mapNotNull { Course.word[it] }; val ex = ArrayList<Ex>()
         ws.forEachIndexed { i, w ->
-            val pool = Course.unit[w.unit]!!.words; val h = voice && heard(w.ku); val pics = pool.filter { it.pic != null && it.ku != w.ku }
+            val pool = Course.unit[w.unit]?.words.orEmpty(); val h = voice && heard(w.ku); val pics = pool.filter { it.pic != null && it.ku != w.ku }
             ex += when {
                 listenOnly -> if (!h) meanEx(w, pool) else if (i % 2 == 1) Ex.Type(w, false) else listenEx(w, pool)
                 strong(w.ku) >= 2 && i % 2 == 0 -> Ex.Type(w, true)
@@ -94,6 +94,27 @@ object Gen {
         }
         if (!listenOnly && ws.size >= 4) ex += Ex.Match(ws.pick(5))
         return ex.shuffled().take(n)
+    }
+    /** What today's review is made of: words saved but never practised, then the most overdue, then missed sentences. */
+    class Plan(val fresh: List<String>, val old: List<String>, val sents: List<Pair<CUnit, Sent>>)
+    fun plan(): Plan {
+        val s = Quling.s; val lw = Quling.learned(s); val fresh = lw.filter { s.words[it]!!.seen == 0 }.take(3)
+        val old = lw.filter { s.words[it]!!.seen > 0 }.sortedWith(compareBy({ -Quling.need(it) }, { s.words[it]!!.s })).take(6 - fresh.size)
+        return Plan(fresh, old, s.msents.reversed().mapNotNull { ku -> Course.units.firstNotNullOfOrNull { u -> u.sents.firstOrNull { it.ku == ku }?.let { u to it } } }.take(3))
+    }
+    /** «Günün tekrarı»: words about to be forgotten, sentences that went wrong and a little listening. About three minutes. */
+    fun daily(): List<Ex> {
+        val p = plan(); val s = Quling.s; val lw = Quling.learned(s); val known = lw.mapNotNull { Course.word[it] }; val near = if (known.size > 5) known else Course.allWords; val own = (p.fresh + p.old).toSet()
+        val fresh = p.fresh.mapNotNull { Course.word[it] }; val head = fresh.flatMap { listOf(Ex.New(it), meanEx(it, near)) }
+        val ex = ArrayList<Ex>(fresh.map { Ex.Type(it, true) }); ex += review(p.old) { s.words[it]?.s ?: 0 }.filter { it !is Ex.Match }; p.sents.forEach { (u, x) -> ex += build(x, u) }
+        // units whose sentence stop is finished: one sentence to build when nothing went wrong lately, one to write down by ear
+        val done = Course.units.filter { s.done["${it.id}:s"] == true && it.sents.isNotEmpty() }
+        if (p.sents.isEmpty()) done.randomOrNull()?.let { ex += build(it.sents.random(), it) }
+        if (voice) {
+            done.pick(6).flatMap { it.sents }.filter { heard(it.ku) && it.ku.split(" ").size <= 5 }.randomOrNull()?.let { ex += Ex.Type(Word(it.ku, it.m), false) }
+            known.filter { it.ku !in own && heard(it.ku) }.pick(2).forEach { ex += listenEx(it, Course.unit[it.unit]?.words.orEmpty()) }
+        }
+        return head + ex.shuffled()
     }
     fun jump(u: CUnit): List<Ex> {
         val before = Course.units.take(u.index)

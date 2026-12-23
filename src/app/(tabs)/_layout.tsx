@@ -6,7 +6,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-na
 import { sfx } from "@/lib/audio";
 import { isForeign } from "@/lib/course";
 import { episodesFor, loadPods, usePodsVersion } from "@/lib/podcast";
-import { useStore } from "@/lib/store";
+import { day, learned, useStore } from "@/lib/store";
 import { t, useLang } from "@/lib/i18n";
 import { Icon } from "@/ui/icons";
 import { TopBar } from "@/ui/TopBar";
@@ -39,6 +39,7 @@ export default function TabsLayout() {
   const th = useTheme(); const ins = useSafeAreaInsets(); useLang(); usePodsVersion();
   const course = useStore((s) => s.course); const heard = useStore((s) => s.pods);
   useEffect(() => { loadPods(); }, []);
+  const review = useStore((s) => s.rev?.d !== day() && learned(s).length >= 4);
   const [barW, setBarW] = useState(0);
   const foreign = isForeign(course) && !episodesFor(course).length; // a foreign course shows Podcast once it has episodes
   const fresh = foreign ? 0 : episodesFor(course).filter((e) => e.audio && !heard[e.id]).length;
@@ -58,6 +59,7 @@ export default function TabsLayout() {
                 <View style={{ height: 42, justifyContent: "center" }}>
                   <Ic size={26} color={on ? th.ctaInk : th.faint} bg={on ? th.zer : th.surface} />
                   {r.name === "listen" && fresh > 0 && !on ? <View accessibilityLabel={t("podNew", { n: fresh })} style={{ position: "absolute", top: 5, right: -5, minWidth: 13, height: 13, borderRadius: 7, backgroundColor: th.sor, borderWidth: 2, borderColor: th.surface }} /> : null}
+                  {r.name === "practice" && review && !on ? <View accessibilityLabel={t("revTitle")} style={{ position: "absolute", top: 5, right: -5, width: 13, height: 13, borderRadius: 7, backgroundColor: th.sor, borderWidth: 2, borderColor: th.surface }} /> : null}
                 </View>
                 <Text style={{ fontFamily: on ? F.bodyHeavy : F.body, fontSize: 12, color: on ? th.ink : th.muted }}>{t(tab.label)}</Text>
               </Pressable>

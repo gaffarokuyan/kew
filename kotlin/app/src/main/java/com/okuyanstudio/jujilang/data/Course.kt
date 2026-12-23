@@ -85,6 +85,16 @@ object Course {
         rev++
     }
 
+    /** How a saved word is written in the script on screen. */
+    fun shown(w: MyWord) = if (script == "lat" && w.lat != null) w.lat else w.ku
+    /** Adds words saved from podcasts to the active course (no unit: they are not part of the path). */
+    fun addMine(l: List<MyWord>) {
+        val mine = l.filter { it.c == id }; if (mine.isEmpty()) return
+        if (id == "ckb") { val p = mine.mapNotNull { w -> w.lat?.let { w.ku to it } }; lat = p.toMap() + lat; arb = p.associate { (a, b) -> b to a } + arb }
+        word = LinkedHashMap(word).apply { mine.forEach { w -> val k = shown(w); putIfAbsent(k, Word(k, w.m)) } }
+    }
+    fun dropMine(ku: String) { if (word[ku]?.unit == "") word = word - ku }
+
     /** Stops of a unit: words in groups of four (a last group of one joins the one before), sentences, story, chest. */
     private fun stops(u: CUnit): List<Node> {
         val chunks = u.words.indices.chunked(4).map { it.first()..it.last() }.toMutableList()

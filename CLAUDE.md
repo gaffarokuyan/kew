@@ -58,6 +58,7 @@ src/lib/
   speech.ts         Konuşma alıştırması: kayıt → Supabase "juji-stt" → kurdishtts STT (XHR ile, expo/fetch FormData göndermiyor)
   plus.ts           Juji Plus anahtarı: PLUS_ENABLED=false iken hiçbir şey kilitli değil ve Plus'a giriş noktası görünmez. Açmadan önce: Play ödeme hesabı, juji_plus_monthly/yearly (7 gün deneme) abonelikleri, RevenueCat (dev/EAS build), sunucu doğrulaması. Kilitler: sınırsız can (lesson.tsx), podcast indirme (episode.tsx)
   fun.ts            Oyun yardımcıları: günün meydan okuması (todayChal: rain≥10 / hang≥3 / role≥3, sırayla), funResult, openChest (15–40 elmas, %20 seri dondurma), geri dönüş hediyesi (2+ gün yoksa +30 elmas ve dolu can, src/ui/Comeback.tsx, sekmelerde)
+  mywords.ts        Podcast'ten kaydedilen kelimeler: metni parçalara böler (chunks, Kurmancî/İngilizce ekleri tanır), saveWord/dropWord. Kayıtlar store.mine'da (bütün kurslar ortak, asıl yazım + lat); course.ts addMine() bunları WORD tablosuna unit:"" ile ekler, bu yüzden UNIT[w.unit] her yerde boş gelebilir
   example.ts        exampleFor(ku): kelimenin geçtiği en kısa örnek cümle (önce kendi ünitesi; Kurmancî ekleri -a/-ê/-ên/-an/-ek… kabul). Yeni kelime kartı ve kelime kartlarında
   podcast.ts        Podcast şeması + uzaktan manifest (gh-pages/podcasts.json, yüksek version kazanır)
   kilim.ts          8 motif (ilmek ilmek bitmap: göz, koçboynuzu, su yolu, muska, yıldız, tarak, bereket, pıtrak; ünite sırasına göre), bandPaths, unitPct, loom(). Durum saklamaz, s.done'dan türetilir
@@ -67,6 +68,8 @@ src/ui/             Tema, ikonlar, maskot çizimleri, ortak bileşenler, TopBar 
   CourseBadge.tsx   Kurs rozeti (renkli kilim baklavası + KU/SO/KI/EN/DE) ve CourseRow; üst bar, ayarlar, profil
   Kilim.tsx         KilimBand (from→pct dokuma animasyonu), Loom, KilimCard (profil), WovenNow (ders/hikâye sonu), KilimPoster
   Sky.tsx           Öğren yolunun arkası: saate göre güneş (koyu modda ay ve yıldız), dağlar, ara sıra uçan turnalar (hareketi azalt açıksa yok)
+  LinePlayer.tsx    Podcast'te «Cümle cümle»: useLines (say = cümleden sonra durup kullanıcıyı bekler, loop = aynı cümleyi tekrarlar), TurnBar
+  WordSheet.tsx     Podcast metninde dokunulan kelimenin anlamı + «Tekrar listeme ekle»
   Speaker.tsx       Ayakta duran konuşan karakterler (Person, CHARS renkleriyle) ve GlossText: kelimeye dokununca anlamı (WORD'den, en uzun 3 kelimelik ifade önce)
 src/content/
   course.json course_zza.json course_ckb.json   Kurs içerikleri
@@ -193,6 +196,7 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - Tasarım: Quling paleti + kilim motifleri (sarı/kırmızı kilim ayraçları, köşesi küçük yuvarlatılmış kartlar). İkonlar `jujiSvg` ile üretilir (rsvg-convert).
 - Karolar (Aralık 2026, kullanıcının siyah-altın sorusu üzerine): siyah yerine lacivert + altın kenar, alttan koyu altın gölge (`th.tile/tileInk/tileRim/tileEdge`). Yalnızca kelime/harf karolarında (cümle kurma, kelime kartı ön yüzü); ana butonlar sarı kalır.
 - Aralık 2026 tasarım turu: alt barda seçili sekmenin arkasında kayan sarı baklava; üst barda beyaz sayaç kutuları; Öğren'de duraklar arası dokuma ip (altın = biten); Pratik gruplu (Oyna = renkli karolar; Tekrar et / Dinle ve oku / Keşfet = liste kartları); arayüzde emoji yerine `Icon`. Açılan bütün ekranların başlığı `ScreenHead` (kapat solda).
+- **«Günün tekrarı» (Aralık 2026)** (`/lesson?practice=daily`, genDaily/dailyPlan): Pratik'in en üstünde; en çok 6 kelime (kaydedilip hiç çalışılmamışlar önce), 3 yanlış cümle, kısa dinleme, ~3 dk. Günde ilk kez bitince +10 elmas ve gün sayısı (`store.rev`); yapılmadıysa Pratik sekmesinde kırmızı nokta.
 - «Söyle bakalım» (`/lesson?practice=speak`, genSpeak): yalnızca anlam görünür, kullanıcı Kürtçesini söyler; yalnız Kurmancî. "Anlıyorum ama konuşamıyorum" diyenler için.
 - Kotlin'e geçiş soruldu; öneri: React Native'de kalınsın (animasyonlar zaten yerel iş parçacığında, tek kod Android/iPhone/web). Ana ekran widget'ı gerekirse yalnız o parça Kotlin.
 - Profil: son 5 hafta takvimi (kilim baklavaları, hedefe yakınlığa göre altın dolgu).
@@ -223,4 +227,5 @@ Kullanıcının isteğiyle uygulamanın tamamı Kotlin'le de yazıldı. React Na
 - Test: `./gradlew :app:recordRoborazziDebug` → `LogicTest` (kurslar, ders oturumu, seri, canlar, metin anahtarları) ve `ShotTest` (her ekran açık/koyu, `app/build/shots/`). Yeni ekran = `SHOTS`'a satır, dokunma gerekiyorsa `STEPS`.
 - Maven Central 404/429 verirse: `~/.gradle/init.d/` içinde depo adresini `https://maven-central.storage-download.googleapis.com/maven2/` yap.
 - **Gerçek telefonda henüz denenmedi:** mikrofonla konuşma, bildirim, paylaşma, podcast çalma/indirme, eski uygulamadan ilerleme aktarma.
+- «Günün tekrarı», kelime kaydetme ve «Cümle cümle» iki uygulamada da var: `data/MyWords.kt`, `Gen.daily/plan`, `Pod` (LineMode). Durum alanları `mine` ve `rev` ortak; birine alan eklersen diğerine de ekle. Podcast'teki sahte çalar (ShadowMediaPlayer) sona yakınken seek+start yapılınca hemen biter; bu yalnızca testte olur.
 - Henüz taşınmayan: Juji Plus ekranı (zaten kapalı).

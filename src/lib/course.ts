@@ -100,6 +100,16 @@ export function loadCourse(id: CourseId, script: Script = "both") {
   META.rev++;
 }
 loadCourse("kmr");
+/** A word the learner saved from a podcast episode: always the original spelling, plus Latin for Soranî. */
+export type MyWord = { ku: string; m: string; lat?: string; c: CourseId; ep: string };
+/** Adds saved words to the active course's tables (no unit: they are not part of the path). */
+export function addMine(list: MyWord[] | undefined) {
+  for (const w of list ?? []) {
+    if (w.c !== COURSE) continue;
+    if (w.lat && w.c === "ckb") { LAT[w.ku] ??= w.lat; ARB[w.lat] ??= w.ku; }
+    const k = SCRIPT === "lat" && w.lat ? w.lat : w.ku; if (!WORD[k]) WORD[k] = { ku: k, m: w.m, pic: null, unit: "" };
+  }
+}
 /** Number of distinct words in the active course. */
 export const uniqueWords = () => META.unique;
 /** First unit of a level (undefined if the level is not in the content). */

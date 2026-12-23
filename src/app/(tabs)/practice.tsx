@@ -6,6 +6,7 @@ import { SAYINGS, isForeign } from "@/lib/course";
 import { M, t } from "@/lib/i18n";
 import { day, dayAdd, dueScore, learned, update, useS, wordStrength } from "@/lib/store";
 import { courseId, UNITS } from "@/lib/course";
+import { dailyPlan } from "@/lib/exercises";
 import { weekCard } from "@/lib/culture";
 import { myRank, TIERS } from "@/lib/league";
 import { gameWords, openChest, roles, todayChal } from "@/lib/fun";
@@ -48,6 +49,7 @@ export default function Practice() {
     { id: "combo", tx: t("qCombo"), v: d.bestCombo, max: 5, g: 20, ic: <Icon.fire size={26} color={th.fire} /> },
   ];
   const lgRank = s.lgCache ? myRank(s.lgCache) : 0;
+  const plan = lw.length >= 4 ? dailyPlan() : null, revDone = s.rev?.d === day(), revDays = s.rev && s.rev.d >= dayAdd(day(), -1) ? s.rev.n : 0;
   const gw = gameWords(s).length; const chal = todayChal(); const td = day();
   const chalDone = s.fun?.chal === td, chalClaimed = s.fun?.claimed === td;
   const chalTx = t(chal.k === "rain" ? "chalRain" : chal.k === "hang" ? "chalHang" : "chalRole", { n: chal.goal });
@@ -87,6 +89,23 @@ export default function Practice() {
     <ScrollView style={{ backgroundColor: th.bg }} contentContainerStyle={{ padding: 18, paddingBottom: 32, gap: 22, maxWidth: 560, width: "100%", alignSelf: "center" }}>
       <PageHead title={t("practice")} lead={t("practiceLead")} />
 
+      {/* Today's review: the one thing worth doing here every day, so it comes first. */}
+      {plan ? (
+        <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderColor: revDone ? th.kesk : th.zer, backgroundColor: revDone ? th.keskSoft : th.surface, padding: 16, gap: 14 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+            <View style={{ width: 58, height: 58, alignItems: "center", justifyContent: "center" }}>
+              <View style={{ position: "absolute", width: 42, height: 42, borderRadius: 11, transform: [{ rotate: "45deg" }], backgroundColor: revDone ? th.kesk : th.zer }} />
+              <View style={{ zIndex: 1 }}>{revDone ? <Icon.check size={24} color="#fff" /> : <Icon.redo size={26} color={th.ctaInk} />}</View>
+            </View>
+            <View style={{ flex: 1, gap: 3 }}>
+              <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 29, color: th.ink }}>{t("revTitle")}</Text>
+              <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 20, color: revDone ? th.ink : th.muted }}>{revDone ? t("revDone") : t(plan.sents.length ? "revSub" : "revSubW", { w: plan.fresh.length + plan.old.length, s: plan.sents.length })}</Text>
+              {revDays > 1 ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.fire }}>{t("revStreak", { n: revDays })}</Text> : null}
+            </View>
+          </View>
+          <Btn title={t(revDone ? "revAgain" : "revStart")} kind={revDone ? "ghost" : "primary"} onPress={() => router.push(drill("daily"))} />
+        </View>) : null}
+
       {/* Today's challenge: one game a day, a chest when it is done. */}
       <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderColor: chalDone ? th.zer : th.line2, backgroundColor: chalDone ? th.zerSoft : th.surface, padding: 16, gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
@@ -99,7 +118,7 @@ export default function Practice() {
         </View>
         {chalClaimed ? <Text style={{ fontFamily: F.bodySemi, color: th.muted, textAlign: "center" }}>{t("chalDone")}</Text>
           : chalDone ? <Btn title={t("chalOpen")} kind="gold" icon={<Icon.gift size={20} color="#2E1F00" />} onPress={claimChest} />
-          : <Btn title={t("chalPlay")} onPress={goChal} disabled={chal.k !== "role" && gw < 6} />}
+          : <Btn title={t("chalPlay")} kind={plan && !revDone ? "sky" : "primary"} onPress={goChal} disabled={chal.k !== "role" && gw < 6} />}
       </View>
 
       {/* Today: the daily goal and the quests in one place. */}

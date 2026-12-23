@@ -63,4 +63,36 @@ class LogicTest {
         val inIf = Regex("\\bt\\((?:if|when)[^\\n]{0,160}?\\)").findAll(src).flatMap { Regex("\"([a-z][A-Za-z0-9]{3,})\"").findAll(it.value).map { m -> m.groupValues[1] } }.toSet(); println("dynamic keys not found: " + inIf.filter { !Strings.has(it) })
         val ics = (Regex("\\bIc\\(\"([a-z0-9]+)\"").findAll(src) + Regex("icon = \"([a-z0-9]+)\"").findAll(src) + Regex("IconBtn\\(\"([a-z0-9]+)\"").findAll(src)).map { it.groupValues[1] }.toSet(); ics.forEach { Art["i.$it"] } }
     @Test fun everySceneArtParses() { Quling.switchCourse("kmr"); Play.roles.forEach { Art["p.${it.npc}"] }; listOf("idle", "happy", "excited", "sad", "blink").forEach { Art["q.$it"] } }
+    @Test fun dailyReviewMixesSavedWordsMistakesAndListening() {
+        know(0, 1, 2); val u = Course.units[1]; val e = Podcasts.of("kmr").first(); assertTrue(MyWords.save(Known("mijar", "konu|topic|Thema"), e)); assertFalse(MyWords.save(Known("mijar", "konu"), e))
+        Quling.update { it.copy(done = it.done + ("${u.id}:s" to true), msents = listOf(u.sents[0].ku)) }
+        val ex = Gen.daily(); ex.forEach { check(it, "daily") }; assertTrue("${ex.size}", ex.size in 8..14); assertEquals("mijar", (ex[0] as Ex.New).w.ku); assertTrue(ex.any { it is Ex.Build && it.ans == u.sents[0].ku }); assertTrue(ex.any { it is Ex.Listen || it is Ex.Type && !it.recall })
+        val l = Session(Route.Lesson(practice = "daily")); val gems = Quling.s.gems; var i = 0; while (l.end == null && i++ < 200) { val x = l.ex!!; if (x !is Ex.New && x !is Ex.Tip) l.judge(answer(x, true)); l.next() }
+        assertEquals(End.DONE, l.end); assertEquals(Rev(today(), 1), Quling.s.rev); assertEquals(gems + 10, Quling.s.gems); assertTrue(Quling.s.words["mijar"]!!.seen > 0)
+        Quling.update { it.copy(rev = Rev(dayAdd(today(), -1), 4)) }; val m = Session(Route.Lesson(practice = "daily")); i = 0; while (m.end == null && i++ < 200) { val x = m.ex!!; if (x !is Ex.New && x !is Ex.Tip) m.judge(answer(x, true)); m.next() }; assertEquals(5, Quling.s.rev!!.n)
+    }
+    @Test fun savedWordsSurviveCourseScriptAndRestart() {
+        Quling.switchCourse("ckb"); val e = Podcasts.of("ckb").first { x -> MyWords.of(x).any { it.ku !in Course.word } }; val w = MyWords.of(e).first { it.ku !in Course.word }; val lat = e.word(MyWords.of(e).indexOfFirst { it.ku == w.ku }, 2)!!
+        assertTrue(MyWords.save(w, e)); assertTrue(w.ku in Quling.learned()); assertEquals(lat, Course.latin(w.ku))
+        Quling.setScript("lat"); assertTrue(lat in Quling.learned()); assertTrue(MyWords.isMine(lat)); Quling.setScript("both"); assertTrue(w.ku in Quling.learned())
+        Quling.switchCourse("kmr"); assertFalse(w.ku in Course.word); Quling.switchCourse("ckb"); assertTrue(w.ku in Quling.learned())
+        val raw = Quling.json.encodeToString(State.serializer(), Quling.s); Quling.replace(State(lang = "tr")); Quling.replace(Quling.json.decodeFromString(raw)); assertTrue(w.ku in Quling.learned()); Gen.review(Quling.learned()).forEach { check(it, "ckb") }; Gen.speak(Quling.learned())
+        MyWords.drop(w.ku); assertFalse(w.ku in Quling.learned()); assertFalse(w.ku in Course.word); assertTrue(Quling.s.mine.isEmpty())
+    }
+    @Test fun everyTranscriptLineIsCutWithoutLoss() {
+        for (id in listOf("kmr", "ckb", "eng", "deu")) { Quling.switchCourse(id); var known = 0; for (e in Podcasts.of(id)) { val own = MyWords.of(e); for (l in e.lines) { val c = MyWords.chunks(l.t, own); assertEquals(l.t.trim().split(Regex("\\s+")).joinToString(" "), c.joinToString(" ") { it.s }); known += c.count { it.w != null } } }; assertTrue("$id $known", known > 100) }
+        Quling.switchCourse("kmr"); assertEquals("mêvan", MyWords.chunks("Mêvanê me", emptyList())[0].w!!.ku); assertNull(MyWords.chunks("heftan", emptyList())[0].w)
+    }
+    @Test fun lineByLineStopsAtEveryLineAndGoesOn() {
+        val e = Podcasts.of("kmr").first(); val at = e.lines.map { it.at!! }; val ds = org.robolectric.shadows.util.DataSource.toDataSource(e.audio!!); org.robolectric.shadows.ShadowMediaPlayer.addMediaInfo(ds, org.robolectric.shadows.ShadowMediaPlayer.MediaInfo((e.dur!! * 1000).toInt(), 10))
+        val go = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main); val p = Pod(e, go); fun run(ms: Long) = org.robolectric.shadows.ShadowLooper.idleMainLooper(ms, java.util.concurrent.TimeUnit.MILLISECONDS)
+        p.set(LineMode.SAY); fun st() = "on=${p.on} pos=${p.pos} line=${p.line} gap=${p.gap?.ms} busy=${p.busy} at=$at"
+        run(500); assertTrue(st(), p.on); assertEquals(0, p.line)
+        val len = ((at[1] - at[0]) * 1000).toLong(); run(len); assertFalse(st(), p.on); assertTrue(p.gap!!.say); assertTrue(p.active); assertTrue("${p.pos}", p.pos < at[1]); run(p.gap!!.ms); assertEquals(1, p.line); assertTrue(p.on)
+        p.step(1); run(300); assertEquals(2, p.line); assertTrue("${p.pos}", p.pos >= at[2] - .05); p.pause(); run(20000); assertFalse(p.on); assertEquals(2, p.line)
+        p.set(LineMode.LOOP); run(((at[3] - at[2]) * 1000).toLong() + 100); assertFalse(p.gap!!.say); run(800); assertEquals(2, p.line); assertTrue(p.on)
+        p.playLine(e.lines.lastIndex); p.set(LineMode.SAY); run(60000); assertFalse(st(), p.active)
+        p.set(LineMode.OFF); p.seek(0f); run(50) // the fake player ends at once when a seek away from the end is still pending
+        p.from(0); run(((at[2] - at[0]) * 1000).toLong()); assertTrue(st(), p.on); p.release()
+    }
 }
