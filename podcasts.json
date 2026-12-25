@@ -1,36 +1,36 @@
 {
- "version": 23,
+ "version": 27,
  "episodes": [
   {
    "id": "kmr-a1-01",
    "course": "kmr",
    "lvl": "A1",
    "n": 1,
-   "title": "Silav, ez Juji me!",
-   "name": "Merhaba, ben Juji!|Hi, I am Juji!|Hallo, ich bin Juji!",
+   "title": "Silav, ez Quling me!",
+   "name": "Merhaba, ben Quling!|Hi, I am Quling!|Hallo, ich bin Quling!",
    "sub": "Selamlaşma ve tanışma|Greetings and introductions|Begrüßung und Vorstellung",
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-01.mp3",
    "lines": [
     {
-     "s": "Juji",
-     "t": "Silav hevalno! Ez Juji me. Ev podkasta me ye.",
-     "m": "Merhaba arkadaşlar! Ben Juji. Bu bizim podcastimiz.|Hi friends! I am Juji. This is our podcast.|Hallo Freunde! Ich bin Juji. Das ist unser Podcast.",
+     "s": "Quling",
+     "t": "Silav hevalno! Ez Quling me. Ev podkasta me ye.",
+     "m": "Merhaba arkadaşlar! Ben Quling. Bu bizim podcastimiz.|Hi friends! I am Quling. This is our podcast.|Hallo Freunde! Ich bin Quling. Das ist unser Podcast.",
      "at": 0.6
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro mêvanê me Rojda ye. Silav Rojda!",
      "m": "Bugün konuğumuz Rojda. Merhaba Rojda!|Today our guest is Rojda. Hi Rojda!|Heute ist Rojda unser Gast. Hallo Rojda!",
      "at": 5.1
     },
     {
      "s": "Rojda",
-     "t": "Silav Juji! Tu çawa yî?",
-     "m": "Merhaba Juji! Nasılsın?|Hi Juji! How are you?|Hallo Juji! Wie geht es dir?",
+     "t": "Silav Quling! Tu çawa yî?",
+     "m": "Merhaba Quling! Nasılsın?|Hi Quling! How are you?|Hallo Quling! Wie geht es dir?",
      "at": 8.78
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ez baş im, spas. Tu çawa yî?",
      "m": "İyiyim, teşekkürler. Sen nasılsın?|I am fine, thanks. How are you?|Mir geht es gut, danke. Und dir?",
      "at": 11.53
@@ -42,7 +42,7 @@
      "at": 14.8
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu xwendekar î?",
      "m": "Öğrenci misin?|Are you a student?|Bist du Studentin?",
      "at": 17.76
@@ -54,7 +54,7 @@
      "at": 19.53
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu kîjan zimanan dizanî?",
      "m": "Hangi dilleri biliyorsun?|Which languages do you know?|Welche Sprachen kannst du?",
      "at": 23.74
@@ -66,7 +66,7 @@
      "at": 26.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Pir baş! Spas ji bo hatina te, Rojda.",
      "m": "Çok güzel! Geldiğin için teşekkürler, Rojda.|Very good! Thanks for coming, Rojda.|Sehr gut! Danke, dass du gekommen bist, Rojda.",
      "at": 30.51
@@ -78,7 +78,7 @@
      "at": 34.63
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Oxir be! Heta podkasta din, xatirê we.",
      "m": "Güle güle! Bir sonraki podcaste kadar hoşça kalın.|Goodbye! Until the next podcast, take care.|Auf Wiedersehen! Bis zum nächsten Podcast.",
      "at": 37.47
@@ -149,7 +149,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav! Îro Azad bi me re ye. Azad, malbata te çend kes e?",
      "m": "Merhaba! Bugün Azad bizimle. Azad, ailen kaç kişi?|Hi! Today Azad is with us. Azad, how many people are in your family?|Hallo! Heute ist Azad bei uns. Azad, wie groß ist deine Familie?",
      "at": 0.6
@@ -167,7 +167,7 @@
      "at": 8.44
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Navê xwişka te çi ye?",
      "m": "Kız kardeşinin adı ne?|What is your sister's name?|Wie heißt deine Schwester?",
      "at": 13.71
@@ -179,7 +179,7 @@
      "at": 16.29
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Birayê te mezin e an biçûk e?",
      "m": "Erkek kardeşin büyük mü küçük mü?|Is your brother older or younger?|Ist dein Bruder älter oder jünger?",
      "at": 19.77
@@ -191,7 +191,7 @@
      "at": 23.18
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Hûn li ku dijîn?",
      "m": "Siz nerede yaşıyorsunuz?|Where do you live?|Wo wohnt ihr?",
      "at": 26.88
@@ -203,7 +203,7 @@
      "at": 29.0
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Kalikê te jî bi we re dijî?",
      "m": "Deden de sizinle mi yaşıyor?|Does your grandfather live with you too?|Wohnt dein Opa auch bei euch?",
      "at": 33.44
@@ -215,7 +215,7 @@
      "at": 36.09
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Malbateke xweş! Spas Azad.",
      "m": "Güzel bir aile! Teşekkürler Azad.|A lovely family! Thanks, Azad.|Eine schöne Familie! Danke, Azad.",
      "at": 40.75
@@ -286,7 +286,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-03.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro em li sûka Amedê ne. Dengê sûkê tê!",
      "m": "Bugün Amed çarşısındayız. Çarşının sesi geliyor!|Today we are at the Amed market. You can hear the market!|Heute sind wir auf dem Markt in Amed. Man hört den Markt!",
      "at": 0.6
@@ -346,7 +346,7 @@
      "at": 30.4
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Gotinên vê podkastê: bi çiqas e, kîlo, teze, şîrîn. Hûn dikarin li sûkê bi kar bînin!",
      "m": "Bu bölümün sözleri: ne kadar, kilo, taze, tatlı. Çarşıda kullanabilirsiniz!|Words of this episode: how much, kilo, fresh, sweet. Use them at the market!|Wörter dieser Folge: wie viel, Kilo, frisch, süß. Benutzt sie auf dem Markt!",
      "at": 33.1
@@ -417,19 +417,19 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-04.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Sibe baş! Ez birçî me. Dema taştê ye!",
      "m": "Günaydın! Acıktım. Kahvaltı zamanı!|Good morning! I am hungry. It is breakfast time!|Guten Morgen! Ich habe Hunger. Zeit fürs Frühstück!",
      "at": 0.6
     },
     {
      "s": "Dayik",
-     "t": "Juji, were! Taştê amade ye.",
-     "m": "Juji, gel! Kahvaltı hazır.|Juji, come! Breakfast is ready.|Juji, komm! Das Frühstück ist fertig.",
+     "t": "Quling, were! Taştê amade ye.",
+     "m": "Quling, gel! Kahvaltı hazır.|Quling, come! Breakfast is ready.|Quling, komm! Das Frühstück ist fertig.",
      "at": 4.99
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Li ser sifrê çi heye?",
      "m": "Sofrada ne var?|What is on the table?|Was ist auf dem Tisch?",
      "at": 8.13
@@ -441,7 +441,7 @@
      "at": 10.34
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ax, hingiv! Ez ji hingiv pir hez dikim.",
      "m": "Ah, bal! Balı çok severim.|Oh, honey! I love honey.|Oh, Honig! Ich liebe Honig.",
      "at": 15.16
@@ -453,7 +453,7 @@
      "at": 19.5
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Çay, ji kerema xwe. Bi şekir.",
      "m": "Çay lütfen. Şekerli.|Tea, please. With sugar.|Tee, bitte. Mit Zucker.",
      "at": 21.8
@@ -465,7 +465,7 @@
      "at": 24.98
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Destê te sax be, dayê. Pir xweş e!",
      "m": "Eline sağlık, anne. Çok güzel!|Bless your hands, mum. It is delicious!|Danke, Mama. Es ist köstlich!",
      "at": 27.65
@@ -477,7 +477,7 @@
      "at": 31.35
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Hûn jî bibêjin: destê te sax be! Ev gotin piştî xwarinê tê gotin.",
      "m": "Siz de söyleyin: eline sağlık! Bu söz yemekten sonra söylenir.|You say it too: destê te sax be! It is said after a meal.|Sagt es auch: destê te sax be! Man sagt es nach dem Essen.",
      "at": 34.05
@@ -507,7 +507,7 @@
    ],
    "quiz": [
     {
-     "q": "Juji ne içiyor?|What does Juji drink?|Was trinkt Juji?",
+     "q": "Quling ne içiyor?|What does Quling drink?|Was trinkt Quling?",
      "o": [
       "Şekerli çay|Tea with sugar|Tee mit Zucker",
       "Süt|Milk|Milch",
@@ -516,7 +516,7 @@
      "a": 0
     },
     {
-     "q": "Juji neyi çok seviyor?|What does Juji love?|Was liebt Juji?",
+     "q": "Quling neyi çok seviyor?|What does Quling love?|Was liebt Quling?",
      "o": [
       "Balı|Honey|Honig",
       "Peyniri|Cheese|Käse",
@@ -548,7 +548,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a1-05.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Berfîn, roja te çawa derbas dibe?",
      "m": "Berfîn, günün nasıl geçiyor?|Berfîn, how does your day go?|Berfîn, wie verläuft dein Tag?",
      "at": 0.6
@@ -566,7 +566,7 @@
      "at": 6.24
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu kengî diçî dibistanê?",
      "m": "Okula ne zaman gidersin?|When do you go to school?|Wann gehst du zur Schule?",
      "at": 10.07
@@ -578,7 +578,7 @@
      "at": 12.38
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Piştî dibistanê tu çi dikî?",
      "m": "Okuldan sonra ne yaparsın?|What do you do after school?|Was machst du nach der Schule?",
      "at": 17.56
@@ -590,7 +590,7 @@
      "at": 20.26
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Êvaran jî?",
      "m": "Akşamları da?|And in the evenings?|Und abends?",
      "at": 24.17
@@ -602,15 +602,15 @@
      "at": 26.26
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu saet çendan radizê?",
      "m": "Saat kaçta yatarsın?|What time do you go to bed?|Um wie viel Uhr gehst du schlafen?",
      "at": 30.59
     },
     {
      "s": "Berfîn",
-     "t": "Saet dehan. Şev baş, Juji!",
-     "m": "Saat onda. İyi geceler, Juji!|At ten. Good night, Juji!|Um zehn. Gute Nacht, Juji!",
+     "t": "Saet dehan. Şev baş, Quling!",
+     "m": "Saat onda. İyi geceler, Quling!|At ten. Good night, Quling!|Um zehn. Gute Nacht, Quling!",
      "at": 32.98
     }
    ],
@@ -679,13 +679,13 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-01.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Bihar hat! Hewa germ dibe û çiya kesk dibin.",
      "m": "Bahar geldi! Hava ısınıyor, dağlar yeşilleniyor.|Spring has come! It is getting warm and the mountains turn green.|Der Frühling ist da! Es wird warm und die Berge werden grün.",
      "at": 0.6
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Mêvanê me Bapîr e. Bapîr, li gund bihar çawa bû?",
      "m": "Konuğumuz dede. Dede, köyde bahar nasıldı?|Our guest is Grandpa. Grandpa, what was spring like in the village?|Unser Gast ist Opa. Opa, wie war der Frühling im Dorf?",
      "at": 4.83
@@ -703,7 +703,7 @@
      "at": 13.93
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Newroz çawa derbas dibû?",
      "m": "Newroz nasıl geçerdi?|How was Newroz celebrated?|Wie wurde Newroz gefeiert?",
      "at": 17.56
@@ -721,7 +721,7 @@
      "at": 24.72
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro jî Newroz bi heman coşê tê pîroz kirin.",
      "m": "Bugün de Newroz aynı coşkuyla kutlanıyor.|Today Newroz is still celebrated with the same joy.|Auch heute wird Newroz mit derselben Freude gefeiert.",
      "at": 29.7
@@ -733,7 +733,7 @@
      "at": 33.37
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Newroza we pîroz be!",
      "m": "Newrozunuz kutlu olsun!|Happy Newroz!|Frohes Newroz!",
      "at": 37.85
@@ -804,7 +804,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Azad, tu hefteya borî çûbû Wanê. Rêwîtî çawa bû?",
      "m": "Azad, geçen hafta Wana gitmiştin. Yolculuk nasıldı?|Azad, you went to Wan last week. How was the trip?|Azad, du warst letzte Woche in Wan. Wie war die Reise?",
      "at": 0.6
@@ -816,7 +816,7 @@
      "at": 5.1
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Te li Wanê çi dît?",
      "m": "Wanda ne gördün?|What did you see in Wan?|Was hast du in Wan gesehen?",
      "at": 9.83
@@ -834,7 +834,7 @@
      "at": 16.72
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Te taştêya Wanê xwar?",
      "m": "Wan kahvaltısını yedin mi?|Did you eat a Wan breakfast?|Hast du ein Wan-Frühstück gegessen?",
      "at": 19.62
@@ -846,7 +846,7 @@
      "at": 21.88
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu li ku mayî?",
      "m": "Nerede kaldın?|Where did you stay?|Wo hast du übernachtet?",
      "at": 27.02
@@ -858,7 +858,7 @@
      "at": 28.76
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu dîsa diçî?",
      "m": "Yine gidecek misin?|Will you go again?|Fährst du wieder hin?",
      "at": 32.68
@@ -935,7 +935,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-03.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro em li nexweşxaneyê ne. Rojda nexweş e.",
      "m": "Bugün hastanedeyiz. Rojda hasta.|Today we are at the hospital. Rojda is ill.|Heute sind wir im Krankenhaus. Rojda ist krank.",
      "at": 0.6
@@ -995,7 +995,7 @@
      "at": 31.48
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Derbas be, Rojda! Gava kesek nexweş be, em dibêjin: derbas be.",
      "m": "Geçmiş olsun, Rojda! Biri hasta olunca «derbas be» deriz.|Get well, Rojda! When someone is ill, we say «derbas be».|Gute Besserung, Rojda! Wenn jemand krank ist, sagen wir «derbas be».",
      "at": 34.81
@@ -1066,7 +1066,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-04.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro mijara me dengbêj in. Bapîr, dengbêj kî ne?",
      "m": "Bugünün konusu dengbêjler. Dede, dengbêjler kimdir?|Today's topic is dengbêj. Grandpa, who are the dengbêj?|Unser Thema heute: Dengbêj. Opa, wer sind die Dengbêj?",
      "at": 0.6
@@ -1078,7 +1078,7 @@
      "at": 5.09
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Stranên wan li ser çi ne?",
      "m": "Şarkıları ne hakkında?|What are their songs about?|Worüber singen sie?",
      "at": 11.43
@@ -1096,7 +1096,7 @@
      "at": 19.11
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Dengbêj stranan ji ku hîn dibûn?",
      "m": "Dengbêjler şarkıları nereden öğrenirdi?|Where did dengbêj learn their songs?|Wo lernten die Dengbêj ihre Lieder?",
      "at": 26.09
@@ -1108,7 +1108,7 @@
      "at": 29.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Îro jî dengbêj hene?",
      "m": "Bugün de dengbêj var mı?|Are there still dengbêj today?|Gibt es heute noch Dengbêj?",
      "at": 36.01
@@ -1120,7 +1120,7 @@
      "at": 38.39
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Gava hûn biçin Amedê, serdana Mala Dengbêjan bikin!",
      "m": "Amede giderseniz Dengbêjler Evini ziyaret edin!|If you go to Amed, visit the House of Dengbêj!|Wenn ihr nach Amed fahrt, besucht das Haus der Dengbêj!",
      "at": 44.11
@@ -1191,7 +1191,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-05.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Havîn nêzîk e! Berfîn, Azad, planên we çi ne?",
      "m": "Yaz yaklaşıyor! Berfîn, Azad, planlarınız ne?|Summer is near! Berfîn, Azad, what are your plans?|Der Sommer kommt! Berfîn, Azad, was habt ihr vor?",
      "at": 0.6
@@ -1203,7 +1203,7 @@
      "at": 5.34
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Tu ê çi bikî li gund?",
      "m": "Köyde ne yapacaksın?|What will you do in the village?|Was wirst du im Dorf machen?",
      "at": 10.4
@@ -1221,7 +1221,7 @@
      "at": 16.18
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Pir baş! Hûn ê biçin deryayê jî?",
      "m": "Çok güzel! Denize de gidecek misiniz?|Great! Will you go to the sea too?|Super! Fahrt ihr auch ans Meer?",
      "at": 20.24
@@ -1239,19 +1239,19 @@
      "at": 27.85
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ez ê jî her hefte podkasteke nû çêkim. Hûn ê guhdarî bikin?",
      "m": "Ben de her hafta yeni bir podcast yapacağım. Dinleyecek misiniz?|And I will make a new podcast every week. Will you listen?|Und ich mache jede Woche einen neuen Podcast. Hört ihr zu?",
      "at": 32.38
     },
     {
      "s": "Azad",
-     "t": "Bê guman, Juji!",
-     "m": "Elbette, Juji!|Of course, Juji!|Natürlich, Juji!",
+     "t": "Bê guman, Quling!",
+     "m": "Elbette, Quling!|Of course, Quling!|Natürlich, Quling!",
      "at": 37.1
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Havîneke xweş ji we re! Bi xatirê we.",
      "m": "Size güzel bir yaz! Hoşça kalın.|Have a nice summer! Goodbye.|Einen schönen Sommer! Tschüss.",
      "at": 39.68
@@ -1322,7 +1322,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-a2-06.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav hevalno! Îro em li otogara Amedê ne. Hêvî dixwaze biçe Wanê.",
      "m": "Merhaba arkadaşlar! Bugün Amed otogarındayız. Hêvî Wan'a gitmek istiyor.|Hi friends! Today we are at the Amed bus station. Hêvî wants to go to Wan.|Hallo Freunde! Heute sind wir am Busbahnhof von Amed. Hêvî möchte nach Wan fahren.",
      "at": 0.5
@@ -1388,7 +1388,7 @@
      "at": 45.11
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "We bihîst? Bilêt, kursî, platform, rêwîtî. Rêwîtiya we jî xweş be! Bi xatirê we!",
      "m": "Duydunuz mu? Bilet, koltuk, peron, yolculuk. Sizin de yolculuğunuz güzel olsun! Hoşça kalın!|Did you hear? Ticket, seat, platform, trip. Have a nice trip too! Goodbye!|Habt ihr gehört? Fahrkarte, Sitz, Bussteig, Reise. Gute Reise auch euch! Tschüss!",
      "at": 49.02
@@ -1459,13 +1459,13 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b1-01.mp3",
    "lines": [
     {
-     "s": "Juji",
-     "t": "Silav hevalno! Ez Juji me, û ev podkasta asta B1 ye. Îro du mêvanên me hene: Bapîr û Dapîr!",
-     "m": "Merhaba arkadaşlar! Ben Juji, bu da B1 seviyesi podcasti. Bugün iki konuğumuz var: Dede ve Nine!|Hi friends! I am Juji, and this is the B1 podcast. Today we have two guests: Grandpa and Grandma!|Hallo Freunde! Ich bin Juji, und das ist der B1-Podcast. Heute haben wir zwei Gäste: Opa und Oma!",
+     "s": "Quling",
+     "t": "Silav hevalno! Ez Quling me, û ev podkasta asta B1 ye. Îro du mêvanên me hene: Bapîr û Dapîr!",
+     "m": "Merhaba arkadaşlar! Ben Quling, bu da B1 seviyesi podcasti. Bugün iki konuğumuz var: Dede ve Nine!|Hi friends! I am Quling, and this is the B1 podcast. Today we have two guests: Grandpa and Grandma!|Hallo Freunde! Ich bin Quling, und das ist der B1-Podcast. Heute haben wir zwei Gäste: Opa und Oma!",
      "at": 0.5
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Bapîr, dema tu ciwan bûyî, havîn li gundê we çawa derbas dibûn?",
      "m": "Dede, sen gençken köyünüzde yazlar nasıl geçerdi?|Grandpa, when you were young, how did summers go in your village?|Opa, wie verliefen die Sommer in eurem Dorf, als du jung warst?",
      "at": 9.23
@@ -1483,7 +1483,7 @@
      "at": 20.01
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Hûn çiqas li wir diman?",
      "m": "Orada ne kadar kalırdınız?|How long did you stay there?|Wie lange bliebt ihr dort?",
      "at": 26.09
@@ -1501,7 +1501,7 @@
      "at": 33.44
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ma tiştek heye ku hûn niha bêriya wî dikin?",
      "m": "Şimdi özlediğiniz bir şey var mı?|Is there something you miss now?|Gibt es etwas, das ihr jetzt vermisst?",
      "at": 41.15
@@ -1519,7 +1519,7 @@
      "at": 52.55
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Eger îro hûn ciwan bûna, hûn ê dîsa biçûna zozanan?",
      "m": "Bugün genç olsaydınız yine yaylaya gider miydiniz?|If you were young today, would you go to the pastures again?|Wenn ihr heute jung wärt, würdet ihr wieder auf die Sommerweiden gehen?",
      "at": 58.62
@@ -1543,7 +1543,7 @@
      "at": 73.52
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Spas ji bo çîrokên we. Hevalno, hûn jî ji kal û pîrên xwe bipirsin: wan havîn çawa derbas dikirin? Heta podkasta din, xatirê we!",
      "m": "Hikâyeleriniz için teşekkürler. Arkadaşlar, siz de büyüklerinize sorun: yazları nasıl geçirirlerdi? Bir sonraki podcaste kadar hoşça kalın!|Thanks for your stories. Friends, ask your grandparents too: how did they spend their summers? Until the next podcast, goodbye!|Danke für eure Geschichten. Freunde, fragt auch eure Großeltern: Wie haben sie ihre Sommer verbracht? Bis zum nächsten Podcast, tschüss!",
      "at": 77.36
@@ -1618,7 +1618,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b1-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav hevalno! Îro em li Mala Dengbêjan a Amedê ne. Hêvî bi Bapîr re diaxive.",
      "m": "Merhaba arkadaşlar! Bugün Amed'deki Dengbêjler Evi'ndeyiz. Hêvî, Dede ile konuşuyor.|Hi friends! Today we are at the House of Dengbêjs in Amed. Hêvî is talking with Grandpa.|Hallo Freunde! Heute sind wir im Haus der Dengbêj in Amed. Hêvî spricht mit Opa.",
      "at": 0.5
@@ -1684,7 +1684,7 @@
      "at": 51.77
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Mala Dengbêjan her roj vekirî ye. Hûn jî serdana wê bikin! Bi xatirê we!",
      "m": "Dengbêjler Evi her gün açık. Siz de ziyaret edin! Hoşça kalın!|The House of Dengbêjs is open every day. Visit it too! Goodbye!|Das Haus der Dengbêj ist jeden Tag geöffnet. Besucht es auch! Tschüss!",
      "at": 55.85
@@ -1755,7 +1755,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b2-01.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav! Mijara me ya îro: Kurdî di dinyaya dîjîtal de. Serhed bernamenûs e, Hêvî jî mamosteya kurdî ye.",
      "m": "Merhaba! Bugünkü konumuz: dijital dünyada Kürtçe. Serhed yazılımcı, Hêvî de Kürtçe öğretmeni.|Hi! Today's topic: Kurdish in the digital world. Serhed is a programmer and Hêvî is a Kurdish teacher.|Hallo! Unser heutiges Thema: Kurdisch in der digitalen Welt. Serhed ist Programmierer und Hêvî Kurdischlehrerin.",
      "at": 0.5
@@ -1773,7 +1773,7 @@
      "at": 19.72
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Li gorî te çima wisa ye?",
      "m": "Sence neden böyle?|Why is that, in your view?|Warum ist das deiner Meinung nach so?",
      "at": 28.49
@@ -1803,7 +1803,7 @@
      "at": 54.26
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Yanî teknolojî dikare rûmeta zimên jî zêde bike?",
      "m": "Yani teknoloji dilin itibarını da artırabilir mi?|So technology can also raise the prestige of a language?|Kann Technik also auch das Ansehen einer Sprache steigern?",
      "at": 62.54
@@ -1821,7 +1821,7 @@
      "at": 73.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Ji îro pê ve, mesajên xwe bi kurdî binivîsin! Bi xatirê we!",
      "m": "Bugünden itibaren mesajlarınızı Kürtçe yazın! Hoşça kalın!|From today on, write your messages in Kurdish! Goodbye!|Schreibt ab heute eure Nachrichten auf Kurdisch! Tschüss!",
      "at": 78.7
@@ -1892,7 +1892,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/kmr-b2-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Silav hevalno. Îro çîrokeke dilşewat lê hêvîbexş heye. Dapîra Hêviyê dê behsa koçberiya xwe bike.",
      "m": "Merhaba arkadaşlar. Bugün yürek yakan ama umut veren bir hikâye var. Hêvî'nin ninesi göçünü anlatacak.|Hi friends. Today there is a heartbreaking but hopeful story. Hêvî's grandmother will tell us about her migration.|Hallo Freunde. Heute gibt es eine bewegende, aber hoffnungsvolle Geschichte. Hêvîs Oma erzählt von ihrer Migration.",
      "at": 0.5
@@ -1928,7 +1928,7 @@
      "at": 30.09
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Li bajêr jiyan çawa bû?",
      "m": "Şehirde hayat nasıldı?|What was life like in the city?|Wie war das Leben in der Stadt?",
      "at": 37.01
@@ -1958,7 +1958,7 @@
      "at": 59.58
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "Koçberî rê diguherîne, lê bîranîn û ziman bi me re dimînin. Bi xatirê we!",
      "m": "Göç yolu değiştirir, ama hatıralar ve dil bizimle kalır. Hoşça kalın!|Migration changes the road, but memories and language stay with us. Goodbye!|Migration verändert den Weg, aber Erinnerungen und Sprache bleiben bei uns. Tschüss!",
      "at": 64.86
@@ -2678,20 +2678,20 @@
    "course": "ckb",
    "lvl": "A1",
    "n": 1,
-   "title": "سڵاو، من ژوژیم!",
-   "name": "Merhaba, ben Juji!|Hi, I am Juji!|Hallo, ich bin Juji!",
+   "title": "سڵاو، من قولینگم!",
+   "name": "Merhaba, ben Quling!|Hi, I am Quling!|Hallo, ich bin Quling!",
    "sub": "Selamlaşma ve tanışma|Greetings and introductions|Begrüßung und Vorstellung",
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-01.mp3",
    "lines": [
     {
-     "s": "Juji",
-     "t": "سڵاو هاوڕێیان! من ژوژیم. ئەمە پۆدکاستەکەمانە.",
-     "m": "Merhaba arkadaşlar! Ben Juji. Bu bizim podcastimiz.|Hi friends! I am Juji. This is our podcast.|Hallo Freunde! Ich bin Juji. Das ist unser Podcast.",
-     "lat": "Sillaw hawrrêyan! Min Jujim. Eme podkastekemane.",
+     "s": "Quling",
+     "t": "سڵاو هاوڕێیان! من قولینگم. ئەمە پۆدکاستەکەمانە.",
+     "m": "Merhaba arkadaşlar! Ben Quling. Bu bizim podcastimiz.|Hi friends! I am Quling. This is our podcast.|Hallo Freunde! Ich bin Quling. Das ist unser Podcast.",
+     "lat": "Sillaw hawrrêyan! Min Qulingim. Eme podkastekemane.",
      "at": 0.5
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئەمڕۆ میوانەکەمان ڕۆژدایە. سڵاو ڕۆژدا!",
      "m": "Bugün konuğumuz Rojda. Merhaba Rojda!|Today our guest is Rojda. Hi Rojda!|Heute ist Rojda unser Gast. Hallo Rojda!",
      "lat": "Emrro mîwanekeman Rojdaye. Sillaw Rojda!",
@@ -2699,13 +2699,13 @@
     },
     {
      "s": "Rojda",
-     "t": "سڵاو ژوژی! چۆنی؟",
-     "m": "Merhaba Juji! Nasılsın?|Hi Juji! How are you?|Hallo Juji! Wie geht es dir?",
-     "lat": "Sillaw Juji! Çonî?",
+     "t": "سڵاو قولینگ! چۆنی؟",
+     "m": "Merhaba Quling! Nasılsın?|Hi Quling! How are you?|Hallo Quling! Wie geht es dir?",
+     "lat": "Sillaw Quling! Çonî?",
      "at": 8.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "من باشم، سوپاس. تۆ چۆنی؟",
      "m": "İyiyim, teşekkürler. Sen nasılsın?|I am fine, thanks. How are you?|Mir geht es gut, danke. Und dir?",
      "lat": "Min başim, supas. To çonî?",
@@ -2719,7 +2719,7 @@
      "at": 13.4
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "تۆ خوێندکاریت؟",
      "m": "Öğrenci misin?|Are you a student?|Bist du Studentin?",
      "lat": "To xwêndikarît?",
@@ -2733,7 +2733,7 @@
      "at": 18.62
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "چ زمانێک دەزانیت؟",
      "m": "Hangi dilleri biliyorsun?|Which languages do you know?|Welche Sprachen kannst du?",
      "lat": "Çi zimanêk dezanît?",
@@ -2747,7 +2747,7 @@
      "at": 24.33
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "زۆر باشە! سوپاس بۆ هاتنت، ڕۆژدا.",
      "m": "Çok güzel! Geldiğin için teşekkürler, Rojda.|Very good! Thanks for coming, Rojda.|Sehr gut! Danke, dass du gekommen bist, Rojda.",
      "lat": "Zor başe! Supas bo hatnit, Rojda.",
@@ -2761,7 +2761,7 @@
      "at": 31.36
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "خوات لەگەڵ! تا پۆدکاستی داهاتوو، ماڵئاوا.",
      "m": "Güle güle! Bir sonraki podcaste kadar hoşça kalın.|Goodbye! Until the next podcast, take care.|Auf Wiedersehen! Bis zum nächsten Podcast.",
      "lat": "Xwat legell! Ta podkastî dahatû, mallawa.",
@@ -2824,7 +2824,7 @@
      "a": 0
     }
    ],
-   "titleLat": "Sillaw, min Jujim!",
+   "titleLat": "Sillaw, min Qulingim!",
    "dur": 37.8,
    "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-rojda.jpg"
   },
@@ -2839,7 +2839,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو! ئەمڕۆ ئازاد لەگەڵمانە. ئازاد، خێزانەکەتان چەند کەسن؟",
      "m": "Merhaba! Bugün Azad bizimle. Azad, aileniz kaç kişi?|Hi! Today Azad is with us. Azad, how many people are in your family?|Hallo! Heute ist Azad bei uns. Azad, wie groß ist eure Familie?",
      "lat": "Sillaw! Emrro Azad legellmane. Azad, xêzaneketan çend kesin?",
@@ -2860,7 +2860,7 @@
      "at": 7.48
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ناوی خوشکەکەت چییە؟",
      "m": "Kız kardeşinin adı ne?|What is your sister's name?|Wie heißt deine Schwester?",
      "lat": "Nawî xuşkeket çîye?",
@@ -2874,7 +2874,7 @@
      "at": 13.98
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "براکەت گەورەیە یان بچووکە؟",
      "m": "Erkek kardeşin büyük mü küçük mü?|Is your brother older or younger?|Ist dein Bruder älter oder jünger?",
      "lat": "Biraket gewreye yan biçûke?",
@@ -2888,7 +2888,7 @@
      "at": 19.55
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئێوە لە کوێ دەژین؟",
      "m": "Siz nerede yaşıyorsunuz?|Where do you live?|Wo wohnt ihr?",
      "lat": "Êwe le kwê dejîn?",
@@ -2902,7 +2902,7 @@
      "at": 25.08
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "باپیرت لەگەڵتان دەژی؟",
      "m": "Deden sizinle mi yaşıyor?|Does your grandfather live with you?|Wohnt dein Opa bei euch?",
      "lat": "Bapîrt legelltan dejî?",
@@ -2916,7 +2916,7 @@
      "at": 32.39
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "خێزانێکی خۆشە! سوپاس ئازاد.",
      "m": "Güzel bir aile! Teşekkürler Azad.|A lovely family! Thanks, Azad.|Eine schöne Familie! Danke, Azad.",
      "lat": "Xêzanêkî xoşe! Supas Azad.",
@@ -2994,7 +2994,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-03.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئەمڕۆ لە بازاڕی هەولێرین. بازاڕ زۆر قەرەباڵغە!",
      "m": "Bugün Hewlêr çarşısındayız. Çarşı çok kalabalık!|Today we are at the Hewlêr market. It is very crowded!|Heute sind wir auf dem Markt in Hewlêr. Es ist sehr voll!",
      "lat": "Emrro le bazarrî Hewlêrîn. Bazarr zor qereballxe!",
@@ -3150,7 +3150,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a1-04.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو هاوڕێیان! ئەمڕۆ ڕۆژدا سواری تاکسی دەبێت. با گوێ بگرین!",
      "lat": "Sillaw hawrrêyan! Emrro Rojda swarî taksî debêt. Ba gwê bigirîn!",
      "m": "Merhaba arkadaşlar! Bugün Rojda taksiye biniyor. Haydi dinleyelim!|Hi friends! Today Rojda is taking a taxi. Let's listen!|Hallo Freunde! Heute fährt Rojda Taxi. Hören wir zu!",
@@ -3227,7 +3227,7 @@
      "at": 32.13
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "بیستتان؟ لای ڕاست، لای چەپ، بوەستە. ئەم وشانە لە تاکسیدا زۆر بەکەڵکن. خوات لەگەڵ!",
      "lat": "Bîstitan? Lay rast, lay çep, bweste. Em wişane le taksîda zor bekellkin. Xwat legell!",
      "m": "Duydunuz mu? Sağ, sol, dur. Bu kelimeler takside çok işe yarar. Hoşça kalın!|Did you hear? Right, left, stop. These words are very useful in a taxi. Goodbye!|Habt ihr gehört? Rechts, links, halt. Diese Wörter sind im Taxi sehr nützlich. Tschüss!",
@@ -3304,14 +3304,14 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-01.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "بەهار هات! هەوا گەرم دەبێت و چیاکان سەوز دەبن.",
      "m": "Bahar geldi! Hava ısınıyor, dağlar yeşilleniyor.|Spring has come! It is getting warm and the mountains turn green.|Der Frühling ist da! Es wird warm und die Berge werden grün.",
      "lat": "Behar hat! Hewa germ debêt û çyakan sewz debin.",
      "at": 0.5
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "میوانەکەمان باپیرەیە. باپیرە، کاتێک تۆ منداڵ بوویت، نەورۆز چۆن بوو؟",
      "m": "Konuğumuz dede. Dede, sen çocukken Newroz nasıldı?|Our guest is Grandpa. Grandpa, what was Newroz like when you were a child?|Unser Gast ist Opa. Opa, wie war Newroz, als du ein Kind warst?",
      "lat": "Mîwanekeman bapîreye. Bapîre, katêk to mindall bûyt, Newroz çon bû?",
@@ -3332,7 +3332,7 @@
      "at": 15.47
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "چیتان لەگەڵ خۆتان دەبرد؟",
      "m": "Yanınızda ne götürürdünüz?|What did you take with you?|Was habt ihr mitgenommen?",
      "lat": "Çîtan legell xotan debird?",
@@ -3346,7 +3346,7 @@
      "at": 19.96
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "گۆرانیتان دەگوت و هەڵدەپەڕین؟",
      "m": "Şarkı söyleyip halay çeker miydiniz?|Did you sing and dance?|Habt ihr gesungen und getanzt?",
      "lat": "Goranîtan degut û helldeperrîn?",
@@ -3360,7 +3360,7 @@
      "at": 25.73
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئەمڕۆش نەورۆز هەر وایە؟",
      "m": "Bugün de Newroz böyle mi?|Is Newroz still like that today?|Ist Newroz heute noch so?",
      "lat": "Emrroş Newroz her waye?",
@@ -3381,7 +3381,7 @@
      "at": 36.45
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "نەورۆزتان پیرۆز بێت!",
      "m": "Newrozunuz kutlu olsun!|Happy Newroz!|Frohes Newroz!",
      "lat": "Newroztan pîroz bêt!",
@@ -3459,7 +3459,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئازاد، هەفتەی ڕابردوو چوویت بۆ سلێمانی. گەشتەکە چۆن بوو؟",
      "m": "Azad, geçen hafta Silêmanîye gittin. Yolculuk nasıldı?|Azad, you went to Silêmanî last week. How was the trip?|Azad, du warst letzte Woche in Silêmanî. Wie war die Reise?",
      "lat": "Azad, heftey rabirdû çûyt bo Silêmanî. Geşteke çon bû?",
@@ -3473,7 +3473,7 @@
      "at": 4.72
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "لە سلێمانی چیت بینی؟",
      "m": "Silêmanîde ne gördün?|What did you see in Silêmanî?|Was hast du in Silêmanî gesehen?",
      "lat": "Le Silêmanî çît bînî?",
@@ -3494,7 +3494,7 @@
      "at": 15.12
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "چیت خوارد؟",
      "m": "Ne yedin?|What did you eat?|Was hast du gegessen?",
      "lat": "Çît xward?",
@@ -3508,7 +3508,7 @@
      "at": 21.58
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "لە کوێ مایتەوە؟",
      "m": "Nerede kaldın?|Where did you stay?|Wo hast du übernachtet?",
      "lat": "Le kwê maytewe?",
@@ -3522,7 +3522,7 @@
      "at": 27.15
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "دووبارە دەچیتەوە؟",
      "m": "Yine gidecek misin?|Will you go again?|Fährst du wieder hin?",
      "lat": "Dûbare deçîtewe?",
@@ -3607,7 +3607,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-03.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئەمڕۆ لە نەخۆشخانەین. ڕۆژدا نەخۆشە.",
      "m": "Bugün hastanedeyiz. Rojda hasta.|Today we are at the hospital. Rojda is ill.|Heute sind wir im Krankenhaus. Rojda ist krank.",
      "lat": "Emrro le nexoşxaneyn. Rojda nexoşe.",
@@ -3677,7 +3677,7 @@
      "at": 27.38
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سەلامەت بیت، ڕۆژدا! کاتێک کەسێک نەخۆشە، دەڵێین: سەلامەت بیت.",
      "m": "Geçmiş olsun, Rojda! Biri hasta olunca «selamet bît» deriz.|Get well, Rojda! When someone is ill, we say «selamet bît».|Gute Besserung, Rojda! Wenn jemand krank ist, sagen wir «selamet bît».",
      "lat": "Selamet bît, Rojda! Katêk kesêk nexoşe, dellêyn: selamet bît.",
@@ -3756,7 +3756,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-a2-04.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو! ئەمڕۆ لە چێشتخانەداین. پوورە نازدار فێری ئازاد دەکات دۆڵمە دروست بکات.",
      "lat": "Sillaw! Emrro le çêştixanedayin. Pûre Nazdar fêrî Azad dekat dollme dirust bikat.",
      "m": "Merhaba! Bugün mutfaktayız. Nazdar teyze Azad'a dolma yapmayı öğretiyor.|Hello! Today we are in the kitchen. Aunt Nazdar is teaching Azad to make dolma.|Hallo! Heute sind wir in der Küche. Tante Nazdar bringt Azad bei, Dolma zu machen.",
@@ -3833,7 +3833,7 @@
      "at": 43.66
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "نۆشی گیانتان بێت! ئێوەش ئەمڕۆ چیتان لێنا؟ بۆمان بنووسن. خوات لەگەڵ!",
      "lat": "Noşî gyantan bêt! Êweş emrro çîtan lêna? Boman binûsin. Xwat legell!",
      "m": "Afiyet olsun! Siz bugün ne pişirdiniz? Bize yazın. Hoşça kalın!|Enjoy your meal! What did you cook today? Write to us. Goodbye!|Guten Appetit! Was habt ihr heute gekocht? Schreibt uns. Tschüss!",
@@ -3911,21 +3911,21 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b1-01.mp3",
    "lines": [
     {
-     "s": "Juji",
-     "t": "سڵاو هاوڕێیان! من ژووژیم. ئەمڕۆ ڕۆژدا لەگەڵمانە، و باسی زارەکانی کوردی دەکەین.",
-     "lat": "Sillaw hawrrêyan! Min Juji m. Emrro Rojda legellmane, û basî zarekanî kurdî dekeyn.",
-     "m": "Merhaba arkadaşlar! Ben Juji. Bugün Rojda bizimle, Kürtçenin lehçelerini konuşacağız.|Hi friends! I'm Juji. Today Rojda is with us, and we'll talk about the dialects of Kurdish.|Hallo Freunde! Ich bin Juji. Heute ist Rojda bei uns, und wir sprechen über die kurdischen Dialekte.",
+     "s": "Quling",
+     "t": "سڵاو هاوڕێیان! من قولینگم. ئەمڕۆ ڕۆژدا لەگەڵمانە، و باسی زارەکانی کوردی دەکەین.",
+     "lat": "Sillaw hawrrêyan! Min Qulingim. Emrro Rojda legellmane, û basî zarekanî kurdî dekeyn.",
+     "m": "Merhaba arkadaşlar! Ben Quling. Bugün Rojda bizimle, Kürtçenin lehçelerini konuşacağız.|Hi friends! I'm Quling. Today Rojda is with us, and we'll talk about the dialects of Kurdish.|Hallo Freunde! Ich bin Quling. Heute ist Rojda bei uns, und wir sprechen über die kurdischen Dialekte.",
      "at": 0.5
     },
     {
      "s": "Rojda",
-     "t": "سڵاو ژووژی! من خەڵکی سلێمانیم و بە سۆرانی قسە دەکەم.",
-     "lat": "Sillaw Juji! Min xellkî Silêmanîm û be Soranî qse dekem.",
-     "m": "Merhaba Juji! Ben Silêmanîliyim ve Soranî konuşuyorum.|Hi Juji! I'm from Silêmanî and I speak Soranî.|Hallo Juji! Ich komme aus Silêmanî und spreche Soranî.",
+     "t": "سڵاو قولینگ! من خەڵکی سلێمانیم و بە سۆرانی قسە دەکەم.",
+     "lat": "Sillaw Quling! Min xellkî Silêmanîm û be Soranî qse dekem.",
+     "m": "Merhaba Quling! Ben Silêmanîliyim ve Soranî konuşuyorum.|Hi Quling! I'm from Silêmanî and I speak Soranî.|Hallo Quling! Ich komme aus Silêmanî und spreche Soranî.",
      "at": 7.08
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "منیش بە کرمانجی قسە دەکەم. ئایا لە یەکتر تێدەگەین؟",
      "lat": "Minîş be Kirmancî qse dekem. Aya le yektir têdegeyn?",
      "m": "Ben de Kurmancî konuşuyorum. Birbirimizi anlıyor muyuz?|I speak Kurmancî. Do we understand each other?|Ich spreche Kurmancî. Verstehen wir uns?",
@@ -3939,7 +3939,7 @@
      "at": 15.9
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "بەڵام هەندێک جیاوازیش هەیە. ئێمە دەڵێین «ئاڤ»، ئێوە دەڵێن «ئاو».",
      "lat": "Bellam hendêk cyawazîş heye. Ême dellêyn «av», êwe dellên «aw».",
      "m": "Ama bazı farklar da var. Biz «av» diyoruz, siz «aw» diyorsunuz.|But there are some differences too. We say «av», you say «aw».|Aber es gibt auch Unterschiede. Wir sagen «av», ihr sagt «aw».",
@@ -3953,7 +3953,7 @@
      "at": 27.49
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کاتێک یەکەم جار سۆرانیم بیست، هەندێک وشەم تێنەدەگەیشت.",
      "lat": "Katêk yekem car Soranîm bîst, hendêk wişem tênedegeyşt.",
      "m": "Soranîyi ilk duyduğumda bazı kelimeleri anlamıyordum.|When I first heard Soranî, I didn't understand some words.|Als ich zum ersten Mal Soranî hörte, verstand ich einige Wörter nicht.",
@@ -3967,7 +3967,7 @@
      "at": 38.71
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "تۆ چۆن کرمانجی فێربوویت؟",
      "lat": "To çon Kirmancî fêrbûyt?",
      "m": "Sen Kurmancîyi nasıl öğrendin?|How did you learn Kurmancî?|Wie hast du Kurmancî gelernt?",
@@ -3981,7 +3981,7 @@
      "at": 46.26
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کەواتە مۆسیقا پردێکە لە نێوان زارەکاندا.",
      "lat": "Kewate mosîqa pirdêke le nêwan zarekanda.",
      "m": "Demek müzik lehçeler arasında bir köprü.|So music is a bridge between the dialects.|Musik ist also eine Brücke zwischen den Dialekten.",
@@ -3995,7 +3995,7 @@
      "at": 55.62
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سوپاس ڕۆژدا! هاوڕێیان، لە بەشی «پردی زارەکان»دا زیاتر فێر ببن. خوات لەگەڵ!",
      "lat": "Supas Rojda! Hawrrêyan, le beşî «Pirdî zarekan»da zyatir fêr bibin. Xwat legell!",
      "m": "Teşekkürler Rojda! Arkadaşlar, «Lehçe köprüsü» bölümünde daha fazlasını öğrenin. Hoşça kalın!|Thanks, Rojda! Friends, learn more in the «Dialect bridge» section. Goodbye!|Danke, Rojda! Freunde, mehr lernt ihr im Bereich «Dialekt-Brücke». Tschüss!",
@@ -4073,7 +4073,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b1-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو گوێگرانی ئازیز! ئەمڕۆ نازدار، ڕۆژنامەنووسی گەنج، لەگەڵ باپیرێکی سلێمانی قسە دەکات.",
      "lat": "Sillaw gwêgranî azîz! Emrro Nazdar, rojnamenûsî genc, legell bapîrêkî Silêmanî qse dekat.",
      "m": "Merhaba sevgili dinleyiciler! Bugün genç gazeteci Nazdar, Silêmanîli bir dedeyle konuşuyor.|Hello dear listeners! Today young journalist Nazdar talks with a grandfather from Silêmanî.|Hallo, liebe Zuhörer! Heute spricht die junge Journalistin Nazdar mit einem Großvater aus Silêmanî.",
@@ -4157,7 +4157,7 @@
      "at": 53.12
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئێوەش بیرەوەرییەکتان لە بازاڕی شارەکەتان هەیە؟ بۆمان بنووسن. خوات لەگەڵ!",
      "lat": "Êweş bîrewerîyektan le bazarrî şareketan heye? Boman binûsin. Xwat legell!",
      "m": "Sizin de şehrinizin çarşısından bir anınız var mı? Bize yazın. Hoşça kalın!|Do you have a memory of your city's bazaar? Write to us. Goodbye!|Habt ihr eine Erinnerung an den Basar eurer Stadt? Schreibt uns. Tschüss!",
@@ -4235,7 +4235,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b2-01.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو! ئەمڕۆ پرسیارێکی گرنگمان هەیە: کار کردن لە ماڵەوە باشترە یان لە نووسینگە؟",
      "lat": "Sillaw! Emrro pirsyarêkî giringman heye: kar kirdin le mallewe baştire yan le nûsînge?",
      "m": "Merhaba! Bugün önemli bir sorumuz var: evden çalışmak mı daha iyi, ofiste mi?|Hello! Today we have an important question: is it better to work from home or in the office?|Hallo! Heute haben wir eine wichtige Frage: Ist es besser, von zu Hause oder im Büro zu arbeiten?",
@@ -4256,7 +4256,7 @@
      "at": 13.1
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئازاد، تۆ چەند ساڵە لە ماڵەوە کار دەکەیت؟",
      "lat": "Azad, to çend salle le mallewe kar dekeyt?",
      "m": "Azad, kaç yıldır evden çalışıyorsun?|Azad, how many years have you been working from home?|Azad, seit wie vielen Jahren arbeitest du von zu Hause?",
@@ -4277,7 +4277,7 @@
      "at": 28.08
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کەواتە کێشەکە چییە؟ پەیوەندی یان کات؟",
      "lat": "Kewate kêşeke çîye? Peywendî yan kat?",
      "m": "Peki asıl sorun ne? İletişim mi, zaman mı?|So what is the problem? Communication or time?|Was ist also das Problem? Kommunikation oder Zeit?",
@@ -4298,7 +4298,7 @@
      "at": 45.16
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کەواتە ڕەنگە باشترین ڕێگا تێکەڵکردنی هەردووکیان بێت.",
      "lat": "Kewate renge baştirîn rêga têkellkirdinî herdûkyan bêt.",
      "m": "O zaman belki en iyi yol ikisini birleştirmektir.|So maybe the best way is to combine both.|Dann ist vielleicht der beste Weg, beides zu verbinden.",
@@ -4319,7 +4319,7 @@
      "at": 59.93
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سوپاس بۆ ئەم گفتوگۆیە. ئێوەش بۆمان بنووسن: ئێوە چی هەڵدەبژێرن؟ خوات لەگەڵ!",
      "lat": "Supas bo em giftugoye. Êweş boman binûsin: êwe çî helldebijêrin? Xwat legell!",
      "m": "Bu sohbet için teşekkürler. Siz de bize yazın: siz hangisini seçerdiniz? Hoşça kalın!|Thanks for this discussion. Write to us too: what would you choose? Goodbye!|Danke für dieses Gespräch. Schreibt uns auch: Was würdet ihr wählen? Tschüss!",
@@ -4397,7 +4397,7 @@
    "audio": "https://gaffarokuyan.github.io/kew/pod/ckb-b2-02.mp3",
    "lines": [
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "سڵاو! بابەتی ئەمڕۆمان گرنگە: منداڵان و مۆبایل. شێرکۆ، تۆ باوکی دوو منداڵیت، بۆچوونت چییە؟",
      "lat": "Sillaw! Babetî emrroman giringe: mindallan û mobayl. Şêrko, to bawkî dû mindallît, boçûnt çîye?",
      "m": "Merhaba! Bugünkü konumuz önemli: çocuklar ve cep telefonu. Şêrko, sen iki çocuk babasısın, görüşün ne?|Hello! Today's topic is important: children and phones. Şêrko, you're a father of two, what's your view?|Hallo! Unser heutiges Thema ist wichtig: Kinder und Handys. Şêrko, du bist Vater von zwei Kindern, was meinst du?",
@@ -4418,7 +4418,7 @@
      "at": 15.7
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "واتە قەدەغەکردن چارەسەر نییە؟",
      "lat": "Wate qedexekirdin çareser nîye?",
      "m": "Yani yasaklamak çözüm değil mi?|So banning isn't the solution?|Verbieten ist also keine Lösung?",
@@ -4439,7 +4439,7 @@
      "at": 35.1
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "یاسایەکی جوانە! ئەی ئەپی پەروەردەیی چی؟ بۆ نموونە ئەپی فێربوونی زمان.",
      "lat": "Yasayekî cwane! Ey epî perwerdeyî çî? Bo nimûne epî fêrbûnî ziman.",
      "m": "Güzel bir kural! Peki eğitici uygulamalar? Mesela dil öğrenme uygulaması.|A nice rule! And educational apps? For example a language-learning app.|Eine schöne Regel! Und Lern-Apps? Zum Beispiel eine Sprachlern-App.",
@@ -4467,14 +4467,14 @@
      "at": 59.11
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "کەواتە ئەنجامەکەمان: کات دیاری بکە، پێکەوە بەکاری بهێنن، و یاری دەرەوە لەبیر مەکە.",
      "lat": "Kewate encamekeman: kat dyarî bike, pêkewe bekarî bihênin, û yarî derewe lebîr meke.",
      "m": "O zaman sonucumuz: süre belirle, birlikte kullanın ve dışarıda oyunu unutma.|So our conclusion: set a time limit, use it together, and don't forget outdoor play.|Unser Fazit also: Zeit festlegen, gemeinsam nutzen und das Spielen draußen nicht vergessen.",
      "at": 63.3
     },
     {
-     "s": "Juji",
+     "s": "Quling",
      "t": "ئێوە لە ماڵەوە چ یاسایەکتان هەیە؟ بۆمان بنووسن. خوات لەگەڵ!",
      "lat": "Êwe le mallewe çi yasayektan heye? Boman binûsin. Xwat legell!",
      "m": "Sizin evde hangi kuralınız var? Bize yazın. Hoşça kalın!|What rule do you have at home? Write to us. Goodbye!|Welche Regel habt ihr zu Hause? Schreibt uns. Tschüss!",
@@ -6879,6 +6879,2388 @@
     }
    ],
    "dur": 94.9
+  },
+  {
+   "id": "eng-c2-01",
+   "course": "eng",
+   "lvl": "C2",
+   "n": 1,
+   "title": "Not bad at all: the art of understatement",
+   "name": "Hiç fena değil: hafife alma sanatı",
+   "sub": "Üslup · understatement, ironi",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c2-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/eng-c2-01.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello, and welcome back to Avesta's Corner. Today, a confession: it took me years to realise that the British rarely mean what they say.",
+     "m": "Merhaba, Avesta'nın Köşesi'ne yeniden hoş geldin. Bugün bir itiraf: İngilizlerin nadiren söylediklerini kastettiğini fark etmem yıllarımı aldı.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "When my landlord described a burst pipe as a bit of a nuisance, I assumed it was a minor problem. My kitchen was underwater.",
+     "m": "Ev sahibim patlamış bir boruyu biraz can sıkıcı diye tarif ettiğinde küçük bir sorun sandım. Mutfağım sular altındaydı.",
+     "at": 10.29
+    },
+    {
+     "s": "Avesta",
+     "t": "This is understatement, and it is practically a national sport. Disasters become not ideal; brilliant becomes not bad at all.",
+     "m": "Buna hafife alma denir ve neredeyse bir milli spordur. Felaketler pek ideal değil olur; muhteşem ise hiç fena değil olur.",
+     "at": 19.23
+    },
+    {
+     "s": "Avesta",
+     "t": "Were you to take every phrase literally, you would spend your life thoroughly confused.",
+     "m": "Her ifadeyi kelimesi kelimesine alsaydın, hayatını tamamen kafan karışık geçirirdin.",
+     "at": 29.47
+    },
+    {
+     "s": "Avesta",
+     "t": "Quite is a particular trap. Quite good can mean rather disappointing, depending on the tone.",
+     "m": "Quite özel bir tuzaktır. Quite good, ses tonuna bağlı olarak oldukça hayal kırıklığı yaratan anlamına gelebilir.",
+     "at": 35.13
+    },
+    {
+     "s": "Avesta",
+     "t": "Why do people speak this way? Partly modesty, partly a horror of making a fuss, and partly, I suspect, sheer enjoyment of irony.",
+     "m": "İnsanlar neden böyle konuşur? Kısmen alçakgönüllülük, kısmen olay çıkarma korkusu ve kısmen de, sanırım, ironiden duyulan saf keyif.",
+     "at": 42.07
+    },
+    {
+     "s": "Avesta",
+     "t": "In Amed, if the soup is excellent, you say so, loudly, and ask for seconds. Here, you might murmur that it is rather nice.",
+     "m": "Amed'de çorba harikaysa bunu yüksek sesle söyler ve bir tabak daha istersin. Burada ise oldukça güzel diye mırıldanabilirsin.",
+     "at": 51.95
+    },
+    {
+     "s": "Avesta",
+     "t": "Neither way is better. But being fluent means hearing what lies beneath the words, not merely the words themselves.",
+     "m": "Hiçbir yol daha iyi değil. Ama akıcı olmak, sadece kelimelerin kendisini değil, altında yatanı da duymak demektir.",
+     "at": 61.75
+    },
+    {
+     "s": "Avesta",
+     "t": "So, next time someone tells you your presentation was interesting, do ask a follow-up question. Just in case.",
+     "m": "Bu yüzden bir dahaki sefere biri sunumunun ilginç olduğunu söylediğinde bir soru daha sor. Ne olur ne olmaz.",
+     "at": 69.51
+    },
+    {
+     "s": "Avesta",
+     "t": "This has been, I hope, not entirely useless. Until next time.",
+     "m": "Umarım bu bölüm tamamen faydasız olmamıştır. Bir dahaki sefere kadar.",
+     "at": 77.11
+    }
+   ],
+   "words": [
+    [
+     "understatement",
+     "hafife alma"
+    ],
+    [
+     "a nuisance",
+     "baş belası, can sıkıcı şey"
+    ],
+    [
+     "to make a fuss",
+     "olay çıkarmak"
+    ],
+    [
+     "sheer",
+     "saf, katıksız"
+    ],
+    [
+     "to murmur",
+     "mırıldanmak"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Ev sahibinin biraz can sıkıcı dediği sorun aslında neydi?",
+     "o": [
+      "Mutfak sular altında kalmıştı",
+      "Küçük bir damlama",
+      "Kırık bir pencere"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Quite good neden bir tuzak olabilir?",
+     "o": [
+      "Tona göre hayal kırıklığı anlamına gelebilir",
+      "Her zaman mükemmel demektir",
+      "Sadece yazıda kullanılır"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta'ya göre akıcılık nedir?",
+     "o": [
+      "Kelimelerin altında yatanı duyabilmek",
+      "Hiç hata yapmamak",
+      "Çok deyim bilmek"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "___ you to take every phrase literally, you would be confused.",
+     "a": "Were",
+     "o": [
+      "Were",
+      "If",
+      "Had"
+     ],
+     "m": "Her ifadeyi kelimesi kelimesine alsaydın kafan karışırdı."
+    },
+    {
+     "s": "Neither way ___ better.",
+     "a": "is",
+     "o": [
+      "is",
+      "are",
+      "be"
+     ],
+     "m": "Hiçbir yol daha iyi değil."
+    }
+   ],
+   "dur": 81.7
+  },
+  {
+   "id": "eng-c2-02",
+   "course": "eng",
+   "lvl": "C2",
+   "n": 2,
+   "title": "Who am I in English?",
+   "name": "İngilizcede ben kimim?",
+   "sub": "Kimlik · cleft cümleler, devrik yapı",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c2-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/eng-c2-02.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Welcome to Avesta's Corner. Today's question is one I have been circling for years: are we different people in different languages?",
+     "m": "Avesta'nın Köşesi'ne hoş geldin. Bugünkü soru yıllardır etrafında dolaştığım bir soru: farklı dillerde farklı insanlar mıyız?",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "What I have noticed is that my voice changes. In Kurdish it drops; in English it rises, as if I were permanently asking for permission.",
+     "m": "Fark ettiğim şey sesimin değişmesi. Kürtçede alçalıyor; İngilizcede yükseliyor, sanki sürekli izin istiyormuşum gibi.",
+     "at": 9.43
+    },
+    {
+     "s": "Avesta",
+     "t": "Researchers have found that bilinguals often describe themselves differently depending on the language of the questionnaire.",
+     "m": "Araştırmacılar iki dillilerin, ankete hangi dilde cevap verdiklerine bağlı olarak kendilerini çoğu zaman farklı tanımladıklarını bulmuş.",
+     "at": 19.43
+    },
+    {
+     "s": "Avesta",
+     "t": "Not only do our words change, but so do our memories. Childhood surfaces in the language in which it was lived.",
+     "m": "Sadece kelimelerimiz değil, anılarımız da değişir. Çocukluk, yaşandığı dilde yüzeye çıkar.",
+     "at": 26.23
+    },
+    {
+     "s": "Avesta",
+     "t": "When I dream of my grandmother, she never speaks English. It would be absurd; it simply would not be her.",
+     "m": "Ninemi rüyamda gördüğümde asla İngilizce konuşmaz. Bu saçma olurdu; o, o olmazdı.",
+     "at": 33.67
+    },
+    {
+     "s": "Avesta",
+     "t": "And yet English has given me something too: a certain distance, a room in which I can say things I could never say at home.",
+     "m": "Yine de İngilizce bana bir şey de verdi: belli bir mesafe, evde asla söyleyemeyeceğim şeyleri söyleyebildiğim bir oda.",
+     "at": 40.89
+    },
+    {
+     "s": "Avesta",
+     "t": "It is often easier to express anger, or even love, in a second language, precisely because it carries less weight.",
+     "m": "Öfkeyi, hatta sevgiyi ikinci bir dilde ifade etmek çoğu zaman daha kolaydır, tam da daha az yük taşıdığı için.",
+     "at": 49.23
+    },
+    {
+     "s": "Avesta",
+     "t": "So am I two people? I would rather say I am one person with two windows, each looking out onto a slightly different street.",
+     "m": "Yani iki kişi miyim? Ben iki penceresi olan tek bir kişiyim demeyi tercih ederim; her biri biraz farklı bir sokağa bakan.",
+     "at": 56.93
+    },
+    {
+     "s": "Avesta",
+     "t": "Which language do you dream in? Which one do you argue in? Think about it, and perhaps tell me.",
+     "m": "Sen hangi dilde rüya görüyorsun? Hangisinde tartışıyorsun? Bunu düşün ve belki bana anlat.",
+     "at": 66.13
+    },
+    {
+     "s": "Avesta",
+     "t": "This is Avesta. Until next time, in whichever language you happen to be.",
+     "m": "Ben Avesta. Bir dahaki sefere kadar, hangi dilde olursan ol.",
+     "at": 72.55
+    }
+   ],
+   "words": [
+    [
+     "to circle",
+     "etrafında dolaşmak"
+    ],
+    [
+     "bilingual",
+     "iki dilli"
+    ],
+    [
+     "a questionnaire",
+     "anket"
+    ],
+    [
+     "to surface",
+     "yüzeye çıkmak"
+    ],
+    [
+     "absurd",
+     "saçma"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta'nın sesi İngilizcede nasıl değişiyor?",
+     "o": [
+      "Yükseliyor, izin ister gibi",
+      "Alçalıyor",
+      "Hiç değişmiyor"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Ninesi rüyada neden İngilizce konuşmuyor?",
+     "o": [
+      "Bu saçma olurdu, o, o olmazdı",
+      "Ninesi hiç rüyasına girmiyor",
+      "İngilizceyi sevmiyor"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Avesta kendini nasıl tanımlıyor?",
+     "o": [
+      "İki penceresi olan tek bir kişi",
+      "İki ayrı kişi",
+      "Kimliği olmayan biri"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "What I have noticed ___ that my voice changes.",
+     "a": "is",
+     "o": [
+      "is",
+      "are",
+      "was being"
+     ],
+     "m": "Fark ettiğim şey sesimin değişmesi."
+    },
+    {
+     "s": "Not only ___ our words change, but so do our memories.",
+     "a": "do",
+     "o": [
+      "do",
+      "are",
+      "have"
+     ],
+     "m": "Sadece kelimelerimiz değil, anılarımız da değişir."
+    }
+   ],
+   "dur": 77.7
+  },
+  {
+   "id": "eng-c2-03",
+   "course": "eng",
+   "lvl": "C2",
+   "n": 3,
+   "title": "Truth, lies and algorithms",
+   "name": "Gerçek, yalan ve algoritmalar",
+   "sub": "Eleştirel düşünme · hedging, edilgen",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c2-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/eng-c2-03.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Hello, and welcome to Avesta's Corner. Today's episode is about something that affects all of us, whether we like it or not: how we decide what is true.",
+     "m": "Merhaba, Avesta'nın Köşesi'ne hoş geldin. Bugünkü bölüm, hoşumuza gitse de gitmese de hepimizi etkileyen bir şey hakkında: neyin doğru olduğuna nasıl karar verdiğimiz.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "It is often claimed that we live in a post-truth era. I would be wary of such sweeping statements, but the concern is not unfounded.",
+     "m": "Sık sık hakikat sonrası bir çağda yaşadığımız iddia edilir. Böyle genellemelere temkinli yaklaşırım ama endişe de temelsiz değil.",
+     "at": 11.25
+    },
+    {
+     "s": "Avesta",
+     "t": "Most of the information we consume is selected for us by algorithms designed to hold our attention, not to inform us.",
+     "m": "Tükettiğimiz bilgilerin çoğu bizi bilgilendirmek için değil, dikkatimizi tutmak için tasarlanmış algoritmalar tarafından bizim için seçiliyor.",
+     "at": 20.05
+    },
+    {
+     "s": "Avesta",
+     "t": "Outrage, it would appear, is more engaging than nuance. And so outrage is what we are shown.",
+     "m": "Görünüşe göre öfke incelikten daha çok ilgi çekiyor. Bu yüzden bize gösterilen şey öfke oluyor.",
+     "at": 27.99
+    },
+    {
+     "s": "Avesta",
+     "t": "So what can we do? First, notice how a piece of news makes you feel. Strong emotion is a signal to slow down, not to share.",
+     "m": "Peki ne yapabiliriz? Önce bir haberin sana ne hissettirdiğini fark et. Güçlü bir duygu, paylaşma değil yavaşlama sinyalidir.",
+     "at": 34.59
+    },
+    {
+     "s": "Avesta",
+     "t": "Second, ask who benefits. Every claim is made by someone, for some reason.",
+     "m": "İkincisi, bundan kim fayda sağlıyor diye sor. Her iddia birileri tarafından, bir nedenle ortaya atılır.",
+     "at": 44.31
+    },
+    {
+     "s": "Avesta",
+     "t": "Third, look for the original source. A quotation that has been shared a thousand times has often been altered along the way.",
+     "m": "Üçüncüsü, orijinal kaynağı ara. Bin kez paylaşılmış bir alıntı çoğu zaman yol boyunca değiştirilmiştir.",
+     "at": 50.27
+    },
+    {
+     "s": "Avesta",
+     "t": "And finally, be prepared to be wrong. Changing one's mind in the light of evidence is a strength, not a weakness.",
+     "m": "Ve son olarak, yanılmaya hazır ol. Kanıtlar ışığında fikrini değiştirmek bir güçtür, zayıflık değil.",
+     "at": 58.63
+    },
+    {
+     "s": "Avesta",
+     "t": "My grandfather used to say: a lie can cross the mountains before the truth has put on its shoes. He did not need the internet to know that.",
+     "m": "Dedem derdi ki: gerçek ayakkabılarını giyene kadar yalan dağları aşar. Bunu bilmek için internete ihtiyacı yoktu.",
+     "at": 66.63
+    },
+    {
+     "s": "Avesta",
+     "t": "Thank you for listening, and for thinking twice. This is Avesta.",
+     "m": "Dinlediğin ve iki kez düşündüğün için teşekkürler. Ben Avesta.",
+     "at": 75.53
+    }
+   ],
+   "words": [
+    [
+     "sweeping",
+     "genelleyici, kapsamlı"
+    ],
+    [
+     "unfounded",
+     "temelsiz"
+    ],
+    [
+     "outrage",
+     "öfke, infial"
+    ],
+    [
+     "nuance",
+     "incelik, nüans"
+    ],
+    [
+     "to alter",
+     "değiştirmek"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Algoritmalar Avesta'ya göre ne için tasarlanmış?",
+     "o": [
+      "Dikkatimizi tutmak için",
+      "Bizi bilgilendirmek için",
+      "Bizi eğlendirmek için"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Güçlü bir duygu neyin sinyalidir?",
+     "o": [
+      "Yavaşlamanın",
+      "Hemen paylaşmanın",
+      "Haberin doğru olduğunun"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dedesinin sözüne göre ne olur?",
+     "o": [
+      "Gerçek ayakkabısını giyene kadar yalan dağları aşar",
+      "Gerçek her zaman kazanır",
+      "Yalanın ayağı kısadır"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "It is often ___ that we live in a post-truth era.",
+     "a": "claimed",
+     "o": [
+      "claimed",
+      "claim",
+      "claiming"
+     ],
+     "m": "Sık sık hakikat sonrası bir çağda yaşadığımız iddia edilir."
+    },
+    {
+     "s": "A quotation that ___ shared a thousand times is often altered.",
+     "a": "has been",
+     "o": [
+      "has been",
+      "has",
+      "is being"
+     ],
+     "m": "Bin kez paylaşılmış bir alıntı çoğu zaman değiştirilmiştir."
+    }
+   ],
+   "dur": 80.3
+  },
+  {
+   "id": "eng-c2-04",
+   "course": "eng",
+   "lvl": "C2",
+   "n": 4,
+   "title": "Writing that breathes",
+   "name": "Nefes alan yazı",
+   "sub": "Edebî dil · mecaz, ritim, sadelik",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c2-04.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/eng-c2-04.jpg",
+   "lines": [
+    {
+     "s": "Avesta",
+     "t": "Welcome to the final episode of this season of Avesta's Corner. Today, I want to talk about writing: not correct writing, but writing that breathes.",
+     "m": "Avesta'nın Köşesi'nin bu sezonunun son bölümüne hoş geldin. Bugün yazı hakkında konuşmak istiyorum: doğru yazı değil, nefes alan yazı.",
+     "at": 0.5
+    },
+    {
+     "s": "Avesta",
+     "t": "At C2, grammar is no longer the problem. The challenge is choice: of all the correct sentences, which one sings?",
+     "m": "C2'de gramer artık sorun değil. Zorluk seçimde: bütün doğru cümleler arasında hangisi şarkı söylüyor?",
+     "at": 11.37
+    },
+    {
+     "s": "Avesta",
+     "t": "Consider: the rain fell. Then: the rain came down in grey ropes. The second sentence is not more correct, merely more alive.",
+     "m": "Şunu düşün: yağmur yağdı. Sonra: yağmur gri halatlar hâlinde indi. İkinci cümle daha doğru değil, sadece daha canlı.",
+     "at": 20.49
+    },
+    {
+     "s": "Avesta",
+     "t": "Good writers vary their rhythm. A long sentence, winding through a landscape of ideas, can be followed by a short one. Like this.",
+     "m": "İyi yazarlar ritimlerini çeşitlendirir. Fikirlerden oluşan bir manzarada kıvrılan uzun bir cümlenin ardından kısa bir cümle gelebilir. Bunun gibi.",
+     "at": 31.43
+    },
+    {
+     "s": "Avesta",
+     "t": "They also know when to stop. Clutter is the enemy: very unique, in my personal opinion, at this moment in time.",
+     "m": "Ne zaman duracaklarını da bilirler. Fazlalık düşmandır: çok eşsiz, kişisel görüşüme göre, zamanın bu anında.",
+     "at": 40.37
+    },
+    {
+     "s": "Avesta",
+     "t": "Metaphor is powerful, but it must be earned. One fresh image is worth more than ten tired ones.",
+     "m": "Mecaz güçlüdür ama hak edilmelidir. Tek bir taze imge, on yorgun imgeden daha değerlidir.",
+     "at": 49.03
+    },
+    {
+     "s": "Avesta",
+     "t": "My favourite exercise is this: write a paragraph, then cut it by a third without losing any meaning. It hurts. It works.",
+     "m": "En sevdiğim alıştırma şu: bir paragraf yaz, sonra hiçbir anlam kaybetmeden üçte birini kes. Acıtır. İşe yarar.",
+     "at": 56.29
+    },
+    {
+     "s": "Avesta",
+     "t": "And read aloud. The ear catches what the eye forgives.",
+     "m": "Ve sesli oku. Kulak, gözün affettiğini yakalar.",
+     "at": 66.25
+    },
+    {
+     "s": "Avesta",
+     "t": "When I first came to England, I wrote English the way one carries a borrowed coat: carefully, and slightly too large. Now, at last, it fits.",
+     "m": "İngiltere'ye ilk geldiğimde İngilizceyi ödünç alınmış bir palto taşır gibi yazıyordum: dikkatle ve biraz bol. Şimdi, nihayet, üstüme oturuyor.",
+     "at": 71.03
+    },
+    {
+     "s": "Avesta",
+     "t": "Thank you for spending this season with me. Keep reading, keep writing, and keep breathing. This is Avesta, signing off.",
+     "m": "Bu sezonu benimle geçirdiğin için teşekkürler. Okumaya, yazmaya ve nefes almaya devam et. Ben Avesta, yayını kapatıyorum.",
+     "at": 81.37
+    }
+   ],
+   "words": [
+    [
+     "to wind",
+     "kıvrılmak, dolanmak"
+    ],
+    [
+     "clutter",
+     "dağınıklık, fazlalık"
+    ],
+    [
+     "to be earned",
+     "hak edilmek"
+    ],
+    [
+     "aloud",
+     "sesli olarak"
+    ],
+    [
+     "borrowed",
+     "ödünç alınmış"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Avesta'ya göre C2'de asıl zorluk nedir?",
+     "o": [
+      "Seçim: hangi doğru cümlenin şarkı söylediği",
+      "Gramer kuralları",
+      "Kelime ezberlemek"
+     ],
+     "a": 0
+    },
+    {
+     "q": "En sevdiği alıştırma ne?",
+     "o": [
+      "Bir paragrafı anlam kaybetmeden üçte bir kısaltmak",
+      "Her gün yeni bir deyim öğrenmek",
+      "Uzun cümleler yazmak"
+     ],
+     "a": 0
+    },
+    {
+     "q": "İngilizce yazmayı neye benzetiyor?",
+     "o": [
+      "Ödünç alınmış bir paltoya",
+      "Bir şarkıya",
+      "Bir köprüye"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "The ear catches what the eye ___.",
+     "a": "forgives",
+     "o": [
+      "forgives",
+      "forgive",
+      "forgiving"
+     ],
+     "m": "Kulak, gözün affettiğini yakalar."
+    },
+    {
+     "s": "One fresh image is worth more ___ ten tired ones.",
+     "a": "than",
+     "o": [
+      "than",
+      "then",
+      "as"
+     ],
+     "m": "Tek bir taze imge, on yorgun imgeden daha değerlidir."
+    }
+   ],
+   "dur": 90.3
+  },
+  {
+   "id": "deu-a1-01",
+   "course": "deu",
+   "lvl": "A1",
+   "n": 1,
+   "title": "Hallo, ich bin Dilan!",
+   "name": "Merhaba, ben Dilan!",
+   "sub": "Tanışma · sein, heißen, kommen aus",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a1-01.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo und herzlich willkommen bei Kaffeepause mit Dilan!",
+     "m": "Merhaba, Dilan'la Kahve Molası'na hoş geldin!",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich heiße Dilan. Ich bin dreiundzwanzig Jahre alt.",
+     "m": "Benim adım Dilan. Yirmi üç yaşındayım.",
+     "at": 5.45
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich komme aus Amed, aber ich wohne jetzt in Berlin.",
+     "m": "Amed'liyim ama şimdi Berlin'de oturuyorum.",
+     "at": 8.87
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich bin Studentin. Ich studiere Grafikdesign.",
+     "m": "Öğrenciyim. Grafik tasarım okuyorum.",
+     "at": 12.11
+    },
+    {
+     "s": "Dilan",
+     "t": "Meine Wohnung ist klein, aber sie ist sehr gemütlich.",
+     "m": "Dairem küçük ama çok rahat.",
+     "at": 15.43
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich trinke gern Kaffee. Deshalb heißt meine Sendung Kaffeepause!",
+     "m": "Kahve içmeyi severim. Bu yüzden programımın adı Kahve Molası!",
+     "at": 18.95
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich spreche Kurdisch, Türkisch, Englisch und ein bisschen Deutsch.",
+     "m": "Kürtçe, Türkçe, İngilizce ve biraz Almanca konuşuyorum.",
+     "at": 23.19
+    },
+    {
+     "s": "Dilan",
+     "t": "Deutsch ist schwer, aber es macht Spaß.",
+     "m": "Almanca zor ama eğlenceli.",
+     "at": 27.43
+    },
+    {
+     "s": "Dilan",
+     "t": "Und du? Wie heißt du? Woher kommst du?",
+     "m": "Ya sen? Adın ne? Nerelisin?",
+     "at": 30.41
+    },
+    {
+     "s": "Dilan",
+     "t": "Sag es laut: Ich heiße… Ich komme aus…",
+     "m": "Yüksek sesle söyle: Benim adım… …lıyım.",
+     "at": 33.37
+    },
+    {
+     "s": "Dilan",
+     "t": "Super! Bis zum nächsten Mal. Tschüss!",
+     "m": "Süper! Bir dahaki sefere görüşürüz. Hoşça kal!",
+     "at": 37.17
+    }
+   ],
+   "words": [
+    [
+     "die Studentin",
+     "(kız) öğrenci"
+    ],
+    [
+     "gemütlich",
+     "rahat, sıcacık"
+    ],
+    [
+     "die Sendung",
+     "program, yayın"
+    ],
+    [
+     "ein bisschen",
+     "biraz"
+    ],
+    [
+     "schwer",
+     "zor"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan nereli?",
+     "o": [
+      "Amed",
+      "Berlin",
+      "İstanbul"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan ne okuyor?",
+     "o": [
+      "Grafik tasarım",
+      "Tıp",
+      "Almanca"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan'ın dairesi nasıl?",
+     "o": [
+      "Küçük ama rahat",
+      "Büyük ve modern",
+      "Çok pahalı"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Ich ___ Dilan.",
+     "a": "heiße",
+     "o": [
+      "heiße",
+      "heißt",
+      "heißen"
+     ],
+     "m": "Benim adım Dilan."
+    },
+    {
+     "s": "Ich komme ___ Amed.",
+     "a": "aus",
+     "o": [
+      "aus",
+      "in",
+      "nach"
+     ],
+     "m": "Amed'liyim."
+    }
+   ],
+   "dur": 40.0
+  },
+  {
+   "id": "deu-a1-02",
+   "course": "deu",
+   "lvl": "A1",
+   "n": 2,
+   "title": "Mein Kiez in Berlin",
+   "name": "Berlin'deki mahallem",
+   "sub": "Şehir · es gibt, der/die/das",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a1-02.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo, hier ist wieder Dilan! Heute zeige ich dir meinen Kiez.",
+     "m": "Merhaba, yine ben Dilan! Bugün sana mahallemi gösteriyorum.",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Kiez ist ein Berliner Wort. Es bedeutet: Nachbarschaft.",
+     "m": "Kiez Berlin'e özgü bir kelime. Anlamı: mahalle.",
+     "at": 5.89
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich wohne in Kreuzberg. Hier gibt es viele Cafés und kleine Geschäfte.",
+     "m": "Kreuzberg'de oturuyorum. Burada çok sayıda kafe ve küçük dükkân var.",
+     "at": 10.09
+    },
+    {
+     "s": "Dilan",
+     "t": "Neben meinem Haus gibt es eine Bäckerei. Das Brot ist sehr lecker.",
+     "m": "Evimin yanında bir fırın var. Ekmeği çok lezzetli.",
+     "at": 14.91
+    },
+    {
+     "s": "Dilan",
+     "t": "Gegenüber ist ein Park. Im Sommer sitzen dort viele Leute.",
+     "m": "Karşıda bir park var. Yazın orada çok insan oturur.",
+     "at": 19.39
+    },
+    {
+     "s": "Dilan",
+     "t": "Es gibt auch einen Markt. Er ist dienstags und freitags.",
+     "m": "Bir de pazar var. Salı ve cuma günleri kuruluyor.",
+     "at": 23.37
+    },
+    {
+     "s": "Dilan",
+     "t": "Dort kaufe ich Obst, Gemüse und manchmal Blumen.",
+     "m": "Oradan meyve, sebze ve bazen çiçek alırım.",
+     "at": 26.97
+    },
+    {
+     "s": "Dilan",
+     "t": "Mein Lieblingsort ist das Café an der Ecke. Der Kaffee ist super und die Musik auch.",
+     "m": "En sevdiğim yer köşedeki kafe. Kahvesi süper, müziği de.",
+     "at": 30.51
+    },
+    {
+     "s": "Dilan",
+     "t": "Was gibt es in deiner Straße? Gibt es eine Bäckerei? Einen Park?",
+     "m": "Senin sokağında ne var? Fırın var mı? Park var mı?",
+     "at": 36.07
+    },
+    {
+     "s": "Dilan",
+     "t": "Danke fürs Zuhören. Bis bald!",
+     "m": "Dinlediğin için teşekkürler. Yakında görüşürüz!",
+     "at": 40.45
+    }
+   ],
+   "words": [
+    [
+     "der Kiez",
+     "mahalle (Berlin)"
+    ],
+    [
+     "die Bäckerei",
+     "fırın"
+    ],
+    [
+     "gegenüber",
+     "karşısında"
+    ],
+    [
+     "der Markt",
+     "pazar"
+    ],
+    [
+     "der Lieblingsort",
+     "en sevilen yer"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan hangi semtte oturuyor?",
+     "o": [
+      "Kreuzberg",
+      "Mitte",
+      "Neukölln"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Pazar hangi günler kuruluyor?",
+     "o": [
+      "Salı ve cuma",
+      "Her gün",
+      "Cumartesi ve pazar"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan'ın en sevdiği yer neresi?",
+     "o": [
+      "Köşedeki kafe",
+      "Park",
+      "Fırın"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Hier ___ es viele Cafés.",
+     "a": "gibt",
+     "o": [
+      "gibt",
+      "ist",
+      "hat"
+     ],
+     "m": "Burada çok kafe var."
+    },
+    {
+     "s": "___ Brot ist sehr lecker.",
+     "a": "Das",
+     "o": [
+      "Das",
+      "Der",
+      "Die"
+     ],
+     "m": "Ekmek çok lezzetli."
+    }
+   ],
+   "dur": 42.6
+  },
+  {
+   "id": "deu-a1-03",
+   "course": "deu",
+   "lvl": "A1",
+   "n": 3,
+   "title": "Was isst du gern?",
+   "name": "Ne yemeyi seversin?",
+   "sub": "Yemek · gern, mögen, möchten",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a1-03.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo! Heute sprechen wir über Essen. Mein Lieblingsthema!",
+     "m": "Merhaba! Bugün yemek hakkında konuşuyoruz. En sevdiğim konu!",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Zum Frühstück esse ich gern Brot mit Käse und Oliven. Wie zu Hause in Amed.",
+     "m": "Kahvaltıda ekmekle peynir ve zeytin yemeyi severim. Amed'deki evimdeki gibi.",
+     "at": 5.79
+    },
+    {
+     "s": "Dilan",
+     "t": "Die Deutschen essen oft Brötchen mit Marmelade. Das mag ich auch.",
+     "m": "Almanlar çoğu zaman reçelli küçük ekmek yer. Onu da severim.",
+     "at": 11.15
+    },
+    {
+     "s": "Dilan",
+     "t": "Mittags esse ich in der Mensa. Das ist das Restaurant an der Uni.",
+     "m": "Öğlen yemekhanede yerim. Orası üniversitedeki restoran.",
+     "at": 15.43
+    },
+    {
+     "s": "Dilan",
+     "t": "Das Essen ist billig, aber nicht immer lecker.",
+     "m": "Yemekler ucuz ama her zaman lezzetli değil.",
+     "at": 19.51
+    },
+    {
+     "s": "Dilan",
+     "t": "Abends koche ich. Ich mache oft Linsensuppe. Sie ist einfach und gesund.",
+     "m": "Akşamları yemek yaparım. Sık sık mercimek çorbası yaparım. Kolay ve sağlıklı.",
+     "at": 22.77
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich mag keine Würstchen. Aber ich liebe Apfelkuchen!",
+     "m": "Sosis sevmem. Ama elmalı pastaya bayılırım!",
+     "at": 27.87
+    },
+    {
+     "s": "Dilan",
+     "t": "Im Café sage ich: Ich möchte einen Kaffee und ein Stück Kuchen, bitte.",
+     "m": "Kafede şöyle derim: Bir kahve ve bir dilim pasta istiyorum lütfen.",
+     "at": 32.05
+    },
+    {
+     "s": "Dilan",
+     "t": "Und du? Was isst du gern? Was magst du nicht?",
+     "m": "Ya sen? Neyi yemeyi seversin? Neyi sevmezsin?",
+     "at": 36.21
+    },
+    {
+     "s": "Dilan",
+     "t": "Guten Appetit und bis zum nächsten Mal!",
+     "m": "Afiyet olsun, bir dahaki sefere görüşürüz!",
+     "at": 39.27
+    }
+   ],
+   "words": [
+    [
+     "das Brötchen",
+     "küçük ekmek"
+    ],
+    [
+     "die Mensa",
+     "üniversite yemekhanesi"
+    ],
+    [
+     "die Linsensuppe",
+     "mercimek çorbası"
+    ],
+    [
+     "das Würstchen",
+     "sosis"
+    ],
+    [
+     "der Apfelkuchen",
+     "elmalı pasta"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan kahvaltıda ne yemeyi sever?",
+     "o": [
+      "Peynir ve zeytinli ekmek",
+      "Sosis",
+      "Müsli"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Mensa nedir?",
+     "o": [
+      "Üniversitedeki restoran",
+      "Bir kafe",
+      "Bir pazar"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan neyi sevmiyor?",
+     "o": [
+      "Sosisi",
+      "Elmalı pastayı",
+      "Mercimek çorbasını"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Ich ___ einen Kaffee, bitte.",
+     "a": "möchte",
+     "o": [
+      "möchte",
+      "möchtest",
+      "möchten"
+     ],
+     "m": "Bir kahve istiyorum lütfen."
+    },
+    {
+     "s": "Ich mag ___ Würstchen.",
+     "a": "keine",
+     "o": [
+      "keine",
+      "nicht",
+      "kein"
+     ],
+     "m": "Sosis sevmem."
+    }
+   ],
+   "dur": 41.7
+  },
+  {
+   "id": "deu-a1-04",
+   "course": "deu",
+   "lvl": "A1",
+   "n": 4,
+   "title": "Mein Wochenende",
+   "name": "Hafta sonum",
+   "sub": "Zaman · saatler, ayrılan fiiller",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-04.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a1-04.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo, hier ist Dilan! Wie ist dein Wochenende? Ich erzähle dir von meinem.",
+     "m": "Merhaba, ben Dilan! Hafta sonun nasıl? Sana benimkini anlatayım.",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Samstag stehe ich spät auf, so um zehn Uhr.",
+     "m": "Cumartesi geç kalkarım, saat on gibi.",
+     "at": 6.35
+    },
+    {
+     "s": "Dilan",
+     "t": "Dann rufe ich meine Mutter in Amed an. Wir sprechen eine Stunde!",
+     "m": "Sonra Amed'deki annemi ararım. Bir saat konuşuruz!",
+     "at": 10.09
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Nachmittag kaufe ich auf dem Markt ein.",
+     "m": "Öğleden sonra pazarda alışveriş yaparım.",
+     "at": 14.65
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Abend gehe ich mit Freunden aus. Wir gehen ins Kino oder in ein Konzert.",
+     "m": "Akşam arkadaşlarımla dışarı çıkarım. Sinemaya ya da bir konsere gideriz.",
+     "at": 17.27
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Sonntag ist in Deutschland fast alles zu. Die Geschäfte sind geschlossen!",
+     "m": "Almanya'da pazar günü neredeyse her şey kapalı. Dükkânlar kapalı!",
+     "at": 22.55
+    },
+    {
+     "s": "Dilan",
+     "t": "Also mache ich einen Spaziergang im Park und räume meine Wohnung auf.",
+     "m": "Ben de parkta yürüyüş yapar, evimi toplarım.",
+     "at": 27.55
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Abend sehe ich fern und trinke einen Tee.",
+     "m": "Akşam televizyon izler, bir çay içerim.",
+     "at": 31.87
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Montag fängt die Woche wieder an. Aber das ist okay.",
+     "m": "Pazartesi hafta yeniden başlar. Ama sorun değil.",
+     "at": 34.95
+    },
+    {
+     "s": "Dilan",
+     "t": "Was machst du am Wochenende? Schönes Wochenende und tschüss!",
+     "m": "Sen hafta sonu ne yaparsın? İyi hafta sonları, hoşça kal!",
+     "at": 38.81
+    }
+   ],
+   "words": [
+    [
+     "aufstehen",
+     "kalkmak"
+    ],
+    [
+     "anrufen",
+     "aramak (telefon)"
+    ],
+    [
+     "einkaufen",
+     "alışveriş yapmak"
+    ],
+    [
+     "ausgehen",
+     "dışarı çıkmak"
+    ],
+    [
+     "aufräumen",
+     "toplamak, düzenlemek"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan cumartesi saat kaçta kalkıyor?",
+     "o": [
+      "Ona doğru",
+      "Yedide",
+      "Öğlen"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Almanya'da pazar günü dükkânlar nasıl?",
+     "o": [
+      "Kapalı",
+      "Açık",
+      "Yarım gün açık"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan pazar günü ne yapıyor?",
+     "o": [
+      "Yürüyüş yapıp evini topluyor",
+      "Alışverişe gidiyor",
+      "Çalışıyor"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Ich stehe um zehn Uhr ___.",
+     "a": "auf",
+     "o": [
+      "auf",
+      "an",
+      "aus"
+     ],
+     "m": "Saat onda kalkarım."
+    },
+    {
+     "s": "Ich ___ meine Mutter an.",
+     "a": "rufe",
+     "o": [
+      "rufe",
+      "anrufe",
+      "rufen"
+     ],
+     "m": "Annemi ararım."
+    }
+   ],
+   "dur": 42.4
+  },
+  {
+   "id": "deu-a2-01",
+   "course": "deu",
+   "lvl": "A2",
+   "n": 1,
+   "title": "Mein erster Tag in Berlin",
+   "name": "Berlin'deki ilk günüm",
+   "sub": "Anı · Perfekt (haben/sein)",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a2-01.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo, ihr Lieben! Heute erzähle ich euch von meinem ersten Tag in Berlin.",
+     "m": "Merhaba sevgili dinleyiciler! Bugün size Berlin'deki ilk günümü anlatacağım.",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Das war vor drei Jahren, im Oktober. Ich bin mit zwei großen Koffern angekommen.",
+     "m": "Üç yıl önceydi, ekimde. İki büyük bavulla geldim.",
+     "at": 5.25
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Flughafen habe ich zuerst die U-Bahn gesucht. Ich habe mich sofort verlaufen!",
+     "m": "Havalimanında önce metroyu aradım. Hemen kayboldum!",
+     "at": 11.01
+    },
+    {
+     "s": "Dilan",
+     "t": "Eine nette Frau hat mir geholfen. Sie hat mir den Weg gezeigt und sogar meinen Koffer getragen.",
+     "m": "Kibar bir kadın bana yardım etti. Bana yolu gösterdi, hatta bavulumu bile taşıdı.",
+     "at": 16.85
+    },
+    {
+     "s": "Dilan",
+     "t": "Mein Zimmer war in einer WG. Meine Mitbewohner haben mich mit Kuchen begrüßt.",
+     "m": "Odam paylaşımlı bir evdeydi. Ev arkadaşlarım beni pastayla karşıladı.",
+     "at": 22.57
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Abend bin ich allein spazieren gegangen. Es war kalt und es hat geregnet.",
+     "m": "Akşam tek başıma yürüyüşe çıktım. Hava soğuktu ve yağmur yağdı.",
+     "at": 27.39
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich habe meine Familie sehr vermisst. Ich habe ein bisschen geweint, das gebe ich zu.",
+     "m": "Ailemi çok özledim. Biraz ağladım, itiraf ediyorum.",
+     "at": 33.15
+    },
+    {
+     "s": "Dilan",
+     "t": "Aber dann habe ich ein kurdisches Restaurant gefunden. Der Besitzer kommt aus Mêrdîn!",
+     "m": "Ama sonra bir Kürt restoranı buldum. Sahibi Mêrdîn'li!",
+     "at": 38.87
+    },
+    {
+     "s": "Dilan",
+     "t": "Wir haben stundenlang Kurdisch gesprochen. Plötzlich habe ich mich zu Hause gefühlt.",
+     "m": "Saatlerce Kürtçe konuştuk. Birden kendimi evimde hissettim.",
+     "at": 44.25
+    },
+    {
+     "s": "Dilan",
+     "t": "Wie war dein erster Tag in einer neuen Stadt? Erzähl es mir! Tschüss!",
+     "m": "Yeni bir şehirdeki ilk günün nasıldı? Bana anlat! Hoşça kal!",
+     "at": 49.95
+    }
+   ],
+   "words": [
+    [
+     "sich verlaufen",
+     "yolunu kaybetmek"
+    ],
+    [
+     "begrüßen",
+     "karşılamak, selamlamak"
+    ],
+    [
+     "vermissen",
+     "özlemek"
+    ],
+    [
+     "der Besitzer",
+     "sahibi"
+    ],
+    [
+     "plötzlich",
+     "birden"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan Berlin'e ne zaman geldi?",
+     "o": [
+      "Üç yıl önce, ekimde",
+      "Geçen yıl yazın",
+      "Bir ay önce"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Ev arkadaşları Dilan'ı nasıl karşıladı?",
+     "o": [
+      "Pastayla",
+      "Çiçekle",
+      "Hiç karşılamadılar"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan kendini nerede evinde hissetti?",
+     "o": [
+      "Kürt restoranında",
+      "Havalimanında",
+      "Parkta"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Ich ___ mit zwei Koffern angekommen.",
+     "a": "bin",
+     "o": [
+      "bin",
+      "habe",
+      "war"
+     ],
+     "m": "İki bavulla geldim."
+    },
+    {
+     "s": "Eine Frau hat mir ___.",
+     "a": "geholfen",
+     "o": [
+      "geholfen",
+      "gehelft",
+      "helfen"
+     ],
+     "m": "Bir kadın bana yardım etti."
+    }
+   ],
+   "dur": 54.4
+  },
+  {
+   "id": "deu-a2-02",
+   "course": "deu",
+   "lvl": "A2",
+   "n": 2,
+   "title": "Arbeiten im Café",
+   "name": "Kafede çalışmak",
+   "sub": "İş · weil, dass, Dativ",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a2-02.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo, hier ist Dilan! Wusstet ihr, dass ich neben dem Studium in einem Café arbeite?",
+     "m": "Merhaba, ben Dilan! Okulun yanında bir kafede çalıştığımı biliyor muydunuz?",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich arbeite dort am Wochenende, weil ich Geld für die Miete brauche.",
+     "m": "Orada hafta sonları çalışıyorum, çünkü kira için paraya ihtiyacım var.",
+     "at": 6.17
+    },
+    {
+     "s": "Dilan",
+     "t": "Meine Chefin heißt Ute. Sie ist streng, aber fair.",
+     "m": "Patronumun adı Ute. Sert ama adil.",
+     "at": 9.89
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Anfang war es schwer, weil die Gäste sehr schnell sprechen.",
+     "m": "Başlarda zordu, çünkü müşteriler çok hızlı konuşuyor.",
+     "at": 13.81
+    },
+    {
+     "s": "Dilan",
+     "t": "Einmal hat ein Mann einen Kaffee mit Hafermilch bestellt, und ich habe ihm Tee gebracht!",
+     "m": "Bir keresinde bir adam yulaf sütlü kahve istedi, ben de ona çay getirdim!",
+     "at": 17.55
+    },
+    {
+     "s": "Dilan",
+     "t": "Er hat gelacht und gesagt, dass Tee auch gut ist.",
+     "m": "Güldü ve çayın da iyi olduğunu söyledi.",
+     "at": 22.91
+    },
+    {
+     "s": "Dilan",
+     "t": "Heute verstehe ich fast alles. Ich glaube, dass die Arbeit mein Deutsch sehr verbessert hat.",
+     "m": "Bugün neredeyse her şeyi anlıyorum. Bence bu iş Almancamı çok geliştirdi.",
+     "at": 26.05
+    },
+    {
+     "s": "Dilan",
+     "t": "Mein Tipp für euch: Sprecht so viel wie möglich mit Menschen.",
+     "m": "Size tavsiyem: İnsanlarla olabildiğince çok konuşun.",
+     "at": 31.61
+    },
+    {
+     "s": "Dilan",
+     "t": "Fehler sind nicht schlimm. Die Leute helfen euch gern.",
+     "m": "Hatalar kötü değil. İnsanlar size seve seve yardım eder.",
+     "at": 35.53
+    },
+    {
+     "s": "Dilan",
+     "t": "Bis zum nächsten Mal in der Kaffeepause!",
+     "m": "Kahve Molası'nda bir dahaki sefere görüşmek üzere!",
+     "at": 38.71
+    }
+   ],
+   "words": [
+    [
+     "die Chefin",
+     "(kadın) patron"
+    ],
+    [
+     "fair",
+     "adil"
+    ],
+    [
+     "der Gast",
+     "müşteri, misafir"
+    ],
+    [
+     "bestellen",
+     "sipariş vermek"
+    ],
+    [
+     "verbessern",
+     "geliştirmek"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan neden kafede çalışıyor?",
+     "o": [
+      "Kira için paraya ihtiyacı var",
+      "Kahveyi çok seviyor",
+      "Okul zorunlu kılıyor"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Adam ne sipariş etmişti?",
+     "o": [
+      "Yulaf sütlü kahve",
+      "Çay",
+      "Pasta"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan'ın tavsiyesi ne?",
+     "o": [
+      "İnsanlarla çok konuşmak",
+      "Hiç hata yapmamak",
+      "Sadece kitaptan çalışmak"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Ich arbeite dort, weil ich Geld ___.",
+     "a": "brauche",
+     "o": [
+      "brauche",
+      "brauchen",
+      "ich brauche"
+     ],
+     "m": "Orada çalışıyorum, çünkü paraya ihtiyacım var."
+    },
+    {
+     "s": "Ich habe ___ Tee gebracht.",
+     "a": "ihm",
+     "o": [
+      "ihm",
+      "ihn",
+      "er"
+     ],
+     "m": "Ona çay getirdim."
+    }
+   ],
+   "dur": 40.9
+  },
+  {
+   "id": "deu-a2-03",
+   "course": "deu",
+   "lvl": "A2",
+   "n": 3,
+   "title": "Newroz in Berlin",
+   "name": "Berlin'de Newroz",
+   "sub": "Kültür · Zeitangaben, wenn, Komparativ",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a2-03.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo! Heute ist ein besonderer Tag: Es ist der 21. März. Wir feiern Newroz!",
+     "m": "Merhaba! Bugün özel bir gün: 21 Mart. Newroz'u kutluyoruz!",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Newroz ist das kurdische Neujahr. Es bedeutet: neuer Tag.",
+     "m": "Newroz Kürt yeni yılıdır. Anlamı: yeni gün.",
+     "at": 7.05
+    },
+    {
+     "s": "Dilan",
+     "t": "Wenn der Frühling kommt, machen wir ein großes Feuer und springen darüber.",
+     "m": "İlkbahar gelince büyük bir ateş yakar ve üzerinden atlarız.",
+     "at": 11.95
+    },
+    {
+     "s": "Dilan",
+     "t": "Die Geschichte von Kawa, dem Schmied, erzählt man jedes Jahr.",
+     "m": "Demirci Kawa'nın hikâyesi her yıl anlatılır.",
+     "at": 16.31
+    },
+    {
+     "s": "Dilan",
+     "t": "In Berlin feiern wir in einem Park. Es ist kleiner als in Amed, aber genauso fröhlich.",
+     "m": "Berlin'de bir parkta kutluyoruz. Amed'dekinden daha küçük ama aynı derecede neşeli.",
+     "at": 20.25
+    },
+    {
+     "s": "Dilan",
+     "t": "Alle tragen bunte Kleider. Ich trage heute ein grünes Kleid mit Gold.",
+     "m": "Herkes rengârenk kıyafetler giyer. Ben bugün altın işlemeli yeşil bir elbise giyiyorum.",
+     "at": 25.65
+    },
+    {
+     "s": "Dilan",
+     "t": "Wir tanzen Halay. Auch meine deutschen Freunde machen mit. Max tanzt am lustigsten!",
+     "m": "Halay çekiyoruz. Alman arkadaşlarım da katılıyor. En komik Max dans ediyor!",
+     "at": 31.29
+    },
+    {
+     "s": "Dilan",
+     "t": "Danach essen wir zusammen: Dolma, Fladenbrot, Baklava.",
+     "m": "Sonra birlikte yiyoruz: dolma, lavaş, baklava.",
+     "at": 36.97
+    },
+    {
+     "s": "Dilan",
+     "t": "Für mich ist Newroz das schönste Fest des Jahres.",
+     "m": "Benim için Newroz yılın en güzel bayramı.",
+     "at": 41.61
+    },
+    {
+     "s": "Dilan",
+     "t": "Newroz pîroz be! Ein frohes neues Jahr an alle!",
+     "m": "Newroz pîroz be! Herkese mutlu yıllar!",
+     "at": 45.15
+    }
+   ],
+   "words": [
+    [
+     "das Neujahr",
+     "yeni yıl"
+    ],
+    [
+     "springen",
+     "atlamak"
+    ],
+    [
+     "der Schmied",
+     "demirci"
+    ],
+    [
+     "fröhlich",
+     "neşeli"
+    ],
+    [
+     "bunt",
+     "rengârenk"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Newroz ne anlama geliyor?",
+     "o": [
+      "Yeni gün",
+      "Ateş",
+      "İlkbahar"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Berlin'deki kutlama nerede?",
+     "o": [
+      "Bir parkta",
+      "Bir okulda",
+      "Dilan'ın evinde"
+     ],
+     "a": 0
+    },
+    {
+     "q": "En komik kim dans ediyor?",
+     "o": [
+      "Max",
+      "Dilan",
+      "Kawa"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Es ist kleiner ___ in Amed.",
+     "a": "als",
+     "o": [
+      "als",
+      "wie",
+      "dann"
+     ],
+     "m": "Amed'dekinden daha küçük."
+    },
+    {
+     "s": "Newroz ist das ___ Fest des Jahres.",
+     "a": "schönste",
+     "o": [
+      "schönste",
+      "schöner",
+      "schön"
+     ],
+     "m": "Newroz yılın en güzel bayramı."
+    }
+   ],
+   "dur": 49.1
+  },
+  {
+   "id": "deu-a2-04",
+   "course": "deu",
+   "lvl": "A2",
+   "n": 4,
+   "title": "Beim Arzt",
+   "name": "Doktorda",
+   "sub": "Sağlık · seit, sollen, Imperativ",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-04.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a2-04.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo… hier ist Dilan. Entschuldigt meine Stimme, ich bin erkältet.",
+     "m": "Merhaba… ben Dilan. Sesim için kusura bakmayın, nezle oldum.",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Seit drei Tagen habe ich Halsschmerzen und Fieber.",
+     "m": "Üç günden beri boğazım ağrıyor ve ateşim var.",
+     "at": 5.51
+    },
+    {
+     "s": "Dilan",
+     "t": "Gestern war ich beim Arzt. Zuerst musste ich einen Termin machen.",
+     "m": "Dün doktordaydım. Önce randevu almam gerekti.",
+     "at": 9.03
+    },
+    {
+     "s": "Dilan",
+     "t": "In Deutschland geht man nicht einfach so zum Arzt. Man ruft an und wartet manchmal lange.",
+     "m": "Almanya'da doktora öylece gidilmez. Arayıp bazen uzun süre beklersin.",
+     "at": 13.45
+    },
+    {
+     "s": "Dilan",
+     "t": "Im Wartezimmer saßen viele Leute. Alle haben gehustet!",
+     "m": "Bekleme odasında çok insan oturuyordu. Herkes öksürüyordu!",
+     "at": 19.25
+    },
+    {
+     "s": "Dilan",
+     "t": "Die Ärztin war sehr nett. Sie hat gesagt: Sie sollen viel trinken und sich ausruhen.",
+     "m": "Doktor çok kibardı. Şöyle dedi: Bol sıvı almalı ve dinlenmelisiniz.",
+     "at": 23.89
+    },
+    {
+     "s": "Dilan",
+     "t": "Sie hat mir ein Rezept gegeben. Mit dem Rezept bin ich zur Apotheke gegangen.",
+     "m": "Bana bir reçete verdi. Reçeteyle eczaneye gittim.",
+     "at": 29.59
+    },
+    {
+     "s": "Dilan",
+     "t": "Jetzt trinke ich Tee mit Honig, wie meine Oma immer sagt.",
+     "m": "Şimdi ninemin hep dediği gibi ballı çay içiyorum.",
+     "at": 34.35
+    },
+    {
+     "s": "Dilan",
+     "t": "Mein Tipp: Bleibt zu Hause, wenn ihr krank seid. Und wascht oft die Hände!",
+     "m": "Tavsiyem: Hastaysanız evde kalın. Ve ellerinizi sık yıkayın!",
+     "at": 38.09
+    },
+    {
+     "s": "Dilan",
+     "t": "Bis bald, und bleibt gesund!",
+     "m": "Yakında görüşürüz, sağlıkla kalın!",
+     "at": 43.37
+    }
+   ],
+   "words": [
+    [
+     "erkältet",
+     "nezle olmuş"
+    ],
+    [
+     "der Termin",
+     "randevu"
+    ],
+    [
+     "das Wartezimmer",
+     "bekleme odası"
+    ],
+    [
+     "husten",
+     "öksürmek"
+    ],
+    [
+     "sich ausruhen",
+     "dinlenmek"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan ne zamandan beri hasta?",
+     "o": [
+      "Üç günden beri",
+      "Bir haftadan beri",
+      "Dünden beri"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Doktor ne tavsiye etti?",
+     "o": [
+      "Bol sıvı ve dinlenme",
+      "Spor yapmak",
+      "Hemen işe dönmek"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan şimdi ne içiyor?",
+     "o": [
+      "Ballı çay",
+      "Kahve",
+      "Portakal suyu"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "___ drei Tagen habe ich Fieber.",
+     "a": "Seit",
+     "o": [
+      "Seit",
+      "Vor",
+      "Für"
+     ],
+     "m": "Üç günden beri ateşim var."
+    },
+    {
+     "s": "Sie ___ viel trinken.",
+     "a": "sollen",
+     "o": [
+      "sollen",
+      "sollt",
+      "soll"
+     ],
+     "m": "Bol sıvı almalısınız."
+    }
+   ],
+   "dur": 45.2
+  },
+  {
+   "id": "deu-b1-01",
+   "course": "deu",
+   "lvl": "B1",
+   "n": 1,
+   "title": "Heimweh und Zuhause",
+   "name": "Sıla özlemi ve yuva",
+   "sub": "Duygular · Konjunktiv II, obwohl",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-01.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-b1-01.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo und willkommen zur Kaffeepause. Heute wird es ein bisschen persönlich.",
+     "m": "Merhaba, Kahve Molası'na hoş geldin. Bugün biraz kişisel olacak.",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Viele von euch haben mich gefragt: Vermisst du deine Heimat nicht?",
+     "m": "Birçoğunuz bana sordu: Memleketini özlemiyor musun?",
+     "at": 5.81
+    },
+    {
+     "s": "Dilan",
+     "t": "Die ehrliche Antwort ist: doch, sehr. Obwohl ich Berlin liebe, fehlt mir Amed jeden Tag.",
+     "m": "Dürüst cevap: evet, çok. Berlin'i sevmeme rağmen her gün Amed'i özlüyorum.",
+     "at": 10.17
+    },
+    {
+     "s": "Dilan",
+     "t": "Mir fehlen die Stimmen meiner Familie, der Geruch von frischem Brot und die Sonne auf den schwarzen Mauern.",
+     "m": "Ailemin sesleri, taze ekmek kokusu ve siyah surların üzerindeki güneş eksik bana.",
+     "at": 17.33
+    },
+    {
+     "s": "Dilan",
+     "t": "Wenn ich mehr Zeit hätte, würde ich jeden Monat nach Hause fliegen.",
+     "m": "Daha çok vaktim olsaydı her ay eve uçardım.",
+     "at": 23.75
+    },
+    {
+     "s": "Dilan",
+     "t": "Aber ich habe gelernt, dass Zuhause nicht nur ein Ort ist. Zuhause sind auch Menschen.",
+     "m": "Ama yuvanın sadece bir yer olmadığını öğrendim. Yuva insanlardır da.",
+     "at": 27.91
+    },
+    {
+     "s": "Dilan",
+     "t": "Hier in Berlin habe ich Freunde gefunden, die für mich wie eine Familie geworden sind.",
+     "m": "Burada Berlin'de benim için aile gibi olan arkadaşlar buldum.",
+     "at": 33.95
+    },
+    {
+     "s": "Dilan",
+     "t": "Wenn ich traurig bin, koche ich kurdisches Essen und lade alle ein. Dann ist die Wohnung voller Lachen.",
+     "m": "Hüzünlendiğimde Kürt yemekleri pişirip herkesi davet ederim. O zaman ev kahkahayla dolar.",
+     "at": 39.05
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich glaube, man kann zwei Heimaten haben. Das Herz ist groß genug dafür.",
+     "m": "Bence insanın iki memleketi olabilir. Kalp buna yetecek kadar büyük.",
+     "at": 45.59
+    },
+    {
+     "s": "Dilan",
+     "t": "Was bedeutet Zuhause für dich? Ich würde mich freuen, wenn du es mir schreibst.",
+     "m": "Senin için yuva ne demek? Bana yazarsan sevinirim.",
+     "at": 50.91
+    },
+    {
+     "s": "Dilan",
+     "t": "Bis zum nächsten Mal. Pass auf dich auf!",
+     "m": "Bir dahaki sefere görüşürüz. Kendine iyi bak!",
+     "at": 55.05
+    }
+   ],
+   "words": [
+    [
+     "das Heimweh",
+     "sıla özlemi"
+    ],
+    [
+     "die Heimat",
+     "memleket, vatan"
+    ],
+    [
+     "fehlen",
+     "eksik olmak, özlenmek"
+    ],
+    [
+     "der Geruch",
+     "koku"
+    ],
+    [
+     "ehrlich",
+     "dürüst"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan Amed'den en çok neleri özlüyor?",
+     "o": [
+      "Ailesinin seslerini, ekmek kokusunu ve güneşi",
+      "Okulunu",
+      "Kışları"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan'a göre yuva nedir?",
+     "o": [
+      "Sadece bir yer değil, insanlar da",
+      "Sadece doğduğun şehir",
+      "Büyük bir ev"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan hüzünlenince ne yapıyor?",
+     "o": [
+      "Kürt yemekleri pişirip arkadaşlarını davet ediyor",
+      "Uyuyor",
+      "Film izliyor"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "___ ich Berlin liebe, fehlt mir Amed.",
+     "a": "Obwohl",
+     "o": [
+      "Obwohl",
+      "Weil",
+      "Trotzdem"
+     ],
+     "m": "Berlin'i sevmeme rağmen Amed'i özlüyorum."
+    },
+    {
+     "s": "Wenn ich mehr Zeit ___, würde ich fliegen.",
+     "a": "hätte",
+     "o": [
+      "hätte",
+      "habe",
+      "hatte"
+     ],
+     "m": "Daha çok vaktim olsaydı uçardım."
+    }
+   ],
+   "dur": 57.8
+  },
+  {
+   "id": "deu-b1-02",
+   "course": "deu",
+   "lvl": "B1",
+   "n": 2,
+   "title": "Mülltrennung: eine deutsche Leidenschaft",
+   "name": "Çöp ayırma: bir Alman tutkusu",
+   "sub": "Toplum · Passiv, um … zu, damit",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-02.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-b1-02.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo, hier ist Dilan! Heute geht es um ein Thema, das jeden Neuankömmling verwirrt: Mülltrennung.",
+     "m": "Merhaba, ben Dilan! Bugün her yeni geleni şaşırtan bir konu: çöp ayırma.",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "In meiner ersten Woche habe ich alles in eine Tonne geworfen. Mein Nachbar war entsetzt!",
+     "m": "İlk haftamda her şeyi tek bir kutuya attım. Komşum dehşete düştü!",
+     "at": 7.87
+    },
+    {
+     "s": "Dilan",
+     "t": "Er hat mir dann erklärt, wie das System funktioniert.",
+     "m": "Sonra bana sistemin nasıl işlediğini açıkladı.",
+     "at": 14.43
+    },
+    {
+     "s": "Dilan",
+     "t": "Plastik und Verpackungen werden in die gelbe Tonne geworfen. Papier kommt in die blaue.",
+     "m": "Plastik ve ambalajlar sarı kutuya atılır. Kâğıt maviye gider.",
+     "at": 17.61
+    },
+    {
+     "s": "Dilan",
+     "t": "Essensreste werden in der braunen Tonne gesammelt, damit daraus Kompost gemacht werden kann.",
+     "m": "Yemek artıkları kahverengi kutuda toplanır, böylece ondan kompost yapılabilir.",
+     "at": 23.47
+    },
+    {
+     "s": "Dilan",
+     "t": "Und Flaschen? Für viele Flaschen bekommt man Pfand zurück, also ein bisschen Geld.",
+     "m": "Peki şişeler? Birçok şişe için depozito, yani biraz para geri alınır.",
+     "at": 29.07
+    },
+    {
+     "s": "Dilan",
+     "t": "Man bringt sie in den Supermarkt, um das Geld zurückzubekommen.",
+     "m": "Parayı geri almak için onları süpermarkete götürürsün.",
+     "at": 34.53
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Anfang fand ich das übertrieben. Aber jetzt verstehe ich, warum es so wichtig ist.",
+     "m": "Başta bunu abartılı buldum. Ama şimdi neden bu kadar önemli olduğunu anlıyorum.",
+     "at": 38.11
+    },
+    {
+     "s": "Dilan",
+     "t": "Deutschland recycelt einen großen Teil seines Mülls. Davon könnten viele Länder etwas lernen.",
+     "m": "Almanya çöpünün büyük bir kısmını geri dönüştürüyor. Birçok ülke bundan bir şey öğrenebilir.",
+     "at": 44.13
+    },
+    {
+     "s": "Dilan",
+     "t": "Inzwischen bin ich strenger als mein Nachbar. Ich kontrolliere sogar die Tonnen meiner Freunde!",
+     "m": "Artık komşumdan daha katıyım. Arkadaşlarımın çöp kutularını bile kontrol ediyorum!",
+     "at": 49.61
+    },
+    {
+     "s": "Dilan",
+     "t": "Tschüss und trennt euren Müll!",
+     "m": "Hoşça kalın ve çöplerinizi ayırın!",
+     "at": 56.11
+    }
+   ],
+   "words": [
+    [
+     "die Mülltrennung",
+     "çöp ayırma"
+    ],
+    [
+     "die Tonne",
+     "çöp kutusu, varil"
+    ],
+    [
+     "entsetzt",
+     "dehşete düşmüş"
+    ],
+    [
+     "das Pfand",
+     "depozito"
+    ],
+    [
+     "übertrieben",
+     "abartılı"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Plastik hangi kutuya atılır?",
+     "o": [
+      "Sarı",
+      "Mavi",
+      "Kahverengi"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Pfand nedir?",
+     "o": [
+      "Şişeler için geri alınan biraz para",
+      "Bir çöp kutusu",
+      "Bir ceza"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan şimdi ne yapıyor?",
+     "o": [
+      "Arkadaşlarının çöplerini bile kontrol ediyor",
+      "Hâlâ her şeyi tek kutuya atıyor",
+      "Çöp ayırmayı bıraktı"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Papier ___ in die blaue Tonne geworfen.",
+     "a": "wird",
+     "o": [
+      "wird",
+      "ist",
+      "hat"
+     ],
+     "m": "Kâğıt mavi kutuya atılır."
+    },
+    {
+     "s": "Man bringt sie in den Supermarkt, ___ das Geld zurückzubekommen.",
+     "a": "um",
+     "o": [
+      "um",
+      "damit",
+      "für"
+     ],
+     "m": "Parayı geri almak için süpermarkete götürürsün."
+    }
+   ],
+   "dur": 58.8
+  },
+  {
+   "id": "deu-b1-03",
+   "course": "deu",
+   "lvl": "B1",
+   "n": 3,
+   "title": "Mein Vorstellungsgespräch",
+   "name": "İş görüşmem",
+   "sub": "İş · indirekte Fragen, Plusquamperfekt",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-03.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-b1-03.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo zusammen! Ich habe Neuigkeiten: Ich hatte letzte Woche mein erstes Vorstellungsgespräch!",
+     "m": "Herkese merhaba! Haberlerim var: Geçen hafta ilk iş görüşmemi yaptım!",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Es ging um ein Praktikum in einer Designagentur. Ich hatte die Bewerbung schon im Januar geschickt.",
+     "m": "Bir tasarım ajansında staj içindi. Başvuruyu ocakta göndermiştim zaten.",
+     "at": 6.75
+    },
+    {
+     "s": "Dilan",
+     "t": "Bevor ich hingegangen bin, hatte ich stundenlang geübt.",
+     "m": "Gitmeden önce saatlerce pratik yapmıştım.",
+     "at": 12.83
+    },
+    {
+     "s": "Dilan",
+     "t": "Die Chefin hat mich gefragt, warum ich mich für Design interessiere.",
+     "m": "Patron neden tasarımla ilgilendiğimi sordu.",
+     "at": 16.67
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich habe erzählt, dass mein Opa Kilims gewebt hat und dass mich die Muster schon als Kind fasziniert haben.",
+     "m": "Dedemin kilim dokuduğunu ve desenlerin çocukken beni büyülediğini anlattım.",
+     "at": 20.49
+    },
+    {
+     "s": "Dilan",
+     "t": "Dann wollte sie wissen, ob ich im Team arbeiten kann.",
+     "m": "Sonra ekip içinde çalışıp çalışamayacağımı öğrenmek istedi.",
+     "at": 26.75
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich habe von meiner Arbeit im Café berichtet: Stress, viele Gäste, und trotzdem immer freundlich.",
+     "m": "Kafedeki işimden bahsettim: stres, çok müşteri ve buna rağmen her zaman güler yüzlü.",
+     "at": 29.95
+    },
+    {
+     "s": "Dilan",
+     "t": "Am Ende habe ich gefragt, wann sie sich entscheiden. Sie hat gelächelt und gesagt: bald.",
+     "m": "Sonunda ne zaman karar vereceklerini sordum. Gülümsedi ve dedi ki: yakında.",
+     "at": 36.79
+    },
+    {
+     "s": "Dilan",
+     "t": "Und gestern kam die E-Mail: Ich habe das Praktikum bekommen!",
+     "m": "Ve dün e-posta geldi: Stajı aldım!",
+     "at": 42.59
+    },
+    {
+     "s": "Dilan",
+     "t": "Mein Rat: Erzählt eure eigene Geschichte. Das macht euch besonders.",
+     "m": "Tavsiyem: Kendi hikâyenizi anlatın. Sizi özel kılan bu.",
+     "at": 46.91
+    },
+    {
+     "s": "Dilan",
+     "t": "Drückt mir die Daumen für den ersten Tag! Tschüss!",
+     "m": "İlk gün için bana şans dileyin! Hoşça kalın!",
+     "at": 51.77
+    }
+   ],
+   "words": [
+    [
+     "das Praktikum",
+     "staj"
+    ],
+    [
+     "die Agentur",
+     "ajans"
+    ],
+    [
+     "weben",
+     "dokumak"
+    ],
+    [
+     "das Muster",
+     "desen"
+    ],
+    [
+     "die Daumen drücken",
+     "şans dilemek"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Görüşme ne içindi?",
+     "o": [
+      "Bir tasarım ajansında staj",
+      "Kafede kalıcı iş",
+      "Üniversite bursu"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan tasarıma ilgisini nasıl açıkladı?",
+     "o": [
+      "Dedesinin kilim dokuması ve desenlerle",
+      "Bilgisayar oyunlarıyla",
+      "Annesinin resimleriyle"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Sonuç ne oldu?",
+     "o": [
+      "Stajı aldı",
+      "Reddedildi",
+      "Henüz cevap gelmedi"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Sie wollte wissen, ___ ich im Team arbeiten kann.",
+     "a": "ob",
+     "o": [
+      "ob",
+      "dass",
+      "wenn"
+     ],
+     "m": "Ekip içinde çalışıp çalışamayacağımı öğrenmek istedi."
+    },
+    {
+     "s": "Bevor ich hingegangen bin, ___ ich lange geübt.",
+     "a": "hatte",
+     "o": [
+      "hatte",
+      "habe",
+      "hätte"
+     ],
+     "m": "Gitmeden önce uzun süre pratik yapmıştım."
+    }
+   ],
+   "dur": 54.8
+  },
+  {
+   "id": "deu-b1-04",
+   "course": "deu",
+   "lvl": "B1",
+   "n": 4,
+   "title": "Sprachen öffnen Türen",
+   "name": "Diller kapı açar",
+   "sub": "Fikir · Meinung äußern, je … desto",
+   "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-04.mp3",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-b1-04.jpg",
+   "lines": [
+    {
+     "s": "Dilan",
+     "t": "Hallo und willkommen zur letzten Folge dieser Staffel! Heute möchte ich über Sprachen sprechen.",
+     "m": "Merhaba, bu sezonun son bölümüne hoş geldin! Bugün diller hakkında konuşmak istiyorum.",
+     "at": 0.5
+    },
+    {
+     "s": "Dilan",
+     "t": "Ich bin mit Kurdisch aufgewachsen, habe in der Schule Türkisch gelernt, dann Englisch und jetzt Deutsch.",
+     "m": "Kürtçeyle büyüdüm, okulda Türkçe öğrendim, sonra İngilizce ve şimdi Almanca.",
+     "at": 6.83
+    },
+    {
+     "s": "Dilan",
+     "t": "Meiner Meinung nach ist jede Sprache ein neuer Blick auf die Welt.",
+     "m": "Bence her dil dünyaya yeni bir bakıştır.",
+     "at": 13.15
+    },
+    {
+     "s": "Dilan",
+     "t": "Auf Kurdisch sage ich «ez te hez dikim», auf Deutsch «ich liebe dich». Es fühlt sich jeweils ein bisschen anders an.",
+     "m": "Kürtçe «ez te hez dikim», Almanca «ich liebe dich» derim. Her birinde biraz farklı hissettiriyor.",
+     "at": 17.33
+    },
+    {
+     "s": "Dilan",
+     "t": "Einerseits ist es anstrengend, ständig zwischen Sprachen zu wechseln. Andererseits macht es mich kreativer.",
+     "m": "Bir yandan sürekli diller arasında geçiş yapmak yorucu. Öte yandan beni daha yaratıcı yapıyor.",
+     "at": 25.41
+    },
+    {
+     "s": "Dilan",
+     "t": "Je mehr Sprachen man spricht, desto leichter lernt man die nächste.",
+     "m": "İnsan ne kadar çok dil konuşursa bir sonrakini o kadar kolay öğrenir.",
+     "at": 32.11
+    },
+    {
+     "s": "Dilan",
+     "t": "Wichtig ist auch, dass wir unsere Muttersprache nicht vergessen. Sie ist unsere Wurzel.",
+     "m": "Ana dilimizi unutmamamız da önemli. O bizim kökümüz.",
+     "at": 36.15
+    },
+    {
+     "s": "Dilan",
+     "t": "Deshalb spreche ich mit meinen kurdischen Freunden hier immer Kurdisch, auch wenn Deutsch manchmal einfacher wäre.",
+     "m": "Bu yüzden buradaki Kürt arkadaşlarımla her zaman Kürtçe konuşurum, Almanca bazen daha kolay olsa da.",
+     "at": 41.49
+    },
+    {
+     "s": "Dilan",
+     "t": "Mein Rat: Habt keine Angst vor Fehlern. Jeder Fehler ist ein Schritt nach vorn.",
+     "m": "Tavsiyem: Hatalardan korkmayın. Her hata ileriye doğru bir adımdır.",
+     "at": 48.01
+    },
+    {
+     "s": "Dilan",
+     "t": "Danke, dass ihr diese Staffel mit mir verbracht habt. Ihr wart die beste Kaffeepause!",
+     "m": "Bu sezonu benimle geçirdiğiniz için teşekkürler. En güzel kahve molası sizdiniz!",
+     "at": 53.67
+    },
+    {
+     "s": "Dilan",
+     "t": "Bis zur nächsten Staffel. Tschüss und bis bald!",
+     "m": "Bir sonraki sezona kadar. Hoşça kalın, yakında görüşürüz!",
+     "at": 58.77
+    }
+   ],
+   "words": [
+    [
+     "aufwachsen",
+     "büyümek (çocuk)"
+    ],
+    [
+     "der Blick",
+     "bakış"
+    ],
+    [
+     "wechseln",
+     "değiştirmek, geçiş yapmak"
+    ],
+    [
+     "die Muttersprache",
+     "ana dil"
+    ],
+    [
+     "die Wurzel",
+     "kök"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Dilan'a göre her dil nedir?",
+     "o": [
+      "Dünyaya yeni bir bakış",
+      "Sadece bir araç",
+      "Bir sınav konusu"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dil öğrenmekle ilgili hangi kuralı söylüyor?",
+     "o": [
+      "Ne kadar çok dil bilirsen, sonrakini o kadar kolay öğrenirsin",
+      "Bir dili öğrenince öbürünü unutursun",
+      "Yetişkinler dil öğrenemez"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Dilan Kürt arkadaşlarıyla hangi dilde konuşuyor?",
+     "o": [
+      "Kürtçe",
+      "Almanca",
+      "İngilizce"
+     ],
+     "a": 0
+    }
+   ],
+   "gram": [
+    {
+     "s": "Je mehr Sprachen man spricht, ___ leichter lernt man.",
+     "a": "desto",
+     "o": [
+      "desto",
+      "als",
+      "so"
+     ],
+     "m": "Ne kadar çok dil konuşursan o kadar kolay öğrenirsin."
+    },
+    {
+     "s": "___ Meinung nach ist jede Sprache wichtig.",
+     "a": "Meiner",
+     "o": [
+      "Meiner",
+      "Meine",
+      "Mein"
+     ],
+     "m": "Bence her dil önemli."
+    }
+   ],
+   "dur": 61.7
   }
  ]
 }
