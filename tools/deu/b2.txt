@@ -1,0 +1,235 @@
+// Deutsch B2 — for Turkish speakers
+# B2 | Tartışmak ve aktarmak | Dolaylı anlatım, modal edilgen, bağlaçlar, geçmiş dilek, tahmin, ad yapma, sıfat-fiil
+
+## medien | Er sagte, er sei krank | Haberler ve aktarım | #7A3D6B
+w: berichten = haber vermek, bildirmek
+w: behaupten = iddia etmek
+w: laut = -e göre
+w: die Quelle = kaynak
+w: die Aussage = ifade, beyan
+w: die Pressekonferenz = basın toplantısı
+w: angeblich = iddiaya göre
+w: sei = olduğu (sein, Konjunktiv I)
+w: habe = sahip olduğu (haben, Konjunktiv I)
+w: werde = -eceği (werden, Konjunktiv I)
+w: die Schlagzeile = manşet | 📰
+s: Der Minister sagte, er sei mit dem Ergebnis zufrieden. = Bakan, sonuçtan memnun olduğunu söyledi.
+s: Laut der Zeitung habe die Firma tausend Mitarbeiter entlassen. = Gazeteye göre şirket bin çalışanı işten çıkarmış.
+s: Die Polizei berichtete, der Unfall sei am Morgen passiert. = Polis, kazanın sabah olduğunu bildirdi.
+s: Sie behauptet, sie habe nichts davon gewusst. = Bundan hiç haberi olmadığını iddia ediyor.
+s: Der Sprecher erklärte, man werde das Problem bald lösen. = Sözcü, sorunun yakında çözüleceğini açıkladı.
+s: Angeblich gibt es keine weiteren Verletzten. = İddiaya göre başka yaralı yok.
+s: Welche Quelle hat das zuerst berichtet? = Bunu ilk hangi kaynak bildirdi?
+t: Konjunktiv I = Haberlerde başkasının sözünü aktarırken: er sei, sie habe, man werde. Yazar böylece «bu benim değil, onun sözü» der.
+t: Konjunktiv II yedek olarak = Konjunktiv I şimdiki zamanla aynıysa Konjunktiv II kullanılır: Sie sagen, sie haben → sie hätten Zeit.
+n: Günlük konuşmada Almanlar çoğu zaman «Er hat gesagt, dass er krank ist» der; Konjunktiv I daha çok haber ve resmi yazıda duyulur.
+story: Die Nachricht des Tages
+> Max: Hast du gehört? In den Nachrichten hieß es, die Brücke sei gesperrt. = Duydun mu? Haberlerde köprünün kapatıldığı söylendi.
+> Lena: Wirklich? Warum denn? = Gerçekten mi? Neden?
+> Max: Der Bürgermeister sagte, man habe Risse gefunden. = Belediye başkanı çatlaklar bulunduğunu söyledi.
+> Lena: Und wie lange dauert das? = Peki ne kadar sürecek?
+> Max: Angeblich werde die Reparatur drei Monate dauern. = İddiaya göre onarım üç ay sürecekmiş. ? Onarım ne kadar sürecekmiş? = Angeblich werde die Reparatur drei Monate dauern. / Die Brücke ist schon wieder offen. / Niemand weiß etwas über die Brücke.
+> Lena: Dann fahre ich ab morgen mit dem Fahrrad. = O zaman yarından itibaren bisikletle giderim.
+
+## buero | Das muss erledigt werden | İş hayatı | #B8721A
+w: erledigen = halletmek, bitirmek
+w: die Frist = son tarih, süre
+w: verschieben = ertelemek
+w: die Besprechung = toplantı
+w: zuständig für = -den sorumlu
+w: der Vorgesetzte = amir, üst
+w: das Protokoll = tutanak
+w: unterschreiben = imzalamak
+w: überarbeiten = yeniden düzenlemek
+w: genehmigen = onaylamak
+w: der Antrag = başvuru, dilekçe | 📄
+s: Der Bericht muss bis Freitag erledigt werden. = Raporun cumaya kadar bitirilmesi gerekiyor.
+s: Der Vertrag konnte leider nicht unterschrieben werden. = Sözleşme maalesef imzalanamadı.
+s: Die Besprechung soll auf Montag verschoben werden. = Toplantının pazartesiye ertelenmesi isteniyor.
+s: Wer ist für dieses Projekt zuständig? = Bu projeden kim sorumlu?
+s: Der Antrag muss noch von der Chefin genehmigt werden. = Başvurunun daha şef tarafından onaylanması gerekiyor.
+s: Die Präsentation sollte noch einmal überarbeitet werden. = Sunumun bir kez daha düzenlenmesi gerekir.
+s: Hier darf nicht geraucht werden. = Burada sigara içilmez.
+t: Modalverb + Partizip II + werden = Modal edilgen: muss erledigt werden (bitirilmesi gerek), kann gemacht werden (yapılabilir). Fiil grubu cümlenin sonunda, «werden» en sonda.
+t: von + Dativ = İşi yapanı söylemek için: genehmigt von der Chefin (şef tarafından onaylanan).
+n: Alman iş yerinde son tarihlere çok önem verilir; «Frist» kaçırılırsa önceden haber vermek nezakettir.
+story: Stress im Büro
+> Frau Schmidt: Herr Weber, die Präsentation muss heute noch geschickt werden. = Bay Weber, sunumun bugün gönderilmesi gerekiyor.
+> Herr Weber: Ich weiß. Aber die Zahlen müssen noch geprüft werden. = Biliyorum. Ama rakamların daha kontrol edilmesi gerek.
+> Frau Schmidt: Wer ist dafür zuständig? = Bundan kim sorumlu?
+> Herr Weber: Rojda. Sie hat gesagt, es könne bis drei Uhr erledigt werden. = Rojda. Saat üçe kadar halledilebileceğini söyledi. ? Rakamlar ne zaman hazır olacak? = Rojda. Sie hat gesagt, es könne bis drei Uhr erledigt werden. / Die Zahlen sind schon seit gestern fertig. / Niemand kann das heute machen.
+> Frau Schmidt: Gut. Dann kann die Präsentation um vier verschickt werden. = Güzel. O zaman sunum dörtte gönderilebilir.
+
+## grossstadt | Sowohl… als auch | Şehir hayatı | #34488F
+w: sowohl… als auch = hem… hem de
+w: weder… noch = ne… ne de
+w: entweder… oder = ya… ya da
+w: nicht nur… sondern auch = sadece… değil, aynı zamanda
+w: die Miete = kira
+w: der Verkehr = trafik
+w: der Vorort = banliyö
+w: die Lebensqualität = yaşam kalitesi
+w: das Angebot = imkân, teklif
+w: laut = gürültülü
+w: der Stau = trafik sıkışıklığı | 🚗
+s: In der Stadt gibt es sowohl Theater als auch Museen. = Şehirde hem tiyatrolar hem de müzeler var.
+s: Die Wohnung ist weder groß noch billig. = Ev ne büyük ne de ucuz.
+s: Entweder ziehen wir in einen Vorort oder wir bleiben hier. = Ya banliyöye taşınırız ya da burada kalırız.
+s: Berlin ist nicht nur laut, sondern auch teuer geworden. = Berlin sadece gürültülü değil, aynı zamanda pahalı da oldu.
+s: Die Lebensqualität hängt nicht nur von der Miete ab. = Yaşam kalitesi sadece kiraya bağlı değildir.
+s: Jeden Morgen stehe ich eine halbe Stunde im Stau. = Her sabah yarım saat trafikte bekliyorum.
+s: Auf dem Land ist das kulturelle Angebot kleiner. = Kırsalda kültürel imkânlar daha az.
+t: İki parçalı bağlaçlar = sowohl… als auch (ikisi de), weder… noch (hiçbiri), entweder… oder (biri). Türkçedeki «hem… hem», «ne… ne», «ya… ya» gibi.
+t: entweder… oder + söz dizimi = «entweder» cümlenin başında olabilir ve fiili hemen ardından alır: Entweder ziehen wir…
+n: Almanya'da birçok kişi kiralar yüzünden şehir merkezinden banliyölere taşınıyor ve her gün trenle işe gidiyor.
+story: Stadt oder Land?
+> Azad: Rojda, wir finden in Berlin weder eine billige noch eine große Wohnung. = Rojda, Berlin'de ne ucuz ne de büyük bir ev bulabiliyoruz.
+> Rojda: Ich weiß. Entweder zahlen wir mehr, oder wir ziehen aufs Land. = Biliyorum. Ya daha fazla öderiz ya da kırsala taşınırız.
+> Azad: Auf dem Land gibt es sowohl Ruhe als auch Platz für die Kinder. = Kırsalda hem huzur hem de çocuklar için yer var.
+> Rojda: Aber nicht nur die Arbeit, sondern auch meine Freunde sind hier. = Ama sadece işim değil, arkadaşlarım da burada. ? Rojda neden şehirde kalmak istiyor? = Aber nicht nur die Arbeit, sondern auch meine Freunde sind hier. / Sie mag die Ruhe auf dem Land. / Die Mieten in Berlin sind sehr billig.
+> Azad: Dann suchen wir einen Vorort mit guter Bahnverbindung. = O zaman iyi tren bağlantısı olan bir banliyö ararız.
+
+## debatte | Einerseits… andererseits | Tartışma ve argüman | #E5484D
+w: einerseits… andererseits = bir yandan… öte yandan
+w: zwar… aber = gerçi… ama
+w: dennoch = yine de
+w: folglich = dolayısıyla
+w: der Vorteil = avantaj
+w: der Nachteil = dezavantaj
+w: das Argument = argüman, gerekçe
+w: überzeugen = ikna etmek
+w: widersprechen = karşı çıkmak
+w: zustimmen = katılmak, onaylamak
+w: die Ansicht = görüş | ⚖️
+s: Einerseits ist Homeoffice bequem, andererseits fehlt der Kontakt. = Bir yandan evden çalışmak rahat, öte yandan insan teması eksik.
+s: Das Auto ist zwar praktisch, aber schlecht für die Umwelt. = Araba gerçi pratik ama çevre için kötü.
+s: Es regnete stark. Dennoch fand das Konzert statt. = Şiddetli yağmur yağdı. Yine de konser yapıldı.
+s: Die Preise sind gestiegen, folglich kaufen die Leute weniger. = Fiyatlar arttı, dolayısıyla insanlar daha az alıyor.
+s: Da muss ich dir widersprechen. = Burada sana karşı çıkmam lazım.
+s: Dem stimme ich voll und ganz zu. = Buna tamamen katılıyorum.
+s: Dein Argument überzeugt mich nicht. = Senin gerekçen beni ikna etmiyor.
+t: Bağlaç zarfları = dennoch, folglich, trotzdem, deshalb cümlenin başına gelince fiil hemen ardından gelir: Dennoch fand das Konzert statt.
+t: zustimmen / widersprechen + Dativ = Kime katıldığın Dativ ile: Ich stimme dir zu. Ich widerspreche dem Chef.
+n: Almanca tartışma kültüründe açıkça karşı çıkmak kaba sayılmaz; gerekçe göstermek önemlidir: «Ich sehe das anders, weil…»
+story: Homeoffice – ja oder nein?
+> Herr Weber: Ich finde, alle sollten wieder ins Büro kommen. = Bence herkes tekrar ofise gelmeli.
+> Lena: Da muss ich widersprechen. Zu Hause arbeite ich viel konzentrierter. = Burada itiraz etmem lazım. Evde çok daha odaklı çalışıyorum.
+> Herr Weber: Zwar sind Sie produktiv, aber das Team sieht Sie kaum. = Gerçi verimlisiniz ama ekip sizi neredeyse hiç görmüyor.
+> Lena: Einerseits stimmt das, andererseits spare ich zwei Stunden Fahrzeit. = Bir yandan bu doğru, öte yandan iki saat yol süresinden tasarruf ediyorum. ? Lena'nın evden çalışma gerekçesi ne? = Einerseits stimmt das, andererseits spare ich zwei Stunden Fahrzeit. / Sie mag ihre Kollegen nicht. / Im Büro gibt es kein Internet.
+> Herr Weber: Gut, dann machen wir einen Kompromiss: zwei Tage Büro, drei Tage zu Hause. = Peki, o zaman bir uzlaşma yapalım: iki gün ofis, üç gün ev.
+
+## bedauern | Hätte ich das gewusst… | Pişmanlık | #1F7A78
+w: bedauern = pişman olmak, üzülmek
+w: hätte… gemacht = yapardım (geçmişte, ama yapmadım)
+w: wäre… gegangen = giderdim (ama gitmedim)
+w: rechtzeitig = zamanında
+w: verpassen = kaçırmak
+w: die Gelegenheit = fırsat
+w: der Fehler = hata
+w: sich entschuldigen = özür dilemek
+w: ehrlich gesagt = açıkçası
+w: im Nachhinein = sonradan bakınca
+w: die Reue = pişmanlık | 😔
+s: Hätte ich das gewusst, wäre ich früher gekommen. = Bunu bilseydim daha erken gelirdim.
+s: Wenn ich mehr gelernt hätte, hätte ich die Prüfung bestanden. = Daha çok çalışsaydım sınavı geçerdim.
+s: Ich hätte mich rechtzeitig entschuldigen sollen. = Zamanında özür dilemem gerekirdi.
+s: Wir haben eine große Gelegenheit verpasst. = Büyük bir fırsatı kaçırdık.
+s: Im Nachhinein war das ein Fehler. = Sonradan bakınca bu bir hataydı.
+s: Ehrlich gesagt bedauere ich nichts. = Açıkçası hiçbir şeyden pişman değilim.
+s: Wäre der Zug pünktlich gewesen, hätten wir den Flug erreicht. = Tren zamanında olsaydı uçağa yetişirdik.
+t: Konjunktiv II geçmiş = hätte / wäre + Partizip II: gerçekleşmemiş geçmiş. Hätte ich gelernt… (çalışsaydım…), wäre ich gekommen (gelirdim).
+t: hätte… sollen = «-meliydim»: Ich hätte anrufen sollen. Modal fiil burada mastar hâlinde en sona gider.
+n: «Wenn»siz kısa şekil yaygındır: «Hätte ich das gewusst…» Fiil başa gelir, tıpkı Türkçede «-seydim» ekinin cümleyi hemen şart yapması gibi.
+story: Der verpasste Zug
+> Max: Wir haben den letzten Zug verpasst! = Son treni kaçırdık!
+> Lena: Hätten wir nicht so lange im Café gesessen, wären wir jetzt zu Hause. = Kafede bu kadar uzun oturmasaydık şimdi evde olurduk.
+> Max: Ich hätte auf die Uhr schauen sollen. Tut mir leid. = Saate bakmam gerekirdi. Üzgünüm.
+> Lena: Ehrlich gesagt war der Abend aber schön. = Açıkçası akşam yine de güzeldi. ? Lena akşam hakkında ne düşünüyor? = Ehrlich gesagt war der Abend aber schön. / Der Abend war furchtbar langweilig. / Sie ist sehr wütend auf Max.
+> Max: Dann nehmen wir eben ein Taxi und bedauern nichts. = O zaman bir taksi tutarız ve hiçbir şeye pişman olmayız.
+
+## vermutung | Er wird wohl krank sein | Tahmin ve olasılık | #D9850B
+w: vermuten = tahmin etmek
+w: wohl = herhalde
+w: vermutlich = muhtemelen
+w: wahrscheinlich = büyük ihtimalle
+w: dürfte = muhtemelen -dır
+w: müsste = -mış olmalı, -malı
+w: könnte = olabilir
+w: der Verdacht = şüphe
+w: es scheint = görünüyor ki
+w: sicher = kesin, emin
+w: das Rätsel = bilmece, gizem | 🔍
+s: Er ist nicht gekommen. Er wird wohl krank sein. = Gelmedi. Herhalde hasta.
+s: Sie wird den Bus verpasst haben. = Otobüsü kaçırmış olmalı.
+s: Das dürfte etwa zwanzig Euro kosten. = Bu muhtemelen yirmi euro civarı tutar.
+s: Der Schlüssel müsste in der Küche liegen. = Anahtar mutfakta olmalı.
+s: Es könnte heute Abend regnen. = Bu akşam yağmur yağabilir.
+s: Vermutlich hat er die Nachricht nicht gelesen. = Muhtemelen mesajı okumadı.
+s: Es scheint, als ob niemand zu Hause wäre. = Sanki evde kimse yokmuş gibi görünüyor.
+t: werden + wohl + mastar = Şimdiki tahmin: Er wird wohl krank sein (herhalde hasta). Geçmiş için Futur II: Er wird es vergessen haben (unutmuş olmalı).
+t: Kesinlik derecesi = muss (kesine yakın) > müsste / dürfte (büyük ihtimal) > kann / könnte (olabilir).
+n: «wohl» kelimesi küçük ama güçlüdür: «Das ist wohl wahr» = herhalde doğrudur. Cümleye tahmin havası katar.
+story: Wo ist Azad?
+> Rojda: Azad ist noch nicht da. Der Film beginnt gleich. = Azad daha gelmedi. Film birazdan başlıyor.
+> Max: Er wird wohl im Stau stehen. = Herhalde trafikte bekliyordur.
+> Rojda: Oder er wird die Uhrzeit vergessen haben. = Ya da saati unutmuş olmalı.
+> Max: Sein Handy dürfte leer sein, er geht nicht ran. = Telefonunun şarjı muhtemelen bitmiş, açmıyor. ? Max telefon hakkında ne tahmin ediyor? = Sein Handy dürfte leer sein, er geht nicht ran. / Azad hat ein neues Handy gekauft. / Rojda hat Azad gerade angerufen.
+> Rojda: Da kommt er ja! Er rennt. = İşte geliyor! Koşuyor.
+
+## sprache | Eine Entscheidung treffen | Resmi dil ve ad yapma | #2F6B4F
+w: eine Entscheidung treffen = karar vermek
+w: in Frage kommen = söz konusu olmak
+w: zur Verfügung stehen = hazır bulunmak, kullanıma açık olmak
+w: Kritik üben an = eleştirmek
+w: in Kraft treten = yürürlüğe girmek
+w: die Durchführung = uygulama, gerçekleştirme
+w: die Einführung = getirilmesi, tanıtılması
+w: die Verbesserung = iyileştirme
+w: aufgrund = nedeniyle
+w: bei = sırasında, durumunda
+w: die Behörde = resmi kurum, daire | 🏛️
+s: Die Regierung hat eine wichtige Entscheidung getroffen. = Hükümet önemli bir karar verdi.
+s: Das neue Gesetz tritt im Januar in Kraft. = Yeni yasa ocakta yürürlüğe giriyor.
+s: Für diese Stelle kommen nur drei Bewerber in Frage. = Bu kadro için sadece üç aday söz konusu.
+s: Aufgrund des Streiks fallen viele Züge aus. = Grev nedeniyle birçok tren iptal ediliyor.
+s: Bei Regen findet die Veranstaltung im Saal statt. = Yağmur durumunda etkinlik salonda yapılır.
+s: Nach der Einführung der App stiegen die Nutzerzahlen. = Uygulamanın tanıtılmasından sonra kullanıcı sayısı arttı.
+s: Viele Bürger üben Kritik an der Behörde. = Birçok vatandaş kurumu eleştiriyor.
+t: Ad yapma (Nominalisierung) = Resmi dilde fiil yerine isim: einführen → die Einführung, durchführen → die Durchführung. «Weil es regnet» yerine «bei Regen», «weil gestreikt wird» yerine «aufgrund des Streiks».
+t: Nomen-Verb-Verbindung = Sabit isim+fiil kalıpları: eine Entscheidung treffen (karar vermek), in Kraft treten, zur Verfügung stehen. Kelime kelime değil, kalıp olarak öğren.
+n: Almanca resmi yazışmalar (Amtsdeutsch) ad yapmayla doludur. Bir dilekçeyi anlamak için bu kalıpları tanımak yeterli olur.
+story: Ein Brief vom Amt
+> Azad: Rojda, kannst du mir diesen Brief erklären? Ich verstehe kein Wort. = Rojda, bu mektubu bana açıklar mısın? Hiçbir şey anlamıyorum.
+> Rojda: Hier steht: «Aufgrund der Verzögerung bei der Bearbeitung…» = Burada yazıyor: «İşlemdeki gecikme nedeniyle…»
+> Azad: Und was heißt das auf normalem Deutsch? = Peki bu normal Almancayla ne demek?
+> Rojda: Sie brauchen mehr Zeit, weil sie langsam arbeiten. = Yavaş çalıştıkları için daha fazla zamana ihtiyaçları var. ? Mektup aslında ne diyor? = Sie brauchen mehr Zeit, weil sie langsam arbeiten. / Azad muss eine Strafe bezahlen. / Der Antrag wurde schon genehmigt.
+> Azad: Warum schreiben sie das nicht einfach so? = Neden bunu doğrudan böyle yazmıyorlar?
+
+## heimat | Die in Berlin lebende Familie | Göç ve kimlik | #7A3D6B
+w: die Heimat = memleket, yurt
+w: auswandern = göç etmek (ülkeden)
+w: die Herkunft = köken
+w: die Muttersprache = anadili
+w: zweisprachig = iki dilli
+w: sich anpassen = uyum sağlamak
+w: die Identität = kimlik
+w: die Gemeinschaft = topluluk
+w: lebend = yaşayan
+w: geboren = doğmuş
+w: die Wurzeln = kökler | 🌳
+s: Die in Berlin lebende Familie kommt ursprünglich aus Mardin. = Berlin'de yaşayan aile aslen Mardinli.
+s: Die in Deutschland geborenen Kinder sprechen zwei Sprachen. = Almanya'da doğmuş çocuklar iki dil konuşuyor.
+s: Meine Großeltern sind in den sechziger Jahren ausgewandert. = Büyükannemle büyükbabam altmışlı yıllarda göç etti.
+s: Zweisprachig aufzuwachsen ist ein großes Geschenk. = İki dilli büyümek büyük bir hediye.
+s: Man kann sich anpassen, ohne seine Wurzeln zu vergessen. = İnsan köklerini unutmadan uyum sağlayabilir.
+s: Die Muttersprache ist ein Teil der Identität. = Anadili kimliğin bir parçasıdır.
+s: Das von meiner Oma gekochte Essen schmeckt nach Heimat. = Babaannemin pişirdiği yemek memleket tadında.
+t: Partizip I sıfat olarak = Fiil + -d + sıfat eki: lebend → die in Berlin lebende Familie (Berlin'de yaşayan aile). Eylem süruyor.
+t: Partizip II sıfat olarak = das gekochte Essen (pişirilmiş yemek), die geborenen Kinder (doğmuş çocuklar). Ayrıntılar sıfatın önüne gelir — tıpkı Türkçede olduğu gibi!
+n: Bu yapı Türkçe konuşanlar için kolaydır: «Berlin'de yaşayan aile» ile «die in Berlin lebende Familie» aynı sırayla kurulur.
+story: Zwei Sprachen, ein Zuhause
+> Lena: Rojda, fühlst du dich eher deutsch oder kurdisch? = Rojda, kendini daha çok Alman mı yoksa Kürt mü hissediyorsun?
+> Rojda: Beides. Ich bin ein in Köln geborenes kurdisches Mädchen. = İkisini de. Ben Köln'de doğmuş Kürt bir kızım.
+> Lena: Und welche Sprache sprichst du zu Hause? = Peki evde hangi dili konuşuyorsun?
+> Rojda: Mit meiner Mutter Kurdisch, mit meinem Bruder meistens Deutsch. = Annemle Kürtçe, kardeşimle çoğunlukla Almanca. ? Rojda kardeşiyle hangi dili konuşuyor? = Mit meiner Mutter Kurdisch, mit meinem Bruder meistens Deutsch. / Sie spricht mit allen nur Türkisch. / Sie spricht zu Hause gar nicht.
+> Lena: Das finde ich toll. Zwei Sprachen sind wie zwei Fenster zur Welt. = Bence bu harika. İki dil dünyaya açılan iki pencere gibi.

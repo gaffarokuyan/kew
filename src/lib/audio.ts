@@ -3,6 +3,7 @@ import * as Haptics from "expo-haptics";
 import * as Speech from "expo-speech";
 import { AUDIO } from "@/content/audioMap";
 import { AUDIO_EN, AUDIO_EN_STORY } from "@/content/audioMap_eng";
+import { AUDIO_DE, AUDIO_DE_STORY } from "@/content/audioMap_deu";
 import { courseId, FOREIGN, isForeign } from "./course";
 import { getS } from "./store";
 
@@ -14,6 +15,7 @@ export const isFormula = (t: string) => /[+→=]|(^|[\s,/])-\p{L}|\p{L}-($|[\s,/
 export function audioFor(text: string, who?: string): number | undefined {
   const k = key(text), k2 = strip(text);
   if (courseId() === "eng") return (who ? AUDIO_EN_STORY[`${who}|${k}`] : undefined) ?? AUDIO_EN[k] ?? AUDIO_EN[k2] ?? AUDIO_EN[k2.toLowerCase()];
+  if (courseId() === "deu") return (who ? AUDIO_DE_STORY[`${who}|${k}`] : undefined) ?? AUDIO_DE[k] ?? AUDIO_DE[k2] ?? AUDIO_DE[k2.toLowerCase()];
   if (isForeign()) return undefined; // the Kurmancî clips never apply to foreign-language courses
   return AUDIO[k] ?? AUDIO[k2] ?? AUDIO[k2.toLowerCase()];
 }

@@ -14,14 +14,14 @@ val gen = layout.buildDirectory.dir("generated/quling")
 
 /** audioMap*.ts (text -> clip) as JSON the Kotlin app can read. */
 val audioMaps by tasks.registering {
-    val src = listOf("audioMap.ts", "audioMap_eng.ts").map { File(repo, "src/content/$it") }
+    val src = listOf("audioMap.ts", "audioMap_eng.ts", "audioMap_deu.ts").map { File(repo, "src/content/$it") }
     inputs.files(src); outputs.dir(gen)
     val out = gen
     doLast {
         val table = Regex("export const (\\w+)[^=]*= \\{(.*?)\\n\\};", RegexOption.DOT_MATCHES_ALL)
         val row = Regex("^\\s*(\"(?:[^\"\\\\]|\\\\.)*\"):\\s*require\\(\"../../assets/([^\"]+)\"\\)", RegexOption.MULTILINE)
         val json = src.flatMap { f -> table.findAll(f.readText()).map { m -> "\"${m.groupValues[1]}\":{" + row.findAll(m.groupValues[2]).joinToString(",") { "${it.groupValues[1]}:${JsonOutput.toJson(it.groupValues[2])}" } + "}" } }
-        check(json.size >= 3) { "audioMap*.ts: expected AUDIO, AUDIO_EN and AUDIO_EN_STORY, found ${json.size}" }
+        check(json.size >= 5) { "audioMap*.ts: expected AUDIO, AUDIO_EN(_STORY) and AUDIO_DE(_STORY), found ${json.size}" }
         out.get().asFile.apply { mkdirs() }.resolve("audio.json").writeText("{" + json.joinToString(",") + "}")
     }
 }
@@ -33,19 +33,24 @@ android {
         applicationId = "com.okuyanstudio.jujilang"
         minSdk = 24
         targetSdk = 36
-        versionCode = 11
-        versionName = "2.0.0"
+        versionCode = 12
+        versionName = "2.0.1"
+    }
+    val ks = providers.gradleProperty("JUJI_STORE_FILE").orNull
+    if (ks != null) signingConfigs.create("play") {
+        storeFile = file(ks); storePassword = providers.gradleProperty("JUJI_STORE_PASSWORD").get()
+        keyAlias = providers.gradleProperty("JUJI_KEY_ALIAS").get(); keyPassword = providers.gradleProperty("JUJI_KEY_PASSWORD").get()
     }
     buildTypes {
         // Installs next to the Play version, so it can be tried without touching real progress.
         debug { applicationIdSuffix = ".kotlin"; versionNameSuffix = "-kotlin" }
-        release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") }
+        release { if (ks != null) signingConfig = signingConfigs.getByName("play"); isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") }
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17; isCoreLibraryDesugaringEnabled = true }
     buildFeatures { compose = true }
     sourceSets["main"].assets.srcDirs("src/main/assets", File(repo, "assets"), File(repo, "src/content"), gen)
     androidResources { ignoreAssetsPatterns += listOf("!*.ts", "!*.ttf", "!icon.png", "!android-icon*", "!splash-icon.png", "!favicon.png", "!notification-icon.png") }
-    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "2g"; it.maxParallelForks = 3; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("robolectric.pixelCopyRenderMode", "hardware") } } }
+    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "2g"; it.maxParallelForks = 3; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/"); it.systemProperty("robolectric.pixelCopyRenderMode", "hardware") } } }
 }
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 tasks.named("preBuild") { dependsOn(audioMaps) }

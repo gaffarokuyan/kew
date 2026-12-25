@@ -52,6 +52,7 @@ object Sound {
         val k = key(text); val k2 = key(text.replace(PUNCT, "")); val low = k2.lowercase(Locale.ROOT)
         return when {
             Course.id == "eng" -> who?.let { get("AUDIO_EN_STORY", "$it|$k") } ?: get("AUDIO_EN", k) ?: get("AUDIO_EN", k2) ?: get("AUDIO_EN", low)
+            Course.id == "deu" -> who?.let { get("AUDIO_DE_STORY", "$it|$k") } ?: get("AUDIO_DE", k) ?: get("AUDIO_DE", k2) ?: get("AUDIO_DE", low)
             Course.foreign -> null
             else -> get("AUDIO", k) ?: get("AUDIO", k2) ?: get("AUDIO", low)
         }

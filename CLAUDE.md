@@ -28,7 +28,7 @@ Bu dosya, projeye başka bir Claude oturumundan / hesabından devam edebilmek i�
 | **Zazakî** (`zza`) | A1 beta, Vate yazımı | yok (TTS desteklemiyor) |
 | **Soranî** (`ckb`) | A1–B2 beta, **iki alfabe** (Arap / Latin / ikisi) | ders sesi yok; podcast sesli |
 | **English** (`eng`) | A1–C1 beta, 68 ünite (B2/C1: 8'er ünite, Aralık 2026; ders sesi yok, cihaz sesi), **yalnızca Türkçe arayüzle** (`base: ["tr"]`) | ElevenLabs v4 kayıtları `assets/audio_en/` + `audioMap_eng.ts` (`tools/eng/voice.py`; hikâyede karakter başına ses). Kayıt yoksa cihaz sesi |
-| **Deutsch** (`deu`) | A1 beta, 17 ünite, yalnızca Türkçe arayüzle | cihazın Almanca sesi (de-DE) |
+| **Deutsch** (`deu`) | A1–B2, 57 ünite (B2: `tools/deu/b2.txt`, 8 ünite, Aralık 2026), yalnızca Türkçe arayüzle | **ElevenLabs v4 kayıtları** `assets/audio_de/` + `audioMap_deu.ts` (anlatıcı **Lea Brandt** `pMrwpTuGOma7Nubxs5jo`, kullanıcı seçti; hikâyede karakter başına anadili Almanca sesler). Üretim MCP ile (karakter başına 0,5 kredi): `tools/deu/mcp/` — chunks.py → MCP generate → fetch.py → split.py (whisper ile kesme) → recheck.py → writemap.py. Kayıt yoksa cihaz sesi |
 
 Yabancı dil kursları `course.ts` → `FOREIGN` (tts dili + örnek cümle) ve `isForeign()` ile tanımlanır; yeni dil = FOREIGN'a satır + `tools/<dil>/` içerik + `CourseBadge` kodu/rengi + i18n `to<Dil>` + lig sunucusundaki COURSES listesi.
 

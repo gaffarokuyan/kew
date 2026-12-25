@@ -18,7 +18,7 @@ class LogicTest {
     private fun know(vararg units: Int) = Quling.update { s -> s.copy(words = units.flatMap { Course.units[it].words }.associate { it.ku to WordStat(2, System.currentTimeMillis(), 2) }) }
 
     @Test fun everyCourseLoadsAndMakesLessons() {
-        for ((id, min) in mapOf("kmr" to 107, "ckb" to 32, "zza" to 8, "eng" to 78, "deu" to 49)) for (sc in if (id == "ckb") listOf("ar", "lat", "both") else listOf("both")) {
+        for ((id, min) in mapOf("kmr" to 107, "ckb" to 32, "zza" to 8, "eng" to 78, "deu" to 57)) for (sc in if (id == "ckb") listOf("ar", "lat", "both") else listOf("both")) {
             Quling.replace(State(onboard = true, lang = "tr", course = id, ckbScript = sc)); assertTrue("$id ${Course.units.size}", Course.units.size >= min)
             for (n in Course.nodes) { if (n.type == Stop.STORY) { assertNotNull(n.unit.story); for (l in n.unit.story!!.lines) l.q?.let { q -> assertTrue(q.options.size >= 2) }; continue }; if (n.type == Stop.CHEST) continue
                 val ex = if (n.type == Stop.LEARN) Gen.learn(n) else Gen.sentences(n); assertTrue("$id ${n.id} empty", ex.isNotEmpty()); ex.forEach { check(it, "$id ${n.id}") } }
@@ -94,5 +94,17 @@ class LogicTest {
         p.playLine(e.lines.lastIndex); p.set(LineMode.SAY); run(60000); assertFalse(st(), p.active)
         p.set(LineMode.OFF); p.seek(0f); run(50) // the fake player ends at once when a seek away from the end is still pending
         p.from(0); run(((at[2] - at[0]) * 1000).toLong()); assertTrue(st(), p.on); p.release()
+    }
+
+    @Test fun germanCourseHasB2AndRecordings() {
+        Sound.init(ApplicationProvider.getApplicationContext(), false)
+        Quling.replace(State(onboard = true, lang = "tr", course = "deu"))
+        assertTrue(Course.sections.any { it.lvl == "B2" })
+        val texts = Course.units.flatMap { u -> u.words.map { it.ku } + u.sents.map { it.ku } }.filterNot { Sound.isFormula(it) }
+        val miss = texts.filter { Sound.clip(it) == null }
+        assertTrue("missing ${miss.size}/${texts.size}: ${miss.take(10)}", miss.size <= texts.size / 50)
+        val lines = Course.units.mapNotNull { it.story }.flatMap { it.lines }
+        val missL = lines.filter { Sound.clip(it.ku, it.who) == null }
+        assertTrue("story missing ${missL.size}/${lines.size}: ${missL.take(5).map { it.who + "|" + it.ku }}", missL.size <= lines.size / 50)
     }
 }
