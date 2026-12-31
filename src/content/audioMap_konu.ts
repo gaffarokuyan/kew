@@ -1,0 +1,23 @@
+/** Konu anlatımının Türkçe sesi (ücretsiz erkek ses). */
+export const KONU: Record<string, number> = {
+  tr00: require("../../assets/konu/tr00.mp3"),
+  tr01: require("../../assets/konu/tr01.mp3"),
+  tr02: require("../../assets/konu/tr02.mp3"),
+  tr03: require("../../assets/konu/tr03.mp3"),
+  tr04: require("../../assets/konu/tr04.mp3"),
+  tr05: require("../../assets/konu/tr05.mp3"),
+  tr06: require("../../assets/konu/tr06.mp3"),
+  tr10: require("../../assets/konu/tr10.mp3"),
+  tr11: require("../../assets/konu/tr11.mp3"),
+  tr12: require("../../assets/konu/tr12.mp3"),
+  tr13: require("../../assets/konu/tr13.mp3"),
+  tr14: require("../../assets/konu/tr14.mp3"),
+  tr15: require("../../assets/konu/tr15.mp3"),
+  tr16: require("../../assets/konu/tr16.mp3"),
+  tr20: require("../../assets/konu/tr20.mp3"),
+  tr21: require("../../assets/konu/tr21.mp3"),
+  tr22: require("../../assets/konu/tr22.mp3"),
+  tr23: require("../../assets/konu/tr23.mp3"),
+  tr24: require("../../assets/konu/tr24.mp3"),
+  tr25: require("../../assets/konu/tr25.mp3"),
+};

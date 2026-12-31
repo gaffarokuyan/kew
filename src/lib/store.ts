@@ -1,11 +1,14 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { LeagueState } from "@/lib/league";
+import type { GramState } from "./gram";
 import { useSyncExternalStore } from "react";
 import { addMine, ARB, LAT, loadCourse, NODES, NODE_INDEX, WORD, type CourseId, type MyWord, type Script } from "./course";
 
 export const MAXH = 5;
 export const HEART_MS = 30 * 60 * 1000;
-const KEY = "kew:v3";
+/** The trial build (web, /deneme) keeps its own copy of the progress, so testing never touches the live app. */
+export const DENEME = process.env.EXPO_PUBLIC_DENEME === "1";
+const LIVE = "kew:v3", KEY = DENEME ? "kew:deneme" : LIVE;
 
 export const day = (d = new Date()) => {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 6e4);
@@ -57,6 +60,8 @@ export type State = {
   fun?: { chal?: string; claimed?: string; cs?: number; chalLast?: string; best?: Record<string, number>; scenes?: Record<string, number>; ends?: Record<string, string[]>; back?: string };
   /** Words saved from podcasts (all courses) and the daily review: last day done, days in a row. */
   mine?: MyWord[]; rev?: { d: string; n: number };
+  /** Grammar rules: spaced repetition per rule and the first / 14-day test scores. */
+  gram?: GramState;
   outfit?: string; owned?: string[]; boostUntil?: number; infUntil?: number; promo?: string[];
 };
 const DEF = (): State => ({
@@ -88,16 +93,30 @@ export function useStore<T>(sel: (s: State) => T): T {
     () => sel(S),
   );
 }
+/** Stops added to a unit later never send a learner back: a skipped new stop counts as done once a later stop is. */
+function settle(s: State) {
+  for (let i = NODES.length - 2; i >= 0; i--) { const n = NODES[i]; if (["topic", "write", "gtest"].includes(n.type) && !s.done[n.id] && s.done[NODES[i + 1].id]) s.done[n.id] = true; }
+}
+/** Trial link «?unite=en_past»: English course, everything before that unit open. */
+function openTrial() {
+  if (typeof window === "undefined" || !window.location) return;
+  const uid = new URLSearchParams(window.location.search).get("unite"); if (!uid) return;
+  S.lang ??= "tr"; S.onboard = true;
+  if (S.course !== "eng") switchCourse("eng");
+  const i = NODES.findIndex((n) => n.unit === uid); if (i < 0 || S.done[NODES[i].id]) return;
+  update((s) => { NODES.slice(0, i).forEach((n) => { s.done[n.id] = true; }); });
+}
 export async function hydrate() {
   try {
-    const raw = await AsyncStorage.getItem(KEY);
+    let raw = await AsyncStorage.getItem(KEY);
+    if (!raw && DENEME) { raw = await AsyncStorage.getItem(LIVE); if (raw) { const c = JSON.parse(raw); delete c.lg; delete c.lgCache; delete c.backup; raw = JSON.stringify(c); } }
     const s = raw ? JSON.parse(raw) : null;
     if (s && s.v === 3) {
       const d = DEF();
       S = { ...d, ...s, set: { ...d.set, ...(s.set || {}) }, daily: { ...d.daily, ...(s.daily || {}) }, stats: { ...d.stats, ...(s.stats || {}) } };
     }
   } catch {}
-  loadCourse(S.course || "kmr", S.ckbScript || "both"); addMine(S.mine);
+  loadCourse(S.course || "kmr", S.ckbScript || "both"); addMine(S.mine); settle(S); if (DENEME) openTrial();
   return tick();
 }
 /** Replace the whole state with a restored backup (merged over defaults like hydrate), then persist. */
@@ -105,7 +124,7 @@ export function replaceState(raw: Partial<State>) {
   const d = DEF();
   const r = raw as State;
   S = { ...d, ...r, set: { ...d.set, ...(r.set || {}) }, daily: { ...d.daily, ...(r.daily || {}) }, stats: { ...d.stats, ...(r.stats || {}) } } as State;
-  loadCourse(S.course || "kmr", S.ckbScript || "both"); addMine(S.mine);
+  loadCourse(S.course || "kmr", S.ckbScript || "both"); addMine(S.mine); settle(S);
   update(() => {});
 }
 /** Change the Soranî alphabet. Progress is keyed by the shown text, so re-key it between Arabic and Latin. */
@@ -130,7 +149,7 @@ export function switchCourse(id: CourseId) {
     const p = s.saved[id];
     s.done = p?.done ?? {}; s.words = p?.words ?? {}; s.mistakes = p?.mistakes ?? []; s.msents = p?.msents ?? []; s.level = p?.level ?? 0;
     delete s.saved[id]; s.course = id;
-    loadCourse(id, s.ckbScript || "both"); addMine(s.mine);
+    loadCourse(id, s.ckbScript || "both"); addMine(s.mine); settle(s);
   });
 }
 export async function resetAll() {

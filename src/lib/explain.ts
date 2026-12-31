@@ -1,6 +1,7 @@
 import { courseId, UNITS, WORD } from "./course";
 import { M } from "./i18n";
 import { norm } from "./exercises";
+import { QE } from "./gram";
 
 /**
  * "Why was this wrong?" — short, rule-based explanations shown under a wrong answer.
@@ -78,7 +79,10 @@ export function findTip(text: string): Why["tip"] {
 export function explain(given: string | null | undefined, want: string, sentence: boolean, ku?: string): Why | null {
   if (!given || !want) return null;
   const lines: string[] = [];
-  if (sentence) lines.push(...sentenceHint(given, want));
+  // English past tense: name the rule that was broken (did + went, went ↔ go …) before listing words
+  const past = sentence && courseId() === "eng" ? QE.why(given, want) : null;
+  if (past && ["past", "base", "neg", "ask"].includes(past.tag ?? "")) lines.push(past.msg!.replace(/<\/?b>/g, ""));
+  else if (sentence) lines.push(...sentenceHint(given, want));
   else {
     const h = letterHint(given, want);
     if (h) lines.push(h);

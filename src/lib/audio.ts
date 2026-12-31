@@ -35,7 +35,7 @@ export type Sfx = keyof typeof SFX | "tap";
 
 export async function initAudio() {
   try { await setAudioModeAsync({ playsInSilentMode: true, interruptionMode: "mixWithOthers", shouldPlayInBackground: false }); } catch {}
-  voice = createAudioPlayer(null);
+  voice = createAudioPlayer(null, { updateInterval: 100 });
   (Object.keys(SFX) as (keyof typeof SFX)[]).forEach((k) => { fx[k] = createAudioPlayer(SFX[k]); fx[k].volume = 0.6; });
 }
 
@@ -66,7 +66,22 @@ export function speak(text: string, slow = false, onEnd?: () => void, who?: stri
     return true;
   } catch { return false; }
 }
-export function stopVoice() { try { voice?.pause(); } catch {} try { if (tts()) Speech.stop(); } catch {} }
+/** The app's own recording exists (never the device voice). */
+export const recorded = (text: string) => audioFor(text) != null;
+let clipSub: { remove: () => void } | null = null;
+/** Plays one clip and reports progress (0–1) and the end; returns false when it cannot play. */
+export function playClip(src: number | undefined, onTick: (p: number) => void, onEnd: () => void): boolean {
+  if (!voice || src == null || !getS().set.voice) return false;
+  try {
+    clipSub?.remove(); voice.pause(); voice.replace(src); voice.setPlaybackRate(1, "high");
+    clipSub = voice.addListener("playbackStatusUpdate", (st) => {
+      if (st.duration > 0) onTick(Math.min(1, st.currentTime / st.duration));
+      if (st.didJustFinish) { clipSub?.remove(); clipSub = null; onEnd(); }
+    });
+    voice.play(); return true;
+  } catch { return false; }
+}
+export function stopVoice() { clipSub?.remove(); clipSub = null; try { voice?.pause(); } catch {} try { if (tts()) Speech.stop(); } catch {} }
 
 export function sfx(name: Sfx) {
   const s = getS();

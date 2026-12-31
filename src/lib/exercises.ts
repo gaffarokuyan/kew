@@ -3,6 +3,7 @@ import { M, locale } from "./i18n";
 import { hasAudio } from "./audio";
 import { speakOn } from "./speech";
 import { getS, learned, need } from "./store";
+import { dueRules, drill, gapOf, hasGram, sentTraps, type GramEx } from "./gram";
 
 export type W = { ku: string; m: string; pic: string | null; unit?: string };
 export type Ex =
@@ -11,6 +12,7 @@ export type Ex =
   | { t: "pic"; w: W; cards: W[] }
   | { t: "match"; pairs: W[] }
   | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean }
+  | GramEx
   | { t: "fill"; s: SentRow; j: number; opts: string[]; ans: string }
   | { t: "type"; w: W }
   | { t: "speak"; w: W; sent?: boolean; recall?: boolean }
@@ -96,7 +98,9 @@ export function genSent(n: NodeT, voice: boolean): Ex[] {
     const cand = s[0].split(" ").map((tk, j) => ({ tk, j, c: tk.replace(/[.,!?]/g, "") })).filter((x) => WORD[x.c] || WORD[x.c.toLowerCase()]);
     if (cand.length && i < 3) {
       const c = pick(cand, 1)[0], w = (WORD[c.c] || WORD[c.c.toLowerCase()]) as W;
-      ex.push({ t: "fill", s, j: c.j, opts: shuffle([c.c, ...distract(w, "ku", pool, 2)]), ans: c.c });
+      // grammar units: the word is typed from memory instead of picked from three options
+      if (hasGram(u.id)) ex.push(gapOf(s[0], M(s[1]), c.c));
+      else ex.push({ t: "fill", s, j: c.j, opts: shuffle([c.c, ...distract(w, "ku", pool, 2)]), ans: c.c });
     }
   });
   const hs = u.sents.filter((s) => hasAudio(s[0]));
@@ -107,7 +111,8 @@ export function genSent(n: NodeT, voice: boolean): Ex[] {
     const [s, o] = pick(u.sents, 2), right = Math.random() < 0.5;
     ex.push({ t: "tf", s, shown: right ? M(s[1]) : M(o[1]), ok: right });
   }
-  const out = shuffle(ex).slice(0, 12);
+  const out = shuffle(ex).slice(0, hasGram(u.id) ? 9 : 12);
+  if (hasGram(u.id)) out.push(...sentTraps(u.id));
   if (voice && canSpeak(u)) {
     const ss = u.sents.filter((s) => hasAudio(s[0]) && s[0].split(" ").length <= 6);
     if (ss.length) { const s = pick(ss, 1)[0]; out.splice(Math.min(out.length, 3 + Math.floor(Math.random() * 5)), 0, { t: "speak", w: { ku: s[0], m: s[1], pic: null }, sent: true }); }
@@ -152,7 +157,7 @@ export function genLegend(uid: string, voice: boolean): Ex[] {
 export const nodeOf = (id: string) => NODE[id];
 /** Every Kurmancî string an exercise might speak — used to warm the audio player. */
 export const exTexts = (e: Ex): string[] =>
-  e.t === "tip" ? [] : "w" in e ? [e.w.ku] : e.t === "match" ? e.pairs.map((w) => w.ku) : e.t === "build" ? [e.say] : e.t === "fill" ? [e.s[0]] : [];
+  e.t === "tip" || e.t === "gr" || e.t === "film" || e.t === "board" || e.t === "own" ? [] : "w" in e ? [e.w.ku] : e.t === "match" ? e.pairs.map((w) => w.ku) : e.t === "build" ? [e.say] : e.t === "fill" ? [e.s[0]] : [];
 
 /** «My mistakes» mini lesson: grammar tip of each unit the learner stumbled in, then those sentences and words again. */
 export function genMistakes(words: string[], sents: string[], voice: boolean): Ex[] {
@@ -189,6 +194,7 @@ export function genDaily(voice: boolean): Ex[] {
     if (say.length) { const x = pick(say, 1)[0]; ex.push({ t: "type", w: { ku: x[0], m: x[1], pic: null } }); }
     pick(learned(s).filter((k) => !own.has(k) && hasAudio(k)), 2).forEach((k) => { const w = WORD[k] as W; ex.push(lsEx(w, ALLWORDS.filter((x) => x.unit === w.unit) as W[])); });
   }
+  dueRules(s).slice(0, 3).forEach((k) => ex.push(drill(k, "Kural tekrarı")));
   return head.concat(shuffle(ex));
 }
 

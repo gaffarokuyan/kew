@@ -1,6 +1,7 @@
 import { router } from "expo-router";
-import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { sfx } from "@/lib/audio";
 import { M, t, tArr } from "@/lib/i18n";
@@ -8,7 +9,8 @@ import { COURSES, coursesFor, isForeign, type CourseId } from "@/lib/course";
 import { ScriptOptions } from "@/ui/ScriptPicker";
 import { day, dayAdd, HEART_MS, MAXH, setCkbScript, switchCourse, update, useS } from "@/lib/store";
 import { Diamond } from "./art";
-import { CourseBadge, CourseRow } from "./CourseBadge";
+import { CourseRow } from "./CourseBadge";
+import { CourseFlag } from "./Flags";
 import { Icon } from "./icons";
 import { Btn, Sheet, toast } from "./kit";
 import { F, TS, useTheme } from "./theme";
@@ -19,7 +21,7 @@ function Stat({ onPress, children, label }: { onPress: () => void; children: Rea
   const th = useTheme();
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={6}
-      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, height: 40, minWidth: 64, justifyContent: "center", paddingLeft: 9, paddingRight: 12, borderRadius: 13, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: pressed ? 1.5 : 3.5, marginTop: pressed ? 2 : 0, borderColor: th.line, backgroundColor: th.surface })}>
+      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 4, height: 40, minWidth: 54, justifyContent: "center", paddingHorizontal: 8, borderRadius: 13, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: pressed ? 1.5 : 3.5, marginTop: pressed ? 2 : 0, borderColor: th.line, backgroundColor: th.surface })}>
       {children}
     </Pressable>
   );
@@ -29,18 +31,25 @@ export function TopBar() {
   const th = useTheme(); const s = useS(); const ins = useSafeAreaInsets();
   const [shop, setShop] = useState(false); const [streak, setStreak] = useState(false); const [course, setCourse] = useState(false); const [scr, setScr] = useState(false);
   const closeCourse = () => { setCourse(false); setScr(false); };
-  const num = (n: number, c: string) => <Text style={{ fontFamily: F.bodyHeavy, fontSize: 17, color: c, fontVariant: ["tabular-nums"] }}>{n}</Text>;
+  const cname = COURSES.find((c) => c.id === s.course)?.name ?? "Kurmancî";
+  const openCourse = () => { sfx("tap"); setCourse(true); if (!s.tips?.lang) update((x) => { x.tips = { ...(x.tips ?? {}), lang: true }; }); };
+  // the pointer to the switcher shows once, for a few seconds
+  const tipSeen = !!s.tips?.lang;
+  useEffect(() => { if (tipSeen) return; const tm = setTimeout(() => update((x) => { x.tips = { ...(x.tips ?? {}), lang: true }; }), 7000); return () => clearTimeout(tm); }, [tipSeen]);
+  const num = (n: number, c: string) => <Text style={{ fontFamily: F.bodyHeavy, fontSize: 17, color: c, fontVariant: ["tabular-nums"] }}>{n >= 10000 ? `${Math.floor(n / 1000)}k` : n}</Text>;
   const wait = minsToHeart(s.hearts, s.heartAt);
   const days = [...Array(7)].map((_, i) => dayAdd(day(), i - 6));
   const buy = (cost: number, fn: () => void, msg: string) => { if (s.gems < cost) return toast(t("notEnough")); update((x) => { x.gems -= cost; fn(); }); sfx("chest"); setShop(false); toast(msg); };
   return (
-    <View style={{ paddingTop: ins.top, backgroundColor: th.bg }}>
+    <View style={{ paddingTop: ins.top, backgroundColor: th.bg, zIndex: 10 }}>
       {/* Duolingo-style bar: course badge + three counters, evenly spaced so nothing overlaps on narrow phones. */}
-      <View style={{ height: 58, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 14, maxWidth: 640, width: "100%", alignSelf: "center" }}>
-        <Pressable onPress={() => { sfx("tap"); setCourse(true); }} accessibilityRole="button" accessibilityLabel={`${t("course")}: ${COURSES.find((c) => c.id === s.course)?.name ?? "Kurmancî"}`} hitSlop={8}
-          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 5, minHeight: 44, paddingHorizontal: 4, marginRight: "auto", borderRadius: 10, backgroundColor: pressed ? th.surface2 : "transparent" })}>
-          <CourseBadge id={s.course} size={34} />
-          <Icon.down size={15} color={th.muted} />
+      <View style={{ height: 58, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, maxWidth: 640, width: "100%", alignSelf: "center" }}>
+        {/* Language switcher: flag, name and a yellow arrow, so it reads as "tap to change" and not as a badge. */}
+        <Pressable onPress={openCourse} accessibilityRole="button" accessibilityLabel={t("langAria", { l: cname })} accessibilityState={{ expanded: course }} hitSlop={6}
+          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 7, height: 44, flexShrink: 1, paddingLeft: 7, paddingRight: 5, marginRight: "auto", borderRadius: 13, borderTopLeftRadius: 4, borderWidth: 2, borderBottomWidth: pressed ? 2 : 4, marginTop: pressed ? 2 : 0, borderColor: th.zer, backgroundColor: th.surface })}>
+          <CourseFlag id={s.course} w={30} />
+          <Text numberOfLines={1} style={{ flexShrink: 1, fontFamily: F.bodyHeavy, fontSize: 15, color: th.ink }}>{cname}</Text>
+          <View style={{ width: 22, height: 22, borderRadius: 7, alignItems: "center", justifyContent: "center", backgroundColor: th.zer, transform: [{ rotate: course ? "180deg" : "0deg" }] }}><Icon.down size={14} color={th.ctaInk} /></View>
         </Pressable>
         <Stat onPress={() => setStreak(true)} label={t("streakAria", { n: s.streak })}><Icon.fire size={22} color={s.last === day() ? th.fire : th.faint} cold={s.last !== day()} />{num(s.streak, s.last === day() ? th.fire : th.muted)}</Stat>
         <Stat onPress={() => router.push("/shop")} label={t("gemsAria", { n: s.gems })}><Icon.gem size={21} color={th.sky} />{num(s.gems, th.skyDeep)}</Stat>
@@ -73,9 +82,16 @@ export function TopBar() {
         <Text style={{ fontFamily: F.body, color: th.muted }}>{s.last === day() ? t("streakDoneToday") : t("streakTodo")}</Text>
         <Btn title={t("ok")} onPress={() => setStreak(false)} />
       </Sheet>
-      <Sheet visible={course} onClose={closeCourse}>
+      <Modal visible={course} transparent animationType="none" onRequestClose={closeCourse} statusBarTranslucent>
+        <Animated.View entering={FadeIn.duration(140)} style={{ position: "absolute", top: ins.top + 58, left: 0, right: 0, bottom: 0 }}><Pressable accessibilityLabel={t("close")} onPress={closeCourse} style={{ flex: 1, backgroundColor: "rgba(20,16,12,0.5)" }} /></Animated.View>
+        <Pressable accessible={false} importantForAccessibility="no" onPress={closeCourse} style={{ position: "absolute", top: 0, left: 0, right: 0, height: ins.top + 58 }} />
+        {/* The panel hangs from the switcher in the bar, so where it came from is clear. */}
+        <Animated.View entering={FadeInUp.duration(200)} style={{ marginTop: ins.top + 58, maxHeight: "82%", backgroundColor: th.surface, borderBottomLeftRadius: 22, borderBottomRightRadius: 22, width: "100%", maxWidth: 640, alignSelf: "center" }}>
+        <View style={{ position: "absolute", top: -7, left: 44, width: 16, height: 16, backgroundColor: th.surface, transform: [{ rotate: "45deg" }] }} />
+        <ScrollView contentContainerStyle={{ padding: 18, gap: 11 }}>
         {scr ? <ScriptOptions onPick={(m) => { setCkbScript(m); if (s.course !== "ckb") switchCourse("ckb"); closeCourse(); }} /> : <>
-        <Text style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("course")}</Text>
+        <Text style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("langPick")}</Text>
+        <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.muted, marginTop: -8 }}>{t("langPickSub")}</Text>
         {coursesFor(s.lang).map((c) => (
           <CourseRow key={c.id} id={c.id} name={c.name} sub={M(c.sub)} beta={c.beta ? t("courseBeta") : undefined} on={s.course === c.id}
             onPress={() => { sfx("tap"); if (c.id === "ckb" && !s.ckbScript) { setScr(true); return; } switchCourse(c.id as CourseId); setCourse(false); }} />))}
@@ -83,7 +99,14 @@ export function TopBar() {
         {isForeign(s.course) ? <Text style={{ fontFamily: F.italic, color: th.muted, fontSize: TS.sm }}>{t("courseNoteForeign")}</Text> : null}
         {s.course === "ckb" ? <Btn title={t("scriptSet")} upper={false} kind="ghost" onPress={() => setScr(true)} /> : null}
       </>}
-      </Sheet>
+        </ScrollView>
+        </Animated.View>
+      </Modal>
+      {/* Shown once, until the switcher has been opened. */}
+      {!s.tips?.lang && !course ? <Animated.View entering={FadeInUp.delay(700).duration(260)} style={{ position: "absolute", top: ins.top + 56, left: 14, zIndex: 20 }}>
+        <View style={{ position: "absolute", top: -5, left: 24, width: 12, height: 12, backgroundColor: th.ink, transform: [{ rotate: "45deg" }] }} />
+        <Pressable onPress={openCourse} accessibilityRole="button" style={{ backgroundColor: th.ink, borderRadius: 11, paddingVertical: 9, paddingHorizontal: 13 }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: 14, color: th.bg }}>{t("langTip")}</Text></Pressable>
+      </Animated.View> : null}
     </View>
   );
 }

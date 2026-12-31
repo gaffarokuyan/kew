@@ -6,6 +6,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, w
 import { speak, sfx } from "@/lib/audio";
 import { courseId, isForeign, META, NODES, SECTIONS, uniqueWords, UNIT, UNITS, type Level, type NodeT, type Unit } from "@/lib/course";
 import { M, t } from "@/lib/i18n";
+import { CORE } from "@/lib/gram";
 import { nodeTitle } from "@/lib/nodes";
 import { firstOpen, getS, isDone, unlocked, update, useS } from "@/lib/store";
 import { Chest, Diamond, Juji, LiveJuji, KilimRule, Medallion } from "@/ui/art";
@@ -71,7 +72,7 @@ export default function Learn() {
     // Rest with the current unit's first stop just under the banner, so the banner names the unit you are in; deeper stops sit mid-screen.
     const ui = ROWS.findIndex((r) => r.k === "unit" && r.u.id === target?.unit); const top = ui > 2 ? OFFSETS[ui].offset + 62 : 0;
     setTimeout(() => list.current?.scrollToOffset({ offset: Math.max(top, OFFSETS[i].offset - 300), animated: false }), 30);
-  }, []));
+  }, [s.course])); // eslint-disable-line react-hooks/exhaustive-deps -- switching the language jumps to that course's current stop
 
   const openNode = (n: NodeT) => {
     if (!unlocked(n.id)) { sfx("bad"); buzz("bad"); toast(t("lockedFirst")); return; }
@@ -215,7 +216,7 @@ function PathNode({ n, off, prev, next, cur, here, deco, onPress }: { n: NodeT; 
   const uc = ucol(u.col, th);
   const c = dn ? th.zer : un ? uc : th.locked;
   const lip = dn ? shade(th.zer, 0.72) : un ? shade(uc, 0.66) : th.line2;
-  const Ic = dn ? Icon.check : !un ? Icon.lock : n.type === "story" ? Icon.story : n.type === "sent" ? Icon.chat : Icon.star;
+  const Ic = dn ? Icon.check : !un ? Icon.lock : n.type === "story" ? Icon.story : n.type === "sent" ? Icon.chat : n.type === "topic" ? Icon.book : n.type === "write" ? Icon.pen : n.type === "gtest" ? Icon.target : Icon.star;
   const unitNodes = NODES.filter((x) => x.unit === n.unit); const unitPct = unitNodes.filter((x) => s.done[x.id]).length / unitNodes.length;
   const sq = 60; // side of the lozenge before rotation; its diagonal is ~85px
   return (
@@ -282,10 +283,10 @@ function NodeSheets({ sheet, close }: { sheet: null | { type: string; id: string
   }
   if (sheet.type === "node") {
     const n = NODES.find((x) => x.id === sheet.id)!; const u = UNIT[n.unit]; const xp = n.type === "story" ? 15 : 10;
-    const desc = n.type === "learn" ? u.words.slice(...n.range!).map((w) => w[0]).join(" · ") : n.type === "sent" ? t("descSent") : t("descStory");
+    const desc = n.type === "learn" ? u.words.slice(...n.range!).map((w) => w[0]).join(" · ") : n.type === "sent" ? t("descSent") : n.type === "topic" ? t("descTopic") : n.type === "write" ? t("descWrite") : n.type === "gtest" ? t("descGtest") : t("descStory"); const topics = NODES.filter((x) => x.unit === u.id && x.type === "topic");
     return (
       <Sheet visible onClose={close} tint={ucol(u.col, th)}>
-        <Text style={{ color: "rgba(255,255,255,0.9)", fontFamily: F.italic, fontSize: TS.md }}>{u.ku}, {M(u.name)}</Text>
+        <Text style={{ color: "rgba(255,255,255,0.9)", fontFamily: F.italic, fontSize: TS.md }}>{u.ku}, {M(u.name)}{n.type === "topic" ? ` · ${t("topicStop")} ${n.k! + 1}/${topics.length}` : ""}</Text>
         <Text style={{ color: "#fff", fontFamily: F.display, fontSize: TS.xxl, lineHeight: 38 }}>{nodeTitle(n)}</Text>
         <Text style={{ color: "#fff", fontFamily: n.type === "learn" ? F.serif : F.bodySemi, fontSize: n.type === "learn" ? TS.lg : TS.md, lineHeight: 26 }}>{desc}</Text>
         <KilimRule color="rgba(255,255,255,0.35)" h={10} seed={n.ui + 11} />
@@ -324,6 +325,11 @@ function NodeSheets({ sheet, close }: { sheet: null | { type: string; id: string
             {letters.map(([a, b]) => <Pressable key={a} onPress={() => speak(a)} accessibilityRole="button" accessibilityLabel={a} style={{ width: 64, minHeight: 56, alignItems: "center", padding: 6, borderRadius: 10, borderWidth: 1.5, borderColor: th.line2, backgroundColor: th.surface }}>
               <Text style={{ fontFamily: F.display, fontSize: 24, lineHeight: 28, color: th.ink }}>{a}</Text><Text style={{ fontFamily: F.body, fontSize: 12, color: th.muted }}>{b}</Text></Pressable>)}
           </View></>}
+        {NODES.filter((x) => x.unit === u.id && x.type === "topic").map((x) => (
+          <Pressable key={x.id} onPress={() => { close(); router.push({ pathname: "/rules", params: { k: CORE[x.k!] } }); }} accessibilityRole="button"
+            style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingHorizontal: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderColor: th.line2, backgroundColor: pressed ? th.surface2 : th.surface })}>
+            <Icon.play size={20} color={th.skyDeep} /><Text style={{ flex: 1, fontFamily: F.bodyHeavy, fontSize: TS.md, color: th.ink }}>{nodeTitle(x)}</Text>
+          </Pressable>))}
         {(u.tips || []).map(([k, v]) => (
           <View key={k} style={{ paddingVertical: 10, paddingLeft: 14, borderLeftWidth: 3, borderColor: th.zer, gap: 2 }}>
             <Text style={{ fontFamily: F.serif, fontSize: TS.md + 1, color: th.ink }}>{k.includes("|") ? M(k) : k}</Text><Text style={{ fontFamily: F.body, color: th.muted }}>{M(v)}</Text>

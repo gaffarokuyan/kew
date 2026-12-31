@@ -15,7 +15,9 @@ export type Unit = {
 export type Level = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 export type Section = { lvl: Level; name: Meaning; sub: Meaning; units: Omit<Unit, "si">[] };
 export type Char = { c: string; hair: string; g: "m" | "f"; scarf?: string; moust?: number };
-export type NodeT = { id: string; unit: string; ui: number; type: "learn" | "sent" | "story" | "chest"; range?: [number, number]; k?: number };
+export type NodeT = { id: string; unit: string; ui: number; type: "learn" | "sent" | "story" | "chest" | "topic" | "write" | "gtest"; range?: [number, number]; k?: number };
+/** Units taught with the grammar format (lib/gram): voiced topics between the word lessons, a writing stop and a closing test. */
+const GRAM_PLAN: Partial<Record<CourseId, Record<string, { topics?: number; write?: boolean; test?: boolean }>>> = { eng: { en_past: { topics: 3, write: true }, en_irr: { write: true, test: true } } };
 export type Word = { ku: string; m: Meaning; pic: string | null; unit: string };
 
 export type CourseId = "kmr" | "zza" | "ckb" | "eng" | "deu";
@@ -90,9 +92,15 @@ export function loadCourse(id: CourseId, script: Script = "both") {
     const chunks: [number, number][] = [];
     for (let i = 0; i < u.words.length; i += 4) chunks.push([i, Math.min(i + 4, u.words.length)]);
     if (chunks.length > 1 && chunks[chunks.length - 1][1] - chunks[chunks.length - 1][0] < 2) { const last = chunks.pop()!; chunks[chunks.length - 1][1] = last[1]; }
-    chunks.forEach((c, k) => NODES.push({ id: `${u.id}:l${k}`, unit: u.id, ui, type: "learn", range: c, k: k + 1 }));
+    const g = GRAM_PLAN[COURSE]?.[u.id];
+    chunks.forEach((c, k) => {
+      if (k < (g?.topics ?? 0)) NODES.push({ id: `${u.id}:k${k}`, unit: u.id, ui, type: "topic", k });
+      NODES.push({ id: `${u.id}:l${k}`, unit: u.id, ui, type: "learn", range: c, k: k + 1 });
+    });
+    if (g?.write) NODES.push({ id: `${u.id}:w`, unit: u.id, ui, type: "write" });
     NODES.push({ id: `${u.id}:s`, unit: u.id, ui, type: "sent" });
     if (u.story) NODES.push({ id: `${u.id}:st`, unit: u.id, ui, type: "story" });
+    if (g?.test) NODES.push({ id: `${u.id}:t`, unit: u.id, ui, type: "gtest" });
     NODES.push({ id: `${u.id}:c`, unit: u.id, ui, type: "chest" });
   });
   clear(NODE); clear(NODE_INDEX); NODES.forEach((n, i) => { NODE[n.id] = n; NODE_INDEX[n.id] = i; });

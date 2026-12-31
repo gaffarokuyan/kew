@@ -91,7 +91,7 @@ export default function Profile() {
         <View style={{ flex: 1 }}>
           <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontFamily: F.display, fontSize: 30, lineHeight: 36, color: th.ink }}>{s.lg?.nick ?? t("learner")}</Text>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginLeft: -4 }}>
-            <CourseBadge id={s.course} size={22} />
+            <View style={{ marginRight: 7 }}><CourseBadge id={s.course} size={22} /></View>
             <Text numberOfLines={2} style={{ flex: 1, fontFamily: F.bodySemi, fontSize: 14, color: th.muted }}>{COURSES.find((c) => c.id === s.course)?.name} · {LANGS[li][2]}</Text>
           </View>
         </View>

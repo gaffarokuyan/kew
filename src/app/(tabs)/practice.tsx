@@ -7,12 +7,13 @@ import { M, t } from "@/lib/i18n";
 import { day, dayAdd, dueScore, learned, update, useS, wordStrength } from "@/lib/store";
 import { courseId, UNITS } from "@/lib/course";
 import { dailyPlan } from "@/lib/exercises";
+import { dueRules, ruleEx, ruleName, test14Due } from "@/lib/gram";
 import { weekCard } from "@/lib/culture";
 import { myRank, TIERS } from "@/lib/league";
 import { gameWords, openChest, roles, todayChal } from "@/lib/fun";
 import { Juji } from "@/ui/art";
 import { Icon } from "@/ui/icons";
-import { KilimRule } from "@/ui/art";
+import { Diamond, KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Btn, confetti, H2, Meter, PageHead, toast } from "@/ui/kit";
 import { F, shade, TS, useTheme } from "@/ui/theme";
@@ -57,6 +58,7 @@ export default function Practice() {
   const claimChest = () => { const r = openChest(); sfx("chest"); buzz("win"); confetti(); toast(t("gemsWon", { n: r.gems }) + (r.freeze ? " " + t("chestFreeze") : "")); };
   type Mode = { k: string; c: string; ic: React.ReactNode; ti: string; su: string; to: Href; dis?: boolean; need?: [number, number] };
   const drill = (practice: string): Href => ({ pathname: "/lesson", params: { practice } });
+  const nRules = courseId() === "eng" ? Object.keys(s.gram?.mem ?? {}).length : 0;
   const nMist = s.mistakes.length + s.msents.length, noVoice = !s.set.voice;
   /* Games are the bright tiles; everything else is a calm list grouped by what you want to do. */
   const games: Mode[] = [
@@ -69,6 +71,7 @@ export default function Practice() {
     { ti: t("grpReview"), items: [
       { k: "weak", c: th.kesk, ic: <Icon.redo size={24} />, ti: t("pWords"), su: due ? t("pWordsDue", { n: due }) : t("pWordsSub", { n: weak.length }), to: drill("weak"), dis: lw.length < 4, need: [lw.length, 4] },
       { k: "cards", c: th.tile, ic: <Icon.cards size={24} color={th.tileInk} />, ti: t("cards"), su: t("cardsSub"), to: "/cards", dis: lw.length < 4, need: [lw.length, 4] },
+      ...(courseId() === "eng" ? [{ k: "rules", c: th.turq, ic: <Icon.pen size={22} />, ti: t("rulesTitle"), su: nRules ? t("rulesSub", { n: nRules }) : t("rulesNone"), to: "/rules", dis: !nRules } as Mode] : []),
       { k: "mistakes", c: th.sor, ic: <Icon.target size={24} color="#fff" />, ti: t("pMist"), su: t("pMistSub", { n: s.mistakes.length, m: s.msents.length }), to: drill("mistakes"), dis: nMist < 2, need: [nMist, 2] },
     ] },
     { ti: t("grpInput"), items: [
@@ -82,6 +85,7 @@ export default function Practice() {
       ...(courseId() === "ckb" ? [{ k: "alpha", c: th.sor, ic: <Icon.abc size={24} />, ti: t("alphaTitle"), su: t("alphaSub"), to: "/alpha" } as Mode] : []),
     ] as Mode[] }]),
   ];
+  const rulesDue = dueRules(s), late = test14Due(s);
   const canSay = courseId() === "kmr" && s.set.voice && s.set.speak;
   const go = (m: Mode) => { sfx("tap"); buzz("tap"); router.push(m.to); };
   const card = { borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: 4, borderColor: th.line2, backgroundColor: th.surface } as const;
@@ -104,6 +108,20 @@ export default function Practice() {
             </View>
           </View>
           <Btn title={t(revDone ? "revAgain" : "revStart")} kind={revDone ? "ghost" : "primary"} onPress={() => router.push(drill("daily"))} />
+        </View>) : null}
+
+      {late ? (
+        <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderColor: th.zer, backgroundColor: th.zerSoft, padding: 16, gap: 12 }}>
+          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl - 2, color: th.ink }}>{t("test14")}</Text>
+          <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.ink }}>{t("test14Sub")}</Text>
+          <Btn title={t("startTest")} onPress={() => router.push(drill("gtest"))} />
+        </View>) : null}
+      {/* Grammar rules that come back today: each one with a sentence the learner has not seen. */}
+      {rulesDue.length ? (
+        <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderColor: th.turq, backgroundColor: th.surface, padding: 16, gap: 12 }}>
+          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 29, color: th.ink }}>{t("rulesDue", { n: rulesDue.length })}</Text>
+          <View style={{ gap: 7 }}>{rulesDue.slice(0, 3).map((k) => <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: 9 }}><Diamond size={9} color={th.turq} /><Text numberOfLines={1} style={{ flex: 1, fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.ink }}>{ruleName(k)}  <Text style={{ fontFamily: F.serif, fontSize: TS.md, color: th.muted }}>{ruleEx(k)}</Text></Text></View>)}</View>
+          <Btn title={t("rulesGo")} kind="sky" onPress={() => router.push(drill("rules"))} />
         </View>) : null}
 
       {/* Today's challenge: one game a day, a chest when it is done. */}

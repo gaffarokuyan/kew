@@ -1,35 +1,39 @@
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, Text, TextInput, View } from "react-native";
 import Animated, { Easing, FadeIn, FadeInDown, SlideInDown, SlideInRight, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming, ZoomIn } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { explain, unitTipFor } from "@/lib/explain";
 import { exampleFor } from "@/lib/example";
 import { hasPlus, PLUS_ENABLED } from "@/lib/plus";
 import { askReminder, scheduleReminders } from "@/lib/remind";
-import { hasAudio, speak, sfx, stopVoice } from "@/lib/audio";
+import { hasAudio, recorded, speak, sfx, stopVoice } from "@/lib/audio";
 import { altForms, arOf, CKB_KEYS, isRtl, latSub } from "@/lib/script";
 import { closeness, micAllowed, PASS, pauseSpeak, recMode, recognize, REC_OPTS, SttError } from "@/lib/speech";
 import { useAudioRecorder } from "expo-audio";
 import { courseId, NODE, NODES, UNIT, UNITS, WORD } from "@/lib/course";
 import { buildEx, genDaily, genJump, genLegend, genLearn, genMistakes, genReview, genSent, genSounds, genSpeak, lev, mean, norm, pick, shuffle, type Ex, type W } from "@/lib/exercises";
 import { unitPct } from "@/lib/kilim";
+import { another, check, genRules, genTest, genTopic, genWrite, rateRule, summary } from "@/lib/gram";
 import { M, t, tArr, locale } from "@/lib/i18n";
 import { addXP, day, dayAdd, need, getS, learned, markSent, markWord, MAXH, update, useS, wordStrength } from "@/lib/store";
 import { Juji, KilimRule, Medallion, Sun } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { WovenNow } from "@/ui/Kilim";
-import { Btn, confetti, Lead, Pic, Sheet, Spk, Title } from "@/ui/kit";
+import { BoardStep, FilmStep, GrEx, OwnStep, Rich } from "@/ui/Gram";
+import { Btn, confetti, Lead, Pic, Sheet, Spk, Title, toast } from "@/ui/kit";
 import { GlossText, Person, speakerFor } from "@/ui/Speaker";
 import { WeekDots } from "@/ui/TopBar";
 import { F, TS, useTheme } from "@/ui/theme";
 
-type Kind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds" | "speak" | "daily";
-type Info = { given?: string | null; pi?: number; heard?: string; said?: boolean; ok: boolean; ans?: string; mean?: string | null; ku?: string; typo?: boolean; match?: boolean; slip?: boolean; sentence?: boolean };
+type Kind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds" | "speak" | "daily" | "topic" | "write" | "rules" | "gtest";
+type Info = { given?: string | null; pi?: number; heard?: string; said?: boolean; ok: boolean; ans?: string; mean?: string | null; ku?: string; typo?: boolean; match?: boolean; slip?: boolean; sentence?: boolean; note?: string; gr?: boolean };
 type Ans = { val: string | null; get: () => Info };
-type Phase = { p: "play" } | { p: "done"; xp: number; acc: number; secs: number; gems: number; goalHit: boolean; streakUp: boolean; weave?: { unit: string; from: number; to: number } } | { p: "fail" } | { p: "streak" } | { p: "jumpPass" } | { p: "jumpFail" } | { p: "legendPass" } | { p: "legendFail" };
+type Phase = { p: "play" } | { p: "done"; xp: number; acc: number; secs: number; gems: number; goalHit: boolean; streakUp: boolean; test?: { s: number; late: boolean }; weave?: { unit: string; from: number; to: number } } | { p: "fail" } | { p: "streak" } | { p: "jumpPass" } | { p: "jumpFail" } | { p: "legendPass" } | { p: "legendFail" };
 
+/** Steps that teach or collect free text: no right or wrong, just «Devam». */
+const SHOW = new Set<Ex["t"]>(["new", "tip", "film", "board", "own"]);
 const voiceOn = () => getS().set.voice;
 const now = () => Date.now();
 const rnd = (n: number) => Math.floor(Math.random() * n);
@@ -40,6 +44,9 @@ function build(params: { node?: string; practice?: string; jump?: string; legend
   if (params.jump) return { kind: "jump" as Kind, exs: genJump(params.jump, v), id: null as string | null, practice: false, xp: 20 };
   if (params.node) {
     const n = NODE[params.node];
+    if (n.type === "topic") return { kind: "topic" as Kind, exs: genTopic(n.unit, n.k!) as Ex[], id: n.id, practice: false, xp: 10 };
+    if (n.type === "write") return { kind: "write" as Kind, exs: genWrite(n.unit) as Ex[], id: n.id, practice: false, xp: 15 };
+    if (n.type === "gtest") return { kind: "gtest" as Kind, exs: genTest() as Ex[], id: n.id, practice: false, xp: 15 };
     const exs = n.type === "learn" ? genLearn(n, v, s.words) : genSent(n, v);
     // interleaving: weave in the two words from other units that most need review
     const unitWords = new Set(UNIT[n.unit].words.map((w) => w[0]));
@@ -49,6 +56,8 @@ function build(params: { node?: string; practice?: string; jump?: string; legend
   }
   const kind = (params.practice || "weak") as Kind; const lw = learned();
   if (kind === "sounds") return { kind, exs: genSounds(10), id: null, practice: true, xp: 10 };
+  if (kind === "rules") return { kind, exs: genRules() as Ex[], id: null, practice: true, xp: 10 };
+  if (kind === "gtest") return { kind, exs: genTest() as Ex[], id: null, practice: true, xp: 15 };
   if (kind === "daily") return { kind, exs: genDaily(v), id: null, practice: true, xp: 15 };
   if (kind === "speak") return { kind, exs: genSpeak(lw), id: null, practice: true, xp: 15 };
   if (kind === "mistakes") return { kind, exs: genMistakes([...s.mistakes], [...s.msents], v), id: null, practice: true, xp: 10 };
@@ -72,14 +81,17 @@ function Lesson({ params }: { params: LP }) {
   const th = useTheme(); const s = useS(); const ins = useSafeAreaInsets();
   const init = useMemo(() => build(params), []);
   const [queue, setQueue] = useState<Ex[]>(() => init.exs.map((e) => ({ ...e })));
-  const total = init.exs.length, graded = init.exs.filter((e) => e.t !== "new" && e.t !== "tip").length;
+  const total = init.exs.length, graded = init.exs.filter((e) => !SHOW.has(e.t)).length;
+  /** Topics and the test never cost hearts: the learner is still being taught, or measured. */
+  const free = init.practice || init.kind === "topic" || init.kind === "gtest";
   const [done, setDone] = useState(0);
   const [step, setStep] = useState(0);
   const [verdict, setVerdict] = useState<Info | null>(null);
   const [answer, setAnswer] = useState<Ans | null>(null);
   const [lives, setLives] = useState(3);
-  const [phase, setPhase] = useState<Phase>(() => (getS().hearts <= 0 && !init.practice && init.kind !== "jump" ? { p: "fail" } : { p: "play" }));
+  const [phase, setPhase] = useState<Phase>(() => (getS().hearts <= 0 && !free && init.kind !== "jump" ? { p: "fail" } : { p: "play" }));
   const [quit, setQuit] = useState(false);
+  const [hint, setHint] = useState<string | null>(null);
   const Rf = useRef({ combo: 0, best: 0, mistakes: 0, first: 0, t0: 0, wrong: new Set<string>(), tries: new Map<Ex, number>() });
   const [combo, setCombo] = useState(0);
   useEffect(() => { Rf.current.t0 = now(); }, []);
@@ -89,11 +101,22 @@ function Lesson({ params }: { params: LP }) {
   useEffect(() => () => stopVoice(), []);
 
   const loseLife = () => {
-    if (init.practice) return;
+    if (free) return;
     if (isJump) { setLives((l) => { const n = l - 1; return n; }); return; }
     if ((getS().infUntil ?? 0) > Date.now()) return; // unlimited hearts from the shop
     if (PLUS_ENABLED && hasPlus()) return; // Juji Plus: unlimited hearts
     update((x) => { x.hearts = Math.max(0, x.hearts - 1); if (x.hearts === MAXH - 1) x.heartAt = Date.now(); });
+  };
+
+  /** Typed grammar answers: the first miss explains the reason and keeps the text, so the learner repairs it. */
+  const submit = () => {
+    if (!answer?.val || verdict) return;
+    if (e.t !== "gr") return judge({ ...answer.get(), given: answer.val });
+    const R = Rf.current, g = check(e, answer.val), first = !R.tries.get(e);
+    if (!g.ok && !hint && !e.test) { R.tries.set(e, 1); R.combo = 0; setCombo(0); sfx("bad"); buzz("bad"); setHint(g.msg ?? "Bir daha bak."); return; }
+    if (e.rule) update((x) => rateRule(x, e.rule!, g.ok && first));
+    judge({ ok: g.ok, ans: e.full, gr: true, note: g.ok ? g.note ?? (first || !e.after ? undefined : e.after) : g.msg, mean: e.k === "gap" || e.k === "err" || e.k === "write" ? e.tr : null });
+    if (recorded(e.full) && e.k !== "find") setTimeout(() => speak(e.full), 350);
   };
 
   const judge = (info: Info) => {
@@ -108,18 +131,19 @@ function Lesson({ params }: { params: LP }) {
   };
 
   const next = () => {
-    const R = Rf.current; const ex = queue[0]; const ok = ex.t === "new" || ex.t === "tip" || verdict?.ok;
+    const R = Rf.current; const ex = queue[0]; const ok = SHOW.has(ex.t) || verdict?.ok || (ex.t === "gr" && ex.test);
     let q = queue.slice(1);
     if (ok) setDone((d) => d + 1);
     else {
       R.tries.set(ex, (R.tries.get(ex) || 0) + 1);
-      if (!isJump) q = [...q, ex]; else setDone((d) => d + 1);
+      if (ex.t === "gr") { const x = another(ex) as Ex; R.tries.set(x, 1); q = [...q, x]; }
+      else if (!isJump) q = [...q, ex]; else setDone((d) => d + 1);
       const ku = verdict?.ku; if (ku && WORD[ku]) update((x) => { if (!x.mistakes.includes(ku)) x.mistakes.push(ku); });
     }
     update((x) => { x.daily.bestCombo = Math.max(x.daily.bestCombo, R.best); });
-    setVerdict(null); setAnswer(null); setStep((x) => x + 1);
+    setVerdict(null); setAnswer(null); setHint(null); setStep((x) => x + 1);
     if (isJump && lives <= 0) return finishJump(false);
-    if (!init.practice && !isJump && getS().hearts <= 0) return setPhase({ p: "fail" });
+    if (!free && !isJump && getS().hearts <= 0) return setPhase({ p: "fail" });
     if (!q.length) return isJump ? finishJump(true) : finish();
     setQueue(q);
   };
@@ -132,7 +156,9 @@ function Lesson({ params }: { params: LP }) {
     const streakUp = addXP(xp);
     const td = day(), firstRev = init.kind === "daily" && getS().rev?.d !== td;
     let gems = firstRev ? 10 : init.practice ? 0 : 5 + (R.mistakes === 0 ? 5 : 0);
+    const test = init.kind === "gtest" ? { s: R.first, late: init.practice } : undefined;
     update((x) => {
+      if (test) (x.gram ??= { mem: {}, tests: [], used: {} }).tests.push({ d: td, s: test.s, ...(test.late ? { late: true } : {}) });
       x.daily.lessons++; x.stats.lessons++; if (R.mistakes === 0) x.stats.perfect++;
       if (init.id) { if (x.done[init.id]) gems = 0; x.done[init.id] = true; }
       x.gems += gems; if (init.practice) x.hearts = Math.min(MAXH, x.hearts + 1);
@@ -140,7 +166,7 @@ function Lesson({ params }: { params: LP }) {
       if (init.kind === "mistakes") x.mistakes = x.mistakes.filter((k) => R.wrong.has(k));
     });
     sfx("win"); buzz("win"); confetti();
-    setPhase({ p: "done", xp, acc, secs, gems, goalHit: before < getS().goal && getS().daily.xp >= getS().goal, streakUp, ...(unit && unitPct(unit) > from ? { weave: { unit, from, to: unitPct(unit) } } : {}) });
+    setPhase({ p: "done", xp, acc, secs, gems, goalHit: before < getS().goal && getS().daily.xp >= getS().goal, streakUp, test, ...(unit && unitPct(unit) > from ? { weave: { unit, from, to: unitPct(unit) } } : {}) });
   };
   const finishJump = (pass: boolean) => {
     stopVoice();
@@ -176,7 +202,7 @@ function Lesson({ params }: { params: LP }) {
 
   const pct = Math.max(4, Math.round((done / total) * 100));
   const locked = !!verdict;
-  const inf = init.practice || ((s.infUntil ?? 0) > startedAt && !isJump);
+  const inf = free || ((s.infUntil ?? 0) > startedAt && !isJump);
   const heartLabel = inf ? "∞" : isJump ? String(lives) : String(s.hearts);
 
   return (
@@ -192,10 +218,10 @@ function Lesson({ params }: { params: LP }) {
         </View>
         <ScrollView contentContainerStyle={{ padding: 18, gap: 18, flexGrow: 1, maxWidth: 560, width: "100%", alignSelf: "center" }} keyboardShouldPersistTaps="handled">
           <Animated.View key={step} entering={SlideInRight.duration(260).easing(Easing.out(Easing.cubic))} style={e.t === "new" || e.t === "tip" ? { gap: 18, flexGrow: 1, justifyContent: "center", paddingBottom: 30 } : { gap: 18 }}>
-            <Exercise e={e} locked={locked} setAnswer={setAnswer} judge={judge} verdict={verdict} lose={loseLife} skip={skipSpeak} />
+            <Exercise e={e} locked={locked} setAnswer={setAnswer} judge={judge} verdict={verdict} lose={loseLife} skip={skipSpeak} hint={hint} submit={submit} />
           </Animated.View>
         </ScrollView>
-        <Footer e={e} verdict={verdict} answer={answer} combo={combo} onCheck={() => answer && judge({ ...answer.get(), given: answer.val })} onNext={next} onSkip={skipSpeak} bottom={ins.bottom} />
+        <Footer e={e} verdict={verdict} answer={answer} combo={combo} onCheck={submit} onNext={next} onSkip={skipSpeak} bottom={ins.bottom} />
       </KeyboardAvoidingView>
       <Sheet visible={quit} center onClose={() => setQuit(false)}>
         <View style={{ alignItems: "center" }}><Juji size={110} sad /></View>
@@ -211,6 +237,8 @@ function Lesson({ params }: { params: LP }) {
 /* ================= footer ================= */
 function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, bottom }: { e: Ex; verdict: Info | null; answer: Ans | null; combo: number; onCheck: () => void; onNext: () => void; onSkip: () => void; bottom: number }) {
   const th = useTheme();
+  if (e.t === "film" || e.t === "own") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={answer?.val ? t("cont") : e.t === "film" ? "Anlatımı geç" : "Şimdilik geç"} kind={answer?.val ? "primary" : "ghost"} onPress={onNext} /></View>;
+  if (e.t === "board") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title="Anladım, deneyelim" onPress={onNext} /></View>;
   if (e.t === "new" || e.t === "tip") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={t("cont")} onPress={onNext} /></View>;
   if (!verdict) {
     if (e.t === "speak") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={t("cantSpeak")} kind="ghost" onPress={onSkip} /></View>;
@@ -233,11 +261,12 @@ function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, bottom }: 
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 28, color: ok ? th.keskDeep : th.sorDeep }}>{title}</Text>
           {verdict.said ? null : verdict.match ? (verdict.slip ? <Text style={{ fontFamily: F.body, color: th.ink }}>{t("fewTries")}</Text> : null)
-            : (!ok || verdict.typo) ? <Text style={{ fontFamily: F.serif, color: th.ink, fontSize: TS.lg }}>{verdict.ans}</Text> : null}
+            : (!ok || verdict.typo || verdict.gr) ? <Text style={{ fontFamily: F.serif, color: th.ink, fontSize: TS.lg }}>{verdict.ans}</Text> : null}
           {verdict.said ? <Text style={{ fontFamily: F.serif, color: th.ink, fontSize: TS.lg }}>{verdict.ans}</Text> : null}
           {verdict.said && verdict.heard ? <Text style={{ fontFamily: F.italic, color: th.muted }}>{t("heard", { h: verdict.heard })}</Text> : null}
-          {verdict.mean && !verdict.match && !verdict.said ? <Text style={{ fontFamily: F.body, color: th.muted }}>{ok ? `${verdict.ans} = ${verdict.mean}` : verdict.mean}</Text> : null}
-          {!ok && !verdict.said && !verdict.match ? <WhyBox v={verdict} /> : null}
+          {verdict.gr && verdict.note ? <View style={{ marginTop: 3 }}><Rich s={verdict.note} size={TS.sm} /></View> : null}
+          {verdict.mean && !verdict.match && !verdict.said ? <Text style={{ fontFamily: F.body, color: th.muted }}>{ok && !verdict.gr ? `${verdict.ans} = ${verdict.mean}` : verdict.mean}</Text> : null}
+          {!ok && !verdict.said && !verdict.match && !verdict.gr ? <WhyBox v={verdict} /> : null}
           {ok && verdict.sentence ? <GoodTip v={verdict} /> : null}
         </View>
         {verdict.ku && hasAudio(verdict.ku) ? <Spk text={verdict.ku} size={40} /> : null}
@@ -283,8 +312,9 @@ function WhyBox({ v }: { v: Info }) {
 }
 
 /* ================= exercises ================= */
-type Common = { locked: boolean; verdict: Info | null; setAnswer: (a: Ans | null) => void; judge: (i: Info) => void; lose: () => void; skip: () => void };
+type Common = { locked: boolean; verdict: Info | null; setAnswer: (a: Ans | null) => void; judge: (i: Info) => void; lose: () => void; skip: () => void; hint: string | null; submit: () => void };
 type ExP = Common & { e: Ex };
+const DONE: Ans = { val: "1", get: () => ({ ok: true }) };
 type P<K extends Ex["t"]> = Common & { e: Extract<Ex, { t: K }> };
 
 function Kind({ icon, label, color }: { icon: React.ReactNode; label: string; color?: string }) {
@@ -343,6 +373,10 @@ function Exercise(p: ExP) {
   const { e, ...c } = p;
   switch (e.t) {
     case "new": return <NewWord w={e.w} />;
+    case "film": return <FilmStep n={e.n} onEnd={() => c.setAnswer(DONE)} />;
+    case "board": return <BoardStep n={e.n} />;
+    case "own": return <OwnStep onReady={(ok) => c.setAnswer(ok ? DONE : null)} />;
+    case "gr": return <GrEx e={e} locked={c.locked} hint={c.hint} onChange={(v) => c.setAnswer(v ? { val: v, get: () => ({ ok: false }) } : null)} onSubmit={c.submit} />;
     case "mc": case "mcr": case "listen": return <Choice {...c} e={e} />;
     case "pic": return <PicEx {...c} e={e} />;
     case "match": return <Match {...c} e={e} />;
@@ -718,6 +752,7 @@ function ResultView({ phase, practice, kind, jumpUnit, close, setPhase }: { phas
     </View>);
   const big = { fontFamily: F.display, fontSize: 30 };
   const pctPre = locale() === "tr" ? "%" : "", pctSuf = locale() === "tr" ? "" : "%";
+  if (phase.test) return <TestResult {...phase.test} wrap={wrap} onDone={() => { if (phase.streakUp) { sfx("fire"); setPhase({ p: "streak" }); } else close(); }} />;
   return wrap(<>
     <Animated.View entering={ZoomIn.springify().damping(12)} style={{ alignItems: "center", justifyContent: "center" }}>
       <Medallion size={phase.weave ? 132 : 170} color={th.zer} accent={th.sor} core={false} />
@@ -741,5 +776,19 @@ function ResultView({ phase, practice, kind, jumpUnit, close, setPhase }: { phas
         </View>
       </Animated.View>) : null}
     <Btn title={t("contOn")} onPress={() => { scheduleReminders(); if (phase.streakUp) { sfx("fire"); setPhase({ p: "streak" }); } else close(); }} style={{ alignSelf: "stretch" }} />
+  </>);
+}
+
+/** Closing test of the past tense: ten unseen sentences, and the same again 14 days later to see what stayed. */
+function TestResult({ s: n, late, wrap, onDone }: { s: number; late: boolean; wrap: (c: React.ReactNode) => React.ReactElement; onDone: () => void }) {
+  const th = useTheme(); const first = getS().gram?.tests.find((x) => !x.late); const good = n >= 7;
+  const share = async () => { try { await Share.share({ message: summary() }); } catch { try { await navigator.clipboard.writeText(summary()); toast("Sonuç kopyalandı."); } catch { toast("Paylaşım açılamadı."); } } };
+  return wrap(<>
+    <Juji size={130} mood={good ? "excited" : "idle"} />
+    <Text style={{ fontFamily: F.display, fontSize: 66, lineHeight: 74, color: th.ink }}>{n}<Text style={{ fontSize: 30, color: th.muted }}> / 10</Text></Text>
+    <Title>{good ? "Artık geçmişi anlatabilirsin" : "Az kaldı, bir parça eksik"}</Title>
+    <Lead>{late && first ? `İlk testte ${first.s} yapmıştın. Aradaki fark, ne kadarının kaldığını gösterir.` : "Hiç görmediğin cümlelerden tek denemede kurdukların. Asıl sınav 14 gün sonra: Pratik sekmesinde yeni 10 cümle seni bekleyecek."}</Lead>
+    <Btn title={t("contOn")} onPress={onDone} style={{ alignSelf: "stretch" }} />
+    <Btn title="Sonucu paylaş" kind="ghost" onPress={share} icon={<Icon.share size={18} color={th.ink} />} style={{ alignSelf: "stretch" }} />
   </>);
 }
