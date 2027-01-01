@@ -1,15 +1,18 @@
-/** Grammar lesson UI: Quling's voiced film on a woven board, the touch board, and typed exercises. */
-import { useEffect, useMemo, useRef, useState } from "react";
+/** Grammar lesson screens, built from the same pieces as every other lesson: label, question, mascot bubble, word tiles, answer rows. */
 import type React from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, TextInput, View, type TextInputProps } from "react-native";
-import Animated, { FadeIn, FadeInUp, LinearTransition, ZoomIn } from "react-native-reanimated";
+import Animated, { FadeInUp, LinearTransition, SlideInDown, ZoomIn } from "react-native-reanimated";
 import { audioFor, playClip, recorded, speak, sfx, stopVoice } from "@/lib/audio";
 import { KONU } from "@/content/audioMap_konu";
-import { BOARD, CORE, DERS, FILM, QE, ruleEx, ruleName, ruleText, TRAPS, type Gr } from "@/lib/gram";
-import { Juji, KilimRule } from "./art";
+import { BOARD, CORE, DERS, FILM, QE, ruleEx, ruleText, TRAPS, type Gr } from "@/lib/gram";
+import { t } from "@/lib/i18n";
+import { Diamond, KilimRule } from "./art";
+import { JujiSays, Kind, Opt, Q } from "./Ex";
 import { buzz } from "./haptics";
 import { Icon } from "./icons";
-import { Spk } from "./kit";
+import { Btn, Spk } from "./kit";
+import { speakerFor } from "./Speaker";
 import { F, shade, TS, useTheme } from "./theme";
 
 /** Text with <b>…</b> marks. */
@@ -17,25 +20,31 @@ export function Rich({ s, size = TS.md, color }: { s: string; size?: number; col
   const th = useTheme(); const c = color ?? th.ink;
   return <Text style={{ fontFamily: F.bodySemi, fontSize: size, lineHeight: Math.round(size * 1.45), color: c }}>{s.split(/<\/?b>/).map((x, i) => (i % 2 ? <Text key={i} style={{ fontFamily: F.bodyHeavy }}>{x}</Text> : x))}</Text>;
 }
-const Head = ({ children }: { children: React.ReactNode }) => { const th = useTheme(); return <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 28, lineHeight: 33, color: th.ink, letterSpacing: -0.2 }}>{children}</Text>; };
-const Tag = ({ icon, label }: { icon: React.ReactNode; label: string }) => { const th = useTheme(); return <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: -8 }}>{icon}<Text style={{ flex: 1, fontFamily: F.italicBold, fontSize: TS.md, color: th.keskDeep }}>{label}</Text></View>; };
 
-/* ---------- word tiles that slide, drop in and change ---------- */
+/** The sentence on the two answer lines, in the app's navy and gold word tiles; they slide, drop in and change. */
 function Tiles({ list }: { list: string[] }) {
   const th = useTheme();
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 7, justifyContent: "center", alignItems: "center" }}>
+    <View style={{ minHeight: 124, flexDirection: "row", flexWrap: "wrap", alignContent: "flex-start", gap: 8, paddingVertical: 10 }}>
+      <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: 64, height: 1.5, backgroundColor: th.line2 }} />
+      <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, bottom: 2, height: 1.5, backgroundColor: th.line2 }} />
       {list.map((x) => {
         const [k, w, c = ""] = x.split("|"); const pst = c.includes("pst"), hl = c.includes("hl"), bad = c === "bad", tm = c === "tm";
-        const bg = pst ? "#C9363B" : hl ? th.zer : bad ? "#4F2C4A" : tm ? "transparent" : "#31407D";
+        const bg = pst ? th.sor : hl ? th.zer : tm ? th.surface : th.tile, rim = pst ? th.sor : tm ? th.line2 : th.tileRim, edge = pst ? shade(th.sor, 0.7) : tm ? th.line2 : th.tileEdge;
         return (
-          <Animated.View key={k} layout={LinearTransition.duration(380)} entering={FadeInUp.duration(320)}
-            style={{ paddingVertical: 11, paddingHorizontal: tm ? 5 : 12, borderRadius: 11, borderTopLeftRadius: 3, backgroundColor: bg, borderBottomWidth: tm ? 0 : 4, borderColor: tm ? "transparent" : shade(bg.length === 7 ? bg : "#31407D", 0.68) }}>
-            <Animated.Text key={w} entering={ZoomIn.duration(260)} style={{ fontFamily: F.serif, fontSize: 25, lineHeight: 30, color: hl ? th.ctaInk : tm ? "#FFD27A" : bad ? "#FF9EA1" : "#fff", textDecorationLine: bad ? "line-through" : "none" }}>{w}</Animated.Text>
+          <Animated.View key={k} layout={LinearTransition.duration(360)} entering={FadeInUp.duration(300)}
+            style={{ minHeight: 46, justifyContent: "center", paddingVertical: 7, paddingHorizontal: 13, borderRadius: 10, borderTopLeftRadius: 3, borderWidth: 2, borderBottomWidth: 5, borderColor: rim, borderBottomColor: edge, backgroundColor: bg, opacity: bad ? 0.55 : 1 }}>
+            <Animated.Text key={w} entering={ZoomIn.duration(240)} style={{ fontFamily: F.serif, fontSize: 20, color: pst ? "#fff" : hl ? th.ctaInk : tm ? th.ink : th.tileInk, textDecorationLine: bad ? "line-through" : "none" }}>{w}</Animated.Text>
           </Animated.View>);
       })}
     </View>
   );
+}
+/** The same blue square as the speaker button, for play, pause and back. */
+function Square({ label, onPress, off, children }: { label: string; onPress: () => void; off?: boolean; children: React.ReactNode }) {
+  const th = useTheme();
+  return <Pressable onPress={onPress} disabled={off} hitSlop={4} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!off }}
+    style={({ pressed }) => ({ width: 42, height: 42, borderRadius: 13, borderTopLeftRadius: 7, alignItems: "center", justifyContent: "center", backgroundColor: off ? th.locked : th.sky, borderBottomWidth: pressed ? 0 : 3, borderColor: off ? th.line2 : shade(th.sky, 0.66), marginTop: pressed ? 3 : 0 })}>{children}</Pressable>;
 }
 
 /** Quling explains the rule at the board: Turkish voice, moving word tiles, captions. */
@@ -56,10 +65,14 @@ export function Film({ n, onEnd }: { n: number; onEnd?: () => void }) {
       if (b.ask) { setOn(false); setBeak(false); return; }
       const tick = (p: number) => { if (me !== run.current) return; while (b.m && k < b.m.length && p >= b.m[k][0]) setTiles(b.m[k++][1]); if (b.a) { flip = !flip; setBeak(flip); } };
       const fin = () => { if (me !== run.current) return; setBeak(false); while (b.m && k < b.m.length) setTiles(b.m[k++][1]); setTimeout(() => step(j + 1), b.a ? 260 : 520); };
-      if (playClip(b.a ? KONU[b.a] : audioFor(b.say!), tick, fin)) return;
+      let heard = false;
+      if (playClip(b.a ? KONU[b.a] : audioFor(b.say!), (p) => { if (p > 0) heard = true; tick(p); }, fin)) { setTimeout(() => { if (!heard && me === run.current) { stopVoice(); read(); } }, 2500); return; }
+      read();
+      function read() {
       // no sound (voice off or blocked): the captions carry the lesson at reading speed
       const ms = 1100 + b.c.length * 55, t0 = Date.now();
       const id = setInterval(() => { if (me !== run.current) return clearInterval(id); const p = (Date.now() - t0) / ms; tick(p); if (p >= 1) { clearInterval(id); fin(); } }, 120);
+      }
     };
     step(from);
   };
@@ -70,35 +83,24 @@ export function Film({ n, onEnd }: { n: number; onEnd?: () => void }) {
     setTiles(q.b.map((x) => (x.startsWith("v|") ? `v|${q.o![q.ok!]}|hl` : x)));
     const me = run.current; setTimeout(() => { if (me === run.current) play(i + 1); }, ok ? 900 : 1900);
   };
-  const label = on ? "Duraklat" : ended ? "Yeniden izle" : i > 0 ? "Devam et" : "Dersi başlat";
+  const label = on ? "Duraklat" : ended ? "Yeniden dinle" : "Devam et";
+  useEffect(() => { const tm = setTimeout(() => play(0), 450); return () => clearTimeout(tm); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- starts by itself, like every listening exercise
+  const say = i < 0 ? "Dinle ve kelimelere bak." : ended ? "Hazırsan sıra sende!" : q ? (guess == null ? q.ask! : guess === q.ok ? "Evet, tam öyle!" : `Çoğu kişi böyle düşünür. Doğrusu: ${q.o![q.ok!]}`) : B[i].c;
   return (
-    <View style={{ borderRadius: 18, borderTopLeftRadius: 5, backgroundColor: "#1F2A5A", borderWidth: 2, borderBottomWidth: 6, borderColor: th.tileEdge, padding: 14, gap: 12 }}>
-      <KilimRule color="#F5A524" accent="#E5484D" h={12} seed={n * 9 + 4} />
-      <View style={{ minHeight: 132, justifyContent: "center" }}><Tiles list={tiles} /></View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 84 }}>
-        <View style={{ width: 76, height: 76, borderRadius: 38, backgroundColor: "#CFE8F7", alignItems: "center", justifyContent: "center" }}><Juji size={70} mood={beak ? "excited" : ended ? "happy" : "idle"} head /></View>
-        <Text accessibilityLiveRegion="none" style={{ flex: 1, fontFamily: F.bodyHeavy, fontSize: 18, lineHeight: 25, color: "#F3F8FD" }}>{i < 0 ? "Başlat, tahtada birlikte bakalım." : q ? (guess == null ? q.ask : guess === q.ok ? "Evet, tam öyle!" : `Çoğu kişi böyle düşünür. Doğrusu: ${q.o![q.ok!]}`) : B[i].c}</Text>
-      </View>
-      {q ? <View style={{ flexDirection: "row", gap: 10 }}>{q.o!.map((o, j) => { const right = guess != null && j === q.ok, wrong = guess === j && j !== q.ok; return (
-        <Pressable key={o} onPress={() => pickGuess(j)} disabled={guess != null} accessibilityRole="button" accessibilityLabel={o}
-          style={({ pressed }) => ({ flex: 1, minHeight: 56, borderRadius: 13, borderTopLeftRadius: 4, alignItems: "center", justifyContent: "center", backgroundColor: right ? "#2E9D63" : wrong ? "#4F2C4A" : pressed ? "#DCE9F3" : "#fff", borderBottomWidth: 4, borderColor: right ? "#1F6E45" : wrong ? "#3A1F36" : "#8DB6D6" })}>
-          <Text style={{ fontFamily: F.serif, fontSize: 24, color: right ? "#fff" : wrong ? "#FF9EA1" : "#1F2A5A", textDecorationLine: wrong ? "line-through" : "none" }}>{o}</Text></Pressable>); })}</View> : null}
-      <View style={{ height: 6, borderRadius: 3, backgroundColor: "#31407D", overflow: "hidden" }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: B.length, now: i + 1 }}><View style={{ width: `${((i + 1) / B.length) * 100}%`, height: 6, backgroundColor: "#F5A524" }} /></View>
-      {q ? null : <View style={{ flexDirection: "row", gap: 10 }}>
-        <Pressable onPress={back} disabled={i <= 0} accessibilityRole="button" accessibilityLabel="Bir önceki adım" accessibilityState={{ disabled: i <= 0 }}
-          style={({ pressed }) => ({ width: 52, height: 52, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? "#3D4D8B" : "#31407D", opacity: i <= 0 ? 0.45 : 1, transform: [{ rotate: "180deg" }] })}><Icon.next size={22} color="#fff" /></Pressable>
-        <Pressable onPress={() => { buzz("tap"); if (on) stop(); else play(ended ? 0 : Math.max(0, i)); }} accessibilityRole="button" accessibilityLabel={label}
-          style={({ pressed }) => ({ flex: 1, height: 52, borderRadius: 13, flexDirection: "row", gap: 9, alignItems: "center", justifyContent: "center", backgroundColor: th.cta, borderBottomWidth: pressed ? 1 : 4, borderColor: shade(th.cta, 0.72) })}>
-          {on ? <Icon.pause size={18} color={th.ctaInk} /> : <Icon.play size={18} color={th.ctaInk} />}
-          <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: th.ctaInk }}>{label}</Text>
-        </Pressable>
-      </View>}
+    <View style={{ gap: 14 }}>
+      <JujiSays text={say} voice={false} mood={beak || ended ? "excited" : "idle"} lead={q ? null : <Square label={label} onPress={() => { if (on) stop(); else play(ended ? 0 : Math.max(0, i)); }}>{on ? <Icon.pause size={19} /> : <Icon.play size={19} />}</Square>} />
+      <Tiles list={tiles} />
+      {q ? <View style={{ gap: 10 }}>{q.o!.map((o, j) => <Opt key={o} label={o} idx={j} ku state={guess == null ? "" : j === q.ok ? "right" : j === guess ? "wrong" : ""} onPress={() => pickGuess(j)} />)}</View>
+        : <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+          <Square label="Bir önceki adım" onPress={back} off={i <= 0}><View style={{ transform: [{ rotate: "180deg" }] }}><Icon.next size={19} color={i <= 0 ? th.lockedDeep : "#fff"} /></View></Square>
+          <View style={{ flex: 1, flexDirection: "row", justifyContent: "space-between" }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: B.length, now: i + 1 }}>{B.map((_, j) => <Diamond key={j} size={10} filled={j <= i} color={j <= i ? th.weave : th.line2} stroke={1.4} />)}</View>
+        </View>}
     </View>
   );
 }
 
 const cap = (s: string) => (s[0] === "i" ? "İ" : s[0].toUpperCase()) + s.slice(1);
-/** «Şimdi sen dokun»: the learner flips the sentence between present and past. */
+/** The learner flips the sentence between today and yesterday and watches which word carries the past. */
 export function Board({ n }: { n: number }) {
   const th = useTheme(); const d = DERS[n]; const [v, setV] = useState(0); const [on, setOn] = useState(false);
   const [b, p, o, to, tr] = BOARD[v]; let w: string[], m: string;
@@ -106,124 +108,118 @@ export function Board({ n }: { n: number }) {
   else if (d.kind === "-") { w = on ? ["s|I", "d|didn’t|pst", `v|${b}|hl`, `o|${o}`] : ["s|I", `v|${p}|pst`, `o|${o}`]; m = on ? `${to} ${tr[2]}.` : `${to} ${tr[1]}.`; }
   else { w = on ? ["d|Did|pst", "s|you", `v|${b}|hl`, `o|${o}?`] : ["s|You", `v|${p}|pst`, `o|${o}`]; m = on ? `${to} ${tr[3]}?` : `${to} ${tr[3].split(" ")[0]}.`; }
   return (
-    <View style={{ borderRadius: 18, borderTopLeftRadius: 5, borderWidth: 1.5, borderBottomWidth: 4, borderColor: th.line2, backgroundColor: th.surface, overflow: "hidden" }}>
-      <View style={{ flexDirection: "row", padding: 10, gap: 8 }}>
-        {BOARD.map((x, i) => <Pressable key={x[0]} onPress={() => { sfx("tap"); setV(i); speak(x[0]); }} accessibilityRole="tab" accessibilityState={{ selected: i === v }}
-          style={{ flex: 1, minHeight: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", borderWidth: i === v ? 2 : 1.5, borderColor: i === v ? th.sky : th.line2, backgroundColor: i === v ? th.skySoft : th.surface }}><Text style={{ fontFamily: F.serif, fontSize: 18, color: th.ink }}>{x[0]}</Text></Pressable>)}
-      </View>
-      <View style={{ backgroundColor: "#1F2A5A", padding: 14, gap: 10, minHeight: 136, justifyContent: "center" }}>
-        <Tiles list={w} />
-        <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, color: "#BFCCE6", textAlign: "center" }}>{cap(m)}</Text>
-      </View>
-      <Pressable onPress={() => { buzz("select"); setOn(!on); if (!on) speak(d.kind === "+" ? p : "did"); }} accessibilityRole="button"
-        style={({ pressed }) => ({ margin: 12, minHeight: 52, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: th.sky, borderBottomWidth: pressed ? 1 : 4, borderColor: shade(th.sky, 0.7) })}>
-        <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: "#fff" }}>{on ? "Geri al" : d.btn}</Text></Pressable>
-    </View>
-  );
-}
-/** Written version of the topic: notes, recorded examples and the typical Turkish-speaker mistake. */
-export function Notes({ n }: { n: number }) {
-  const th = useTheme(); const d = DERS[n];
-  return (
     <View style={{ gap: 14 }}>
-      <Rich s={d.lead} />
-      {d.notes.map((x) => <View key={x} style={{ paddingLeft: 12, borderLeftWidth: 3, borderColor: th.zer }}><Rich s={x} size={TS.sm + 1} /></View>)}
-      {d.say.map(([e, m]) => <View key={e} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>{recorded(e) ? <Spk text={e} size={44} /> : null}<View style={{ flex: 1 }}><Text style={{ fontFamily: F.serif, fontSize: 20, lineHeight: 26, color: th.ink }}>{e}</Text><Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.muted }}>{m}</Text></View></View>)}
-      <Slip no={d.no} yes={d.yes} why={d.why} />
+      <View style={{ flexDirection: "row", gap: 8 }} accessibilityRole="tablist">
+        {BOARD.map((x, i) => { const sel = i === v; return (
+          <Pressable key={x[0]} onPress={() => { sfx("tap"); buzz("select"); setV(i); if (recorded(x[0])) speak(x[0]); }} accessibilityRole="tab" accessibilityState={{ selected: sel }} hitSlop={4}
+            style={{ minHeight: 42, paddingHorizontal: 15, justifyContent: "center", borderRadius: 21, borderWidth: 1.5, borderColor: sel ? th.ink : th.line2, backgroundColor: sel ? th.ink : th.surface }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: sel ? th.bg : th.ink }}>{x[0]}</Text></Pressable>); })}
+      </View>
+      <JujiSays text={cap(m)} voice={false} mood={on ? "excited" : "idle"} />
+      <Tiles list={w} />
+      <Btn title={on ? "Geri al" : d.btn} kind={on ? "ghost" : "sky"} onPress={() => { const x = d.kind === "+" ? p : "did"; setOn(!on); if (!on && recorded(x)) speak(x); }} />
     </View>
   );
 }
+/** The typical slip next to the right sentence, as two answer rows. */
 function Slip({ no, yes, why }: { no: string; yes: string; why: string }) {
   const th = useTheme();
-  return (
-    <View style={{ gap: 6, padding: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderColor: th.line2, backgroundColor: th.surface }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}><Icon.x size={15} color={th.sorDeep} /><Text style={{ flex: 1, fontFamily: F.serif, fontSize: 19, color: th.sorDeep, textDecorationLine: "line-through" }}>{no}</Text></View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}><Icon.check size={17} color={th.keskDeep} /><Text style={{ flex: 1, fontFamily: F.serif, fontSize: 19, color: th.keskDeep }}>{yes}</Text></View>
-      <Rich s={why} size={TS.sm} color={th.muted} />
-    </View>
-  );
+  const row = (s: string, ok: boolean) => (
+    <View style={{ minHeight: 54, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 2, borderColor: ok ? th.kesk : th.sor, backgroundColor: ok ? th.keskSoft : th.sorSoft }}>
+      {ok ? <Icon.check size={18} color={th.keskDeep} /> : <Icon.x size={15} color={th.sorDeep} />}
+      <Text style={{ flex: 1, fontFamily: F.serif, fontSize: 20, lineHeight: 26, color: th.ink }}>{s}</Text>
+      {ok && recorded(s) ? <Spk text={s} size={38} /> : null}
+    </View>);
+  return <View style={{ gap: 9 }}>{row(no, false)}{row(yes, true)}<Rich s={why} size={TS.sm} color={th.muted} /></View>;
 }
 /** Everything about one rule, for the rules screen. */
 export function RuleBody({ k }: { k: string }) {
-  const i = CORE.indexOf(k); const T = TRAPS[k];
-  if (i >= 0) return <View style={{ gap: 18 }}><Film n={i} /><Board n={i} /><Notes n={i} /></View>;
-  return <View style={{ gap: 14 }}><Rich s={T.why} /><Slip no={T.wrong} yes={T.right} why={T.tr} />{recorded(T.right) ? <Spk text={T.right} size={48} /> : null}</View>;
+  const th = useTheme(); const i = CORE.indexOf(k); const T = TRAPS[k];
+  if (i < 0) return <View style={{ gap: 16 }}><JujiSays text="" voice={false}><Rich s={T.why} /></JujiSays><Slip no={T.wrong} yes={T.right} why={T.tr} /></View>;
+  return (
+    <View style={{ gap: 24 }}>
+      <Film n={i} /><Board n={i} /><Slip no={DERS[i].no} yes={DERS[i].yes} why={DERS[i].why} />
+      <View>{DERS[i].say.filter(([e]) => recorded(e)).map(([e, m], j) => (
+        <View key={e} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 62, paddingVertical: 8, borderTopWidth: j ? 1 : 0, borderColor: th.line }}>
+          <Spk text={e} size={38} /><View style={{ flex: 1 }}><Text style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 25, color: th.ink }}>{e}</Text><Text style={{ fontFamily: F.body, color: th.muted }}>{m}</Text></View>
+        </View>))}</View>
+    </View>);
 }
 
 /* ---------- lesson steps ---------- */
 export function FilmStep({ n, onEnd }: { n: number; onEnd: () => void }) {
   const th = useTheme();
-  return (<><Tag icon={<Icon.book size={18} color={th.keskDeep} />} label="Konu anlatımı" /><Head>{DERS[n].t}</Head><Film n={n} onEnd={onEnd} /></>);
+  return (<><Kind icon={<Icon.ear size={18} color={th.keskDeep} />} label="Dinle ve gör" /><Q>{DERS[n].t}</Q><Film n={n} onEnd={onEnd} /></>);
 }
 export function BoardStep({ n }: { n: number }) {
-  const th = useTheme(); const [open, setOpen] = useState(false); const d = DERS[n];
-  return (<>
-    <Tag icon={<Icon.bolt size={18} color={th.keskDeep} />} label="Şimdi sen dokun" /><Head>Fiili seç, cümleyi değiştir</Head>
-    <Board n={n} />
-    {open ? <Notes n={n} /> : <><Slip no={d.no} yes={d.yes} why={d.why} /><Pressable onPress={() => setOpen(true)} accessibilityRole="button" style={{ minHeight: 44, justifyContent: "center", alignSelf: "center", paddingHorizontal: 12 }}><Text style={{ fontFamily: F.bodyHeavy, color: th.skyDeep, textDecorationLine: "underline" }}>Yazılı anlatımı aç</Text></Pressable></>}
-  </>);
+  const th = useTheme(); const d = DERS[n];
+  return (<><Kind icon={<Icon.bolt size={18} color={th.keskDeep} />} label="Dokun ve değiştir" /><Q>{d.kind === "+" ? "Bugünü düne çevir" : d.kind === "-" ? "Olumsuza çevir" : "Soruya çevir"}</Q><Board n={n} /><Slip no={d.no} yes={d.yes} why={d.why} /></>);
 }
 
-const TITLE: Record<Gr["k"], string> = { gap: "Boşluğu doldur", err: "Hatalı kelimeyi bul ve düzelt", write: "", build: "Bu cümleyi İngilizce kur", fix: "Bu cümle yanlış. Doğrusunu yaz", find: "Geçmişi hangi kelime gösteriyor?", rule: "Kuralı kendi sözünle tamamla" };
-/** One typed grammar exercise. The first miss shows the reason and lets the learner fix it; the lesson screen decides what happens next. */
+const LABEL: Record<Gr["k"], string> = { gap: "Boşluğu doldur", err: "Yanlışı bul", write: "Cümleyi değiştir", build: "İngilizceye çevir", fix: "Yanlışı düzelt", find: "Kelimeyi bul", rule: "Kuralı hatırla" };
+/** One typed grammar exercise. After the first miss the reason appears in the footer and the learner repairs the answer. */
 export function GrEx({ e, locked, hint, onChange, onSubmit }: { e: Gr; locked: boolean; hint: string | null; onChange: (v: string | null) => void; onSubmit: () => void }) {
-  const th = useTheme();
-  const [v, setV] = useState(""); const [g, setG] = useState<string[]>(() => (e.gaps ?? []).map(() => "")); const [sel, setSel] = useState<number | null>(null); const [fixed, setFixed] = useState(""); const [rule, setRule] = useState(false);
+  const th = useTheme(); const who = useMemo(() => speakerFor(e.full), [e.full]);
+  const [v, setV] = useState(""); const [g, setG] = useState<string[]>(() => (e.gaps ?? []).map(() => "")); const [sel, setSel] = useState<number | null>(null); const [fixed, setFixed] = useState("");
   const refs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]); const words = useMemo(() => (e.text ?? "").split(" "), [e.text]);
   const set = (x: string) => { setV(x); onChange(x.trim() ? x : null); };
   const setGap = (i: number, x: string) => { const y = g.map((q, j) => (j === i ? x : q)); setG(y); onChange(y.every((q) => q.trim()) ? y.join("\u0001") : null); };
   const pickWord = (i: number) => { if (locked) return; sfx("tap"); buzz("select"); setSel(i); setFixed(""); onChange(e.k === "find" ? String(i) : i === -1 ? "-1" : null); };
   useEffect(() => { if (e.hear) { const tm = setTimeout(() => speak(e.full), 300); return () => clearTimeout(tm); } }, []);
   const inp: TextInputProps = { editable: !locked, autoCapitalize: "none", autoCorrect: false, spellCheck: false, autoComplete: "off", placeholderTextColor: th.faint, returnKeyType: "done", submitBehavior: "submit" };
-  const box = { borderWidth: 2, borderColor: hint && !locked ? th.sor : th.line2, backgroundColor: th.surface, color: th.ink, fontFamily: F.serif, borderRadius: 12, borderTopLeftRadius: 4 } as const;
-  const en = { fontFamily: F.serif, fontSize: 24, lineHeight: 34, color: th.ink } as const;
-  const wordRow = (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 7 }}>
-      {words.map((w, i) => <Pressable key={i} onPress={() => pickWord(i)} accessibilityRole="button" accessibilityLabel={w} accessibilityState={{ selected: sel === i }}
-        style={{ minHeight: 48, paddingHorizontal: 12, justifyContent: "center", borderRadius: 11, borderTopLeftRadius: 3, borderWidth: sel === i ? 2 : 1.5, borderBottomWidth: 4, borderColor: sel === i ? th.sky : th.line2, backgroundColor: sel === i ? th.skySoft : th.surface }}><Text style={{ fontFamily: F.serif, fontSize: 22, color: th.ink }}>{w}</Text></Pressable>)}
+  const bad = !!hint && !locked;
+  const box = { borderRadius: 14, borderTopLeftRadius: 4, borderWidth: bad ? 2 : 1.5, borderColor: bad ? th.zer : th.line2, backgroundColor: th.surface, color: th.ink, fontFamily: F.serif, fontSize: 22 } as const;
+  const head = e.head && !/^(İpucu|Şimdi|Aynı|Üçü|Bir )/.test(e.head) ? e.head : LABEL[e.k];
+  const wordTiles = (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+      {words.map((w, i) => { const s = sel === i; return <Pressable key={i} onPress={() => pickWord(i)} accessibilityRole="button" accessibilityLabel={w} accessibilityState={{ selected: s }}
+        style={({ pressed }) => ({ minHeight: 48, justifyContent: "center", paddingVertical: 8, paddingHorizontal: 14, borderRadius: 10, borderTopLeftRadius: 3, borderWidth: 2, borderBottomWidth: pressed ? 2 : 5, marginTop: pressed ? 3 : 0, borderColor: th.tileRim, borderBottomColor: th.tileEdge, backgroundColor: s ? th.zer : th.tile })}><Text style={{ fontFamily: F.serif, fontSize: 20, color: s ? th.ctaInk : th.tileInk }}>{w}</Text></Pressable>; })}
     </View>);
   return (<>
-    {e.head ? <Tag icon={<Icon.pen size={17} color={th.keskDeep} />} label={e.head} /> : null}
-    {e.k === "write" ? <Rich s={e.ask!} size={22} /> : <Head>{TITLE[e.k]}</Head>}
+    <Kind icon={e.k === "find" || e.k === "err" ? <Icon.target size={17} color={th.keskDeep} /> : <Icon.chat size={18} color={th.keskDeep} />} label={head} />
+    {e.k === "find" ? <Q>Geçmişi hangi kelime gösteriyor?</Q> : e.k === "err" ? <Q>Hangi kelime yanlış?</Q> : e.k === "rule" ? <Q>did varsa fiilin hangi hâli gelir?</Q> : e.k === "write" ? <Q>{e.ask!.replace(/<\/?b>/g, "")}</Q> : e.k === "fix" ? <Q>Bu cümlenin doğrusu ne?</Q> : null}
 
-    {e.k === "gap" ? <View style={{ gap: 12 }}>
-      {e.hear ? <View style={{ flexDirection: "row", gap: 12, justifyContent: "center" }}><Spk text={e.full} size={72} /><Spk text={e.full} slow size={52} /></View> : e.tr ? <Text style={{ fontFamily: F.bodySemi, fontSize: 18, lineHeight: 25, color: th.muted }}>{e.tr}</Text> : null}
-      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 7, rowGap: 10 }}>
-        {(() => { let gi = -1; return words.map((w, j) => { if (!w.includes("___")) return <Text key={j} style={en}>{w}</Text>; const i = ++gi, tail = w.replace("___", "");
+    {e.k === "build" ? <JujiSays text={e.tr!} voice={false} who={who}>{e.help ? <Rich s={e.help} size={TS.sm} color={th.muted} /> : null}</JujiSays> : null}
+    {e.k === "write" ? <JujiSays text={e.text!} voice={recorded(e.text!)} who={who} /> : null}
+    {e.k === "fix" ? <JujiSays text="" voice={false} who={who}><Text style={{ fontFamily: F.serif, fontSize: 22, lineHeight: 30, color: th.ink, textDecorationLine: "underline", textDecorationStyle: "wavy", textDecorationColor: th.sor }}>{e.text}</Text><Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.muted }}>{e.tr}</Text></JujiSays> : null}
+    {e.k === "rule" ? <Slip no="Did you went home?" yes="Did you go home?" why="" /> : null}
+
+    {e.k === "gap" ? <View style={{ gap: 14 }}>
+      {e.hear ? <View style={{ flexDirection: "row", justifyContent: "center", gap: 14, paddingVertical: 6 }}><Spk text={e.full} size={76} /><Spk text={e.full} slow size={56} /></View> : e.tr ? <Text style={{ fontFamily: F.bodySemi, fontSize: 18, color: th.muted }}>{e.tr}</Text> : null}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 7, rowGap: 8 }}>
+        {(() => { let gi = -1; const big = { fontFamily: F.serif, fontSize: 27, lineHeight: 40, color: th.ink } as const; return words.map((w, j) => { if (!w.includes("___")) return <Text key={j} style={big}>{w}</Text>; const i = ++gi, tail = w.replace("___", "");
           return <View key={j} style={{ flexDirection: "row", alignItems: "center" }}><TextInput {...inp} ref={(r) => { refs.current[i] = r; }} value={g[i]} onChangeText={(x) => setGap(i, x)} onSubmitEditing={() => (i < g.length - 1 ? refs.current[i + 1]?.focus() : onSubmit())} accessibilityLabel={`Boşluk ${i + 1}`}
-            style={{ ...box, width: Math.max(104, (e.gaps![i].length + 2) * 15), height: 48, paddingHorizontal: 10, fontSize: 22, textAlign: "center" }} /><Text style={en}>{tail}</Text></View>; }); })()}
+            style={{ width: Math.max(96, (e.gaps![i].length + 1) * 16), height: 46, padding: 0, textAlign: "center", fontFamily: F.serif, fontSize: 26, color: th.skyDeep, borderBottomWidth: 3, borderColor: bad ? th.zer : th.sky, backgroundColor: th.skySoft, borderTopLeftRadius: 8, borderTopRightRadius: 8 }} /><Text style={big}>{tail}</Text></View>; }); })()}
       </View>
-      {e.cue ? <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, color: th.muted }}>{e.cue === "soru" ? "Soru kur" : <>Fiil: <Text style={{ fontFamily: F.serif, fontSize: 19, color: th.ink }}>{e.cue}</Text></>}</Text> : null}
+      {e.cue && e.cue !== "soru" ? <View style={{ flexDirection: "row" }}><View style={{ paddingVertical: 7, paddingHorizontal: 14, borderRadius: 10, borderTopLeftRadius: 3, borderWidth: 2, borderColor: th.tileRim, backgroundColor: th.tile }}><Text style={{ fontFamily: F.serif, fontSize: 19, color: th.tileInk }}>{e.cue}</Text></View></View> : null}
     </View> : null}
 
-    {e.k === "find" ? <>{wordRow}</> : null}
-    {e.k === "err" ? <View style={{ gap: 14 }}>
-      {wordRow}
-      {sel != null && sel >= 0 ? <Animated.View entering={FadeIn.duration(160)} style={{ gap: 7 }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.muted }}>“{words[sel].replace(/[.,!?]/g, "")}” yerine ne yazmalı?</Text>
-        <TextInput {...inp} autoFocus value={fixed} onChangeText={(x) => { setFixed(x); onChange(x.trim() ? `${sel}\u0001${x}` : null); }} onSubmitEditing={onSubmit} accessibilityLabel="Doğrusu" style={{ ...box, height: 54, paddingHorizontal: 14, fontSize: 22 }} /></Animated.View> : null}
-      <Pressable onPress={() => pickWord(-1)} accessibilityRole="button" accessibilityState={{ selected: sel === -1 }} style={{ minHeight: 50, alignItems: "center", justifyContent: "center", borderRadius: 12, borderTopLeftRadius: 4, borderWidth: sel === -1 ? 2 : 1.5, borderBottomWidth: 4, borderColor: sel === -1 ? th.sky : th.line2, backgroundColor: sel === -1 ? th.skySoft : th.surface }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: th.ink }}>Cümlede hata yok</Text></Pressable>
-    </View> : null}
-
-    {e.k === "rule" ? <View style={{ gap: 12 }}>
-      <Slip no="Did you went home?" yes="Did you go home?" why="Geçmiş, cümlede yalnızca bir kez işaretlenir." />
-      <Text style={{ fontFamily: F.bodySemi, fontSize: 19, lineHeight: 28, color: th.ink }}>Cümlede did varsa fiilin geçmiş hâli değil, hangi hâli kullanılır?</Text>
-    </View> : null}
-    {e.k === "fix" ? <View style={{ gap: 6 }}><Text style={{ ...en, color: th.sorDeep, textDecorationLine: "line-through" }}>{e.text}</Text><Text style={{ fontFamily: F.bodySemi, fontSize: 18, color: th.muted }}>{e.tr}</Text></View> : null}
-    {e.k === "write" ? <Text style={en}>{e.text}</Text> : null}
-    {e.k === "build" ? <View style={{ gap: 8 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}><Juji size={72} /><Text style={{ flex: 1, fontFamily: F.bodyHeavy, fontSize: 22, lineHeight: 30, color: th.ink }}>{e.tr}</Text></View>
-      {e.help ? <View style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, borderTopLeftRadius: 3, backgroundColor: th.surface2 }}><Rich s={"Kelimeler: " + e.help} size={TS.md} /></View> : null}
-    </View> : null}
-    {["fix", "write", "build", "rule"].includes(e.k) ? <TextInput {...inp} value={v} onChangeText={set} onSubmitEditing={onSubmit} multiline={e.k !== "rule"} placeholder={e.k === "rule" ? "… hâli" : "İngilizce yaz…"} accessibilityLabel="Cevabın"
-      style={{ ...box, minHeight: e.k === "rule" ? 54 : 84, padding: 14, fontSize: 22, lineHeight: 29, textAlignVertical: "top" }} /> : null}
-
-    {hint && !locked ? <Animated.View entering={FadeInUp.duration(200)} accessibilityRole="alert" style={{ gap: 8, padding: 14, borderRadius: 14, borderTopLeftRadius: 4, backgroundColor: th.zerSoft, borderWidth: 1.5, borderColor: th.zer }}>
-      <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.zerDeep }}>Bir daha dene</Text>
-      <Rich s={hint} />
-      {e.rule && ruleText(e.rule) !== hint ? rule ? <View style={{ paddingTop: 8, borderTopWidth: 1, borderColor: th.zer, gap: 4 }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.ink }}>{ruleName(e.rule)}: <Text style={{ fontFamily: F.serif, fontSize: TS.md }}>{ruleEx(e.rule)}</Text></Text><Rich s={ruleText(e.rule)} size={TS.sm} /></View>
-        : <Pressable onPress={() => setRule(true)} accessibilityRole="button" style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}><Text style={{ fontFamily: F.bodyHeavy, color: th.zerDeep, textDecorationLine: "underline" }}>Kuralı göster</Text></Pressable> : null}
-    </Animated.View> : null}
+    {e.k === "find" || e.k === "err" ? wordTiles : null}
+    {e.k === "err" ? <>
+      {sel != null && sel >= 0 ? <TextInput {...inp} autoFocus value={fixed} onChangeText={(x) => { setFixed(x); onChange(x.trim() ? `${sel}\u0001${x}` : null); }} onSubmitEditing={onSubmit} placeholder={`${words[sel].replace(/[.,!?]/g, "")} yerine…`} accessibilityLabel="Doğrusu" style={{ ...box, height: 58, paddingHorizontal: 14 }} /> : null}
+      <Opt label="Cümlede yanlış yok" idx={0} state={sel === -1 ? "sel" : ""} onPress={() => pickWord(-1)} />
+    </> : null}
+    {["fix", "write", "build", "rule"].includes(e.k) ? <TextInput {...inp} value={v} onChangeText={set} onSubmitEditing={onSubmit} multiline={e.k !== "rule"} placeholder={e.k === "rule" ? "… hâli" : t("typePh")} accessibilityLabel={t("answer")}
+      style={{ ...box, minHeight: e.k === "rule" ? 58 : 110, padding: 14, textAlignVertical: "top" }} /> : null}
   </>);
+}
+
+/** First miss: the same panel as the verdict, in gold, with the reason; the answer stays on screen to be repaired. */
+export function HintFooter({ e, hint, bottom, children }: { e: Gr; hint: string; bottom: number; children: React.ReactNode }) {
+  const th = useTheme(); const [open, setOpen] = useState(false); const more = e.rule && ruleText(e.rule) !== hint;
+  return (
+    <Animated.View entering={SlideInDown.duration(220)} accessibilityRole="alert" style={{ padding: 16, paddingTop: 0, paddingBottom: 16 + bottom, gap: 12, backgroundColor: th.zerSoft }}>
+      <KilimRule color={th.zer} h={10} lines={false} seed={hint.length} style={{ marginTop: 8, opacity: 0.6 }} />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <View style={{ width: 42, height: 42, alignItems: "center", justifyContent: "center" }}><View style={{ position: "absolute", width: 30, height: 30, borderRadius: 7, transform: [{ rotate: "45deg" }], backgroundColor: th.zer }} /><View><Icon.redo size={19} color={th.ctaInk} /></View></View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 28, color: th.zerDeep }}>Bir daha dene</Text>
+          <Rich s={open && e.rule ? ruleText(e.rule) : hint} size={TS.sm + 1} />
+          {open && e.rule ? <Text style={{ fontFamily: F.serif, fontSize: TS.lg, color: th.ink }}>{ruleEx(e.rule)}</Text> : null}
+        </View>
+      </View>
+      {more && !open ? <Pressable onPress={() => setOpen(true)} accessibilityRole="button" hitSlop={8} style={{ minHeight: 30, justifyContent: "center", marginLeft: 54, marginTop: -8, alignSelf: "flex-start" }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.zerDeep, textDecorationLine: "underline" }}>Kuralı göster</Text></Pressable> : null}
+      {children}
+    </Animated.View>);
 }
 
 /** Free writing: three sentences about the learner's own weekend; only past-tense slips are looked for. */
@@ -232,13 +228,14 @@ export function OwnStep({ onReady }: { onReady: (ok: boolean) => void }) {
   const look = () => { const x = QE.free(v); setR(x); const good = x.length >= 3 && x.every((q) => q.ok) && x.some((q) => /n['’]t\b|not\b/i.test(q.s)); if (good) { sfx("ok"); buzz("ok"); } onReady(good); };
   const all = !!r?.length && r.every((q) => q.ok), neg = !!r?.some((q) => /n['’]t\b|not\b/i.test(q.s));
   return (<>
-    <Tag icon={<Icon.pen size={17} color={th.keskDeep} />} label="Kendi cümlelerin" /><Head>Hafta sonunu anlat</Head>
-    <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, lineHeight: 24, color: th.muted }}>En az üç cümle yaz. Biri olumsuz olsun (didn’t).</Text>
+    <Kind icon={<Icon.pen size={17} color={th.keskDeep} />} label="Kendi cümlelerin" />
+    <JujiSays text="Hafta sonu ne yaptın?" voice={false}><Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 20, color: th.muted }}>En az üç cümle yaz. Biri olumsuz olsun: didn’t</Text></JujiSays>
     <TextInput value={v} onChangeText={setV} multiline placeholder="On Saturday I …" placeholderTextColor={th.faint} autoCorrect={false} spellCheck={false} accessibilityLabel="Hafta sonun"
-      style={{ minHeight: 140, padding: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 2, borderColor: th.line2, backgroundColor: th.surface, color: th.ink, fontFamily: F.serif, fontSize: 21, lineHeight: 29, textAlignVertical: "top" }} />
-    <Pressable onPress={look} disabled={!v.trim()} accessibilityRole="button" style={{ minHeight: 50, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: v.trim() ? th.sky : th.surface2 }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: v.trim() ? "#fff" : th.faint }}>Cümlelerime bak</Text></Pressable>
-    {r?.map((q, i) => <View key={i} style={{ gap: 3, padding: 12, borderRadius: 12, borderTopLeftRadius: 3, backgroundColor: q.ok ? th.keskSoft : th.sorSoft }}><Text style={{ fontFamily: F.serif, fontSize: 18, color: th.ink }}>{q.s}</Text><Rich s={q.msg} size={TS.sm} /></View>)}
-    {r ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, lineHeight: 21, color: th.ink }}>{!all ? "Kırmızıları düzelt, yeniden bak." : r.length < 3 ? `${3 - r.length} cümle daha ekle.` : !neg ? "Bir de olumsuz cümle ekle: I didn’t …" : "Üç cümle tamam, olumsuzu da var."}</Text> : null}
-    <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, lineHeight: 18, color: th.muted }}>Quling burada yalnızca geçmiş zaman hatalarını arar, her hatayı yakalayamaz.</Text>
+      style={{ minHeight: 130, padding: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderColor: th.line2, backgroundColor: th.surface, color: th.ink, fontFamily: F.serif, fontSize: 21, lineHeight: 29, textAlignVertical: "top" }} />
+    <Btn title="Cümlelerime bak" kind="sky" disabled={!v.trim()} onPress={look} />
+    {r?.map((q, i) => <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11, paddingHorizontal: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 2, borderColor: q.ok ? th.kesk : th.sor, backgroundColor: q.ok ? th.keskSoft : th.sorSoft }}>
+      {q.ok ? <Icon.check size={18} color={th.keskDeep} /> : <Icon.x size={15} color={th.sorDeep} />}<View style={{ flex: 1, gap: 2 }}><Text style={{ fontFamily: F.serif, fontSize: 19, color: th.ink }}>{q.s}</Text>{q.ok && /bulamadım/.test(q.msg) ? null : <Rich s={q.msg} size={TS.sm} />}</View></View>)}
+    {r ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, lineHeight: 21, color: th.ink }}>{!all ? "Kırmızıları düzelt, yeniden bak." : r.length < 3 ? `${3 - r.length} cümle daha ekle.` : !neg ? "Bir de olumsuz cümle ekle: I didn’t …" : "Üç cümle tamam!"}</Text> : null}
+    <Text style={{ fontFamily: F.bodySemi, fontSize: TS.xs, lineHeight: 18, color: th.muted }}>Yalnızca geçmiş zaman hatalarına bakılır.</Text>
   </>);
 }

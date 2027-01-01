@@ -1,7 +1,7 @@
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, Text, TextInput, View } from "react-native";
-import Animated, { Easing, FadeIn, FadeInDown, SlideInDown, SlideInRight, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming, ZoomIn } from "react-native-reanimated";
+import Animated, { Easing, FadeInDown, SlideInDown, SlideInRight, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming, ZoomIn } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { explain, unitTipFor } from "@/lib/explain";
 import { exampleFor } from "@/lib/example";
@@ -21,13 +21,14 @@ import { Juji, KilimRule, Medallion, Sun } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { WovenNow } from "@/ui/Kilim";
-import { BoardStep, FilmStep, GrEx, OwnStep, Rich } from "@/ui/Gram";
+import { BoardStep, FilmStep, GrEx, HintFooter, OwnStep, Rich } from "@/ui/Gram";
+import { JujiSays, Kind, Opt, Q } from "@/ui/Ex";
 import { Btn, confetti, Lead, Pic, Sheet, Spk, Title, toast } from "@/ui/kit";
-import { GlossText, Person, speakerFor } from "@/ui/Speaker";
+import { speakerFor } from "@/ui/Speaker";
 import { WeekDots } from "@/ui/TopBar";
 import { F, TS, useTheme } from "@/ui/theme";
 
-type Kind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds" | "speak" | "daily" | "topic" | "write" | "rules" | "gtest";
+type LessonKind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds" | "speak" | "daily" | "topic" | "write" | "rules" | "gtest";
 type Info = { given?: string | null; pi?: number; heard?: string; said?: boolean; ok: boolean; ans?: string; mean?: string | null; ku?: string; typo?: boolean; match?: boolean; slip?: boolean; sentence?: boolean; note?: string; gr?: boolean };
 type Ans = { val: string | null; get: () => Info };
 type Phase = { p: "play" } | { p: "done"; xp: number; acc: number; secs: number; gems: number; goalHit: boolean; streakUp: boolean; test?: { s: number; late: boolean }; weave?: { unit: string; from: number; to: number } } | { p: "fail" } | { p: "streak" } | { p: "jumpPass" } | { p: "jumpFail" } | { p: "legendPass" } | { p: "legendFail" };
@@ -38,25 +39,25 @@ const voiceOn = () => getS().set.voice;
 const now = () => Date.now();
 const rnd = (n: number) => Math.floor(Math.random() * n);
 
-function build(params: { node?: string; practice?: string; jump?: string; legend?: string }) {
+function build(params: { node?: string; practice?: string; jump?: string; legend?: string; rule?: string }) {
   const v = voiceOn(), s = getS();
-  if (params.legend) return { kind: "legend" as Kind, exs: genLegend(params.legend, v), id: null as string | null, practice: false, xp: 30 };
-  if (params.jump) return { kind: "jump" as Kind, exs: genJump(params.jump, v), id: null as string | null, practice: false, xp: 20 };
+  if (params.legend) return { kind: "legend" as LessonKind, exs: genLegend(params.legend, v), id: null as string | null, practice: false, xp: 30 };
+  if (params.jump) return { kind: "jump" as LessonKind, exs: genJump(params.jump, v), id: null as string | null, practice: false, xp: 20 };
   if (params.node) {
     const n = NODE[params.node];
-    if (n.type === "topic") return { kind: "topic" as Kind, exs: genTopic(n.unit, n.k!) as Ex[], id: n.id, practice: false, xp: 10 };
-    if (n.type === "write") return { kind: "write" as Kind, exs: genWrite(n.unit) as Ex[], id: n.id, practice: false, xp: 15 };
-    if (n.type === "gtest") return { kind: "gtest" as Kind, exs: genTest() as Ex[], id: n.id, practice: false, xp: 15 };
+    if (n.type === "topic") return { kind: "topic" as LessonKind, exs: genTopic(n.unit, n.k!) as Ex[], id: n.id, practice: false, xp: 10 };
+    if (n.type === "write") return { kind: "write" as LessonKind, exs: genWrite(n.unit) as Ex[], id: n.id, practice: false, xp: 15 };
+    if (n.type === "gtest") return { kind: "gtest" as LessonKind, exs: genTest() as Ex[], id: n.id, practice: false, xp: 15 };
     const exs = n.type === "learn" ? genLearn(n, v, s.words) : genSent(n, v);
     // interleaving: weave in the two words from other units that most need review
     const unitWords = new Set(UNIT[n.unit].words.map((w) => w[0]));
     const due = learned().filter((k) => !unitWords.has(k) && need(k) >= 1).sort((a, b) => need(b) - need(a)).slice(0, 2);
     if (due.length && n.type === "learn") exs.splice(Math.max(1, exs.length - 2), 0, ...genReview(due, v, false, due.length, (k) => wordStrength(k)));
-    return { kind: n.type as Kind, exs, id: n.id, practice: false, xp: 10 };
+    return { kind: n.type as LessonKind, exs, id: n.id, practice: false, xp: 10 };
   }
-  const kind = (params.practice || "weak") as Kind; const lw = learned();
+  const kind = (params.practice || "weak") as LessonKind; const lw = learned();
   if (kind === "sounds") return { kind, exs: genSounds(10), id: null, practice: true, xp: 10 };
-  if (kind === "rules") return { kind, exs: genRules() as Ex[], id: null, practice: true, xp: 10 };
+  if (kind === "rules") return { kind, exs: genRules(10, params.rule) as Ex[], id: null, practice: true, xp: 10 };
   if (kind === "gtest") return { kind, exs: genTest() as Ex[], id: null, practice: true, xp: 15 };
   if (kind === "daily") return { kind, exs: genDaily(v), id: null, practice: true, xp: 15 };
   if (kind === "speak") return { kind, exs: genSpeak(lw), id: null, practice: true, xp: 15 };
@@ -68,7 +69,7 @@ function build(params: { node?: string; practice?: string; jump?: string; legend
   return { kind, exs, id: null, practice: true, xp: 10 };
 }
 
-type LP = { node?: string; practice?: string; jump?: string; legend?: string };
+type LP = { node?: string; practice?: string; jump?: string; legend?: string; rule?: string };
 /** Guard: a lesson needs a node, practice kind, jump or legend; a bare /lesson link (web reload, old link) goes home. */
 export default function LessonGuard() {
   const params = useLocalSearchParams<LP>();
@@ -111,7 +112,10 @@ function Lesson({ params }: { params: LP }) {
   /** Typed grammar answers: the first miss explains the reason and keeps the text, so the learner repairs it. */
   const submit = () => {
     if (!answer?.val || verdict) return;
-    if (e.t !== "gr") return judge({ ...answer.get(), given: answer.val });
+    if (e.t !== "gr") {
+      const i = answer.get(); if (e.t === "build" && e.rule) { const first = !Rf.current.tries.get(e); update((x) => rateRule(x, e.rule!, i.ok && first)); }
+      return judge({ ...i, given: answer.val });
+    }
     const R = Rf.current, g = check(e, answer.val), first = !R.tries.get(e);
     if (!g.ok && !hint && !e.test) { R.tries.set(e, 1); R.combo = 0; setCombo(0); sfx("bad"); buzz("bad"); setHint(g.msg ?? "Bir daha bak."); return; }
     if (e.rule) update((x) => rateRule(x, e.rule!, g.ok && first));
@@ -221,7 +225,7 @@ function Lesson({ params }: { params: LP }) {
             <Exercise e={e} locked={locked} setAnswer={setAnswer} judge={judge} verdict={verdict} lose={loseLife} skip={skipSpeak} hint={hint} submit={submit} />
           </Animated.View>
         </ScrollView>
-        <Footer e={e} verdict={verdict} answer={answer} combo={combo} onCheck={submit} onNext={next} onSkip={skipSpeak} bottom={ins.bottom} />
+        <Footer e={e} verdict={verdict} answer={answer} combo={combo} onCheck={submit} onNext={next} onSkip={skipSpeak} hint={hint} bottom={ins.bottom} />
       </KeyboardAvoidingView>
       <Sheet visible={quit} center onClose={() => setQuit(false)}>
         <View style={{ alignItems: "center" }}><Juji size={110} sad /></View>
@@ -235,7 +239,7 @@ function Lesson({ params }: { params: LP }) {
 }
 
 /* ================= footer ================= */
-function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, bottom }: { e: Ex; verdict: Info | null; answer: Ans | null; combo: number; onCheck: () => void; onNext: () => void; onSkip: () => void; bottom: number }) {
+function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, hint, bottom }: { hint: string | null; e: Ex; verdict: Info | null; answer: Ans | null; combo: number; onCheck: () => void; onNext: () => void; onSkip: () => void; bottom: number }) {
   const th = useTheme();
   if (e.t === "film" || e.t === "own") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={answer?.val ? t("cont") : e.t === "film" ? "Anlatımı geç" : "Şimdilik geç"} kind={answer?.val ? "primary" : "ghost"} onPress={onNext} /></View>;
   if (e.t === "board") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title="Anladım, deneyelim" onPress={onNext} /></View>;
@@ -243,6 +247,7 @@ function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, bottom }: 
   if (!verdict) {
     if (e.t === "speak") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={t("cantSpeak")} kind="ghost" onPress={onSkip} /></View>;
     if (e.t === "match") return <View style={{ padding: 16, paddingBottom: 22 + bottom, borderTopWidth: 1, borderColor: th.line }}><Text style={{ textAlign: "center", fontFamily: F.italic, fontSize: TS.md, color: th.muted }}>{t("matchHint")}</Text></View>;
+    if (hint && e.t === "gr") return <HintFooter e={e} hint={hint} bottom={bottom}><Btn title={t("check")} disabled={!answer?.val} onPress={onCheck} /></HintFooter>;
     return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={t("check")} disabled={!answer?.val} onPress={onCheck} /></View>;
   }
   const ok = verdict.ok; const pr = courseId() === "eng" ? tArr("praiseEng") : courseId() === "deu" ? tArr("praiseDeu") : tArr("praise");
@@ -317,33 +322,6 @@ type ExP = Common & { e: Ex };
 const DONE: Ans = { val: "1", get: () => ({ ok: true }) };
 type P<K extends Ex["t"]> = Common & { e: Extract<Ex, { t: K }> };
 
-function Kind({ icon, label, color }: { icon: React.ReactNode; label: string; color?: string }) {
-  const th = useTheme();
-  return <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: -6 }}>{icon}<Text style={{ fontFamily: F.italicBold, fontSize: TS.md, color: color ?? th.keskDeep }}>{label}</Text></View>;
-}
-function Q({ children }: { children: React.ReactNode }) { const th = useTheme(); return <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: 29, lineHeight: 34, color: th.ink, letterSpacing: -0.2 }}>{children}</Text>; }
-
-function JujiSays({ text, voice = true, who, gloss }: { text: string; voice?: boolean; who?: string; gloss?: boolean }) {
-  const th = useTheme();
-  return (
-    <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, zIndex: 5 }}>
-      {who && who !== "Quling" ? <View style={{ width: 96, alignItems: "center" }}><Person name={who} size={118} /></View> : <Juji size={96} />}
-      <View style={{ flex: 1, marginBottom: 24 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 10, padding: 14, borderRadius: 16, borderBottomLeftRadius: 4, borderWidth: 1.5, borderColor: th.line2, backgroundColor: th.surface }}>
-          {voice && hasAudio(text) ? <Spk text={text} size={40} /> : null}
-          <View style={{ flex: 1 }}>
-            {gloss && voice && !isRtl() ? <GlossText text={text} />
-              : <Text style={{ fontFamily: voice ? F.serif : F.bodyHeavy, fontSize: voice ? 22 : 19, lineHeight: voice ? 30 : 25, color: th.ink }}>{text}</Text>}
-            {latSub(text) ? <Text style={{ fontFamily: F.italic, fontSize: 15, color: th.muted }}>{latSub(text)}</Text> : null}
-          </View>
-        </View>
-        {/* speech-bubble tail pointing at Juji */}
-        <View style={{ position: "absolute", left: -6, bottom: 10, width: 12, height: 12, backgroundColor: th.surface, borderLeftWidth: 1.5, borderBottomWidth: 1.5, borderColor: th.line2, transform: [{ rotate: "45deg" }] }} />
-      </View>
-    </View>
-  );
-}
-
 const isNew = (ku: string) => !getS().words[ku];
 /** Purple "YENİ KELİME" tag for words the learner meets for the first time. */
 function NewTag() {
@@ -353,20 +331,6 @@ function NewTag() {
       <View style={{ width: 16, height: 16, borderRadius: 4, transform: [{ rotate: "45deg" }], backgroundColor: th.plum, alignItems: "center", justifyContent: "center" }}><View style={{ width: 6, height: 6, borderRadius: 1, backgroundColor: "#fff" }} /></View>
       <Text style={{ fontFamily: F.bodyHeavy, fontSize: 12, letterSpacing: 0.8, color: th.plum }}>{t("newWord").toLocaleUpperCase(locale() === "tr" ? "tr" : "en")}</Text>
     </Animated.View>);
-}
-
-function Opt({ label, idx, state, onPress, ku }: { label: string; idx: number; state: "" | "sel" | "right" | "wrong"; onPress: () => void; ku?: boolean }) {
-  const th = useTheme();
-  const bc = state === "sel" ? th.sky : state === "right" ? th.kesk : state === "wrong" ? th.sor : th.line2;
-  const tc = state === "sel" ? th.skyDeep : state === "right" ? th.keskDeep : state === "wrong" ? th.sorDeep : th.muted;
-  const bg = state === "sel" ? th.skySoft : state === "right" ? th.keskSoft : state === "wrong" ? th.sorSoft : th.surface;
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: state === "sel" }}
-      style={({ pressed }) => ({ minHeight: 58, flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: state ? 2 : 1.5, borderBottomWidth: pressed ? 1.5 : 4, marginTop: pressed ? 2.5 : 0, borderColor: bc, backgroundColor: bg })}>
-      <Text style={{ width: 26, height: 26, lineHeight: 23, textAlign: "center", borderRadius: 6, borderWidth: 1.5, borderColor: state ? bc : th.line2, color: tc, fontFamily: F.bodyHeavy, fontSize: 13 }}>{idx + 1}</Text>
-      <Text style={{ flex: 1, fontFamily: ku ? F.serif : F.bodySemi, fontSize: ku ? 21 : 18, lineHeight: 26, color: th.ink }}>{label}</Text>
-    </Pressable>
-  );
 }
 
 function Exercise(p: ExP) {
@@ -711,7 +675,7 @@ function LessonBar({ pct, hot }: { pct: number; hot: boolean }) {
     </View>);
 }
 
-function ResultView({ phase, practice, kind, jumpUnit, close, setPhase }: { phase: Phase; practice: boolean; kind: Kind; jumpUnit?: string; close: () => void; setPhase: (p: Phase) => void }) {
+function ResultView({ phase, practice, kind, jumpUnit, close, setPhase }: { phase: Phase; practice: boolean; kind: LessonKind; jumpUnit?: string; close: () => void; setPhase: (p: Phase) => void }) {
   const th = useTheme(); const s = useS();
   const wrap = (children: React.ReactNode) => (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}>

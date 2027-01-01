@@ -3,6 +3,7 @@
  * A unit gets these stops when it is listed in GRAM_PLAN (course.ts); units without a plan work as before.
  */
 import { courseId, UNITS } from "@/lib/course";
+import { recorded } from "@/lib/audio";
 import { day, dayAdd, getS, type State } from "@/lib/store";
 import { QE as ENGINE } from "./engine";
 import * as RAW from "./past";
@@ -33,7 +34,7 @@ export type Gr = {
   ask?: string; text?: string; tr?: string; acc?: string[]; gaps?: string[]; cue?: string; hear?: boolean; at?: number;
   full: string; after?: string; help?: string; id?: string;
 };
-export type GramEx = Gr | { t: "film" | "board"; n: number } | { t: "own" };
+export type GramEx = Gr | { t: "film" | "board"; n: number } | { t: "own" } | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean; rule: string };
 
 /* ---------- which rules and exercises belong to which unit ---------- */
 type Plan = { verbs: string[] | null; write: string[]; traps: string[]; sent: string[]; rules: string[] };
@@ -75,6 +76,11 @@ export function test14Due(s: State = getS()) {
 }
 
 /* ---------- exercises ---------- */
+/** First try at a new rule: the app's own word tiles, with the form learners wrongly reach for among them. */
+function tilesEx(k: string, verbs: string[] | null, used: Set<string>): GramEx {
+  const x = QE.random(KIND[k], Math.random, used, verbs), ans = x.acc[0], extra = k === "past" ? [x.b, "did"] : k === "base" ? [x.p, "was"] : [x.p, "Was"];
+  return { t: "build", rule: k, prompt: x.tr, ans, toks: shuffle([...ans.split(" "), ...extra]), say: recorded(ans) ? ans : "" };
+}
 /** A sentence the learner has not seen for this rule. */
 export function drill(k: string, head?: string, o: { help?: boolean; verbs?: string[] | null; used?: Set<string>; test?: boolean } = {}): Gr {
   if (KIND[k]) {
@@ -100,7 +106,7 @@ export function gapOf(sent: string, tr: string, word: string): Gr {
 export const warmRules = (n: number) => dueRules().slice(0, n).map((k) => drill(k, "Isınma: önceki günlerden"));
 export function genTopic(unit: string, n: number): GramEx[] {
   const verbs = PLAN[unit].verbs, used = new Set<string>(), k = CORE[n], d = (r: string, head: string, help = false) => drill(r, head, { verbs, used, help });
-  const show: GramEx[] = [{ t: "film", n }, { t: "board", n }, d(k, "Şimdi sen kur", true), d(k, "Şimdi sen kur", true)];
+  const show: GramEx[] = [{ t: "film", n }, { t: "board", n }, tilesEx(k, verbs, used), d(k, "Şimdi yaz", true)];
   if (n === 0) return [0, 2].map((i): Gr => ({ t: "gr", k: "find", text: FIND[i][0], full: FIND[i][0], at: FIND[i][1], after: FIND[i][2] })).map((x) => x as GramEx).concat(show, [d(k, "İpucu yok")]);
   if (n === 1) return [...show, d(k, "İpucu yok"), d("past", "Bir de olumlusu")];
   return [...show, ...shuffle(["past", "base", "ask"]).map((r) => d(r, "Üçü karışık")), { t: "gr", k: "rule", full: "Geçmiş, cümlede yalnızca bir kez işaretlenir." }];
@@ -111,7 +117,7 @@ export function genWrite(unit: string): GramEx[] {
 }
 /** Extra typed steps for the «Cümleler» stop of a grammar unit. */
 export const sentTraps = (unit: string) => (PLAN[unit]?.sent ?? []).flatMap(trapSteps);
-export const genRules = (n = 10) => { const due = shuffle(dueRules()); return (due.length ? due : shuffle(Object.keys(getS().gram?.mem ?? {}).filter((k) => ruleEx(k)))).slice(0, n).map((k) => drill(k, `Tekrar: ${ruleName(k)}`)); };
+export const genRules = (n = 10, only?: string) => { if (only && ruleEx(only)) { const used = new Set<string>(); return [1, 2, 3, 4].map(() => drill(only, ruleName(only), { used })); } const due = shuffle(dueRules()); return (due.length ? due : shuffle(Object.keys(getS().gram?.mem ?? {}).filter((k) => ruleEx(k)))).slice(0, n).map((k) => drill(k, `Tekrar: ${ruleName(k)}`)); };
 export const genTest = (): Gr[] => { const used = new Set<string>(); return shuffle(["past", "past", "past", "base", "base", "base", "base", "ask", "ask", "ask"]).map((k, i) => drill(k, `${i + 1} / 10`, { used, test: true })); };
 /** After a miss the same rule returns later in the lesson with a different sentence. */
 export const another = (e: Gr): Gr => (e.k === "build" && e.rule ? { ...drill(e.rule, "Bir kez daha, yeni cümleyle"), again: true } : { ...e });

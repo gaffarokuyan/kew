@@ -213,6 +213,7 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - Deneme sürümü: app.json baseUrl geçici `/kew/deneme`, `EXPO_PUBLIC_DENEME=1`, çıktı gh-pages `deneme/`. Kendi ilerleme kopyasını kullanır (`kew:deneme`). Bağlantı: `/kew/deneme/?unite=en_past`.
 - Anlatım ortada durup tahmin sorar (`past.js` içindeki `ask` adımları).
 - **Renk paletini ve ekran tasarımını değiştirme** (kullanıcı, 1 Ocak 2027: yeni palet, sohbet balonu ve durak biçimi denemeleri geri alındı).
+- Yeni ekranlar uygulamanın kendi parçalarıyla kurulur (`src/ui/Ex.tsx`: Kind, Q, JujiSays, Opt; lacivert-altın kelime karoları; alttaki sonuç paneli). Kitap sayfası gibi uzun metin yok; açıklama Quling'in balonunda bir iki cümle.
 - Dil seçici üst barda bayraklı (`src/ui/Flags.tsx`); Kurmancî, Soranî ve Kirmanckî aynı bayrağı KU/SO/KI etiketiyle paylaşır.
 
 ## 8. Açık işler

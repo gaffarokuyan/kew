@@ -11,7 +11,7 @@ export type Ex =
   | { t: "mc" | "mcr" | "listen"; w: W; opts: string[] }
   | { t: "pic"; w: W; cards: W[] }
   | { t: "match"; pairs: W[] }
-  | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean }
+  | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean; rule?: string }
   | GramEx
   | { t: "fill"; s: SentRow; j: number; opts: string[]; ans: string }
   | { t: "type"; w: W }
