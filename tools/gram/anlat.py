@@ -4,7 +4,8 @@ import difflib, json, os, re, subprocess, sys
 import numpy as np
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../"); K = open(os.path.expanduser("~/.secrets/eleven")).read().strip()
 V = "TA7RCSTD5b2z14h1TDTX"; T = "/tmp/anlat/"; os.makedirs(T, exist_ok=True)
-L = re.findall(r"a:'(tr\d+)',c:'((?:[^'\\]|\\.)*)'", open(R + "src/lib/gram/past.js").read())
+S = open(R + "src/lib/gram/past.js").read()
+L = re.findall(r"a:'(tr\d+)',c:'((?:[^'\\]|\\.)*)'", S) + re.findall(r"(q\d\d):'([^']*)'", S)  # anlatım + sorular
 n = lambda s: " ".join(re.sub(r"[^\w ]", " ", s.replace("İ", "i").replace("’", "").replace("'", "").lower()).split())
 for i, t in L:
     if sys.argv[1:] and i not in sys.argv[1:]: continue

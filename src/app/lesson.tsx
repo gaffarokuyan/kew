@@ -21,7 +21,7 @@ import { Juji, KilimRule, Medallion, Sun } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { WovenNow } from "@/ui/Kilim";
-import { BoardStep, FilmStep, GrEx, HintFooter, OwnStep, Rich } from "@/ui/Gram";
+import { BoardStep, FilmStep, GrEx, HintFooter, OwnStep, Rich, WarmStep } from "@/ui/Gram";
 import { JujiSays, Kind, Opt, Q } from "@/ui/Ex";
 import { Btn, confetti, Lead, Pic, Sheet, Spk, Title, toast } from "@/ui/kit";
 import { speakerFor } from "@/ui/Speaker";
@@ -34,7 +34,7 @@ type Ans = { val: string | null; get: () => Info };
 type Phase = { p: "play" } | { p: "done"; xp: number; acc: number; secs: number; gems: number; goalHit: boolean; streakUp: boolean; test?: { s: number; late: boolean }; weave?: { unit: string; from: number; to: number } } | { p: "fail" } | { p: "streak" } | { p: "jumpPass" } | { p: "jumpFail" } | { p: "legendPass" } | { p: "legendFail" };
 
 /** Steps that teach or collect free text: no right or wrong, just «Devam». */
-const SHOW = new Set<Ex["t"]>(["new", "tip", "film", "board", "own"]);
+const SHOW = new Set<Ex["t"]>(["new", "tip", "film", "board", "own", "warm"]);
 const voiceOn = () => getS().set.voice;
 const now = () => Date.now();
 const rnd = (n: number) => Math.floor(Math.random() * n);
@@ -120,7 +120,7 @@ function Lesson({ params }: { params: LP }) {
     if (!g.ok && !hint && !e.test) { R.tries.set(e, 1); R.combo = 0; setCombo(0); sfx("bad"); buzz("bad"); setHint(g.msg ?? "Bir daha bak."); return; }
     if (e.rule) update((x) => rateRule(x, e.rule!, g.ok && first));
     judge({ ok: g.ok, ans: e.full, gr: true, note: g.ok ? g.note ?? (first || !e.after ? undefined : e.after) : g.msg, mean: e.k === "gap" || e.k === "err" || e.k === "write" ? e.tr : null });
-    if (recorded(e.full) && e.k !== "find") setTimeout(() => speak(e.full), 350);
+    if (recorded(e.full)) setTimeout(() => speak(e.full), 350);
   };
 
   const judge = (info: Info) => {
@@ -241,7 +241,7 @@ function Lesson({ params }: { params: LP }) {
 /* ================= footer ================= */
 function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, hint, bottom }: { hint: string | null; e: Ex; verdict: Info | null; answer: Ans | null; combo: number; onCheck: () => void; onNext: () => void; onSkip: () => void; bottom: number }) {
   const th = useTheme();
-  if (e.t === "film" || e.t === "own") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={answer?.val ? t("cont") : e.t === "film" ? "Anlatımı geç" : "Şimdilik geç"} kind={answer?.val ? "primary" : "ghost"} onPress={onNext} /></View>;
+  if (e.t === "film" || e.t === "own" || e.t === "warm") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={answer?.val ? t("cont") : e.t === "film" ? "Anlatımı geç" : e.t === "warm" ? "Isınmayı geç" : "Şimdilik geç"} kind={answer?.val ? "primary" : "ghost"} onPress={onNext} /></View>;
   if (e.t === "board") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title="Anladım, deneyelim" onPress={onNext} /></View>;
   if (e.t === "new" || e.t === "tip") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={t("cont")} onPress={onNext} /></View>;
   if (!verdict) {
@@ -337,7 +337,8 @@ function Exercise(p: ExP) {
   const { e, ...c } = p;
   switch (e.t) {
     case "new": return <NewWord w={e.w} />;
-    case "film": return <FilmStep n={e.n} onEnd={() => c.setAnswer(DONE)} />;
+    case "film": return <FilmStep n={e.n} intro={e.intro} onEnd={() => c.setAnswer(DONE)} />;
+    case "warm": return <WarmStep text={e.text} at={e.at} why={e.why} first={e.first} onPick={() => c.setAnswer(DONE)} />;
     case "board": return <BoardStep n={e.n} />;
     case "own": return <OwnStep onReady={(ok) => c.setAnswer(ok ? DONE : null)} />;
     case "gr": return <GrEx e={e} locked={c.locked} hint={c.hint} onChange={(v) => c.setAnswer(v ? { val: v, get: () => ({ ok: false }) } : null)} onSubmit={c.submit} />;

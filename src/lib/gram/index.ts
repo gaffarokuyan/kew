@@ -23,6 +23,7 @@ type ExRow = { s: string; k: "gap" | "order" | "err" | "write"; t?: string; cue?
 export const FILM = RAW.FILM as unknown as Beat[][];
 export const DERS = RAW.DERS as unknown as Ders[];
 export const BOARD = RAW.BOARD as unknown as [string, string, string, string, string[]][];
+export const ASK = RAW.ASK as unknown as Record<string, string>;
 export const IRREG = RAW.IRREG as unknown as [string, string, string][];
 export const TRAPS = RAW.TRAPS as unknown as Record<string, Trap>;
 const EXS = RAW.EX as unknown as Record<string, ExRow>;
@@ -35,7 +36,7 @@ export type Gr = {
   ask?: string; text?: string; tr?: string; acc?: string[]; gaps?: string[]; cue?: string; hear?: boolean; at?: number;
   full: string; after?: string; help?: string; id?: string;
 };
-export type GramEx = Gr | { t: "film" | "board"; n: number } | { t: "own" } | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean; rule: string };
+export type GramEx = Gr | { t: "film" | "board"; n: number; intro?: boolean } | { t: "warm"; text: string; at: number; why: string; first: boolean } | { t: "own" } | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean; rule: string };
 
 /* ---------- which rules and exercises belong to which unit ---------- */
 type Plan = { verbs: string[] | null; write: string[]; traps: string[]; sent: string[]; rules: string[] };
@@ -108,7 +109,7 @@ export const warmRules = (n: number) => dueRules().slice(0, n).map((k) => drill(
 export function genTopic(unit: string, n: number): GramEx[] {
   const verbs = PLAN[unit].verbs, used = new Set<string>(), k = CORE[n], d = (r: string, head: string, help = false) => drill(r, head, { verbs, used, help });
   const show: GramEx[] = [{ t: "film", n }, { t: "board", n }, tilesEx(k, verbs, used), d(k, "Şimdi yaz", true)];
-  if (n === 0) return [0, 2].map((i): Gr => ({ t: "gr", k: "find", text: FIND[i][0], full: FIND[i][0], at: FIND[i][1], after: FIND[i][2] })).map((x) => x as GramEx).concat(show, [d(k, "İpucu yok")]);
+  if (n === 0) return [...[0, 2].map((i): GramEx => ({ t: "warm", text: FIND[i][0], at: FIND[i][1], why: FIND[i][2], first: i === 0 })), { t: "film", n, intro: true }, ...show.slice(1), d(k, "İpucu yok")];
   if (n === 1) return [...show, d(k, "İpucu yok"), d("past", "Bir de olumlusu")];
   return [...show, ...shuffle(["past", "base", "ask"]).map((r) => d(r, "Üçü karışık")), { t: "gr", k: "rule", full: "Geçmiş, cümlede yalnızca bir kez işaretlenir." }];
 }

@@ -39,7 +39,7 @@ export const TRAPS = {
  open:{n:'aç / kapat',wrong:'Please close the lights.',right:'Please turn off the lights.',alt:'(Please (turn|switch) off the lights|Please (turn|switch) the lights off|(Turn|Switch) off the lights please)',tr:'Lütfen ışıkları kapat.',why:'Kapı ve pencere için open / close. Işık, televizyon ve telefon için <b>turn on / turn off</b>.',bad:/\b(open|close|opened|closed)\b/,items:[['Televizyonu aç.','(Turn|Switch) (on the (TV|television)|the (TV|television) on)'],['Radyoyu kapat.','(Turn|Switch) (off the radio|the radio off)'],['Telefonumu kapattım.','I (turned|switched) (off my phone|my phone off)'],['Işığı açtım.','I (turned|switched) (on the light|the light on)']]}};
 export const expand = p => { let r=p.replace(/\[([^\]]*)\]/g,'($1|)'), m=r.match(/\(([^()]*)\)/); if(!m) return [r.replace(/\s+/g,' ').trim()]; return [...new Set(m[1].split('|').flatMap(o=>expand(r.slice(0,m.index)+o+r.slice(m.index+m[0].length))))]; };
 export const FILM = [[
- {a:'tr00',c:'Merhaba! Bugün konumuz geçmiş zaman. Çok kolay!',b:['t|geçmiş zaman|tm']},
+ {a:'tr00',c:'Konumuz geçmiş zaman. Çok kolay!',b:['t|geçmiş zaman|tm']},
  {a:'tr01',c:'Türkçede geçmişi, fiilin sonundaki ek gösterir. Gider, gitti.',b:['v|gid','e|er'],m:[[.8,['v|git','e|ti|pst']]]},
  {a:'tr02',c:'İngilizcede ise fiilin kendisi değişir. Dinle.',b:['s|I','v|go','o|home']},
  {say:'go',c:'go',b:['s|I','v|go|hl','o|home']},{say:'went',c:'went',b:['s|I','v|went|pst','o|home']},
@@ -70,3 +70,5 @@ export const FILM = [[
  {a:'tr25',c:'Hepsi bu kadar! Şimdi sıra sende.',b:['x|went|pst','y|didn’t go','z|Did … go?']}]];
 /** Most used irregular verbs for the past-tense page: base, past, Turkish. */
 export const IRREG = [['go','went','gitmek'],['see','saw','görmek'],['come','came','gelmek'],['buy','bought','satın almak'],['eat','ate','yemek'],['drink','drank','içmek'],['do','did','yapmak'],['have','had','sahip olmak'],['take','took','almak'],['get','got','edinmek'],['give','gave','vermek'],['say','said','söylemek'],['make','made','yapmak, üretmek'],['meet','met','buluşmak']];
+/** Turkish questions and instructions that Piko reads aloud (assets/konu/q*.mp3), looked up by their text. */
+export const ASK = {q01:'Geçmişi hangi kelime gösteriyor?',q02:'Hangi kelime yanlış?',q03:'did varsa fiilin hangi hâli gelir?',q04:'Bu cümlenin doğrusu ne?',q05:'Olumsuz yap.',q06:'Cümleyi last night ile geçmişe çevir.',q07:'Bu cevabın sorusunu yaz. İpucu: what',q08:'Boşluğu doldur',q09:'İngilizceye çevir',q10:'Did başa geçti. Fiil şimdi nasıl olmalı?',q11:'Geçmişi didn’t taşıyor. Fiil şimdi nasıl olmalı?',q12:'Tahmin et: buy geçmişte ne olur?',q13:'Hazırsan sıra sende!',q14:'Hafta sonu ne yaptın?',q15:'Bugünü düne çevir',q16:'Olumsuza çevir',q17:'Soruya çevir',q18:'Merhaba! Önce küçük bir ısınma. Bilmesen de olur, tahmin et!',q19:'Güzel, artık bir fikrin var. Şimdi açıklamalara bakalım!'};

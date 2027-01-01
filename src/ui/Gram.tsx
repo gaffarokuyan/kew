@@ -5,7 +5,7 @@ import { Pressable, Text, TextInput, View, type TextInputProps } from "react-nat
 import Animated, { FadeInUp, LinearTransition, SlideInDown, ZoomIn } from "react-native-reanimated";
 import { audioFor, playClip, recorded, speak, sfx, stopVoice } from "@/lib/audio";
 import { KONU } from "@/content/audioMap_konu";
-import { BOARD, CORE, DERS, FILM, IRREG, QE, ruleEx, ruleText, TRAPS, type Gr } from "@/lib/gram";
+import { ASK, BOARD, CORE, DERS, FILM, IRREG, QE, ruleEx, ruleText, TRAPS, type Beat, type Gr } from "@/lib/gram";
 import { t } from "@/lib/i18n";
 import { Diamond, KilimRule } from "./art";
 import { JujiSays, Kind, Opt, Q } from "./Ex";
@@ -40,6 +40,15 @@ function Tiles({ list }: { list: string[] }) {
     </View>
   );
 }
+const plain = (s: string) => s.replace(/<\/?b>/g, "");
+const KEY = Object.fromEntries(Object.entries(ASK).map(([k, v]) => [v, k]));
+/** Piko reads a Turkish question, then the English sentence follows when there is one. */
+export function sayAsk(q: string, then?: string) {
+  const next = () => { if (then && recorded(then)) speak(then); };
+  if (!playClip(KONU[KEY[plain(q)]], () => {}, () => setTimeout(next, 200))) next();
+}
+/** Short instructions are read once in a while, not before every single exercise. */
+const lastSaid: Record<string, number> = {};
 /** The same blue square as the speaker button, for play, pause and back. */
 function Square({ label, onPress, off, children }: { label: string; onPress: () => void; off?: boolean; children: React.ReactNode }) {
   const th = useTheme();
@@ -48,8 +57,9 @@ function Square({ label, onPress, off, children }: { label: string; onPress: () 
 }
 
 /** Quling explains the rule at the board: Turkish voice, moving word tiles, captions. */
-export function Film({ n, onEnd }: { n: number; onEnd?: () => void }) {
-  const th = useTheme(); const B = FILM[n];
+const INTRO: Beat = { a: "q19", c: ASK.q19, b: ["t|geçmiş zaman|tm"] };
+export function Film({ n, intro, onEnd }: { n: number; intro?: boolean; onEnd?: () => void }) {
+  const th = useTheme(); const B = useMemo(() => (intro ? [INTRO, ...FILM[n]] : FILM[n]), [n, intro]);
   const [i, setI] = useState(-1); const [tiles, setTiles] = useState<string[]>(B[0].b); const [on, setOn] = useState(false); const [ended, setEnded] = useState(false); const [beak, setBeak] = useState(false);
   /** Prediction stop: the film waits until the learner guesses. Guessing first makes the rule stick, so a wrong guess is fine. */
   const [guess, setGuess] = useState<number | null>(null);
@@ -60,9 +70,9 @@ export function Film({ n, onEnd }: { n: number; onEnd?: () => void }) {
     const me = ++run.current; setOn(true); setEnded(false);
     const step = (j: number) => {
       if (me !== run.current) return;
-      if (j >= B.length) { setOn(false); setBeak(false); setEnded(true); sfx("ok"); end.current?.(); return; }
+      if (j >= B.length) { setOn(false); setBeak(false); setEnded(true); sfx("ok"); end.current?.(); if (n < 2) setTimeout(() => { if (me === run.current) sayAsk("Hazırsan sıra sende!"); }, 550); return; }
       const b = B[j]; let k = 0, flip = false; setI(j); setTiles(b.b); setGuess(null);
-      if (b.ask) { setOn(false); setBeak(false); return; }
+      if (b.ask) { setOn(false); setBeak(false); sayAsk(b.ask); return; }
       const tick = (p: number) => { if (me !== run.current) return; while (b.m && k < b.m.length && p >= b.m[k][0]) setTiles(b.m[k++][1]); if (b.a) { flip = !flip; setBeak(flip); } };
       const fin = () => { if (me !== run.current) return; setBeak(false); while (b.m && k < b.m.length) setTiles(b.m[k++][1]); setTimeout(() => step(j + 1), b.a ? 260 : 520); };
       let heard = false;
@@ -205,12 +215,32 @@ export function TipTile({ k, text }: { k: string; text: string }) {
 }
 
 /* ---------- lesson steps ---------- */
-export function FilmStep({ n, onEnd }: { n: number; onEnd: () => void }) {
+/** Warm-up before the explanation: a guess, never a test. One tap shows the answer; nothing is scored and nothing turns into an error. */
+export function WarmStep({ text, at, why, first, onPick }: { text: string; at: number; why: string; first: boolean; onPick: () => void }) {
+  const th = useTheme(); const [sel, setSel] = useState<number | null>(null); const words = text.split(" "), q = "Geçmişi hangi kelime gösteriyor?";
+  const read = () => { if (first) { if (!playClip(KONU.q18, () => {}, () => setTimeout(() => sayAsk(q, text), 200))) sayAsk(q, text); } else sayAsk(q, text); };
+  useEffect(() => { const tm = setTimeout(read, 300); return () => { clearTimeout(tm); stopVoice(); }; }, []); // eslint-disable-line react-hooks/exhaustive-deps -- reads once when the step opens
+  const pick = (i: number) => { if (sel != null) return; setSel(i); buzz("select"); sfx(i === at ? "ok" : "tap"); setTimeout(() => speak(text), i === at ? 450 : 150); onPick(); };
+  return (<>
+    <Kind icon={<Icon.bolt size={18} color={th.keskDeep} />} label="Isınma: sadece tahmin et" />
+    <Q>{q}</Q>
+    <JujiSays text="" voice={false} mood={sel == null ? "idle" : "excited"} lead={<Square label="Yeniden dinle" onPress={() => (sel == null ? sayAsk(q, text) : speak(text))}><Icon.spk size={21} /></Square>}>
+      <Rich s={sel == null ? (first ? "Bilmesen de olur, tahmin et!" : "Bir tane daha.") : `${sel === at ? "Evet, tam o!" : "Güzel tahmin. Aradığımız:"} ${why.split(". ")[0]}.`} />
+    </JujiSays>
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+      {words.map((w, i) => { const hit = sel != null && i === at; return (
+        <Pressable key={i} disabled={sel != null} onPress={() => pick(i)} accessibilityRole="button" accessibilityLabel={w} accessibilityState={{ selected: sel === i, disabled: sel != null }}
+          style={({ pressed }) => ({ minHeight: 48, justifyContent: "center", paddingVertical: 8, paddingHorizontal: 14, borderRadius: 10, borderTopLeftRadius: 3, borderWidth: 2, borderBottomWidth: pressed ? 2 : 5, marginTop: pressed ? 3 : 0, borderColor: hit ? th.sor : th.tileRim, borderBottomColor: hit ? shade(th.sor, 0.7) : th.tileEdge, backgroundColor: hit ? th.sor : th.tile, opacity: sel != null && !hit ? 0.6 : 1 })}><Text style={{ fontFamily: F.serif, fontSize: 20, color: hit ? "#fff" : th.tileInk }}>{w}</Text></Pressable>); })}
+    </View>
+  </>);
+}
+export function FilmStep({ n, intro, onEnd }: { n: number; intro?: boolean; onEnd: () => void }) {
   const th = useTheme();
-  return (<><Kind icon={<Icon.ear size={18} color={th.keskDeep} />} label="Dinle ve gör" /><Q>{DERS[n].t}</Q><Film n={n} onEnd={onEnd} /></>);
+  return (<><Kind icon={<Icon.ear size={18} color={th.keskDeep} />} label="Dinle ve gör" /><Q>{DERS[n].t}</Q><Film n={n} intro={intro} onEnd={onEnd} /></>);
 }
 export function BoardStep({ n }: { n: number }) {
   const th = useTheme(); const d = DERS[n];
+  useEffect(() => { const tm = setTimeout(() => sayAsk(["Bugünü düne çevir", "Olumsuza çevir", "Soruya çevir"][n]), 300); return () => { clearTimeout(tm); stopVoice(); }; }, [n]);
   return (<><Kind icon={<Icon.bolt size={18} color={th.keskDeep} />} label="Dokun ve değiştir" /><Q>{d.kind === "+" ? "Bugünü düne çevir" : d.kind === "-" ? "Olumsuza çevir" : "Soruya çevir"}</Q><Board n={n} /><Slip no={d.no} yes={d.yes} why={d.why} /></>);
 }
 
@@ -222,8 +252,17 @@ export function GrEx({ e, locked, hint, onChange, onSubmit }: { e: Gr; locked: b
   const refs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]); const words = useMemo(() => (e.text ?? "").split(" "), [e.text]);
   const set = (x: string) => { setV(x); onChange(x.trim() ? x : null); };
   const setGap = (i: number, x: string) => { const y = g.map((q, j) => (j === i ? x : q)); setG(y); onChange(y.every((q) => q.trim()) ? y.join("\u0001") : null); };
-  const pickWord = (i: number) => { if (locked) return; sfx("tap"); buzz("select"); setSel(i); setFixed(""); onChange(e.k === "find" ? String(i) : i === -1 ? "-1" : null); };
-  useEffect(() => { if (e.hear) { const tm = setTimeout(() => speak(e.full), 300); return () => clearTimeout(tm); } }, []);
+  const pickWord = (i: number) => { if (locked) return; sfx("tap"); buzz("select"); setSel(i); const w = i < 0 ? "" : words[i].replace(/[.,!?]/g, ""); if (recorded(w)) speak(w); else stopVoice(); setFixed(""); onChange(e.k === "find" ? String(i) : i === -1 ? "-1" : null); };
+  const ask = e.k === "find" ? "Geçmişi hangi kelime gösteriyor?" : e.k === "err" ? "Hangi kelime yanlış?" : e.k === "rule" ? "did varsa fiilin hangi hâli gelir?" : e.k === "write" ? plain(e.ask!) : e.k === "fix" ? "Bu cümlenin doğrusu ne?" : "";
+  const read = () => sayAsk(ask, e.k === "find" ? e.full : e.k === "write" ? e.text : undefined);
+  useEffect(() => {
+    const tm = setTimeout(() => {
+      if (ask) return read();
+      const fresh = Date.now() - (lastSaid[e.k] ?? 0) > 6e5; if (fresh) lastSaid[e.k] = Date.now();
+      if (fresh) sayAsk(LABEL[e.k], e.hear ? e.full : undefined); else if (e.hear) speak(e.full);
+    }, 300);
+    return () => { clearTimeout(tm); stopVoice(); };
+  }, []);
   const inp: TextInputProps = { editable: !locked, autoCapitalize: "none", autoCorrect: false, spellCheck: false, autoComplete: "off", placeholderTextColor: th.faint, returnKeyType: "done", submitBehavior: "submit" };
   const bad = !!hint && !locked;
   const box = { borderRadius: 14, borderTopLeftRadius: 4, borderWidth: bad ? 2 : 1.5, borderColor: bad ? th.zer : th.line2, backgroundColor: th.surface, color: th.ink, fontFamily: F.serif, fontSize: 22 } as const;
@@ -235,7 +274,7 @@ export function GrEx({ e, locked, hint, onChange, onSubmit }: { e: Gr; locked: b
     </View>);
   return (<>
     <Kind icon={e.k === "find" || e.k === "err" ? <Icon.target size={17} color={th.keskDeep} /> : <Icon.chat size={18} color={th.keskDeep} />} label={head} />
-    {e.k === "find" ? <Q>Geçmişi hangi kelime gösteriyor?</Q> : e.k === "err" ? <Q>Hangi kelime yanlış?</Q> : e.k === "rule" ? <Q>did varsa fiilin hangi hâli gelir?</Q> : e.k === "write" ? <Q>{e.ask!.replace(/<\/?b>/g, "")}</Q> : e.k === "fix" ? <Q>Bu cümlenin doğrusu ne?</Q> : null}
+    {ask ? <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}><View style={{ flex: 1 }}><Q>{ask}</Q></View><Square label={`Dinle: ${ask}`} onPress={read}><Icon.spk size={21} /></Square></View> : null}
 
     {e.k === "build" ? <JujiSays text={e.tr!} voice={false} who={who}>{e.help ? <Rich s={e.help} size={TS.sm} color={th.muted} /> : null}</JujiSays> : null}
     {e.k === "write" ? <JujiSays text={e.text!} voice={recorded(e.text!)} who={who} /> : null}
@@ -285,6 +324,7 @@ export function HintFooter({ e, hint, bottom, children }: { e: Gr; hint: string;
 export function OwnStep({ onReady }: { onReady: (ok: boolean) => void }) {
   const th = useTheme(); const [v, setV] = useState(""); const [r, setR] = useState<ReturnType<typeof QE.free> | null>(null);
   const look = () => { const x = QE.free(v); setR(x); const good = x.length >= 3 && x.every((q) => q.ok) && x.some((q) => /n['’]t\b|not\b/i.test(q.s)); if (good) { sfx("ok"); buzz("ok"); } onReady(good); };
+  useEffect(() => { const tm = setTimeout(() => sayAsk("Hafta sonu ne yaptın?"), 300); return () => { clearTimeout(tm); stopVoice(); }; }, []);
   const all = !!r?.length && r.every((q) => q.ok), neg = !!r?.some((q) => /n['’]t\b|not\b/i.test(q.s));
   return (<>
     <Kind icon={<Icon.pen size={17} color={th.keskDeep} />} label="Kendi cümlelerin" />

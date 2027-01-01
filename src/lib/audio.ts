@@ -43,6 +43,7 @@ export async function initAudio() {
 export function speak(text: string, slow = false, onEnd?: () => void, who?: string): boolean {
   const s = getS();
   if (!s.set.voice || !text || isFormula(text)) return false;
+  clipSub?.remove(); clipSub = null; // a clip cut short must not fire its ending later
   const rec = audioFor(text, who);
   if (tts() && rec == null) {
     try {

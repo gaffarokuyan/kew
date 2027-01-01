@@ -157,7 +157,7 @@ export function genLegend(uid: string, voice: boolean): Ex[] {
 export const nodeOf = (id: string) => NODE[id];
 /** Every Kurmancî string an exercise might speak — used to warm the audio player. */
 export const exTexts = (e: Ex): string[] =>
-  e.t === "tip" || e.t === "gr" || e.t === "film" || e.t === "board" || e.t === "own" ? [] : "w" in e ? [e.w.ku] : e.t === "match" ? e.pairs.map((w) => w.ku) : e.t === "build" ? [e.say] : e.t === "fill" ? [e.s[0]] : [];
+  e.t === "tip" || e.t === "gr" || e.t === "film" || e.t === "board" || e.t === "own" || e.t === "warm" ? [] : "w" in e ? [e.w.ku] : e.t === "match" ? e.pairs.map((w) => w.ku) : e.t === "build" ? [e.say] : e.t === "fill" ? [e.s[0]] : [];
 
 /** «My mistakes» mini lesson: grammar tip of each unit the learner stumbled in, then those sentences and words again. */
 export function genMistakes(words: string[], sents: string[], voice: boolean): Ex[] {
