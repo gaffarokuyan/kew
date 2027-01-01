@@ -14,6 +14,7 @@ import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { WovenNow } from "@/ui/Kilim";
 import { Btn, confetti, Sheet, Spk, toast } from "@/ui/kit";
+import { TipTile, TopicCard } from "@/ui/Gram";
 import { OpenBook } from "@/ui/OpenBook";
 import { Sky } from "@/ui/Sky";
 import { alpha, F, levelCol, shade, TS, ucol, useTheme } from "@/ui/theme";
@@ -317,6 +318,7 @@ function NodeSheets({ sheet, close }: { sheet: null | { type: string; id: string
       <Btn title={t("close")} kind="ghost" onPress={close} />
     </Sheet>
   );
+  const topics = NODES.filter((x) => x.unit === u.id && x.type === "topic");
   const letters = [["ê", "e"], ["e", "e / ä"], ["î", "i"], ["i", "ı"], ["û", "uː"], ["x", "χ"], ["q", "q"], ["w", "w"]];
   return (
     <Sheet visible onClose={close}>
@@ -330,15 +332,9 @@ function NodeSheets({ sheet, close }: { sheet: null | { type: string; id: string
             {letters.map(([a, b]) => <Pressable key={a} onPress={() => speak(a)} accessibilityRole="button" accessibilityLabel={a} style={{ width: 64, minHeight: 56, alignItems: "center", padding: 6, borderRadius: 10, borderWidth: 1.5, borderColor: th.line2, backgroundColor: th.surface }}>
               <Text style={{ fontFamily: F.display, fontSize: 24, lineHeight: 28, color: th.ink }}>{a}</Text><Text style={{ fontFamily: F.body, fontSize: 12, color: th.muted }}>{b}</Text></Pressable>)}
           </View></>}
-        {NODES.filter((x) => x.unit === u.id && x.type === "topic").map((x) => (
-          <Pressable key={x.id} onPress={() => { close(); router.push({ pathname: "/rules", params: { k: CORE[x.k!] } }); }} accessibilityRole="button"
-            style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingHorizontal: 14, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderColor: th.line2, backgroundColor: pressed ? th.surface2 : th.surface })}>
-            <Icon.play size={20} color={th.skyDeep} /><Text style={{ flex: 1, fontFamily: F.bodyHeavy, fontSize: TS.md, color: th.ink }}>{nodeTitle(x)}</Text>
-          </Pressable>))}
-        {(u.tips || []).map(([k, v]) => (
-          <View key={k} style={{ paddingVertical: 10, paddingLeft: 14, borderLeftWidth: 3, borderColor: th.zer, gap: 2 }}>
-            <Text style={{ fontFamily: F.serif, fontSize: TS.md + 1, color: th.ink }}>{k.includes("|") ? M(k) : k}</Text><Text style={{ fontFamily: F.body, color: th.muted }}>{M(v)}</Text>
-          </View>))}
+        {topics.map((x) => <TopicCard key={x.id} n={x.k!} done={isDone(x.id)} onPress={() => { sfx("tap"); close(); router.push({ pathname: "/rules", params: { k: CORE[x.k!] } }); }} />)}
+        {/* A unit with topic films already explains its rules there, so the written notes would only repeat them. */}
+        {topics.length ? null : (u.tips || []).map(([k, v]) => <TipTile key={k} k={k.includes("|") ? M(k) : k} text={M(v)} />)}
         {u.note ? <Text style={{ fontFamily: F.bodySemi, color: th.ink, lineHeight: 23 }}>{M(u.note)}</Text> : null}
         <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.lg, color: th.ink, marginTop: 6 }}>{t("keyPhrases")}</Text>
         {u.sents.map(([k, m]) => (

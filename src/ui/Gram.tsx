@@ -145,6 +145,41 @@ export function RuleBody({ k }: { k: string }) {
     </View>);
 }
 
+/** The unit guide: a topic shown by its sentence, the word that carries the past on the same red tile as in the film. */
+const SHOW = [["I", "*went", "home."], ["I", "*didn’t", "go home."], ["*Did", "you go home?"]];
+export function TopicCard({ n, done, onPress }: { n: number; done: boolean; onPress: () => void }) {
+  const th = useTheme(); const ex = SHOW[n].join(" ").replace("*", "");
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${DERS[n].t}. ${ex}`}
+      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 14, minHeight: 82, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 16, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: pressed ? 1.5 : 4, marginTop: pressed ? 2.5 : 0, borderColor: th.line2, backgroundColor: pressed ? th.surface2 : th.surface })}>
+      <View style={{ width: 42, height: 42, borderRadius: 13, borderTopLeftRadius: 7, alignItems: "center", justifyContent: "center", backgroundColor: th.sky, borderBottomWidth: 3, borderColor: shade(th.sky, 0.66) }}><Icon.play size={18} color="#fff" /></View>
+      <View style={{ flex: 1, gap: 5 }}>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 7 }}>
+          {SHOW[n].map((w) => w[0] === "*"
+            ? <View key={w} style={{ paddingHorizontal: 9, paddingVertical: 2, borderRadius: 8, borderTopLeftRadius: 3, backgroundColor: th.sor, borderBottomWidth: 3, borderColor: shade(th.sor, 0.7) }}><Text style={{ fontFamily: F.serif, fontSize: 20, lineHeight: 27, color: "#fff" }}>{w.slice(1)}</Text></View>
+            : <Text key={w} style={{ fontFamily: F.serif, fontSize: 20, lineHeight: 27, color: th.ink }}>{w}</Text>)}
+        </View>
+        <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.muted }}>{DERS[n].t}</Text>
+      </View>
+      {done ? <Icon.check size={20} color={th.keskDeep} /> : null}
+    </Pressable>
+  );
+}
+/** A guide note: its key word sits on a gold word tile (tap to hear it when there is a recording), the explanation below. */
+export function TipTile({ k, text }: { k: string; text: string }) {
+  const th = useTheme(); const snd = recorded(k);
+  return (
+    <View style={{ gap: 8, alignItems: "flex-start" }}>
+      <Pressable disabled={!snd} onPress={() => speak(k)} accessibilityRole={snd ? "button" : "text"} accessibilityLabel={k}
+        style={({ pressed }) => ({ maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 9, minHeight: 44, paddingVertical: 7, paddingHorizontal: 13, borderRadius: 10, borderTopLeftRadius: 3, borderWidth: 2, borderBottomWidth: pressed ? 2 : 5, marginTop: pressed ? 3 : 0, borderColor: th.tileRim, borderBottomColor: th.tileEdge, backgroundColor: th.tile })}>
+        <Text style={{ flexShrink: 1, fontFamily: F.serif, fontSize: 19, lineHeight: 26, color: th.tileInk }}>{k}</Text>
+        {snd ? <Icon.spk size={17} color={th.tileInk} /> : null}
+      </Pressable>
+      <Text style={{ fontFamily: F.bodySemi, fontSize: TS.md, lineHeight: 24, color: th.ink, textAlign: "left", writingDirection: "ltr" }}>{"\u200e" + text}</Text>{/* LRM: a note that opens with an Arabic-script word still reads left to right */}
+    </View>
+  );
+}
+
 /* ---------- lesson steps ---------- */
 export function FilmStep({ n, onEnd }: { n: number; onEnd: () => void }) {
   const th = useTheme();
