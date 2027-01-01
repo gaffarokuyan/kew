@@ -7,6 +7,7 @@ export const KONU: Record<string, number> = {
   tr04: require("../../assets/konu/tr04.mp3"),
   tr05: require("../../assets/konu/tr05.mp3"),
   tr06: require("../../assets/konu/tr06.mp3"),
+  tr07: require("../../assets/konu/tr07.mp3"),
   tr10: require("../../assets/konu/tr10.mp3"),
   tr11: require("../../assets/konu/tr11.mp3"),
   tr12: require("../../assets/konu/tr12.mp3"),

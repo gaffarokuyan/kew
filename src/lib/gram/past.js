@@ -2,13 +2,13 @@
 /* Geçmiş zaman konusunun içeriği (en_past ve en_irr üniteleri). Yeni konu = yeni içerik. */
 export const FIND = [['I went to Istanbul last summer.',1,'go → <b>went</b>. Geçmişi fiil taşıyor.'],['I did not finish my homework.',1,'Geçmişi <b>did</b> taşıyor. <b>finish</b> değişmemiş.'],['She bought a new dress.',1,'buy → <b>bought</b>. Geçmişi fiil taşıyor.'],['Did you call your mother?',0,'Geçmişi <b>Did</b> taşıyor. <b>call</b> yalın.'],['What did she say?',1,'Geçmişi <b>did</b> taşıyor. <b>say</b> yalın.']];
 export const DERS = [
- {s:'past',t:'Ne yaptın? Olumlu cümle',lead:'Türkçede geçmişi fiilin <b>sonundaki ek</b> gösterir: git<b>tim</b>. İngilizcede <b>fiilin kendisi</b> değişir: go → <b>went</b>.',btn:'Dün yap',kind:'+',
+ {s:'past',t:'Geçmiş zaman: olumlu',lead:'Türkçede geçmişi fiilin <b>sonundaki ek</b> gösterir: git<b>tim</b>. İngilizcede <b>fiilin kendisi</b> değişir: go → <b>went</b>.',btn:'Dün yap',kind:'+',
   notes:['<b>Düzenli fiiller</b> -ed alır: watch → watch<b>ed</b>, stay → stay<b>ed</b>, study → stud<b>ied</b>.','<b>Düzensiz fiiller</b> değişir: go → <b>went</b>, buy → <b>bought</b>, eat → <b>ate</b>. Bunlar tek tek öğrenilir, 2. derste çalışacağız.','Kişi değişse de fiil aynı kalır: I <b>went</b>, she <b>went</b>, they <b>went</b>. Türkçede ise gittim, gitti, gittiler.'],
   say:[['I went to Istanbul last summer.','Geçen yaz İstanbul’a gittim.'],['She bought a new dress.','Yeni bir elbise aldı.'],['I watched a film last night.','Dün gece bir film izledim.']],no:'I was go home.',yes:'I went home.',why:'was gerekmez, geçmişi fiil gösteriyor.'},
- {s:'base',t:'Ne yapmadın? Olumsuz cümle',lead:'Olumsuzda araya <b>didn’t</b> girer. Geçmişi artık o gösterir, fiil <b>yalın hâline döner</b>: went → <b>go</b>.',btn:'Olumsuz yap',kind:'-',
+ {s:'base',t:'Geçmiş zaman: olumsuz',lead:'Olumsuzda araya <b>didn’t</b> girer. Geçmişi artık o gösterir, fiil <b>yalın hâline döner</b>: went → <b>go</b>.',btn:'Olumsuz yap',kind:'-',
   notes:['<b>didn’t</b>, <b>did not</b>’ın kısasıdır. İkisi de doğru.','Türkçeyle eşleştir: git-<b>me-di</b>-m → <b>didn’t</b> go. Hem “-me” hem “-di” işini didn’t yapar.','Bütün kişilerde aynı: I didn’t go, she didn’t go, they didn’t go.'],
   say:[['I did not finish my homework.','Ödevimi bitirmedim.'],['You did not study at all.','Hiç çalışmadın.']],no:'I didn’t went home.',yes:'I didn’t go home.',why:'Geçmiş iki kez işaretlenmiş. Bir kez yeter.'},
- {s:'ask',t:'Yaptın mı? Soru',lead:'Soruda <b>Did</b> başa geçer. Yine geçmişi o gösterir, fiil <b>yalın kalır</b>.',btn:'Soru yap',kind:'?',
+ {s:'ask',t:'Geçmiş zaman: soru',lead:'Soruda <b>Did</b> başa geçer. Yine geçmişi o gösterir, fiil <b>yalın kalır</b>.',btn:'Soru yap',kind:'?',
   notes:['Türkçedeki “mi” sonda, İngilizcedeki <b>Did</b> baştadır: Eve git<b>tin mi</b>? → <b>Did</b> you go home?','Kısa cevap: Yes, I <b>did</b>. / No, I <b>didn’t</b>.','Soru sözcüğü did’den önce gelir: <b>What did</b> you do? <b>Where did</b> you go?'],
   say:[['Did you call your mother?','Anneni aradın mı?'],['Did you do your homework?','Ödevini yaptın mı?'],['What did she say?','Ne dedi?']],no:'Did you went home?',yes:'Did you go home?',why:'Did varken fiil değişmez.'}];
 export const BOARD = [['go','went','home','eve',['giderim','gittim','gitmedim','gittin mi']],['buy','bought','bread','ekmek',['alırım','aldım','almadım','aldın mı']],['watch','watched','a film','film',['izlerim','izledim','izlemedim','izledin mi']],['eat','ate','fish','balık',['yerim','yedim','yemedim','yedin mi']]];
@@ -39,12 +39,13 @@ export const TRAPS = {
  open:{n:'aç / kapat',wrong:'Please close the lights.',right:'Please turn off the lights.',alt:'(Please (turn|switch) off the lights|Please (turn|switch) the lights off|(Turn|Switch) off the lights please)',tr:'Lütfen ışıkları kapat.',why:'Kapı ve pencere için open / close. Işık, televizyon ve telefon için <b>turn on / turn off</b>.',bad:/\b(open|close|opened|closed)\b/,items:[['Televizyonu aç.','(Turn|Switch) (on the (TV|television)|the (TV|television) on)'],['Radyoyu kapat.','(Turn|Switch) (off the radio|the radio off)'],['Telefonumu kapattım.','I (turned|switched) (off my phone|my phone off)'],['Işığı açtım.','I (turned|switched) (on the light|the light on)']]}};
 export const expand = p => { let r=p.replace(/\[([^\]]*)\]/g,'($1|)'), m=r.match(/\(([^()]*)\)/); if(!m) return [r.replace(/\s+/g,' ').trim()]; return [...new Set(m[1].split('|').flatMap(o=>expand(r.slice(0,m.index)+o+r.slice(m.index+m[0].length))))]; };
 export const FILM = [[
- {a:'tr00',c:'Merhaba! Geçmişi anlatmak aslında çok kolay.',b:['t|dün|tm']},
+ {a:'tr00',c:'Merhaba! Bugün konumuz geçmiş zaman. Çok kolay!',b:['t|geçmiş zaman|tm']},
  {a:'tr01',c:'Türkçede geçmişi, fiilin sonundaki ek gösterir. Gider, gitti.',b:['v|gid','e|er'],m:[[.8,['v|git','e|ti|pst']]]},
  {a:'tr02',c:'İngilizcede ise fiilin kendisi değişir. Dinle.',b:['s|I','v|go','o|home']},
  {say:'go',c:'go',b:['s|I','v|go|hl','o|home']},{say:'went',c:'went',b:['s|I','v|went|pst','o|home']},
- {a:'tr03',c:'Bazı fiillere yalnızca küçük bir ek gelir.',b:['v|watch']},{say:'watched',c:'watched',b:['v|watch','e|ed|pst']},
- {a:'tr04',c:'Bazıları ise bambaşka bir kelimeye dönüşür.',b:['v|buy']},{say:'buy',c:'buy',b:['v|buy|hl']},{ask:'Tahmin et: buy geçmişte ne olur?',c:'',b:['v|buy|hl'],o:['buyed','bought'],ok:1},{say:'bought',c:'bought',b:['v|bought|pst']},{say:'eat',c:'eat',b:['v|eat|hl']},{say:'ate',c:'ate',b:['v|ate|pst']},
+ {a:'tr03',c:'Bazı fiillere küçük bir ek gelir. Bunlar, düzenli fiil.',b:['v|watch'],m:[[.6,['v|watch','t|düzenli fiil|tm']]]},{say:'watched',c:'watched',b:['v|watch','e|ed|pst']},
+ {a:'tr04',c:'Bazıları ise bambaşka bir kelime olur. Bunlar, düzensiz fiil.',b:['v|buy'],m:[[.6,['v|buy','t|düzensiz fiil|tm']]]},{say:'buy',c:'buy',b:['v|buy|hl']},{ask:'Tahmin et: buy geçmişte ne olur?',c:'',b:['v|buy|hl'],o:['buyed','bought'],ok:1},{say:'bought',c:'bought',b:['v|bought|pst']},
+ {a:'tr07',c:'Düzensiz fiiller tek tek öğrenilir. Birkaçını dinle.',b:['t|düzensiz fiil|tm']},{say:'see',c:'see',b:['v|see|hl']},{say:'saw',c:'see → saw',b:['v|see','x|saw|pst']},{say:'come',c:'come',b:['v|come|hl']},{say:'came',c:'come → came',b:['v|come','x|came|pst']},{say:'eat',c:'eat',b:['v|eat|hl']},{say:'ate',c:'eat → ate',b:['v|eat','x|ate|pst']},
  {a:'tr05',c:'Güzel haber şu: Kişi değişse bile fiil hep aynı kalır.',b:['s|I','v|went|pst','o|home'],m:[[.45,['s|She|hl','v|went|pst','o|home']],[.75,['s|They|hl','v|went|pst','o|home']]]},
  {a:'tr06',c:'Şimdi bir de cümle içinde dinle.',b:['s|I','v|went|pst','o|to Istanbul','t|last summer|tm']},
  {say:'I went to Istanbul last summer.',c:'I went to Istanbul last summer.',b:['s|I','v|went|pst','o|to Istanbul','t|last summer|tm']}],[
@@ -67,3 +68,5 @@ export const FILM = [[
  {say:'Did you call your mother?',c:'Did you call your mother?',b:['d|Did|pst','s|you','v|call|hl','o|your mother?']},
  {a:'tr24',c:'Cevap vermek de çok kısa.',b:['y|Yes,','s|I','d|did.|pst'],m:[[.55,['y|No,','s|I','d|didn’t.|pst']]]},
  {a:'tr25',c:'Hepsi bu kadar! Şimdi sıra sende.',b:['x|went|pst','y|didn’t go','z|Did … go?']}]];
+/** Most used irregular verbs for the past-tense page: base, past, Turkish. */
+export const IRREG = [['go','went','gitmek'],['see','saw','görmek'],['come','came','gelmek'],['buy','bought','satın almak'],['eat','ate','yemek'],['drink','drank','içmek'],['do','did','yapmak'],['have','had','sahip olmak'],['take','took','almak'],['get','got','edinmek'],['give','gave','vermek'],['say','said','söylemek'],['make','made','yapmak, üretmek'],['meet','met','buluşmak']];

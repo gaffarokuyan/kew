@@ -23,6 +23,7 @@ type ExRow = { s: string; k: "gap" | "order" | "err" | "write"; t?: string; cue?
 export const FILM = RAW.FILM as unknown as Beat[][];
 export const DERS = RAW.DERS as unknown as Ders[];
 export const BOARD = RAW.BOARD as unknown as [string, string, string, string, string[]][];
+export const IRREG = RAW.IRREG as unknown as [string, string, string][];
 export const TRAPS = RAW.TRAPS as unknown as Record<string, Trap>;
 const EXS = RAW.EX as unknown as Record<string, ExRow>;
 const FIND = RAW.FIND as unknown as [string, number, string][];

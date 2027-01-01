@@ -5,7 +5,7 @@ import { Pressable, Text, TextInput, View, type TextInputProps } from "react-nat
 import Animated, { FadeInUp, LinearTransition, SlideInDown, ZoomIn } from "react-native-reanimated";
 import { audioFor, playClip, recorded, speak, sfx, stopVoice } from "@/lib/audio";
 import { KONU } from "@/content/audioMap_konu";
-import { BOARD, CORE, DERS, FILM, QE, ruleEx, ruleText, TRAPS, type Gr } from "@/lib/gram";
+import { BOARD, CORE, DERS, FILM, IRREG, QE, ruleEx, ruleText, TRAPS, type Gr } from "@/lib/gram";
 import { t } from "@/lib/i18n";
 import { Diamond, KilimRule } from "./art";
 import { JujiSays, Kind, Opt, Q } from "./Ex";
@@ -114,6 +114,7 @@ export function Board({ n }: { n: number }) {
           <Pressable key={x[0]} onPress={() => { sfx("tap"); buzz("select"); setV(i); if (recorded(x[0])) speak(x[0]); }} accessibilityRole="tab" accessibilityState={{ selected: sel }} hitSlop={4}
             style={{ minHeight: 42, paddingHorizontal: 15, justifyContent: "center", borderRadius: 21, borderWidth: 1.5, borderColor: sel ? th.ink : th.line2, backgroundColor: sel ? th.ink : th.surface }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.md, color: sel ? th.bg : th.ink }}>{x[0]}</Text></Pressable>); })}
       </View>
+      {d.kind === "+" ? <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.muted, marginTop: -4 }}>{p.endsWith("ed") ? "Düzenli fiil: sonuna -ed gelir." : "Düzensiz fiil: kelime değişir."}</Text> : null}
       <JujiSays text={cap(m)} voice={false} mood={on ? "excited" : "idle"} />
       <Tiles list={w} />
       <Btn title={on ? "Geri al" : d.btn} kind={on ? "ghost" : "sky"} onPress={() => { const x = d.kind === "+" ? p : "did"; setOn(!on); if (!on && recorded(x)) speak(x); }} />
@@ -131,13 +132,36 @@ function Slip({ no, yes, why }: { no: string; yes: string; why: string }) {
     </View>);
   return <View style={{ gap: 9 }}>{row(no, false)}{row(yes, true)}<Rich s={why} size={TS.sm} color={th.muted} /></View>;
 }
+/** The most used irregular verbs; a tap reads both forms. */
+function Irregular() {
+  const th = useTheme(); const list = IRREG.filter(([a, b]) => recorded(a) && recorded(b));
+  return (
+    <View style={{ gap: 12 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingBottom: 8, borderBottomWidth: 1.5, borderColor: th.sor }}>
+        <Diamond size={9} color={th.sor} /><Text accessibilityRole="header" style={{ flex: 1, fontFamily: F.italicBold, fontSize: TS.lg, color: th.ink }}>Düzensiz fiiller<Text style={{ fontFamily: F.body, fontSize: TS.sm, color: th.muted }}>{"  "}Dokun, dinle</Text></Text>
+      </View>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+        {list.map(([a, b, m]) => (
+          <Pressable key={a} accessibilityRole="button" accessibilityLabel={`${a}, ${b}, ${m}`} onPress={() => { buzz("tap"); if (!playClip(audioFor(a), () => {}, () => speak(b))) speak(b); }}
+            style={({ pressed }) => ({ flexGrow: 1, flexBasis: "46%", paddingVertical: 10, paddingHorizontal: 12, gap: 4, borderRadius: 14, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: pressed ? 1.5 : 4, marginTop: pressed ? 2.5 : 0, borderColor: th.line2, backgroundColor: pressed ? th.surface2 : th.surface })}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+              <Text style={{ fontFamily: F.serif, fontSize: 19, lineHeight: 26, color: th.ink }}>{a}</Text>
+              <Icon.next size={13} color={th.muted} />
+              <View style={{ paddingHorizontal: 8, paddingVertical: 1, borderRadius: 8, borderTopLeftRadius: 3, backgroundColor: th.sor, borderBottomWidth: 3, borderColor: shade(th.sor, 0.7) }}><Text style={{ fontFamily: F.serif, fontSize: 19, lineHeight: 26, color: "#fff" }}>{b}</Text></View>
+            </View>
+            <Text style={{ fontFamily: F.body, fontSize: TS.sm, color: th.muted }}>{m}</Text>
+          </Pressable>))}
+      </View>
+    </View>
+  );
+}
 /** Everything about one rule, for the rules screen. */
 export function RuleBody({ k }: { k: string }) {
   const th = useTheme(); const i = CORE.indexOf(k); const T = TRAPS[k];
   if (i < 0) return <View style={{ gap: 16 }}><JujiSays text="" voice={false}><Rich s={T.why} /></JujiSays><Slip no={T.wrong} yes={T.right} why={T.tr} /></View>;
   return (
     <View style={{ gap: 24 }}>
-      <Film n={i} /><Board n={i} /><Slip no={DERS[i].no} yes={DERS[i].yes} why={DERS[i].why} />
+      <Film n={i} /><Board n={i} />{i === 0 ? <Irregular /> : null}<Slip no={DERS[i].no} yes={DERS[i].yes} why={DERS[i].why} />
       <View>{DERS[i].say.filter(([e]) => recorded(e)).map(([e, m], j) => (
         <View key={e} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 62, paddingVertical: 8, borderTopWidth: j ? 1 : 0, borderColor: th.line }}>
           <Spk text={e} size={38} /><View style={{ flex: 1 }}><Text style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 25, color: th.ink }}>{e}</Text><Text style={{ fontFamily: F.body, color: th.muted }}>{m}</Text></View>
