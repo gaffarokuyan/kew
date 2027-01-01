@@ -14,6 +14,7 @@ export const Icon = {
   book: ({ size, color = "#fff" }: P) => <S size={size}><Path fill={color} fillRule="evenodd" d="M6.5 2H19a1.5 1.5 0 0 1 1.5 1.5v17A1.5 1.5 0 0 1 19 22H6.5A3 3 0 0 1 3.5 19V5a3 3 0 0 1 3-3Zm0 15.7a1.3 1.3 0 0 0 0 2.6h12v-2.6zM8 6v2h8V6zm0 3.7v2h5.5v-2z" /></S>,
   chat: ({ size, color = "#fff" }: P) => <S size={size}><Path fill={color} fillRule="evenodd" d="M5 3.5h14A3 3 0 0 1 22 6.5v8a3 3 0 0 1-3 3h-7.5L7 21.3a.8.8 0 0 1-1.3-.6v-3.2H5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3ZM7.5 9.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm4.5 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm4.5 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z" /></S>,
   story: ({ size, color = "#fff" }: P) => <S size={size}><Path fill={color} d="M3 5c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v14c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z" /></S>,
+  bulb: ({ size, color = "#fff" }: P) => <S size={size}><Path fill={color} d="M12 2.5a7 7 0 0 0-4.2 12.6c.7.6 1.2 1.4 1.2 2.3v.1h6v-.1c0-.9.5-1.7 1.2-2.3A7 7 0 0 0 12 2.5zM9 19h6v1.2c0 .9-.7 1.6-1.6 1.6h-2.8c-.9 0-1.6-.7-1.6-1.6z" /></S>,
   spk: ({ size, color = "#fff" }: P) => <S size={size}><Path fill={color} d="M4 9h4l5-4v14l-5-4H4z" /><Path fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /></S>,
   turtle: ({ size, color = "#fff" }: P) => <S size={size}><Path fill={color} d="M4 15a7 6 0 0 1 14 0zm14-2 3-1a1.5 1.5 0 0 1 0 3h-2.5zM6 15l-1 3h2.5l.8-3zm8 0 .8 3h2.5l-1-3z" /></S>,
   /* Zagros ridge with a footpath winding up it: the learning path. */

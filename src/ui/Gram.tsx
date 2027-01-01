@@ -302,17 +302,17 @@ export function GrEx({ e, locked, hint, onChange, onSubmit }: { e: Gr; locked: b
 }
 
 /** First miss: the same panel as the verdict, in gold, with the reason; the answer stays on screen to be repaired. */
-export function HintFooter({ e, hint, bottom, children }: { e: Gr; hint: string; bottom: number; children: React.ReactNode }) {
-  const th = useTheme(); const [open, setOpen] = useState(false); const more = e.rule && ruleText(e.rule) !== hint;
+export function HintFooter({ e, hint, tip, bottom, children }: { e: Gr; hint: string; tip?: { s: string; big?: boolean } | null; bottom: number; children: React.ReactNode }) {
+  const th = useTheme(); const [open, setOpen] = useState(false); const more = !tip && e.rule && ruleText(e.rule) !== hint;
   return (
     <Animated.View entering={SlideInDown.duration(220)} accessibilityRole="alert" style={{ padding: 16, paddingTop: 0, paddingBottom: 16 + bottom, gap: 12, backgroundColor: th.zerSoft }}>
       <KilimRule color={th.zer} h={10} lines={false} seed={hint.length} style={{ marginTop: 8, opacity: 0.6 }} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <View style={{ width: 42, height: 42, alignItems: "center", justifyContent: "center" }}><View style={{ position: "absolute", width: 30, height: 30, borderRadius: 7, transform: [{ rotate: "45deg" }], backgroundColor: th.zer }} /><View><Icon.redo size={19} color={th.ctaInk} /></View></View>
+        <View style={{ width: 42, height: 42, alignItems: "center", justifyContent: "center" }}><View style={{ position: "absolute", width: 30, height: 30, borderRadius: 7, transform: [{ rotate: "45deg" }], backgroundColor: th.zer }} /><View>{tip ? <Icon.bulb size={21} color={th.ctaInk} /> : <Icon.redo size={19} color={th.ctaInk} />}</View></View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 28, color: th.zerDeep }}>Bir daha dene</Text>
-          <Rich s={open && e.rule ? ruleText(e.rule) : hint} size={TS.sm + 1} />
-          {open && e.rule ? <Text style={{ fontFamily: F.serif, fontSize: TS.lg, color: th.ink }}>{ruleEx(e.rule)}</Text> : null}
+          <Text style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 28, color: th.zerDeep }}>{tip ? "Tüyo" : "Bir daha dene"}</Text>
+          {tip?.big ? <Text style={{ fontFamily: F.serif, fontSize: 21, lineHeight: 29, color: th.ink }}>{tip.s}</Text> : <Rich s={tip ? tip.s : open && e.rule ? ruleText(e.rule) : hint} size={TS.sm + 1} />}
+          {open && !tip && e.rule ? <Text style={{ fontFamily: F.serif, fontSize: TS.lg, color: th.ink }}>{ruleEx(e.rule)}</Text> : null}
         </View>
       </View>
       {more && !open ? <Pressable onPress={() => setOpen(true)} accessibilityRole="button" hitSlop={8} style={{ minHeight: 30, justifyContent: "center", marginLeft: 54, marginTop: -8, alignSelf: "flex-start" }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.zerDeep, textDecorationLine: "underline" }}>Kuralı göster</Text></Pressable> : null}

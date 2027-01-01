@@ -34,7 +34,7 @@ const expand = RAW.expand as (p: string) => string[];
 export type Gr = {
   t: "gr"; k: "gap" | "err" | "write" | "build" | "fix" | "find" | "rule"; rule?: string; head?: string; test?: boolean; again?: boolean;
   ask?: string; text?: string; tr?: string; acc?: string[]; gaps?: string[]; cue?: string; hear?: boolean; at?: number;
-  full: string; after?: string; help?: string; id?: string;
+  full: string; after?: string; help?: string; id?: string; show?: string;
 };
 export type GramEx = Gr | { t: "film" | "board"; n: number; intro?: boolean } | { t: "warm"; text: string; at: number; why: string; first: boolean } | { t: "own" } | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean; rule: string };
 
@@ -87,7 +87,7 @@ function tilesEx(k: string, verbs: string[] | null, used: Set<string>): GramEx {
 export function drill(k: string, head?: string, o: { help?: boolean; verbs?: string[] | null; used?: Set<string>; test?: boolean } = {}): Gr {
   if (KIND[k]) {
     const x = QE.random(KIND[k], Math.random, o.used ?? new Set(), o.verbs ?? null);
-    return { t: "gr", k: "build", rule: k, head, tr: x.tr, acc: x.acc, full: x.show, test: o.test, help: o.help ? `<b>${x.b}</b>${k === "past" && !x.p.endsWith("ed") ? ` (${x.p})` : ""} · <b>${x.o}</b> · <b>${x.w}</b>` : undefined };
+    return { t: "gr", k: "build", rule: k, head, tr: x.tr, acc: x.acc, full: x.show, test: o.test, show: `${x.o} ${x.w}`, help: o.help ? `<b>${x.b}</b>${k === "past" && !x.p.endsWith("ed") ? ` (${x.p})` : ""} · <b>${x.o}</b> · <b>${x.w}</b>` : undefined };
   }
   const T = TRAPS[k];
   // written straight to the state (like markWord): lessons are built while rendering, so nobody may be notified here
@@ -122,7 +122,25 @@ export const sentTraps = (unit: string) => (PLAN[unit]?.sent ?? []).flatMap(trap
 export const genRules = (n = 10, only?: string) => { if (only && ruleEx(only)) { const used = new Set<string>(); return [1, 2, 3, 4].map(() => drill(only, ruleName(only), { used })); } const due = shuffle(dueRules()); return (due.length ? due : shuffle(Object.keys(getS().gram?.mem ?? {}).filter((k) => ruleEx(k)))).slice(0, n).map((k) => drill(k, `Tekrar: ${ruleName(k)}`)); };
 export const genTest = (): Gr[] => { const used = new Set<string>(); return shuffle(["past", "past", "past", "base", "base", "base", "base", "ask", "ask", "ask"]).map((k, i) => drill(k, `${i + 1} / 10`, { used, test: true })); };
 /** After a miss the same rule returns later in the lesson with a different sentence. */
-export const another = (e: Gr): Gr => (e.k === "build" && e.rule ? { ...drill(e.rule, "Bir kez daha, yeni cümleyle"), again: true } : { ...e });
+export const another = (e: Gr): Gr => (e.k === "build" && e.rule ? { ...drill(e.rule, "Bir kez daha, yeni cümleyle"), again: true } : { ...e, again: true });
+
+/* ---------- hints the learner can ask for ---------- */
+const PRO: Record<string, string> = { i: "ben", you: "sen, siz", he: "o (erkek)", she: "o (kadın)", we: "biz", they: "onlar" };
+const low = (s: string) => s.toLowerCase().replace(/[.,!?]/g, "");
+/** The subject pronoun of a sentence: first word, or the second one in a question. */
+const subj = (s: string) => s.split(" ").slice(0, 2).map(low).find((w) => PRO[w]);
+const dots = (w: string) => w.replace(/^([“"']?\p{L})([^.,!?]*)/u, (_, a: string, b: string) => a + "·".repeat(Math.max(1, Math.min(8, b.length))));
+/** «Tüyo»: first the thought, then the sentence with first letters. The answer itself comes only after these. */
+export function helpOf(e: Gr): { s: string; big?: boolean }[] {
+  if (e.k === "rule") return [{ s: "Örneğe bak: did gelince went yine <b>go</b> oldu. Ek almamış fiile ne denir?" }];
+  const rule = e.rule && ruleText(e.rule) ? [{ s: ruleText(e.rule) }] : e.after ? [{ s: e.after }] : [];
+  if (e.k === "gap") return [...rule, { s: (e.gaps ?? []).map(dots).join("   "), big: true }];
+  if (e.k === "err") return [...rule, { s: e.at === -1 ? "Fiili ve did’i say. Belki de yanlış yoktur." : `Şu kelimeye bak: <b>${e.text!.split(" ")[e.at!]}</b>` }];
+  const open = new Set(`${e.show ?? ""} ${e.text ?? ""}`.split(" ").map(low)), who = subj(e.full);
+  const s = e.full.split(" ").map((w) => (low(w) === who || open.has(low(w)) ? w : dots(w))).join(" ");
+  const first = who && e.k === "build" && CORE.includes(e.rule ?? "") ? [{ s: `Kim yaptı? <b>${PRO[who]}</b> = <b>${who === "i" ? "I" : who[0].toUpperCase() + who.slice(1)}</b>. ${ruleText(e.rule!)}` }] : rule;
+  return [...first, { s, big: true }];
+}
 
 /* ---------- checking ---------- */
 /** What the learner wrote → right or not, and the first useful reason in Turkish. */
@@ -146,6 +164,8 @@ export function check(e: Gr, val: string): Grade {
     const g = QE.grade(w ?? "", [e.acc![0]]); return g.ok ? g : { ok: false, msg: "Doğru kelimeyi buldun, şimdi yalın hâlini yaz." };
   }
   const g = QE.grade(val, e.acc ?? [e.full]), T = e.rule ? TRAPS[e.rule] : undefined;
+  const want = subj(e.full), got = subj(val);
+  if (!g.ok && e.k === "build" && want && got && want !== got && !(e.acc ?? []).some((a) => subj(a) === got)) return { ...g, msg: `Kim yaptı, bir daha bak: <b>${PRO[want]}</b> = <b>${want === "i" ? "I" : want[0].toUpperCase() + want.slice(1)}</b>.` };
   if (!g.ok && T && (e.k === "fix" || T.bad?.test(QE.words(val).join(" ")))) return { ...g, msg: T.bad?.test(QE.words(val).join(" ")) || g.tag === "kelime" ? T.why : g.msg };
   return g;
 }

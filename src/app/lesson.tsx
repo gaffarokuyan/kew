@@ -1,6 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, Text, TextInput, View } from "react-native";
 import Animated, { Easing, FadeInDown, SlideInDown, SlideInRight, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming, ZoomIn } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { explain, unitTipFor } from "@/lib/explain";
@@ -14,7 +14,7 @@ import { useAudioRecorder } from "expo-audio";
 import { courseId, NODE, NODES, UNIT, UNITS, WORD } from "@/lib/course";
 import { buildEx, genDaily, genJump, genLegend, genLearn, genMistakes, genReview, genSent, genSounds, genSpeak, lev, mean, norm, pick, shuffle, type Ex, type W } from "@/lib/exercises";
 import { unitPct } from "@/lib/kilim";
-import { another, check, genRules, genTest, genTopic, genWrite, rateRule, summary } from "@/lib/gram";
+import { helpOf, ruleText, another, check, genRules, genTest, genTopic, genWrite, rateRule, summary } from "@/lib/gram";
 import { M, t, tArr, locale } from "@/lib/i18n";
 import { addXP, day, dayAdd, need, getS, learned, markSent, markWord, MAXH, update, useS, wordStrength } from "@/lib/store";
 import { Juji, KilimRule, Medallion, Sun } from "@/ui/art";
@@ -29,7 +29,7 @@ import { WeekDots } from "@/ui/TopBar";
 import { F, TS, useTheme } from "@/ui/theme";
 
 type LessonKind = "learn" | "sent" | "jump" | "legend" | "weak" | "mistakes" | "listen" | "sprint" | "sounds" | "speak" | "daily" | "topic" | "write" | "rules" | "gtest";
-type Info = { given?: string | null; pi?: number; heard?: string; said?: boolean; ok: boolean; ans?: string; mean?: string | null; ku?: string; typo?: boolean; match?: boolean; slip?: boolean; sentence?: boolean; note?: string; gr?: boolean };
+type Info = { given?: string | null; pi?: number; heard?: string; said?: boolean; ok: boolean; ans?: string; mean?: string | null; ku?: string; typo?: boolean; match?: boolean; slip?: boolean; sentence?: boolean; note?: string; gr?: boolean; shown?: boolean };
 type Ans = { val: string | null; get: () => Info };
 type Phase = { p: "play" } | { p: "done"; xp: number; acc: number; secs: number; gems: number; goalHit: boolean; streakUp: boolean; test?: { s: number; late: boolean }; weave?: { unit: string; from: number; to: number } } | { p: "fail" } | { p: "streak" } | { p: "jumpPass" } | { p: "jumpFail" } | { p: "legendPass" } | { p: "legendFail" };
 
@@ -93,6 +93,8 @@ function Lesson({ params }: { params: LP }) {
   const [phase, setPhase] = useState<Phase>(() => (getS().hearts <= 0 && !free && init.kind !== "jump" ? { p: "fail" } : { p: "play" }));
   const [quit, setQuit] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
+  /** Hints asked for on this step; `tipOn` says whether the panel shows the hint or the last reason. */
+  const [tip, setTip] = useState(0); const [tipOn, setTipOn] = useState(false);
   const Rf = useRef({ combo: 0, best: 0, mistakes: 0, first: 0, t0: 0, wrong: new Set<string>(), tries: new Map<Ex, number>() });
   const [combo, setCombo] = useState(0);
   useEffect(() => { Rf.current.t0 = now(); }, []);
@@ -117,9 +119,20 @@ function Lesson({ params }: { params: LP }) {
       return judge({ ...i, given: answer.val });
     }
     const R = Rf.current, g = check(e, answer.val), first = !R.tries.get(e);
-    if (!g.ok && !hint && !e.test) { R.tries.set(e, 1); R.combo = 0; setCombo(0); sfx("bad"); buzz("bad"); setHint(g.msg ?? "Bir daha bak."); return; }
+    if (!g.ok && !hint && !e.test) { R.tries.set(e, 1); R.combo = 0; setCombo(0); sfx("bad"); buzz("bad"); setHint(g.msg ?? "Bir daha bak."); setTipOn(false); return; }
     if (e.rule) update((x) => rateRule(x, e.rule!, g.ok && first));
     judge({ ok: g.ok, ans: e.full, gr: true, note: g.ok ? g.note ?? (first || !e.after ? undefined : e.after) : g.msg, mean: e.k === "gap" || e.k === "err" || e.k === "write" ? e.tr : null });
+    if (recorded(e.full)) setTimeout(() => speak(e.full), 350);
+  };
+
+  /** «Tüyo»: thought → first letters → the answer. Asking costs no heart; the rule simply comes back sooner. */
+  const askTip = () => {
+    if (e.t !== "gr" || verdict) return;
+    const R = Rf.current; if (!R.tries.get(e)) R.tries.set(e, 1);
+    if (tip < helpOf(e).length) { setTip(tip + 1); setTipOn(true); return; }
+    Keyboard.dismiss(); R.combo = 0; setCombo(0); R.mistakes++;
+    if (e.rule) update((x) => rateRule(x, e.rule!, false));
+    setVerdict({ ok: false, shown: true, ans: e.k === "rule" ? "yalın hâli" : e.full, gr: true, note: e.after ?? (e.rule ? ruleText(e.rule) : undefined), mean: e.tr, pi: rnd(20) });
     if (recorded(e.full)) setTimeout(() => speak(e.full), 350);
   };
 
@@ -140,12 +153,12 @@ function Lesson({ params }: { params: LP }) {
     if (ok) setDone((d) => d + 1);
     else {
       R.tries.set(ex, (R.tries.get(ex) || 0) + 1);
-      if (ex.t === "gr") { const x = another(ex) as Ex; R.tries.set(x, 1); q = [...q, x]; }
+      if (ex.t === "gr") { if (ex.again) setDone((d) => d + 1); else { const x = another(ex) as Ex; R.tries.set(x, 1); q = [...q, x]; } } // comes back once, so nobody is stuck on one rule
       else if (!isJump) q = [...q, ex]; else setDone((d) => d + 1);
       const ku = verdict?.ku; if (ku && WORD[ku]) update((x) => { if (!x.mistakes.includes(ku)) x.mistakes.push(ku); });
     }
     update((x) => { x.daily.bestCombo = Math.max(x.daily.bestCombo, R.best); });
-    setVerdict(null); setAnswer(null); setHint(null); setStep((x) => x + 1);
+    setVerdict(null); setAnswer(null); setHint(null); setTip(0); setTipOn(false); setStep((x) => x + 1);
     if (isJump && lives <= 0) return finishJump(false);
     if (!free && !isJump && getS().hearts <= 0) return setPhase({ p: "fail" });
     if (!q.length) return isJump ? finishJump(true) : finish();
@@ -225,7 +238,7 @@ function Lesson({ params }: { params: LP }) {
             <Exercise e={e} locked={locked} setAnswer={setAnswer} judge={judge} verdict={verdict} lose={loseLife} skip={skipSpeak} hint={hint} submit={submit} />
           </Animated.View>
         </ScrollView>
-        <Footer e={e} verdict={verdict} answer={answer} combo={combo} onCheck={submit} onNext={next} onSkip={skipSpeak} hint={hint} bottom={ins.bottom} />
+        <Footer e={e} verdict={verdict} answer={answer} combo={combo} onCheck={submit} onNext={next} onSkip={skipSpeak} hint={hint} tip={tip} tipOn={tipOn} onTip={askTip} bottom={ins.bottom} />
       </KeyboardAvoidingView>
       <Sheet visible={quit} center onClose={() => setQuit(false)}>
         <View style={{ alignItems: "center" }}><Juji size={110} sad /></View>
@@ -239,7 +252,7 @@ function Lesson({ params }: { params: LP }) {
 }
 
 /* ================= footer ================= */
-function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, hint, bottom }: { hint: string | null; e: Ex; verdict: Info | null; answer: Ans | null; combo: number; onCheck: () => void; onNext: () => void; onSkip: () => void; bottom: number }) {
+function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, hint, tip, tipOn, onTip, bottom }: { hint: string | null; tip: number; tipOn: boolean; onTip: () => void; e: Ex; verdict: Info | null; answer: Ans | null; combo: number; onCheck: () => void; onNext: () => void; onSkip: () => void; bottom: number }) {
   const th = useTheme();
   if (e.t === "film" || e.t === "own" || e.t === "warm") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={answer?.val ? t("cont") : e.t === "film" ? "Anlatımı geç" : e.t === "warm" ? "Isınmayı geç" : "Şimdilik geç"} kind={answer?.val ? "primary" : "ghost"} onPress={onNext} /></View>;
   if (e.t === "board") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title="Anladım, deneyelim" onPress={onNext} /></View>;
@@ -247,7 +260,15 @@ function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, hint, bott
   if (!verdict) {
     if (e.t === "speak") return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={t("cantSpeak")} kind="ghost" onPress={onSkip} /></View>;
     if (e.t === "match") return <View style={{ padding: 16, paddingBottom: 22 + bottom, borderTopWidth: 1, borderColor: th.line }}><Text style={{ textAlign: "center", fontFamily: F.italic, fontSize: TS.md, color: th.muted }}>{t("matchHint")}</Text></View>;
-    if (hint && e.t === "gr") return <HintFooter e={e} hint={hint} bottom={bottom}><Btn title={t("check")} disabled={!answer?.val} onPress={onCheck} /></HintFooter>;
+    if (e.t === "gr" && !e.test) {
+      const help = helpOf(e), row = (
+        <View style={{ flexDirection: "row", gap: 10 }}>
+          <Btn title={tip === 0 ? "Tüyo" : tip < help.length ? "Bir tüyo daha" : "Cevabı göster"} kind="ghost" icon={tip < help.length ? <Icon.bulb size={19} color={th.zer} /> : undefined} onPress={onTip} style={{ paddingHorizontal: 14 }} />
+          <Btn title={t("check")} disabled={!answer?.val} onPress={onCheck} style={{ flex: 1 }} />
+        </View>);
+      if (hint || tipOn) return <HintFooter e={e} hint={hint ?? ""} tip={tipOn ? help[tip - 1] : null} bottom={bottom}>{row}</HintFooter>;
+      return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}>{row}</View>;
+    }
     return <View style={{ padding: 16, paddingBottom: 16 + bottom, borderTopWidth: 1, borderColor: th.line }}><Btn title={t("check")} disabled={!answer?.val} onPress={onCheck} /></View>;
   }
   const ok = verdict.ok; const pr = courseId() === "eng" ? tArr("praiseEng") : courseId() === "deu" ? tArr("praiseDeu") : tArr("praise");
@@ -255,16 +276,16 @@ function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, hint, bott
   const showCombo = ok && combo >= 3 && combo % 2 === 1;
   return (
     <Animated.View entering={SlideInDown.duration(220)} accessibilityLiveRegion="polite"
-      style={{ padding: 16, paddingTop: 0, paddingBottom: 16 + bottom, gap: 12, backgroundColor: ok ? th.keskSoft : th.sorSoft }}>
-      <KilimRule color={ok ? th.kesk : th.sor} h={10} lines={false} seed={(verdict.pi ?? 0) + (ok ? 1 : 50)} style={{ marginTop: 8, opacity: 0.6 }} />
+      style={{ padding: 16, paddingTop: 0, paddingBottom: 16 + bottom, gap: 12, backgroundColor: ok ? th.keskSoft : verdict.shown ? th.zerSoft : th.sorSoft }}>
+      <KilimRule color={ok ? th.kesk : verdict.shown ? th.zer : th.sor} h={10} lines={false} seed={(verdict.pi ?? 0) + (ok ? 1 : 50)} style={{ marginTop: 8, opacity: 0.6 }} />
       {showCombo && <Text style={{ fontFamily: F.italicBold, fontSize: TS.md, color: th.zerDeep }}>{t("combo", { n: combo })}</Text>}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <View style={{ width: 42, height: 42, alignItems: "center", justifyContent: "center" }}>
-          <View style={{ position: "absolute", width: 30, height: 30, borderRadius: 7, transform: [{ rotate: "45deg" }], backgroundColor: ok ? th.kesk : th.sor }} />
-          <View>{ok ? <Icon.check size={22} /> : <Icon.x size={18} color="#fff" />}</View>
+          <View style={{ position: "absolute", width: 30, height: 30, borderRadius: 7, transform: [{ rotate: "45deg" }], backgroundColor: ok ? th.kesk : verdict.shown ? th.zer : th.sor }} />
+          <View>{ok ? <Icon.check size={22} /> : verdict.shown ? <Icon.bulb size={21} color={th.ctaInk} /> : <Icon.x size={18} color="#fff" />}</View>
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 28, color: ok ? th.keskDeep : th.sorDeep }}>{title}</Text>
+          <Text style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 28, color: ok ? th.keskDeep : verdict.shown ? th.zerDeep : th.sorDeep }}>{verdict.shown ? "Cevap şu" : title}</Text>
           {verdict.said ? null : verdict.match ? (verdict.slip ? <Text style={{ fontFamily: F.body, color: th.ink }}>{t("fewTries")}</Text> : null)
             : (!ok || verdict.typo || verdict.gr) ? <Text style={{ fontFamily: F.serif, color: th.ink, fontSize: TS.lg }}>{verdict.ans}</Text> : null}
           {verdict.said ? <Text style={{ fontFamily: F.serif, color: th.ink, fontSize: TS.lg }}>{verdict.ans}</Text> : null}
@@ -276,7 +297,7 @@ function Footer({ e, verdict, answer, combo, onCheck, onNext, onSkip, hint, bott
         </View>
         {verdict.ku && hasAudio(verdict.ku) ? <Spk text={verdict.ku} size={40} /> : null}
       </View>
-      <Btn title={t("cont")} kind={ok ? "primary" : "bad"} onPress={onNext} />
+      <Btn title={t("cont")} kind={ok || verdict.shown ? "primary" : "bad"} onPress={onNext} />
     </Animated.View>
   );
 }
