@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "episodes": [
   {
    "id": "kmr-a1-01",
@@ -922,7 +922,7 @@
     }
    ],
    "dur": 29.5,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-a2-02.jpg"
   },
   {
    "id": "kmr-a2-03",
@@ -1178,7 +1178,7 @@
     }
    ],
    "dur": 39.7,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-bapir.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-a2-04.jpg"
   },
   {
    "id": "kmr-a2-05",
@@ -1309,7 +1309,7 @@
     }
    ],
    "dur": 35.7,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-berfin.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-a2-05.jpg"
   },
   {
    "id": "kmr-a2-06",
@@ -1879,7 +1879,7 @@
     }
    ],
    "dur": 72.8,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-serhed.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-b2-01.jpg"
   },
   {
    "id": "kmr-b2-02",
@@ -2016,7 +2016,7 @@
     }
    ],
    "dur": 68.2,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-dapir.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-b2-02.jpg"
   },
   {
    "id": "kmr-b2-03",
@@ -2157,7 +2157,7 @@
    "title": "Dengbêj: arşîva dengî ya gelekî",
    "name": "Dengbêjler: bir halkın sesli arşivi|Dengbêjs: a people's sound archive|Dengbêjs: das Tonarchiv eines Volkes",
    "sub": "Radyo programı · Edilgen yapı ve geçmiş zaman|Radio talk · Passive and past tenses|Radiobeitrag · Passiv und Vergangenheit",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/cover-rojda.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-b2-04.jpg",
    "lines": [
     {
      "s": "Rojda",
@@ -2288,7 +2288,7 @@
    "title": "Av: dewlemendiya ku em ji bîr dikin",
    "name": "Su: unuttuğumuz zenginlik|Water: the wealth we forget|Wasser: der Reichtum, den wir vergessen",
    "sub": "Radyo programı · Neden-sonuç ve karşıtlık|Radio talk · Cause, effect and contrast|Radiobeitrag · Ursache, Folge und Gegensatz",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/cover-rojda.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-c1-01.jpg",
    "lines": [
     {
      "s": "Rojda",
@@ -2419,7 +2419,7 @@
    "title": "Em çima çîrokan vedibêjin?",
    "name": "Neden hikâye anlatırız?|Why do we tell stories?|Warum erzählen wir Geschichten?",
    "sub": "Radyo programı · Soyut anlatım ve dilek kipi|Radio talk · Abstract language and the subjunctive|Radiobeitrag · Abstrakte Sprache und Konjunktiv",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/cover-rojda.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-c1-02.jpg",
    "lines": [
     {
      "s": "Rojda",
@@ -2550,7 +2550,7 @@
    "title": "Mejiyê duzimanî",
    "name": "İki dilli beyin|The bilingual brain|Das zweisprachige Gehirn",
    "sub": "Radyo programı · Bilimsel anlatım ve temkinli dil|Radio talk · Scientific register and hedging|Radiobeitrag · Wissenschaftssprache und Vorsicht",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/cover-rojda.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/kmr-c1-03.jpg",
    "lines": [
     {
      "s": "Rojda",
@@ -2826,7 +2826,7 @@
    ],
    "titleLat": "Sillaw, min Qulingim!",
    "dur": 31.6,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-rojda.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-a1-01.jpg"
   },
   {
    "id": "ckb-a1-02",
@@ -2981,7 +2981,7 @@
    ],
    "titleLat": "Xêzanekey Azad",
    "dur": 40.0,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-a1-02.jpg"
   },
   {
    "id": "ckb-a1-03",
@@ -3136,7 +3136,7 @@
    ],
    "titleLat": "Le bazarr",
    "dur": 39.7,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-firoskar.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-a1-03.jpg"
   },
   {
    "id": "ckb-a1-04",
@@ -3291,7 +3291,7 @@
     }
    ],
    "dur": 42.6,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-serko.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-a1-04.jpg"
   },
   {
    "id": "ckb-a2-01",
@@ -3446,7 +3446,7 @@
    ],
    "titleLat": "Newrozî caran",
    "dur": 41.4,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-bapir.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-a2-01.jpg"
   },
   {
    "id": "ckb-a2-02",
@@ -3594,7 +3594,7 @@
    ],
    "titleLat": "Geştêk bo Silêmanî",
    "dur": 37.2,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-a2-02.jpg"
   },
   {
    "id": "ckb-a2-03",
@@ -3742,7 +3742,7 @@
    ],
    "titleLat": "Le lay pizîşk",
    "dur": 35.9,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-bijisk.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-a2-03.jpg"
   },
   {
    "id": "ckb-a2-04",
@@ -4059,7 +4059,7 @@
     }
    ],
    "dur": 58.3,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-rojda.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-b1-01.jpg"
   },
   {
    "id": "ckb-b1-02",
@@ -4221,7 +4221,7 @@
     }
    ],
    "dur": 63.1,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-nazdar.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-b1-02.jpg"
   },
   {
    "id": "ckb-b2-01",
@@ -4383,7 +4383,7 @@
     }
    ],
    "dur": 72.2,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-azad.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-b2-01.jpg"
   },
   {
    "id": "ckb-b2-02",
@@ -4538,7 +4538,7 @@
     }
    ],
    "dur": 75.8,
-   "cover": "https://gaffarokuyan.github.io/kew/pod/quling2-serko.jpg"
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/ckb-b2-02.jpg"
   },
   {
    "id": "eng-a1-01",
@@ -4674,7 +4674,7 @@
    "name": "Benim günüm",
    "sub": "Günlük rutin · geniş zaman, saatler",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-a1-02.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -4805,7 +4805,7 @@
    "name": "En sevdiğim yemek",
    "sub": "Yemek · like, love, don't like",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-a1-03.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -4930,7 +4930,7 @@
    "name": "Benim evim",
    "sub": "Ev · there is, there are",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a1-04.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-a1-04.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5055,7 +5055,7 @@
    "name": "Amed'de bir hafta sonu",
    "sub": "Seyahat · geçmiş zaman (past simple)",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-01.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-a2-01.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5186,7 +5186,7 @@
    "name": "Pazarda",
    "sub": "Alışveriş · would like, how much, some/any",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-a2-02.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5317,7 +5317,7 @@
    "name": "En iyi arkadaşım",
    "sub": "İnsanları anlatmak · karşılaştırma",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-a2-03.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5448,7 +5448,7 @@
    "name": "Hafta sonu planları",
    "sub": "Planlar · be going to, will",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-a2-04.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-a2-04.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5579,7 +5579,7 @@
    "name": "Yeni bir dili nasıl öğrendim",
    "sub": "Deneyim · present perfect, tavsiye verme",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-01.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-b1-01.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5710,7 +5710,7 @@
    "name": "Küçük alışkanlıklar, büyük değişimler",
    "sub": "Alışkanlıklar · used to, should, fikir bildirme",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-b1-02.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5841,7 +5841,7 @@
    "name": "Telefonsuz bir hafta",
    "sub": "Deney · geçmiş zaman, present perfect, duygular",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-b1-03.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -5972,7 +5972,7 @@
    "name": "Newroz: yeni bir gün",
    "sub": "Kültür · edilgen yapı, gelenekler",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b1-04.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-b1-04.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -6103,7 +6103,7 @@
    "name": "Hepimiz evden mi çalışmalıyız?",
    "sub": "Tartışma · bağlaçlar, artılar ve eksiler",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b2-01.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-b2-01.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -6234,7 +6234,7 @@
    "name": "Yirmi yaşında bilmeyi isterdim",
    "sub": "Pişmanlık · wish, üçüncü koşul",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b2-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-b2-02.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -6365,7 +6365,7 @@
    "name": "Sahte haber nasıl anlaşılır?",
    "sub": "Medya · according to, edilgen, tavsiye",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-b2-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-b2-03.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -6496,7 +6496,7 @@
    "name": "İki dil, tek zihin",
    "sub": "Bilim ve kimlik · temkinli dil, araştırma dili",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c1-01.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-c1-01.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -6627,7 +6627,7 @@
    "name": "Tarihi yeniden yazan tapınak",
    "sub": "Arkeoloji · ileri edilgen, haber dili",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c1-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-c1-02.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -6758,7 +6758,7 @@
    "name": "İyi tartışma sanatı",
    "sub": "İletişim · ikna dili, devrik yapı, vurgu",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c1-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/avesta.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-c1-03.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -6889,7 +6889,7 @@
    "name": "Hiç fena değil: hafife alma sanatı",
    "sub": "Üslup · understatement, ironi",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c2-01.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/eng-c2-01.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-c2-01.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -7036,7 +7036,7 @@
    "name": "İngilizcede ben kimim?",
    "sub": "Kimlik · cleft cümleler, devrik yapı",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c2-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/eng-c2-02.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-c2-02.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -7183,7 +7183,7 @@
    "name": "Gerçek, yalan ve algoritmalar",
    "sub": "Eleştirel düşünme · hedging, edilgen",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c2-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/eng-c2-03.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-c2-03.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -7330,7 +7330,7 @@
    "name": "Nefes alan yazı",
    "sub": "Edebî dil · mecaz, ritim, sadelik",
    "audio": "https://gaffarokuyan.github.io/kew/pod/eng-c2-04.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/eng-c2-04.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/eng-c2-04.jpg",
    "lines": [
     {
      "s": "Avesta",
@@ -7630,7 +7630,7 @@
    "name": "Berlin'deki mahallem",
    "sub": "Şehir · es gibt, der/die/das",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a1-02.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a1-02.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -7777,7 +7777,7 @@
    "name": "Ne yemeyi seversin?",
    "sub": "Yemek · gern, mögen, möchten",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a1-03.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a1-03.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -7924,7 +7924,7 @@
    "name": "Hafta sonum",
    "sub": "Zaman · saatler, ayrılan fiiller",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-04.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a1-04.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a1-04.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -8071,7 +8071,7 @@
    "name": "Berlin'deki ilk günüm",
    "sub": "Anı · Perfekt (haben/sein)",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-01.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a2-01.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a2-01.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -8218,7 +8218,7 @@
    "name": "Kafede çalışmak",
    "sub": "İş · weil, dass, Dativ",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a2-02.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a2-02.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -8365,7 +8365,7 @@
    "name": "Berlin'de Newroz",
    "sub": "Kültür · Zeitangaben, wenn, Komparativ",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a2-03.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a2-03.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -8512,7 +8512,7 @@
    "name": "Doktorda",
    "sub": "Sağlık · seit, sollen, Imperativ",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-04.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a2-04.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a2-04.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -8659,7 +8659,7 @@
    "name": "Sıla özlemi ve yuva",
    "sub": "Duygular · Konjunktiv II, obwohl",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-01.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-b1-01.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-b1-01.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -8812,7 +8812,7 @@
    "name": "Çöp ayırma: bir Alman tutkusu",
    "sub": "Toplum · Passiv, um … zu, damit",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-02.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-b1-02.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-b1-02.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -8965,7 +8965,7 @@
    "name": "İş görüşmem",
    "sub": "İş · indirekte Fragen, Plusquamperfekt",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-03.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-b1-03.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-b1-03.jpg",
    "lines": [
     {
      "s": "Dilan",
@@ -9118,7 +9118,7 @@
    "name": "Diller kapı açar",
    "sub": "Fikir · Meinung äußern, je … desto",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-04.mp3",
-   "cover": "https://gaffarokuyan.github.io/kew/pod/deu-b1-04.jpg",
+   "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-b1-04.jpg",
    "lines": [
     {
      "s": "Dilan",

@@ -14,6 +14,7 @@ import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
 import { WovenNow } from "@/ui/Kilim";
 import { Btn, confetti, Sheet, Spk, toast } from "@/ui/kit";
+import { OpenBook } from "@/ui/OpenBook";
 import { Sky } from "@/ui/Sky";
 import { alpha, F, levelCol, shade, TS, ucol, useTheme } from "@/ui/theme";
 
@@ -153,13 +154,16 @@ export default function Learn() {
         <View style={{ height: BANNER - 12, flexDirection: "row", alignItems: "stretch", borderRadius: 14, borderTopLeftRadius: 6, backgroundColor: bCol, borderBottomWidth: 4, borderColor: shade(bCol, 0.7), overflow: "hidden" }}>
           <KilimRule color="rgba(255,255,255,0.22)" h={9} lines={false} seed={UNITS.indexOf(bu) + 5} style={{ position: "absolute", left: 10, right: 80, bottom: 4 }} />
           <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: 16, paddingBottom: 6 }}>
-            <Text numberOfLines={1} style={{ color: "rgba(255,255,255,0.88)", fontFamily: F.bodyHeavy, fontSize: TS.xs }}>{SECTIONS[bu.si].lvl} · {t("unit")} {UNITS.indexOf(bu) + 1} · {M(bu.name)}{"   "}<Text style={{ fontFamily: F.body }}>{bDone}/{bnodes.length}</Text></Text>
+            {/* The counter is its own text, so a long unit name never cuts it off. */}
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Text numberOfLines={1} style={{ flexShrink: 1, color: "rgba(255,255,255,0.88)", fontFamily: F.bodyHeavy, fontSize: TS.xs }}>{SECTIONS[bu.si].lvl} · {t("unit")} {UNITS.indexOf(bu) + 1} · {M(bu.name)}</Text>
+              <Text style={{ color: "rgba(255,255,255,0.88)", fontFamily: F.body, fontSize: TS.xs }}>{bDone}/{bnodes.length}</Text>
+            </View>
             <Text numberOfLines={1} style={{ color: "#fff", fontFamily: F.display, fontSize: 24, lineHeight: 30 }}>{bu.ku}</Text>
           </View>
           <Pressable onPress={() => { sfx("tap"); buzz("tap"); setSheet({ type: bJump ? "jump" : "guide", id: bu.id }); }} accessibilityRole="button" accessibilityLabel={bJump ? t("jump") : t("guide")}
             style={({ pressed }) => ({ width: 72, alignItems: "center", justifyContent: "center", borderLeftWidth: 1, borderColor: "rgba(255,255,255,0.25)", backgroundColor: pressed ? "rgba(0,0,0,0.12)" : "transparent" })}>
-            {bJump ? <Icon.jump size={24} /> : <Icon.book size={24} />}
-            <Text numberOfLines={1} maxFontSizeMultiplier={1.1} style={{ color: "#fff", fontFamily: F.bodyHeavy, fontSize: 12, marginTop: 3 }}>{bJump ? t("jump") : t("guide")}</Text>
+            {bJump ? <><Icon.jump size={24} /><Text numberOfLines={1} maxFontSizeMultiplier={1.1} style={{ color: "#fff", fontFamily: F.bodyHeavy, fontSize: 12, marginTop: 3 }}>{t("jump")}</Text></> : <OpenBook ink={bCol} />}
           </Pressable>
         </View>
       </View>
