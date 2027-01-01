@@ -44,12 +44,8 @@ export function TopBar() {
     <View style={{ paddingTop: ins.top, backgroundColor: th.bg, zIndex: 10 }}>
       {/* Duolingo-style bar: course badge + three counters, evenly spaced so nothing overlaps on narrow phones. */}
       <View style={{ height: 58, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, maxWidth: 640, width: "100%", alignSelf: "center" }}>
-        {/* Language switcher: the flag and a yellow arrow, so it reads as "tap to change" and not as a badge. */}
-        <Pressable onPress={openCourse} accessibilityRole="button" accessibilityLabel={t("langAria", { l: cname })} accessibilityState={{ expanded: course }} hitSlop={6}
-          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 7, height: 44, flexShrink: 1, paddingLeft: 7, paddingRight: 5, marginRight: "auto", borderRadius: 13, borderTopLeftRadius: 4, borderWidth: 2, borderBottomWidth: pressed ? 2 : 4, marginTop: pressed ? 2 : 0, borderColor: th.zer, backgroundColor: th.surface })}>
-          <CourseFlag id={s.course} w={36} />
-          <View style={{ width: 22, height: 22, borderRadius: 7, alignItems: "center", justifyContent: "center", backgroundColor: th.zer, transform: [{ rotate: course ? "180deg" : "0deg" }] }}><Icon.down size={14} color={th.ctaInk} /></View>
-        </Pressable>
+        {/* Language switcher: the course flag in the same box as the counters. */}
+        <View style={{ marginRight: "auto" }}><Stat onPress={openCourse} label={t("langAria", { l: cname })}><CourseFlag id={s.course} w={34} /></Stat></View>
         <Stat onPress={() => setStreak(true)} label={t("streakAria", { n: s.streak })}><Icon.fire size={22} color={s.last === day() ? th.fire : th.faint} cold={s.last !== day()} />{num(s.streak, s.last === day() ? th.fire : th.muted)}</Stat>
         <Stat onPress={() => router.push("/shop")} label={t("gemsAria", { n: s.gems })}><Icon.gem size={21} color={th.sky} />{num(s.gems, th.skyDeep)}</Stat>
         <Stat onPress={() => setShop(true)} label={t("heartsAria", { n: s.hearts })}><Icon.heart size={22} color={th.sor} />{num(s.hearts, th.sorDeep)}</Stat>
@@ -86,7 +82,7 @@ export function TopBar() {
         <Pressable accessible={false} importantForAccessibility="no" onPress={closeCourse} style={{ position: "absolute", top: 0, left: 0, right: 0, height: ins.top + 58 }} />
         {/* The panel hangs from the switcher in the bar, so where it came from is clear. */}
         <Animated.View entering={FadeInUp.duration(200)} style={{ marginTop: ins.top + 58, maxHeight: "82%", backgroundColor: th.surface, borderBottomLeftRadius: 22, borderBottomRightRadius: 22, width: "100%", maxWidth: 640, alignSelf: "center" }}>
-        <View style={{ position: "absolute", top: -7, left: 44, width: 16, height: 16, backgroundColor: th.surface, transform: [{ rotate: "45deg" }] }} />
+        <View style={{ position: "absolute", top: -7, left: 32, width: 16, height: 16, backgroundColor: th.surface, transform: [{ rotate: "45deg" }] }} />
         <ScrollView contentContainerStyle={{ padding: 18, gap: 11 }}>
         {scr ? <ScriptOptions onPick={(m) => { setCkbScript(m); if (s.course !== "ckb") switchCourse("ckb"); closeCourse(); }} /> : <>
         <Text style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("langPick")}</Text>
