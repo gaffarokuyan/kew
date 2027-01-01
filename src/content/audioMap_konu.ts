@@ -1,4 +1,4 @@
-/** Konu anlatımının Türkçe sesi (ücretsiz erkek ses). */
+/** Konu anlatımının Türkçe sesi: ElevenLabs v4, Piko (`tools/gram/anlat.py`). */
 export const KONU: Record<string, number> = {
   tr00: require("../../assets/konu/tr00.mp3"),
   tr01: require("../../assets/konu/tr01.mp3"),

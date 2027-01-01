@@ -212,7 +212,7 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - Yalnız İngilizce `en_past` ve `en_irr`. Hangi ünitede hangi yeni durak var: `course.ts` `GRAM_PLAN`; içerik `src/lib/gram/past.js`, cümle motoru `engine.js`, alıştırma ve kural hafızası `index.ts`, ekran `src/ui/Gram.tsx`, «Kurallarım» `src/app/rules.tsx`. Plansız üniteler eskisi gibi çalışır.
 - Yeni duraklar: `:k0…` konu (film + tahta + cümle kurma, can gitmez), `:w` yaz ve düzelt, `:t` 10 yeni cümle testi. Eski öğrenci geri düşmez (`store.ts` settle).
 - İlk yanlışta neden gösterilir ve düzeltme şansı verilir; ikinci yanlışta can gider, aynı kural yeni cümleyle geri gelir. Kurallar 1/3/7/21 gün (`s.gram`), 14. gün testi Pratik'te.
-- Türkçe anlatım sesi `assets/konu/` (Kurdish TTS `global_1`). İngilizce yalnız uygulamanın kendi kayıtları.
+- Türkçe anlatım sesi `assets/konu/`: ElevenLabs v4, **Piko** `TA7RCSTD5b2z14h1TDTX` (kullanıcı 6 ses içinden seçti, 1 Ocak 2027; üretim `tools/gram/anlat.py`). İngilizce yalnız uygulamanın kendi kayıtları.
 - Test: `node tools/gram/test.mjs`. Kotlin'e taşınmadı; kullanıcı "go" deyince.
 - Deneme sürümü: app.json baseUrl geçici `/kew/deneme`, `EXPO_PUBLIC_DENEME=1`, çıktı gh-pages `deneme/`. Kendi ilerleme kopyasını kullanır (`kew:deneme`). Bağlantı: `/kew/deneme/?unite=en_past`.
 - Anlatım ortada durup tahmin sorar (`past.js` içindeki `ask` adımları).
