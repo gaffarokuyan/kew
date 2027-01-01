@@ -44,13 +44,14 @@ export const FILM = [[
  {a:'tr02',c:'İngilizcede ise fiilin kendisi değişir. Dinle.',b:['s|I','v|go','o|home']},
  {say:'go',c:'go',b:['s|I','v|go|hl','o|home']},{say:'went',c:'went',b:['s|I','v|went|pst','o|home']},
  {a:'tr03',c:'Bazı fiillere yalnızca küçük bir ek gelir.',b:['v|watch']},{say:'watched',c:'watched',b:['v|watch','e|ed|pst']},
- {a:'tr04',c:'Bazıları ise bambaşka bir kelimeye dönüşür.',b:['v|buy']},{say:'buy',c:'buy',b:['v|buy|hl']},{say:'bought',c:'bought',b:['v|bought|pst']},{say:'eat',c:'eat',b:['v|eat|hl']},{say:'ate',c:'ate',b:['v|ate|pst']},
+ {a:'tr04',c:'Bazıları ise bambaşka bir kelimeye dönüşür.',b:['v|buy']},{say:'buy',c:'buy',b:['v|buy|hl']},{ask:'Tahmin et: buy geçmişte ne olur?',c:'',b:['v|buy|hl'],o:['buyed','bought'],ok:1},{say:'bought',c:'bought',b:['v|bought|pst']},{say:'eat',c:'eat',b:['v|eat|hl']},{say:'ate',c:'ate',b:['v|ate|pst']},
  {a:'tr05',c:'Güzel haber şu: Kişi değişse bile fiil hep aynı kalır.',b:['s|I','v|went|pst','o|home'],m:[[.45,['s|She|hl','v|went|pst','o|home']],[.75,['s|They|hl','v|went|pst','o|home']]]},
  {a:'tr06',c:'Şimdi bir de cümle içinde dinle.',b:['s|I','v|went|pst','o|to Istanbul','t|last summer|tm']},
  {say:'I went to Istanbul last summer.',c:'I went to Istanbul last summer.',b:['s|I','v|went|pst','o|to Istanbul','t|last summer|tm']}],[
  {a:'tr10',c:'Peki, “gitmedim” nasıl denir?',b:['s|I','v|went|pst','o|home']},
  {a:'tr11',c:'Araya küçük bir yardımcı girer.',b:['s|I','v|went|pst','o|home'],m:[[.35,['s|I','d|didn’t|pst','v|went|pst','o|home']]]},
  {a:'tr12',c:'Geçmişi artık o taşır.',b:['s|I','d|didn’t|pst big','v|went','o|home']},
+ {ask:'Geçmişi didn’t taşıyor. Fiil şimdi nasıl olmalı?',c:'',b:['s|I','d|didn’t|pst','v|…','o|home'],o:['went','go'],ok:1},
  {a:'tr13',c:'Fiil de rahatlar ve ilk hâline döner.',b:['s|I','d|didn’t|pst','v|went','o|home'],m:[[.55,['s|I','d|didn’t|pst','v|go|hl','o|home']]]},
  {say:'go',c:'go',b:['s|I','d|didn’t|pst','v|go|hl','o|home']},
  {a:'tr14',c:'Yani geçmiş iki kez söylenmez, bir kez yeter.',b:['s|I','d|didn’t|pst','v|go|hl','o|home']},
@@ -59,6 +60,7 @@ export const FILM = [[
  {a:'tr16',c:'Sakın ikisini birden değiştirme!',b:['s|I','d|didn’t|pst','v|went|bad','o|home'],m:[[.85,['s|I','d|didn’t|pst','v|go|hl','o|home']]]}],[
  {a:'tr20',c:'Soru sormak için aynı yardımcı başa geçer.',b:['s|You','v|went|pst','o|home'],m:[[.55,['d|Did|pst','s|you','v|went','o|home?']]]},
  {say:'did',c:'did',b:['d|Did|pst big','s|you','v|went','o|home?']},
+ {ask:'Did başa geçti. Fiil şimdi nasıl olmalı?',c:'',b:['d|Did|pst','s|you','v|…','o|home?'],o:['go','went'],ok:0},
  {a:'tr21',c:'Fiil yine ilk hâlinde kalır.',b:['d|Did|pst','s|you','v|go|hl','o|home?']},
  {a:'tr22',c:'Türkçede soru eki sondadır, İngilizcede ise yardımcı baştadır.',b:['o|Eve','v|gittin','d|mi?|pst'],m:[[.55,['d|Did|pst','s|you','v|go','o|home?']]]},
  {a:'tr23',c:'Kulak ver.',b:['d|Did|pst','s|you','v|call|hl','o|your mother?']},

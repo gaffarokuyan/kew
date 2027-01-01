@@ -15,7 +15,7 @@ type Engine = {
   free: (text: string) => { s: string; ok: boolean; msg: string }[];
 };
 export const QE = ENGINE as unknown as Engine;
-export type Beat = { a?: string; say?: string; c: string; b: string[]; m?: [number, string[]][] };
+export type Beat = { a?: string; say?: string; ask?: string; o?: string[]; ok?: number; c: string; b: string[]; m?: [number, string[]][] };
 type Ders = { s: string; t: string; lead: string; btn: string; kind: "+" | "-" | "?"; notes: string[]; say: [string, string][]; no: string; yes: string; why: string };
 type Trap = { n: string; wrong: string; right: string; alt?: string; tr: string; why: string; bad?: RegExp; items: [string, string][] };
 type ExRow = { s: string; k: "gap" | "order" | "err" | "write"; t?: string; cue?: string; hear?: number; at?: number; ask?: string; a?: string[]; full: string; tr: string; rule: string };

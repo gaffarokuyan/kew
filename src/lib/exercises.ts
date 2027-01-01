@@ -194,7 +194,7 @@ export function genDaily(voice: boolean): Ex[] {
     if (say.length) { const x = pick(say, 1)[0]; ex.push({ t: "type", w: { ku: x[0], m: x[1], pic: null } }); }
     pick(learned(s).filter((k) => !own.has(k) && hasAudio(k)), 2).forEach((k) => { const w = WORD[k] as W; ex.push(lsEx(w, ALLWORDS.filter((x) => x.unit === w.unit) as W[])); });
   }
-  dueRules(s).slice(0, 3).forEach((k) => ex.push(drill(k, "Kural tekrarı")));
+  dueRules(s).slice(0, 6).forEach((k) => ex.push(drill(k, "Kural tekrarı")));
   return head.concat(shuffle(ex));
 }
 

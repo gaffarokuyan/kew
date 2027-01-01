@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, usePathname } from "expo-router";
 import { useEffect, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
@@ -34,8 +34,8 @@ export function TopBar() {
   const cname = COURSES.find((c) => c.id === s.course)?.name ?? "Kurmancî";
   const openCourse = () => { sfx("tap"); setCourse(true); if (!s.tips?.lang) update((x) => { x.tips = { ...(x.tips ?? {}), lang: true }; }); };
   // the pointer to the switcher shows once, for a few seconds
-  const tipSeen = !!s.tips?.lang;
-  useEffect(() => { if (tipSeen) return; const tm = setTimeout(() => update((x) => { x.tips = { ...(x.tips ?? {}), lang: true }; }), 7000); return () => clearTimeout(tm); }, [tipSeen]);
+  const path = usePathname(); const tipSeen = !!s.tips?.lang;
+  useEffect(() => { if (tipSeen || path !== "/") return; const tm = setTimeout(() => update((x) => { x.tips = { ...(x.tips ?? {}), lang: true }; }), 7000); return () => clearTimeout(tm); }, [tipSeen, path]);
   const num = (n: number, c: string) => <Text style={{ fontFamily: F.bodyHeavy, fontSize: 17, color: c, fontVariant: ["tabular-nums"] }}>{n >= 10000 ? `${Math.floor(n / 1000)}k` : n}</Text>;
   const wait = minsToHeart(s.hearts, s.heartAt);
   const days = [...Array(7)].map((_, i) => dayAdd(day(), i - 6));
@@ -103,7 +103,7 @@ export function TopBar() {
         </Animated.View>
       </Modal>
       {/* Shown once, until the switcher has been opened. */}
-      {!s.tips?.lang && !course ? <Animated.View entering={FadeInUp.delay(700).duration(260)} style={{ position: "absolute", top: ins.top + 56, left: 14, zIndex: 20 }}>
+      {!s.tips?.lang && !course && path === "/" ? <Animated.View entering={FadeInUp.delay(700).duration(260)} style={{ position: "absolute", top: ins.top + 56, left: 14, zIndex: 20 }}>
         <View style={{ position: "absolute", top: -5, left: 24, width: 12, height: 12, backgroundColor: th.ink, transform: [{ rotate: "45deg" }] }} />
         <Pressable onPress={openCourse} accessibilityRole="button" style={{ backgroundColor: th.ink, borderRadius: 11, paddingVertical: 9, paddingHorizontal: 13 }}><Text style={{ fontFamily: F.bodyHeavy, fontSize: 14, color: th.bg }}>{t("langTip")}</Text></Pressable>
       </Animated.View> : null}

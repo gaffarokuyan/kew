@@ -216,7 +216,10 @@ function PathNode({ n, off, prev, next, cur, here, deco, onPress }: { n: NodeT; 
   const uc = ucol(u.col, th);
   const c = dn ? th.zer : un ? uc : th.locked;
   const lip = dn ? shade(th.zer, 0.72) : un ? shade(uc, 0.66) : th.line2;
-  const Ic = dn ? Icon.check : !un ? Icon.lock : n.type === "story" ? Icon.story : n.type === "sent" ? Icon.chat : n.type === "topic" ? Icon.book : n.type === "write" ? Icon.pen : n.type === "gtest" ? Icon.target : Icon.star;
+  // a locked stop still shows what it is, so the learner can see what lies ahead
+  const Kind = n.type === "story" ? Icon.story : n.type === "sent" ? Icon.chat : n.type === "topic" ? Icon.book : n.type === "write" ? Icon.pen : n.type === "gtest" ? Icon.target : Icon.star;
+  const Ic = dn ? Icon.check : Kind;
+  const board = n.type === "topic", ring = n.type === "gtest";
   const unitNodes = NODES.filter((x) => x.unit === n.unit); const unitPct = unitNodes.filter((x) => s.done[x.id]).length / unitNodes.length;
   const sq = 60; // side of the lozenge before rotation; its diagonal is ~85px
   return (
@@ -225,7 +228,7 @@ function PathNode({ n, off, prev, next, cur, here, deco, onPress }: { n: NodeT; 
       {deco ? <PathDeco side={off < 0 ? 1 : -1} juji={here} color={uc} seed={n.ui} /> : null}
       <View style={{ width: 88, height: 88, transform: [{ translateX: off }] }}>
         {/* "Start" flag sits beside the stop, on the side with more room, so it never covers a unit heading. */}
-        {cur && <Animated.View style={[{ position: "absolute", top: 28, flexDirection: off > 0 ? "row-reverse" : "row", alignItems: "center", zIndex: 2 }, off > 0 ? { right: 88 + 12 } : { left: 88 + 12 }, tip]} pointerEvents="box-none">
+        {cur && <Animated.View style={[{ position: "absolute", top: 28, flexDirection: off > 0 ? "row-reverse" : "row", alignItems: "center", zIndex: 2 }, off > 0 ? { right: 88 + (board ? 20 : 12) } : { left: 88 + (board ? 20 : 12) }, tip]} pointerEvents="box-none">
           <View style={{ width: 10, height: 10, backgroundColor: th.ink, transform: [{ rotate: "45deg" }], [off > 0 ? "marginLeft" : "marginRight"]: -6 }} />
           {/* The flag is tappable too (people tap the word "Start"); hidden from screen readers, the stop itself is the button. */}
           <Pressable onPress={onPress} accessible={false} importantForAccessibility="no-hide-descendants" hitSlop={10}
@@ -233,13 +236,23 @@ function PathNode({ n, off, prev, next, cur, here, deco, onPress }: { n: NodeT; 
             <Text style={{ fontFamily: F.bodyHeavy, color: th.bg, fontSize: TS.sm }}>{t("start")}</Text>
           </Pressable>
         </Animated.View>}
-        {cur && <ProgressLozenge pct={unitPct} color={uc} />}
+        {cur && !board && !ring && <ProgressLozenge pct={unitPct} color={uc} />}
         <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !un, checked: dn }}
           style={{ width: 88, height: 88, alignItems: "center", justifyContent: "center" }}>
           {({ pressed }) => (<>
-            <View style={{ position: "absolute", top: 14 + 6, left: 14, width: sq, height: sq, borderRadius: 13, backgroundColor: lip, transform: [{ rotate: "45deg" }] }} />
-            <View style={{ position: "absolute", top: 14 + (pressed ? 5 : 0), left: 14, width: sq, height: sq, borderRadius: 13, backgroundColor: c, transform: [{ rotate: "45deg" }] }} />
-            <View style={{ marginTop: pressed ? 5 : 0 }}><Ic size={28} color={!un ? th.lockedDeep : "#fff"} /></View>
+            {/* word stops are lozenges, a topic is a wide woven board, the test is a round target */}
+            {board ? <>
+              <View style={{ position: "absolute", top: 16, left: -8, width: 104, height: 68, borderRadius: 17, borderTopLeftRadius: 6, backgroundColor: lip }} />
+              <View style={{ position: "absolute", top: 9 + (pressed ? 5 : 0), left: -8, width: 104, height: 68, borderRadius: 17, borderTopLeftRadius: 6, backgroundColor: c, borderWidth: 3, borderColor: un ? th.zer : th.line2, overflow: "hidden", justifyContent: "flex-end", padding: 5 }}><KilimRule color={un ? "rgba(255,255,255,0.75)" : th.line2} h={8} lines={false} seed={n.ui + n.k!} /></View>
+            </> : ring ? <>
+              <View style={{ position: "absolute", top: 8, left: 4, width: 80, height: 80, borderRadius: 40, backgroundColor: lip }} />
+              <View style={{ position: "absolute", top: 2 + (pressed ? 5 : 0), left: 4, width: 80, height: 80, borderRadius: 40, backgroundColor: c, borderWidth: 4, borderColor: un ? th.zer : th.line2 }} />
+            </> : <>
+              <View style={{ position: "absolute", top: 14 + 6, left: 14, width: sq, height: sq, borderRadius: 13, backgroundColor: lip, transform: [{ rotate: "45deg" }] }} />
+              <View style={{ position: "absolute", top: 14 + (pressed ? 5 : 0), left: 14, width: sq, height: sq, borderRadius: 13, backgroundColor: c, transform: [{ rotate: "45deg" }] }} />
+            </>}
+            <View style={{ marginTop: (pressed ? 5 : 0) - (board ? 12 : ring ? 4 : 0) }}><Ic size={board ? 30 : 28} color={!un ? th.lockedDeep : "#fff"} /></View>
+            {!un ? <View style={{ position: "absolute", right: board ? -10 : 8, bottom: board ? 2 : 8, width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: th.surface, borderWidth: 1.5, borderColor: th.line2 }}><Icon.lock size={13} color={th.lockedDeep} /></View> : null}
           </>)}
         </Pressable>
       </View>
