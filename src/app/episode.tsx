@@ -154,7 +154,7 @@ export default function EpisodeScreen() {
               return (
                 <Pressable key={i} onPress={() => tapLine(i)} onLayout={(ev) => { ys.current[i] = ev.nativeEvent.layout.y; }} accessibilityRole="button" accessibilityLabel={`${l.s}: ${main(l)}`}
                   style={({ pressed }) => ({ flexDirection: rtl ? "row-reverse" : "row", gap: 10, marginTop: first && i ? 6 : 0, opacity: pressed ? 0.8 : 1 })}>
-                  <View style={{ width: 40, alignItems: "center" }}>{first ? <Avatar name={l.s} size={40} /> : null}</View>
+                  <View style={{ width: 40, alignItems: "center" }}>{first ? <Avatar name={l.s} size={40} photo /> : null}</View>
                   <View style={{ flex: 1, gap: 4, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, borderTopLeftRadius: first && !rtl ? 6 : 18, borderTopRightRadius: first && rtl ? 6 : 18,
                     backgroundColor: on ? alpha(lc, 0.14) : th.surface, borderWidth: on ? 1.5 : 1, borderColor: on ? lc : th.line, boxShadow: on ? `0 4px 14px ${alpha(lc, 0.18)}` : "0 1px 3px rgba(30,25,20,0.05)" }}>
                     {first ? (

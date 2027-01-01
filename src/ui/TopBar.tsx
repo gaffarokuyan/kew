@@ -44,11 +44,10 @@ export function TopBar() {
     <View style={{ paddingTop: ins.top, backgroundColor: th.bg, zIndex: 10 }}>
       {/* Duolingo-style bar: course badge + three counters, evenly spaced so nothing overlaps on narrow phones. */}
       <View style={{ height: 58, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, maxWidth: 640, width: "100%", alignSelf: "center" }}>
-        {/* Language switcher: flag, name and a yellow arrow, so it reads as "tap to change" and not as a badge. */}
+        {/* Language switcher: the flag and a yellow arrow, so it reads as "tap to change" and not as a badge. */}
         <Pressable onPress={openCourse} accessibilityRole="button" accessibilityLabel={t("langAria", { l: cname })} accessibilityState={{ expanded: course }} hitSlop={6}
           style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 7, height: 44, flexShrink: 1, paddingLeft: 7, paddingRight: 5, marginRight: "auto", borderRadius: 13, borderTopLeftRadius: 4, borderWidth: 2, borderBottomWidth: pressed ? 2 : 4, marginTop: pressed ? 2 : 0, borderColor: th.zer, backgroundColor: th.surface })}>
-          <CourseFlag id={s.course} w={30} />
-          <Text numberOfLines={1} style={{ flexShrink: 1, fontFamily: F.bodyHeavy, fontSize: 15, color: th.ink }}>{cname}</Text>
+          <CourseFlag id={s.course} w={36} />
           <View style={{ width: 22, height: 22, borderRadius: 7, alignItems: "center", justifyContent: "center", backgroundColor: th.zer, transform: [{ rotate: course ? "180deg" : "0deg" }] }}><Icon.down size={14} color={th.ctaInk} /></View>
         </Pressable>
         <Stat onPress={() => setStreak(true)} label={t("streakAria", { n: s.streak })}><Icon.fire size={22} color={s.last === day() ? th.fire : th.faint} cold={s.last !== day()} />{num(s.streak, s.last === day() ? th.fire : th.muted)}</Stat>

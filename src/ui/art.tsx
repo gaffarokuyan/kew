@@ -7,6 +7,13 @@ import { jujiNodes, type JNode, type Mood } from "./jujiArt";
 import { useTheme } from "./theme";
 const AVESTA_FACE = require("../../assets/podcast/avesta-face.jpg");
 const DILAN_FACE = require("../../assets/podcast/dilan-face.jpg");
+/** Faces of the Kurdish podcast guests, cut from their own episode covers so a person always looks the same. */
+const FACES: Record<string, number> = {
+  Azad: require("../../assets/podcast/faces/azad.jpg"), Bapîr: require("../../assets/podcast/faces/bapir.jpg"), Berfîn: require("../../assets/podcast/faces/berfin.jpg"),
+  Bijîşk: require("../../assets/podcast/faces/bijisk.jpg"), Dapîr: require("../../assets/podcast/faces/dapir.jpg"), Dayik: require("../../assets/podcast/faces/dayik.jpg"),
+  Firoşkar: require("../../assets/podcast/faces/firoskar.jpg"), Hêvî: require("../../assets/podcast/faces/hevi.jpg"), Nazdar: require("../../assets/podcast/faces/nazdar.jpg"),
+  Rojda: require("../../assets/podcast/faces/rojda.jpg"), Serhed: require("../../assets/podcast/faces/serhed.jpg"), Şêrko: require("../../assets/podcast/faces/serko.jpg"),
+};
 
 export function Sun({ size = 34, color }: { size?: number; color?: string }) {
   const th = useTheme(); const rays = 21, r1 = 28, r2 = 47; const pts: string[] = [];
@@ -91,7 +98,10 @@ export function Chest({ size = 80, open = false, lock = false }: { size?: number
   );
 }
 
-export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
+/** `photo`: podcast screens show the guest's face; stories keep the drawn characters. */
+export function Avatar({ name, size = 40, photo }: { name: string; size?: number; photo?: boolean }) {
+  const face = photo ? FACES[name.normalize("NFC")] : undefined;
+  if (face) return <Image source={face} accessibilityIgnoresInvertColors style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#CFE8F7" }} />;
   if (name === "Dilan") return <Image source={DILAN_FACE} accessibilityIgnoresInvertColors style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#CFE8F7" }} />;
   if (name === "Avesta") return <Image source={AVESTA_FACE} accessibilityIgnoresInvertColors style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#CFE8F7" }} />;
   if (name === "Quling") return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#F9D48A", alignItems: "center", justifyContent: "center", overflow: "hidden" }}><Juji size={size} head /></View>;
