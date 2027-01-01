@@ -41,6 +41,9 @@ export const isForeign = (id: CourseId = courseId()) => !!FOREIGN[id];
 export const COURSES = ALL_COURSES.filter((c) => (DATA[c.id]?.SECTIONS?.length ?? 0) > 0);
 /** Courses that can be taught in the given interface language. */
 export const coursesFor = (lang: string | null) => COURSES.filter((c) => !c.base || c.base.includes(lang || "tr"));
+/** The switcher lists every course; one taught from another language says so after its name. */
+const TAUGHT: Record<string, string> = { en: " · taught in Turkish", de: " · auf Türkisch erklärt" };
+export const taughtNote = (c: { base?: string[] }, lang: string | null) => (c.base && !c.base.includes(lang || "tr") ? TAUGHT[lang || "tr"] ?? "" : "");
 let COURSE: CourseId = "kmr"; let SCRIPT: Script = "both";
 export const scriptOf = () => (COURSE === "ckb" ? SCRIPT : null);
 /** Soranî: Arabic-script text → Latin, and Latin → Arabic (for the active course only). */

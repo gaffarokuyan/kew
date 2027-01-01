@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { speak } from "@/lib/audio";
 import { LANGS, M, t, tArr } from "@/lib/i18n";
 import { type Lang, resetAll, setCkbScript, switchCourse, update, useS } from "@/lib/store";
-import { coursesFor, FOREIGN, isForeign, type CourseId, type Script } from "@/lib/course";
+import { COURSES, coursesFor, FOREIGN, isForeign, taughtNote, type CourseId, type Script } from "@/lib/course";
 import { BackupCard } from "@/ui/BackupCard";
 import { CourseRow } from "@/ui/CourseBadge";
 import { Icon } from "@/ui/icons";
@@ -50,8 +50,8 @@ export default function Settings() {
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: 6, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         <Card title={t("course")}>
           <View style={{ gap: 10 }}>
-            {coursesFor(s.lang).map((c) => (
-              <CourseRow key={c.id} id={c.id} name={c.name} sub={M(c.sub)} beta={c.beta ? t("courseBeta") : undefined} on={s.course === c.id}
+            {COURSES.map((c) => (
+              <CourseRow key={c.id} id={c.id} name={c.name} sub={M(c.sub) + taughtNote(c, s.lang)} beta={c.beta ? t("courseBeta") : undefined} on={s.course === c.id}
                 onPress={() => { if (c.id === "ckb" && !s.ckbScript) setCkbScript("both"); switchCourse(c.id as CourseId); }} />))}
           </View>
           {s.course === "zza" ? <Note>{t("courseNoteZza")}</Note> : null}

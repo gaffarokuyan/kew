@@ -5,7 +5,7 @@ import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { sfx } from "@/lib/audio";
 import { M, t, tArr } from "@/lib/i18n";
-import { COURSES, coursesFor, isForeign, type CourseId } from "@/lib/course";
+import { COURSES, isForeign, taughtNote, type CourseId } from "@/lib/course";
 import { ScriptOptions } from "@/ui/ScriptPicker";
 import { day, dayAdd, HEART_MS, MAXH, setCkbScript, switchCourse, update, useS } from "@/lib/store";
 import { Diamond } from "./art";
@@ -87,8 +87,8 @@ export function TopBar() {
         {scr ? <ScriptOptions onPick={(m) => { setCkbScript(m); if (s.course !== "ckb") switchCourse("ckb"); closeCourse(); }} /> : <>
         <Text style={{ fontFamily: F.display, fontSize: TS.xl, color: th.ink }}>{t("langPick")}</Text>
         <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.muted, marginTop: -8 }}>{t("langPickSub")}</Text>
-        {coursesFor(s.lang).map((c) => (
-          <CourseRow key={c.id} id={c.id} name={c.name} sub={M(c.sub)} beta={c.beta ? t("courseBeta") : undefined} on={s.course === c.id}
+        {COURSES.map((c) => (
+          <CourseRow key={c.id} id={c.id} name={c.name} sub={M(c.sub) + taughtNote(c, s.lang)} beta={c.beta ? t("courseBeta") : undefined} on={s.course === c.id}
             onPress={() => { sfx("tap"); if (c.id === "ckb" && !s.ckbScript) { setScr(true); return; } switchCourse(c.id as CourseId); setCourse(false); }} />))}
         {s.course === "zza" ? <Text style={{ fontFamily: F.italic, color: th.muted, fontSize: TS.sm }}>{t("courseNoteZza")}</Text> : null}
         {isForeign(s.course) ? <Text style={{ fontFamily: F.italic, color: th.muted, fontSize: TS.sm }}>{t("courseNoteForeign")}</Text> : null}
