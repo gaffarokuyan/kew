@@ -123,7 +123,7 @@ Test için Playwright kullanılabilir (localStorage `kew:v3` içine durum yazıp
 - **Aralık 2026, Rojda radyo programları (Dengê Rojê):** kmr-b2-03/04, kmr-c1-01/02/03 tek kişilik monolog. Metin `tools/podcast/kmr3.py`, ses `tools/podcast/rojda_pod.py` (ses `YfuUMLPNh4PiwLxNOlJZ`, eleven_v4, ckb, Arap harfi `kuar.py`, bütün metin TEK istek, with-timestamps ile satır başları; anahtar `~/.secrets/elevenlabs3`). `Level` tipi artık C1 içeriyor (İngilizce C1). Yeni bölüm eklemek: `tools/podcast/<kaynak>.py` → `dialog.py <id…>` → `add.py <kaynak>` (podcasts.json'a ekler, version'ı artırır). Özgün metinler, kelimeler ve 3 soruluk test.
 - **Kapaklar (Aralık 2026):** her bölümün kapağı var. Juji'nin konuklu bölümleri: `pod/quling2-<konuk>.jpg` (12 görsel, turna önden ve gagası ortada; önceki yan gagalı hâller `pod/quling-<konuk>.jpg`, Canva, 3D animasyon tarzı, Quling renkli stüdyo; kullanıcı isteğiyle görsellerde kirpi yerine maskot Quling var; eski kirpili hâlleri `pod/juji-<konuk>.jpg`), eşleme `tools/podcast/covers.py`. Rojda radyo: `pod/cover-rojda.jpg`. Liste kartı `SHOWS` (podcasts.tsx): Kürtçe "Bi Quling re" (`assets/podcast/quling-hero.jpg`), İngilizce "Avesta's Corner". Listede küçük resimler seviye renginde kalır (`photo={false}`).
 - **Konuk yüzleri (Ocak 2027):** `assets/podcast/faces/<konuk>.jpg`, kapak `quling2-<konuk>.jpg`'den kesildi; `Avatar photo` yalnız podcast ekranında (hikâyeler çizim kalır). Kotlin'e taşınmadı.
-- **Ses kuralı:** yalnız Dengê Rojê bölümleri Soranî kuralıyla (ckb + Arap harfi) okundu. 15 karşılıklı Kurmancî bölüm v4 ama Soranî kuralı değil (~8.500 karakter); 7 bölümün sesinde hâlâ "Juji" geçiyor. Kredi gelince birlikte yeniden okutulacak.
+- **Ses kuralı (1 Ocak 2027):** bütün Kurmancî podcast'ler Soranî kuralıyla (eleven_v4, ckb, Arap harfi). 15 karşılıklı bölüm + ckb-a1-01/b1-01 `tools/podcast/dialog_ckb.py` ile TEK istekte (text-to-dialogue) yeniden okutuldu; sesler o dosyada (Quling her bölümde Gökçe Deniz; Azad, Serhed, Hêvî yeni kütüphane sesleri, eskileri artık yok; bu iki Soranî bölümde Rojda = Ülgen). Dosyalar gh-pages `pod/v2/`, `podcasts.json` v28. Canlıdaki kök `podcasts.json` v27'de ve eski sesler `pod/`'da duruyor: kullanıcı onaylayınca v28'i köke koy.
 - Metinler: `tools/podcast/kmr.py`, `tools/podcast/ckb.py` (+ `ckb_lat.txt`: Mazdek ile Latin'e çevrilmiş satırlar).
 - Sesler gh-pages'te: `https://gaffarokuyan.github.io/kew/pod/<id>.mp3`. Uygulama sesi internetten çeker,
   bu yüzden yeni ses / bölüm için APK gerekmez; `podcasts.json` içindeki `version` artırılmalı.
@@ -221,7 +221,6 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 ## 8. Açık işler
 
 - Ders seslerinin Ülgen ile yeniden üretimi (§5) — bitince web'i güncelle, APK için kullanıcının "go"sunu bekle.
-- **"Juji" diyen podcast kayıtları:** metin Quling oldu ama ses eski. Yeniden okutulacak: kmr-a1-01 (2 satır), kmr-a1-04, kmr-a1-05, kmr-a2-05, kmr-b1-01, ckb-a1-01 (2), ckb-b1-01 (2). ElevenLabs anahtarı gerekir.
 - Podcast'te şüpheli satırlar (kullanıcı dinleyip bildirecek).
 - Zazakî ve Soranî içeriğin anadili konuşan biri tarafından gözden geçirilmesi.
 - Soranî / Zazakî ders sesleri (Zazakî için TTS yok).
