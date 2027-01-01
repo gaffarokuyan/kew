@@ -30,7 +30,7 @@ export function Sky() {
     x.value = -120; x.value = withDelay(2500, withRepeat(withSequence(withTiming(width + 40, { duration: 16000, easing: Easing.linear }), withTiming(width + 41, { duration: 14000 }), withTiming(-120, { duration: 0 })), -1));
   }, [x, width, still]);
   const fly = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }, { translateY: -x.value * 0.12 }] }));
-  const a = th.hillA, b = th.hillB, snow = th.snow;
+  const a = th.dark ? "#28356D" : "#BBDCF1", b = th.dark ? "#24306A" : "#C5E2F4", snow = th.dark ? "#3D4D8B" : "#EAF5FC";
   const bird = th.dark ? "#8C9BCB" : "#6F8FB5";
   return (
     <View pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, overflow: "hidden" }}>

@@ -211,8 +211,8 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 - Türkçe anlatım sesi `assets/konu/` (Kurdish TTS `global_1`). İngilizce yalnız uygulamanın kendi kayıtları.
 - Test: `node tools/gram/test.mjs`. Kotlin'e taşınmadı; kullanıcı "go" deyince.
 - Deneme sürümü: app.json baseUrl geçici `/kew/deneme`, `EXPO_PUBLIC_DENEME=1`, çıktı gh-pages `deneme/`. Kendi ilerleme kopyasını kullanır (`kew:deneme`). Bağlantı: `/kew/deneme/?unite=en_past`.
-- Anlatım ortada durup tahmin sorar (`past.js` içindeki `ask` adımları); yazma alıştırmaları sohbet balonlarıyla (`Bubble`, `Mine`). Pratik'te bugünün bütün işi tek kartta. Yolda konu = geniş tahta, test = yuvarlak; kilitli durak kendi simgesini gösterir.
-- Renk denemesi: `theme.ts` PALETTES (gok = şimdiki, kar, kilim); yalnız deneme sürümünde `?renk=kar`. Kullanıcı seçince `light` ona göre değişecek.
+- Anlatım ortada durup tahmin sorar (`past.js` içindeki `ask` adımları).
+- **Renk paletini ve ekran tasarımını değiştirme** (kullanıcı, 1 Ocak 2027: yeni palet, sohbet balonu ve durak biçimi denemeleri geri alındı).
 - Dil seçici üst barda bayraklı (`src/ui/Flags.tsx`); Kurmancî, Soranî ve Kirmanckî aynı bayrağı KU/SO/KI etiketiyle paylaşır.
 
 ## 8. Açık işler

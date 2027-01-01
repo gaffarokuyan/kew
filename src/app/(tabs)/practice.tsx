@@ -7,13 +7,13 @@ import { M, t } from "@/lib/i18n";
 import { day, dayAdd, dueScore, learned, update, useS, wordStrength } from "@/lib/store";
 import { courseId, UNITS } from "@/lib/course";
 import { dailyPlan } from "@/lib/exercises";
-import { dueRules, ruleName, test14Due } from "@/lib/gram";
+import { dueRules, ruleEx, ruleName, test14Due } from "@/lib/gram";
 import { weekCard } from "@/lib/culture";
 import { myRank, TIERS } from "@/lib/league";
 import { gameWords, openChest, roles, todayChal } from "@/lib/fun";
 import { Juji } from "@/ui/art";
 import { Icon } from "@/ui/icons";
-import { KilimRule } from "@/ui/art";
+import { Diamond, KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Btn, confetti, H2, Meter, PageHead, toast } from "@/ui/kit";
 import { F, shade, TS, useTheme } from "@/ui/theme";
@@ -85,14 +85,7 @@ export default function Practice() {
       ...(courseId() === "ckb" ? [{ k: "alpha", c: th.sor, ic: <Icon.abc size={24} />, ti: t("alphaTitle"), su: t("alphaSub"), to: "/alpha" } as Mode] : []),
     ] as Mode[] }]),
   ];
-  /* Today's list, in the order the button walks through it. Due rules are practised inside the daily review; if it is done already, they get their own round. */
-  const rulesDue = dueRules(s), late = test14Due(s), tests = s.gram?.tests ?? [], lateToday = courseId() === "eng" && tests.some((x) => x.late && x.d === day());
-  const today: { k: string; ti: string; su?: string; done: boolean; go: string }[] = [
-    ...(late || lateToday ? [{ k: "test", ti: t("todayTest"), done: !late, go: "gtest" }] : []),
-    ...(plan ? [{ k: "words", ti: revDone ? t("todayWordsDone") : t("todayWords", { n: plan.fresh.length + plan.old.length }), done: revDone, go: "daily" }] : []),
-    ...(rulesDue.length ? [{ k: "rules", ti: t("todayRules", { n: rulesDue.length }), su: rulesDue.slice(0, 2).map(ruleName).join(", "), done: false, go: plan && !revDone ? "daily" : "rules" }] : []),
-  ];
-  const next = today.find((x) => !x.done), mins = (late ? 3 : 0) + (plan && !revDone ? 3 : 0) + (rulesDue.length ? 2 : 0);
+  const rulesDue = dueRules(s), late = test14Due(s);
   const canSay = courseId() === "kmr" && s.set.voice && s.set.speak;
   const go = (m: Mode) => { sfx("tap"); buzz("tap"); router.push(m.to); };
   const card = { borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 1.5, borderBottomWidth: 4, borderColor: th.line2, backgroundColor: th.surface } as const;
@@ -100,25 +93,35 @@ export default function Practice() {
     <ScrollView style={{ backgroundColor: th.bg }} contentContainerStyle={{ padding: 18, paddingBottom: 32, gap: 22, maxWidth: 560, width: "100%", alignSelf: "center" }}>
       <PageHead title={t("practice")} lead={t("practiceLead")} />
 
-      {/* Everything that is due today sits in one card with one button; the app decides the order. */}
-      {today.length ? (
-        <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderBottomWidth: 5, borderColor: next ? th.zer : th.kesk, backgroundColor: next ? th.surface : th.keskSoft, padding: 16, gap: 14 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl, lineHeight: 32, color: th.ink }}>{t(next ? "todayTitle" : "todayDone")}</Text>
-              <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 20, color: next ? th.muted : th.ink }}>{next ? t("todaySub", { n: mins }) : t("todayDoneSub")}</Text>
+      {/* Today's review: the one thing worth doing here every day, so it comes first. */}
+      {plan ? (
+        <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderColor: revDone ? th.kesk : th.zer, backgroundColor: revDone ? th.keskSoft : th.surface, padding: 16, gap: 14 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+            <View style={{ width: 58, height: 58, alignItems: "center", justifyContent: "center" }}>
+              <View style={{ position: "absolute", width: 42, height: 42, borderRadius: 11, transform: [{ rotate: "45deg" }], backgroundColor: revDone ? th.kesk : th.zer }} />
+              <View style={{ zIndex: 1 }}>{revDone ? <Icon.check size={24} color="#fff" /> : <Icon.redo size={26} color={th.ctaInk} />}</View>
+            </View>
+            <View style={{ flex: 1, gap: 3 }}>
+              <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 29, color: th.ink }}>{t("revTitle")}</Text>
+              <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, lineHeight: 20, color: revDone ? th.ink : th.muted }}>{revDone ? t("revDone") : t(plan.sents.length ? "revSub" : "revSubW", { w: plan.fresh.length + plan.old.length, s: plan.sents.length })}</Text>
               {revDays > 1 ? <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.fire }}>{t("revStreak", { n: revDays })}</Text> : null}
             </View>
-            <Juji size={76} mood={next ? "idle" : "excited"} />
           </View>
-          <View style={{ gap: 9 }}>
-            {today.map((x) => (
-              <View key={x.k} style={{ flexDirection: "row", alignItems: "center", gap: 11 }} accessible accessibilityLabel={`${x.ti}${x.done ? " ✓" : ""}`}>
-                <View style={{ width: 28, height: 28, alignItems: "center", justifyContent: "center" }}><View style={{ position: "absolute", width: 20, height: 20, borderRadius: 5, transform: [{ rotate: "45deg" }], backgroundColor: x.done ? th.kesk : x === next ? th.zer : th.surface2 }} />{x.done ? <Icon.check size={14} /> : null}</View>
-                <Text style={{ flex: 1, fontFamily: F.bodyHeavy, fontSize: TS.md, color: x.done ? th.muted : th.ink }}>{x.ti}{x.su ? <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.muted }}>{"  "}{x.su}</Text> : null}</Text>
-              </View>))}
-          </View>
-          <Btn title={t(next ? (today.some((x) => x.done) ? "contOn" : "start") : "revAgain")} kind={next ? "primary" : "ghost"} onPress={() => router.push(drill((next ?? today[today.length - 1]).go))} />
+          <Btn title={t(revDone ? "revAgain" : "revStart")} kind={revDone ? "ghost" : "primary"} onPress={() => router.push(drill("daily"))} />
+        </View>) : null}
+
+      {late ? (
+        <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderColor: th.zer, backgroundColor: th.zerSoft, padding: 16, gap: 12 }}>
+          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl - 2, color: th.ink }}>{t("test14")}</Text>
+          <Text style={{ fontFamily: F.bodySemi, fontSize: TS.sm, color: th.ink }}>{t("test14Sub")}</Text>
+          <Btn title={t("startTest")} onPress={() => router.push(drill("gtest"))} />
+        </View>) : null}
+      {/* Grammar rules that come back today: each one with a sentence the learner has not seen. */}
+      {rulesDue.length ? (
+        <View style={{ borderRadius: 18, borderTopLeftRadius: 4, borderWidth: 2, borderColor: th.turq, backgroundColor: th.surface, padding: 16, gap: 12 }}>
+          <Text accessibilityRole="header" style={{ fontFamily: F.display, fontSize: TS.xl - 2, lineHeight: 29, color: th.ink }}>{t("rulesDue", { n: rulesDue.length })}</Text>
+          <View style={{ gap: 7 }}>{rulesDue.slice(0, 3).map((k) => <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: 9 }}><Diamond size={9} color={th.turq} /><Text numberOfLines={1} style={{ flex: 1, fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.ink }}>{ruleName(k)}  <Text style={{ fontFamily: F.serif, fontSize: TS.md, color: th.muted }}>{ruleEx(k)}</Text></Text></View>)}</View>
+          <Btn title={t("rulesGo")} kind="sky" onPress={() => router.push(drill("rules"))} />
         </View>) : null}
 
       {/* Today's challenge: one game a day, a chest when it is done. */}
@@ -133,7 +136,7 @@ export default function Practice() {
         </View>
         {chalClaimed ? <Text style={{ fontFamily: F.bodySemi, color: th.muted, textAlign: "center" }}>{t("chalDone")}</Text>
           : chalDone ? <Btn title={t("chalOpen")} kind="gold" icon={<Icon.gift size={20} color="#2E1F00" />} onPress={claimChest} />
-          : <Btn title={t("chalPlay")} kind={next ? "ghost" : "primary"} onPress={goChal} disabled={chal.k !== "role" && gw < 6} />}
+          : <Btn title={t("chalPlay")} kind={plan && !revDone ? "sky" : "primary"} onPress={goChal} disabled={chal.k !== "role" && gw < 6} />}
       </View>
 
       {/* Today: the daily goal and the quests in one place. */}

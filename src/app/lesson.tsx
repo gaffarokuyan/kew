@@ -217,7 +217,7 @@ function Lesson({ params }: { params: LP }) {
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }} accessible accessibilityLabel={inf ? "∞" : t("heartsAria", { n: heartLabel })}><Icon.heart size={22} color={inf ? th.sky : th.sor} /><Text style={{ fontFamily: F.bodyHeavy, fontSize: 17, color: inf ? th.skyDeep : th.sorDeep }}>{heartLabel}</Text></View>
         </View>
         <ScrollView contentContainerStyle={{ padding: 18, gap: 18, flexGrow: 1, maxWidth: 560, width: "100%", alignSelf: "center" }} keyboardShouldPersistTaps="handled">
-          <Animated.View key={step} entering={SlideInRight.duration(260).easing(Easing.out(Easing.cubic))} style={e.t === "new" || e.t === "tip" ? { gap: 18, flexGrow: 1, justifyContent: "center", paddingBottom: 30 } : e.t === "gr" ? { flexGrow: 1 } : { gap: 18 }}>
+          <Animated.View key={step} entering={SlideInRight.duration(260).easing(Easing.out(Easing.cubic))} style={e.t === "new" || e.t === "tip" ? { gap: 18, flexGrow: 1, justifyContent: "center", paddingBottom: 30 } : { gap: 18 }}>
             <Exercise e={e} locked={locked} setAnswer={setAnswer} judge={judge} verdict={verdict} lose={loseLife} skip={skipSpeak} hint={hint} submit={submit} />
           </Animated.View>
         </ScrollView>
