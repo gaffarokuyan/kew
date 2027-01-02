@@ -9,10 +9,11 @@ import { M, t } from "@/lib/i18n";
 import { episodesFor, fmt, hostOf, loadPods, titleOf, usePodsVersion, type Episode } from "@/lib/podcast";
 import { localAudio } from "@/lib/offline";
 import { update, useStore } from "@/lib/store";
+import { podHalf } from "@/lib/today";
 import { KilimRule } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
-import { H2, ScreenHead } from "@/ui/kit";
+import { H2, Meter, ScreenHead } from "@/ui/kit";
 import { PodCover } from "@/ui/PodCover";
 import { F, levelCol, shade, TS, useTheme } from "@/ui/theme";
 
@@ -31,6 +32,7 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
   const th = useTheme();
   usePodsVersion();
   const course = useStore((s) => s.course); const pods = useStore((s) => s.pods); const picked = useStore((s) => s.podLvl?.[s.course]);
+  useStore((s) => s.podAt); const half = podHalf();
   useEffect(() => { loadPods(); }, []);
   const eps = episodesFor(course); const sc = course === "ckb" ? scriptOf() : null;
   const groups = eps.reduce<Record<string, Episode[]>>((g, e) => { (g[e.lvl] ||= []).push(e); return g; }, {});
@@ -57,6 +59,21 @@ export function PodcastShelf({ tab = false }: { tab?: boolean }) {
           </View>
         </View>
         {!eps.length ? <Text style={{ fontFamily: F.italic, fontSize: TS.md, color: th.muted, textAlign: "center", paddingVertical: 30 }}>{t("podEmpty")}</Text> : null}
+        {half ? (
+          <Pressable onPress={() => { sfx("tap"); buzz("tap"); router.push({ pathname: "/episode", params: { id: half.e.id } }); }} accessibilityRole="button"
+            accessibilityLabel={`${t("contOn")}: ${titleOf(half.e, sc)}. ${t("podLeft", { n: fmt(half.d - half.s) })}`}
+            style={({ pressed }) => ({ flexDirection: "row", gap: 14, alignItems: "center", padding: 12, borderRadius: 20, borderWidth: 1.5, borderColor: th.zer, backgroundColor: th.surface, opacity: pressed ? 0.88 : 1 })}>
+            <PodCover e={half.e} w={64} h={64} r={14} />
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text numberOfLines={1} style={{ fontFamily: F.bodyHeavy, fontSize: 12, color: th.muted }}>{t("contOn")} · {half.e.lvl} · {t("podEp", { n: half.e.n })}</Text>
+              <Text numberOfLines={1} style={{ fontFamily: F.serif, fontSize: TS.lg, lineHeight: 24, color: th.ink }}>{titleOf(half.e, sc)}</Text>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+                <View style={{ flex: 1 }}><Meter pct={(half.s / half.d) * 100} h={6} /></View>
+                <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted }}>{t("podLeft", { n: fmt(half.d - half.s) })}</Text>
+              </View>
+            </View>
+            <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: th.zer }}><Icon.play size={18} color={th.ctaInk} /></View>
+          </Pressable>) : null}
         {levels.length ? (
           <View accessibilityRole="tablist" style={{ flexDirection: "row", gap: 6 }}>
             {levels.map((l) => {

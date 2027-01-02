@@ -249,3 +249,9 @@ Kullanıcının isteğiyle uygulamanın tamamı Kotlin'le de yazıldı. React Na
 - **Gerçek telefonda henüz denenmedi:** mikrofonla konuşma, bildirim, paylaşma, podcast çalma/indirme, eski uygulamadan ilerleme aktarma.
 - «Günün tekrarı», kelime kaydetme ve «Cümle cümle» iki uygulamada da var: `data/MyWords.kt`, `Gen.daily/plan`, `Pod` (LineMode). Durum alanları `mine` ve `rev` ortak; birine alan eklersen diğerine de ekle. Podcast'teki sahte çalar (ShadowMediaPlayer) sona yakınken seek+start yapılınca hemen biter; bu yalnızca testte olur.
 - Henüz taşınmayan: Juji Plus ekranı (zaten kapalı).
+
+## 7c. Bugün satırı, kaldığın yer, durak simgeleri (2 Ocak 2027, deneme)
+
+- `src/ui/TodayRow.tsx` + `src/lib/today.ts`: Öğren'de ünite başlığının altında Ders / Tekrar / Podcast; yapılan yeşil tik olur. Tekrar, 4 kelimeden sonra görünür.
+- Podcast kaldığı yerden açılır: `s.podAt` (id → saniye, süre, zaman); Podcast rafında «Devam et» kartı. Bölüm bitince silinir. Kotlin'de yok.
+- Kilitli duraklarda kilit yerine durağın kendi simgesi (gri).

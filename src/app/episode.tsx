@@ -1,6 +1,6 @@
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View, type GestureResponderEvent, type TextStyle } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -13,6 +13,7 @@ import { canOffline, download, localAudio } from "@/lib/offline";
 import { plusAllows, requirePlus } from "@/lib/plus";
 import { chunks, epWords, asKnown, inList, saveWord, type Chunk, type Known } from "@/lib/mywords";
 import { addXP, getS, update, useS } from "@/lib/store";
+import { markPod, podStart } from "@/lib/today";
 import { Avatar } from "@/ui/art";
 import { buzz } from "@/ui/haptics";
 import { Icon } from "@/ui/icons";
@@ -58,8 +59,23 @@ export default function EpisodeScreen() {
   const lines = useLines(e, player, st.playing, st.duration || e?.dur || 0, speed); const busy = st.playing || !!lines.gap;
   const [barW, setBarW] = useState(1); const [drag, setDrag] = useState<number | null>(null);
 
+  // Pick up where the learner left off, and keep the place while listening and on the way out.
+  const pos = useRef({ s: 0, d: 0, saved: 0, ready: false }); const [from0] = useState(() => (e ? podStart(e.id) : 0)); const [began, setBegan] = useState(false);
+  /** The learner chose a place: do not jump to the saved one any more. */
+  const begin = useCallback(() => { pos.current.ready = true; setBegan(true); }, []);
+  useEffect(() => {
+    const p = pos.current; if (!e || !st.isLoaded || !st.duration) return;
+    if (!p.ready) { p.ready = true; if (from0 && from0 < st.duration) { player.seekTo(from0); p.saved = from0; } return; }
+    if (!st.playing) return;
+    p.s = st.currentTime; p.d = st.duration;
+    if (Math.abs(p.s - p.saved) >= 5) { p.saved = p.s; markPod(e.id, p.s, p.d); }
+  }, [e, st.isLoaded, st.duration, st.currentTime, st.playing, player, from0]);
+  /** Before the first play the player may not report its place yet: show where it will start. */
+  const at0 = st.currentTime || (st.playing || began ? 0 : from0), total = st.duration || e?.dur || 0;
+  useEffect(() => () => { const p = pos.current; if (e && p.d) markPod(e.id, p.s, p.d); }, [e?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- once, when the screen closes
+
   const quiz = useMemo(() => (e?.quiz ?? []).map((q) => ({ q: q.q, opts: shuffle(q.o.map((o, i) => ({ o, ok: i === q.a }))) })), [e]);
-  const cur = e?.audio ? lineAt(e, st.currentTime) : -1;
+  const cur = e?.audio ? lineAt(e, at0) : -1;
   useEffect(() => { if (cur >= 0 && st.playing && ys.current[cur] != null) scroll.current?.scrollTo({ y: Math.max(0, linesY.current + ys.current[cur] - 160), animated: true }); }, [cur, st.playing]);
 
   const scr = e?.course === "ckb" ? scriptOf() : null;
@@ -72,7 +88,7 @@ export default function EpisodeScreen() {
   const rtl = /[\u0600-\u06FF]/.test(main(e.lines[0]));
   const lc = levelCol(e.lvl, th);
   const solo = e.lines.every((l) => l.s === e.lines[0].s);
-  const pct = drag != null ? drag : st.duration ? Math.min(1, st.currentTime / st.duration) : 0;
+  const pct = drag != null ? drag : total ? Math.min(1, at0 / total) : 0;
   const save = async () => {
     if (dl === "busy" || dl === "yes") return;
     if (!plusAllows()) { requirePlus(() => {}); return; } // offline download is a Plus feature once Plus is on
@@ -80,15 +96,15 @@ export default function EpisodeScreen() {
   };
   const close = () => { lines.stop(); try { player.pause(); } catch {} stopVoice(); router.back(); };
   /** Plays from a line: only that line in line-by-line mode. */
-  const from = (i: number) => { if (lines.mode !== "off") return lines.play(i); player.seekTo(e.lines[i].at!); if (!st.playing) player.play(); };
+  const from = (i: number) => { begin(); if (lines.mode !== "off") return lines.play(i); player.seekTo(e.lines[i].at!); if (!st.playing) player.play(); };
   const step = (d: number) => from(Math.max(0, Math.min(e.lines.length - 1, (lines.mode === "off" ? cur : lines.at()) + d)));
   const setMode = (m: LineMode) => {
-    sfx("tap"); buzz("select"); lines.stop();
+    sfx("tap"); buzz("select"); lines.stop(); begin();
     if (lines.mode === "off") lines.moveTo(Math.max(0, cur));
     lines.setMode(m); if (m !== "off") lines.play(lines.at());
   };
-  const jump = (sec: number) => { if (lines.mode !== "off") { const i = Math.max(0, lineAt(e, sec)); if (busy) lines.play(i); else { lines.moveTo(i); player.seekTo(sec); } } else player.seekTo(sec); };
-  const toggle = () => { if (busy) { lines.stop(); player.pause(); } else if (lines.mode !== "off") lines.play(lines.at()); else { if (st.didJustFinish || (st.duration && st.currentTime >= st.duration - 0.3)) player.seekTo(0); player.play(); } };
+  const jump = (sec: number) => { begin(); if (lines.mode !== "off") { const i = Math.max(0, lineAt(e, sec)); if (busy) lines.play(i); else { lines.moveTo(i); player.seekTo(sec); } } else player.seekTo(sec); };
+  const toggle = () => { if (busy) { lines.stop(); player.pause(); } else if (lines.mode !== "off") lines.play(lines.at()); else { if (st.didJustFinish || (st.duration && st.currentTime >= st.duration - 0.3)) player.seekTo(0); else if (!pos.current.ready && from0) player.seekTo(from0); begin(); player.play(); } };
   const seek = (d: number) => player.seekTo(Math.max(0, Math.min((st.duration || 0) - 0.2, st.currentTime + d)));
   const setRate = (r: number) => { setSpeed(r); try { player.setPlaybackRate(r, "high"); } catch {} };
   const tapLine = (i: number) => {
@@ -99,6 +115,7 @@ export default function EpisodeScreen() {
   };
   const finish = (pr = 0, pn = 0) => {
     const first = !getS().pods[e.id];
+    pos.current.d = 0; markPod(e.id, 0, 0);
     update((s) => { s.pods = { ...s.pods, [e.id]: Date.now() }; });
     setPuz([pr, pn]);
     const xp = (first ? 10 + right * 2 : 3 + right) + pr * 2; setGained(xp); addXP(xp); sfx("win"); buzz("win"); confetti(); setPhase("done");
@@ -238,7 +255,7 @@ export default function EpisodeScreen() {
                 onResponderGrant={(ev: GestureResponderEvent) => setDrag(Math.min(1, Math.max(0, ev.nativeEvent.locationX / barW)))}
                 onResponderMove={(ev: GestureResponderEvent) => setDrag(Math.min(1, Math.max(0, ev.nativeEvent.locationX / barW)))}
                 onResponderRelease={() => { if (drag != null && st.duration) jump(drag * st.duration); setDrag(null); }}
-                accessibilityRole="adjustable" accessibilityLabel={`${fmt(st.currentTime)} / ${fmt(st.duration || e.dur || 0)}`}
+                accessibilityRole="adjustable" accessibilityLabel={`${fmt(at0)} / ${fmt(st.duration || e.dur || 0)}`}
                 accessibilityActions={[{ name: "increment" }, { name: "decrement" }]} onAccessibilityAction={(ev) => seek(ev.nativeEvent.actionName === "increment" ? 10 : -10)}
                 style={{ height: 22, justifyContent: "center" }}>
                 <View pointerEvents="none" style={{ height: 6, borderRadius: 3, backgroundColor: th.line }}>
@@ -247,15 +264,15 @@ export default function EpisodeScreen() {
                 <View pointerEvents="none" style={{ position: "absolute", left: Math.max(0, pct * barW - 8), width: 16, height: 16, borderRadius: 8, backgroundColor: lc, borderWidth: 3, borderColor: th.surface, boxShadow: "0 1px 4px rgba(0,0,0,0.25)" }} />
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-                <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted, fontVariant: ["tabular-nums"] }}>{fmt(drag != null ? drag * (st.duration || 0) : st.currentTime)}</Text>
-                <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted, fontVariant: ["tabular-nums"] }}>-{fmt(Math.max(0, (st.duration || e.dur || 0) - st.currentTime))}</Text>
+                <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted, fontVariant: ["tabular-nums"] }}>{fmt(drag != null ? drag * (st.duration || 0) : at0)}</Text>
+                <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: th.muted, fontVariant: ["tabular-nums"] }}>-{fmt(Math.max(0, total - at0))}</Text>
               </View>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
                 <Pressable onPress={() => setRate(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} accessibilityRole="button" accessibilityLabel={`${t("podSpeed")} ${speed}x`}
                   style={({ pressed }) => ({ width: 64, height: 44, borderRadius: 22, borderWidth: 1.5, borderColor: th.line2, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
                   <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.sm, color: th.ink, fontVariant: ["tabular-nums"] }}>{speed}x</Text>
                 </Pressable>
-                <View style={{ flexDirection: "row", alignItems: "center", gap: 18 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: barW > 1 && barW < 330 ? 2 : 18 }}>
                   <Pressable onPress={() => (lines.mode === "off" ? seek(-10) : step(-1))} accessibilityRole="button" accessibilityLabel={t(lines.mode === "off" ? "podBack" : "podPrevL")} style={({ pressed }) => ({ width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? th.surface2 : "transparent" })}>{lines.mode === "off" ? <Icon.back10 size={28} color={th.ink} /> : <View style={{ transform: [{ scaleX: -1 }] }}><Icon.next size={28} color={th.ink} /></View>}</Pressable>
                   <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel={busy ? t("podPause") : t("podPlay")}
                     style={({ pressed }) => ({ width: 68, height: 68, borderRadius: 34, backgroundColor: lc, alignItems: "center", justifyContent: "center", boxShadow: `0 8px 20px ${alpha(lc, 0.45)}`, transform: [{ scale: pressed ? 0.94 : 1 }] })}>

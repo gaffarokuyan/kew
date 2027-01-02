@@ -35,6 +35,8 @@ export type State = {
   ckbScript: Script | null;
   /** Podcast episodes finished: id -> time. Ids carry the course, so this is shared across courses. */
   pods: Record<string, number>;
+  /** Where an unfinished podcast episode was left: id -> second, length, time. */
+  podAt?: Record<string, { s: number; d: number; t: number }>;
   /** Podcast level the learner last picked (A1, A2, ...), per course. */
   podLvl: Record<string, string>;
   /** Culture cards read: id -> time */

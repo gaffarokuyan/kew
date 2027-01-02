@@ -16,6 +16,7 @@ import { WovenNow } from "@/ui/Kilim";
 import { Btn, confetti, Sheet, Spk, toast } from "@/ui/kit";
 import { TipTile, TopicCard } from "@/ui/Gram";
 import { OpenBook } from "@/ui/OpenBook";
+import { TodayRow } from "@/ui/TodayRow";
 import { Sky } from "@/ui/Sky";
 import { alpha, F, levelCol, shade, TS, ucol, useTheme } from "@/ui/theme";
 
@@ -25,7 +26,7 @@ type Row =
 /* Fixed row heights let the list jump straight to the current lesson. */
 const H = { lvl: 172, sec: 96, unit: 72, node: 108, end: 250 } as const;
 const OFFS = [0, -50, -76, -50, 0, 50, 76, 50];
-const BANNER = 84;
+const BANNER = 84, TODAY = 44;
 
 function buildRows(): Row[] {
   const rows: Row[] = []; let k = 0;
@@ -73,7 +74,7 @@ export default function Learn() {
     if (i < 0) return;
     // Rest with the current unit's first stop just under the banner, so the banner names the unit you are in; deeper stops sit mid-screen.
     const ui = ROWS.findIndex((r) => r.k === "unit" && r.u.id === target?.unit); const top = ui > 2 ? OFFSETS[ui].offset + 62 : 0;
-    setTimeout(() => list.current?.scrollToOffset({ offset: Math.max(top, OFFSETS[i].offset - 300), animated: false }), 30);
+    setTimeout(() => list.current?.scrollToOffset({ offset: Math.max(top, OFFSETS[i].offset - 300 + TODAY), animated: false }), 30);
   }, [s.course])); // eslint-disable-line react-hooks/exhaustive-deps -- switching the language jumps to that course's current stop
 
   const openNode = (n: NodeT) => {
@@ -148,7 +149,7 @@ export default function Learn() {
       <FlatList ref={list} data={rows()} renderItem={render} keyExtractor={(r, i) => r.k + i} extraData={s}
         getItemLayout={(_, i) => ({ ...OFFSETS[i], index: i })}
         onScroll={(e) => { const id = unitAt(e.nativeEvent.contentOffset.y); if (id !== topUnit) setTopUnit(id); }} scrollEventThrottle={64}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: BANNER + 14, paddingBottom: 30, maxWidth: 560, width: "100%", alignSelf: "center" }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: BANNER + TODAY + 10, paddingBottom: 30, maxWidth: 560, width: "100%", alignSelf: "center" }}
         initialNumToRender={20} windowSize={9} />
       {/* sticky unit banner, as in the reference apps: always shows the unit under the reader's thumb */}
       <View style={{ position: "absolute", top: 0, paddingTop: 8, left: 0, right: 0, backgroundColor: th.bg, paddingHorizontal: 16, maxWidth: 560, width: "100%", alignSelf: "center" }}>
@@ -167,6 +168,7 @@ export default function Learn() {
             {bJump ? <><Icon.jump size={24} /><Text numberOfLines={1} maxFontSizeMultiplier={1.1} style={{ color: "#fff", fontFamily: F.bodyHeavy, fontSize: 12, marginTop: 3 }}>{t("jump")}</Text></> : <OpenBook ink={bCol} />}
           </Pressable>
         </View>
+        <TodayRow onLesson={() => { const n = firstOpen(); if (n) openNode(n); else router.push({ pathname: "/lesson", params: { practice: "weak" } }); }} />
       </View>
       <NodeSheets sheet={sheet} close={() => setSheet(null)} />
     </View>
@@ -222,7 +224,8 @@ function PathNode({ n, off, prev, next, cur, here, deco, onPress }: { n: NodeT; 
   const uc = ucol(u.col, th);
   const c = dn ? th.zer : un ? uc : th.locked;
   const lip = dn ? shade(th.zer, 0.72) : un ? shade(uc, 0.66) : th.line2;
-  const Ic = dn ? Icon.check : !un ? Icon.lock : n.type === "story" ? Icon.story : n.type === "sent" ? Icon.chat : n.type === "topic" ? Icon.book : n.type === "write" ? Icon.pen : n.type === "gtest" ? Icon.target : Icon.star;
+  // A locked stop shows what is waiting there (grey), not a padlock.
+  const Ic = dn ? Icon.check : n.type === "story" ? Icon.story : n.type === "sent" ? Icon.chat : n.type === "topic" ? Icon.book : n.type === "write" ? Icon.pen : n.type === "gtest" ? Icon.target : Icon.star;
   const unitNodes = NODES.filter((x) => x.unit === n.unit); const unitPct = unitNodes.filter((x) => s.done[x.id]).length / unitNodes.length;
   const sq = 60; // side of the lozenge before rotation; its diagonal is ~85px
   return (
