@@ -1,0 +1,237 @@
+// Deutsch C1 — meanings are «Türkçe || English»
+# C1 | Ustalık: ince ve resmî dil || Mastery: precise and formal language | Edilgen alternatifleri, uzun sıfat grupları, ileri bağlaçlar, kalıp fiiller, söylenti bildirme, deyimler, akademik dil, ikna || Passive alternatives, extended adjectives, advanced connectors, set verb phrases, reporting rumours, idioms, academic language, persuasion
+
+## laesst | Das lässt sich lösen | Edilgen alternatifleri || Passive alternatives | #7A3D6B
+w: sich lassen = -ebilmek, mümkün olmak || can be (done)
+w: lösbar = çözülebilir || solvable
+w: unvermeidbar = kaçınılmaz || unavoidable
+w: nachvollziehbar = anlaşılır, akla yatkın || understandable, plausible
+w: erheblich = önemli ölçüde || considerable, considerably
+w: der Aufwand = emek, masraf || effort, expense
+w: die Maßnahme = önlem, tedbir || measure
+w: umsetzen = hayata geçirmek || to put into practice
+w: beheben = gidermek || to fix, to remedy
+w: die Voraussetzung = ön koşul || prerequisite
+w: berücksichtigen = dikkate almak || to take into account
+s: Das Problem lässt sich leicht lösen. = Sorun kolayca çözülebilir. || The problem can easily be solved.
+s: Der Fehler ließ sich nicht mehr beheben. = Hata artık giderilemedi. || The error could no longer be fixed.
+s: Die Kosten sind bis Montag zu berechnen. = Masrafların pazartesiye kadar hesaplanması gerekiyor. || The costs are to be calculated by Monday.
+s: Seine Entscheidung ist durchaus nachvollziehbar. = Kararı gayet anlaşılır. || His decision is perfectly understandable.
+s: Ein Streit war leider unvermeidbar. = Bir tartışma maalesef kaçınılmazdı. || Unfortunately an argument was unavoidable.
+s: Diese Maßnahmen lassen sich nur mit großem Aufwand umsetzen. = Bu önlemler ancak büyük emekle hayata geçirilebilir. || These measures can only be put into practice with great effort.
+s: Dabei ist Folgendes zu berücksichtigen. = Burada şunlar dikkate alınmalı. || The following must be taken into account here.
+t: sich lassen + Infinitiv = «yapılabilir» demenin şık yolu: Das lässt sich lösen = Das kann gelöst werden. Özne nesnenin kendisidir, fiil mastar olarak sonda durur. || An elegant way to say «can be done»: Das lässt sich lösen = Das kann gelöst werden. The thing itself is the subject and the infinitive goes to the end.
+t: sein + zu + Infinitiv = Hem «yapılmalı» hem «yapılabilir» anlamına gelir: Die Rechnung ist sofort zu bezahlen (hemen ödenmeli). Anlam bağlamdan çıkar. || It can mean «must be» or «can be»: Die Rechnung ist sofort zu bezahlen (must be paid at once). The context decides.
+t: -bar = Fiil + -bar, Türkçedeki -ebilir/-ılabilir sıfatlarını verir: lösen → lösbar, trinken → trinkbar. Olumsuzu un- ile: unvermeidbar. || Verb + -bar works like English -able: lösen → lösbar (solvable), trinken → trinkbar (drinkable). The negative takes un-: unvermeidbar.
+n: Resmî yazılarda «ist zu …» çoğu zaman rica değil, talimattır: «Der Ausweis ist vorzulegen» = Kimlik gösterilmelidir. || In official texts «ist zu …» is usually an instruction, not a suggestion: «Der Ausweis ist vorzulegen» = ID must be shown.
+story: Der defekte Aufzug
+> Frau Schmidt: Der Aufzug ist schon wieder kaputt. Lässt sich da nichts machen? = Asansör yine bozuk. Bir şey yapılamaz mı? || The lift is broken again. Can nothing be done about it?
+> Herr Weber: Doch, aber die Reparatur ist nur mit großem Aufwand zu schaffen. = Yapılır ama onarım ancak büyük emekle halledilebilir. || Yes, but the repair will take a great deal of effort.
+> Frau Schmidt: Das ist kaum nachvollziehbar. Ich wohne im fünften Stock! = Bunu anlamak zor. Ben beşinci katta oturuyorum! || That's hard to understand. I live on the fifth floor!
+> Herr Weber: Ich verspreche Ihnen: Bis Freitag ist das Problem behoben. = Size söz veriyorum: Cumaya kadar sorun giderilmiş olacak. || I promise you: by Friday the problem will be fixed. ? Sorun ne zaman giderilecek? || When will the problem be fixed? = Ich verspreche Ihnen: Bis Freitag ist das Problem behoben. / Der Aufzug wird nie wieder fahren. / Die Reparatur dauert ein ganzes Jahr.
+> Frau Schmidt: Gut. Dann trainiere ich bis dahin eben meine Beine. = Peki. O zamana kadar bacaklarımı çalıştırırım. || Fine. Then I'll train my legs until then.
+
+## attribute | Die seit Jahren steigenden Mieten | Uzun sıfat grupları || Extended adjective phrases | #B8721A
+w: steigend = artan || rising
+w: sinkend = azalan || falling
+w: betroffen = etkilenen || affected
+w: die Bevölkerung = nüfus, halk || population
+w: bezahlbar = ödenebilir, uygun fiyatlı || affordable
+w: der Wohnraum = konut, yaşam alanı || housing
+w: dringend = acil || urgent, urgently
+w: der Eigentümer = mal sahibi || owner
+w: die Nachfrage = talep || demand
+w: fordern = talep etmek || to demand
+w: der Mangel an = … eksikliği || shortage of
+s: Die seit Jahren steigenden Mieten belasten viele Familien. = Yıllardır artan kiralar birçok aileyi zorluyor. || Rents, which have been rising for years, are a burden on many families.
+s: Der vom Stadtrat beschlossene Plan wird heftig kritisiert. = Belediye meclisinin kabul ettiği plan sert biçimde eleştiriliyor. || The plan adopted by the city council is being heavily criticised.
+s: In den Großstädten herrscht ein Mangel an bezahlbarem Wohnraum. = Büyük şehirlerde uygun fiyatlı konut eksikliği var. || There is a shortage of affordable housing in the big cities.
+s: Die von der Krise betroffenen Menschen fordern schnelle Hilfe. = Krizden etkilenen insanlar hızlı yardım talep ediyor. || The people affected by the crisis are demanding quick help.
+s: Das sind noch zu lösende Probleme. = Bunlar daha çözülmesi gereken sorunlar. || These are problems still to be solved.
+s: Trotz sinkender Nachfrage bleiben die Preise hoch. = Azalan talebe rağmen fiyatlar yüksek kalıyor. || Despite falling demand, prices remain high.
+s: Neue Wohnungen werden dringend gebraucht. = Yeni konutlara acilen ihtiyaç var. || New flats are urgently needed.
+t: die seit Jahren steigenden Mieten = İlgi cümlesinin kısa hâli: die Mieten, die seit Jahren steigen. Bütün bilgi artikel ile ismin arasına girer, tıpkı Türkçede «yıllardır artan kiralar» gibi. || A relative clause in short form: die Mieten, die seit Jahren steigen. Everything goes between the article and the noun, where English would put it after the noun.
+t: zu + Partizip I = «yapılması gereken»: die zu lösenden Probleme = die Probleme, die gelöst werden müssen. || «still to be done»: die zu lösenden Probleme = die Probleme, die gelöst werden müssen (the problems to be solved).
+n: Uzun bir isim grubunu çözmek için önce artikeli ve sondaki ismi bul (die … Mieten), sonra aradakini oku. || To untangle a long noun phrase, find the article and the noun at the end first (die … Mieten), then read what is in between.
+story: Die Wohnungssuche
+> Lena: Hast du die heute veröffentlichte Studie gelesen? = Bugün yayımlanan araştırmayı okudun mu? || Have you read the study published today?
+> Max: Die über die ständig steigenden Mieten? Ja, leider. = Sürekli artan kiralarla ilgili olanı mı? Evet, maalesef. || The one about the constantly rising rents? Yes, unfortunately.
+> Lena: Bezahlbarer Wohnraum ist ein noch zu lösendes Problem. = Uygun fiyatlı konut hâlâ çözülmesi gereken bir sorun. || Affordable housing is a problem still to be solved.
+> Max: Ich suche seit acht Monaten. Die letzte Wohnung hatte nicht einmal ein Fenster! = Sekiz aydır arıyorum. Son dairenin penceresi bile yoktu! || I've been looking for eight months. The last flat didn't even have a window! ? Max ne kadar zamandır ev arıyor? || How long has Max been looking for a flat? = Ich suche seit acht Monaten. Die letzte Wohnung hatte nicht einmal ein Fenster! / Ich habe gestern eine Villa gekauft. / Ich suche erst seit heute Morgen.
+> Lena: Dafür war sie bestimmt schön dunkel zum Schlafen. = Hiç değilse uyumak için güzel karanlıktır. || At least it must have been nice and dark for sleeping.
+
+## konnektoren | Geschweige denn… | İleri bağlaçlar || Advanced connectors | #34488F
+w: indem = -erek, -arak || by (doing)
+w: sofern = -diği takdirde || provided that, as long as
+w: zumal = özellikle de, üstelik … olduğundan || especially since
+w: geschweige denn = bırak …-i || let alone
+w: es sei denn = meğerki, … hariç || unless
+w: nichtsdestotrotz = buna rağmen || nonetheless
+w: demzufolge = buna göre, dolayısıyla || accordingly, as a result
+w: die Bedingung = koşul || condition
+w: scheitern = başarısız olmak || to fail
+w: gelingen = başarmak, olmak || to succeed
+w: die Ausnahme = istisna || exception
+s: Man lernt eine Sprache, indem man sie täglich benutzt. = Bir dil, her gün kullanılarak öğrenilir. || You learn a language by using it every day.
+s: Ich komme gern mit, sofern es nicht regnet. = Yağmur yağmadığı takdirde seve seve gelirim. || I'd love to come along, provided it doesn't rain.
+s: Er kann kaum Wasser kochen, geschweige denn ein Menü. = Zar zor su kaynatıyor, bırak bir menü hazırlamayı. || He can hardly boil water, let alone cook a full meal.
+s: Wir gehen wandern, es sei denn, es gibt ein Gewitter. = Fırtına çıkmadıkça yürüyüşe gidiyoruz. || We're going hiking unless there's a thunderstorm.
+s: Das Projekt ist riskant. Nichtsdestotrotz wollen wir es wagen. = Proje riskli. Buna rağmen bunu göze almak istiyoruz. || The project is risky. Nonetheless we want to give it a try.
+s: Ich bleibe zu Hause, zumal ich morgen früh aufstehen muss. = Evde kalıyorum, üstelik yarın erken kalkmam gerekiyor. || I'm staying at home, especially since I have to get up early tomorrow.
+s: Es ist ihr gelungen, alle zu überzeugen. = Herkesi ikna etmeyi başardı. || She succeeded in convincing everyone.
+t: indem + fiil sonda || indem + … + verb last = Nasıl? sorusuna cevap verir, Türkçedeki -erek/-arak: Man spart Geld, indem man selbst kocht. || Answers «how?», like English «by …-ing»: Man spart Geld, indem man selbst kocht (You save money by cooking yourself).
+t: geschweige denn = Önce olumsuz ya da zayıf bir ifade, ardından daha da uzak olanı: Ich habe keine Zeit, geschweige denn Geld. || First a negative or weak statement, then the even less likely one: Ich habe keine Zeit, geschweige denn Geld (I have no time, let alone money).
+t: es sei denn = «… olmadıkça»: ardından virgül ve düz cümle sırası gelir: es sei denn, es regnet. || «unless»: followed by a comma and normal word order: es sei denn, es regnet.
+n: «nichtsdestotrotz» 19. yüzyılda şaka olarak türetilmiş bir kelimedir; bugün ciddi metinlerde bile geçer. || «nichtsdestotrotz» began as a joke word in the 19th century; today it appears even in serious texts.
+story: Der Marathon
+> Azad: Ich laufe im Herbst einen Marathon! = Sonbaharda maraton koşacağım! || I'm running a marathon in autumn!
+> Rojda: Du kannst kaum zum Bus laufen, geschweige denn zweiundvierzig Kilometer. = Otobüse bile zor koşuyorsun, bırak kırk iki kilometreyi. || You can hardly run to the bus, let alone forty-two kilometres.
+> Azad: Ich schaffe das, indem ich jeden Tag trainiere. = Her gün antrenman yaparak bunu başaracağım. || I'll manage it by training every day. ? Azad bunu nasıl başaracak? || How will Azad manage it? = Ich schaffe das, indem ich jeden Tag trainiere. / Ich fahre die Strecke einfach mit dem Bus. / Ich laufe gar nicht, ich schaue nur zu.
+> Rojda: Und wenn es regnet? = Ya yağmur yağarsa? || And if it rains?
+> Azad: Dann trainiere ich trotzdem. Es sei denn, es läuft gerade Fußball. = Yine de çalışırım. Maç yoksa tabii. || Then I'll train anyway. Unless there's football on.
+
+## verbgefuege | In Betracht ziehen | Kalıp fiiller || Set verb phrases | #E5484D
+w: in Betracht ziehen = göz önünde bulundurmak || to consider
+w: zur Sprache bringen = gündeme getirmek || to bring up, to raise
+w: in Anspruch nehmen = yararlanmak; (zaman) almak || to make use of; to take up
+w: Rücksicht nehmen auf = -i gözetmek, dikkate almak || to be considerate of
+w: einen Beitrag leisten = katkıda bulunmak || to make a contribution
+w: zum Ausdruck bringen = ifade etmek || to express
+w: Abschied nehmen = vedalaşmak || to say goodbye
+w: sich Mühe geben = çaba göstermek || to make an effort
+w: die Sitzung = oturum, toplantı || session, meeting
+w: die Unterstützung = destek || support
+w: der Vorschlag = öneri || suggestion, proposal
+s: Wir sollten auch andere Lösungen in Betracht ziehen. = Başka çözümleri de göz önünde bulundurmalıyız. || We should consider other solutions too.
+s: Sie brachte das Thema in der Sitzung zur Sprache. = Konuyu toplantıda gündeme getirdi. || She raised the topic in the meeting.
+s: Sie können unsere Beratung kostenlos in Anspruch nehmen. = Danışmanlığımızdan ücretsiz yararlanabilirsiniz. || You can make use of our advice service free of charge.
+s: Bitte nehmen Sie Rücksicht auf die Nachbarn. = Lütfen komşuları gözetin. || Please be considerate of the neighbours.
+s: Jeder kann einen Beitrag zum Umweltschutz leisten. = Herkes çevrenin korunmasına katkıda bulunabilir. || Everyone can make a contribution to protecting the environment.
+s: Ich möchte meinen Dank zum Ausdruck bringen. = Teşekkürlerimi ifade etmek istiyorum. || I would like to express my thanks.
+s: Er hat sich große Mühe gegeben. = Çok çaba gösterdi. || He made a great effort.
+t: in Betracht ziehen = Anlam isimde, çekim fiildedir: Wir ziehen das in Betracht. İsim parçası cümlenin sonunda kalır. Kısa karşılığı: erwägen. || The noun carries the meaning, the verb only the grammar: Wir ziehen das in Betracht (We're considering it). The noun part stays at the end. Short form: erwägen.
+t: Rücksicht nehmen auf + Akkusativ = Bu kalıpların edatı da sabittir, birlikte ezberle: Rücksicht nehmen auf, einen Beitrag leisten zu, Abschied nehmen von. || The preposition is fixed too, so learn it with the phrase: Rücksicht nehmen auf, einen Beitrag leisten zu, Abschied nehmen von.
+n: Bu kalıplar haberde, üniversitede ve iş yazışmalarında çok geçer; arkadaşlar arasında basit fiil daha doğaldır. || These phrases are everywhere in the news, at university and in business letters; among friends the simple verb sounds more natural.
+story: Die Hausversammlung
+> Frau Schmidt: Ich möchte den Lärm im dritten Stock zur Sprache bringen. = Üçüncü kattaki gürültüyü gündeme getirmek istiyorum. || I would like to raise the noise on the third floor.
+> Max: Entschuldigung, das bin ich. Ich lerne gerade Schlagzeug. = Özür dilerim, o benim. Bateri öğreniyorum. || Sorry, that's me. I'm learning the drums. ? Gürültü neden geliyor? || Where does the noise come from? = Entschuldigung, das bin ich. Ich lerne gerade Schlagzeug. / Im dritten Stock wohnt niemand. / Der Lärm kommt von der Straße.
+> Frau Schmidt: Nehmen Sie bitte mehr Rücksicht auf die Nachbarn! = Lütfen komşuları daha çok gözetin! || Please be more considerate of the neighbours!
+> Max: Natürlich. Ich ziehe in Betracht, auf Gitarre zu wechseln. = Tabii. Gitara geçmeyi düşünüyorum. || Of course. I'm considering switching to the guitar.
+> Frau Schmidt: Das wäre ein großer Beitrag zum Hausfrieden. = Bu, apartman huzuruna büyük bir katkı olurdu. || That would be a great contribution to peace in the building.
+
+## geruecht | Er soll reich sein | Söylenti ve iddia || Rumours and claims | #1F7A78
+w: das Gerücht = söylenti || rumour
+w: soll = -mış, -diği söyleniyor || is said to
+w: will = …-diğini iddia ediyor || claims to
+w: offenbar = görünüşe göre || apparently
+w: glaubwürdig = inandırıcı || credible
+w: bestreiten = inkâr etmek || to deny
+w: gestehen = itiraf etmek || to confess
+w: der Zeuge = tanık || witness
+w: der Beweis = kanıt || proof, evidence
+w: das Vermögen = servet || fortune, assets
+w: verschwinden = ortadan kaybolmak || to disappear
+s: Der neue Nachbar soll sehr reich sein. = Yeni komşunun çok zengin olduğu söyleniyor. || The new neighbour is said to be very rich.
+s: Sie will den Dieb gesehen haben. = Hırsızı gördüğünü iddia ediyor. || She claims to have seen the thief.
+s: Das Bild soll vor zwanzig Jahren verschwunden sein. = Tablonun yirmi yıl önce ortadan kaybolduğu söyleniyor. || The painting is said to have disappeared twenty years ago.
+s: Er will von dem Geld nichts gewusst haben. = Paradan haberi olmadığını iddia ediyor. || He claims to have known nothing about the money.
+s: Der Zeuge wirkt nicht besonders glaubwürdig. = Tanık pek inandırıcı görünmüyor. || The witness does not seem particularly credible.
+s: Für diese Behauptung gibt es keinen Beweis. = Bu iddia için hiçbir kanıt yok. || There is no proof for this claim.
+s: Offenbar handelt es sich nur um ein Gerücht. = Görünüşe göre bu yalnızca bir söylenti. || Apparently it is only a rumour.
+t: sollen = söyleniyor || sollen = it is said = Başkalarından duyduğun, doğrulamadığın bilgi: Er soll reich sein (zenginmiş). Türkçedeki -miş ekine çok yakındır. || Something you have heard but not checked: Er soll reich sein (He is said to be rich).
+t: wollen = iddia ediyor || wollen = claims to = Kişinin kendisi hakkındaki iddiası, söyleyen pek inanmaz: Sie will Ärztin sein (doktor olduğunu iddia ediyor). || What people claim about themselves, with a hint of doubt: Sie will Ärztin sein (She claims to be a doctor).
+n: Geçmiş için fiil grubu «Partizip + haben/sein» olur: Er soll gelogen haben (yalan söylemiş). || For the past use «Partizip + haben/sein»: Er soll gelogen haben (He is said to have lied).
+story: Der geheimnisvolle Nachbar
+> Lena: Der Mann im Erdgeschoss soll früher Spion gewesen sein! = Zemin kattaki adam eskiden casusmuş! || The man on the ground floor is said to have been a spy!
+> Azad: Wer sagt das? = Kim söylüyor? || Who says that?
+> Lena: Max. Er will geheime Briefe gesehen haben. = Max. Gizli mektuplar gördüğünü iddia ediyor. || Max. He claims to have seen secret letters. ? Max ne gördüğünü iddia ediyor? || What does Max claim to have seen? = Max. Er will geheime Briefe gesehen haben. / Max hat im Keller Gold gefunden. / Max hat gar nichts gesagt.
+> Azad: Das waren Rechnungen. Der Mann ist Steuerberater. = Onlar faturaydı. Adam mali müşavir. || Those were bills. The man is a tax adviser.
+> Lena: Genau das würde ein Spion auch behaupten! = Bir casus da tam olarak bunu söylerdi! || That's exactly what a spy would say!
+
+## redewendungen | Das ist nicht mein Bier | Deyimler || Idioms | #D9850B
+w: nicht mein Bier = beni ilgilendirmez || none of my business
+w: die Nase voll haben = bıkmış olmak || to be fed up
+w: auf dem Holzweg sein = yanlış yolda olmak || to be barking up the wrong tree
+w: den Faden verlieren = lafın ucunu kaçırmak || to lose the thread
+w: ins Fettnäpfchen treten = pot kırmak || to put your foot in it
+w: Tomaten auf den Augen haben = gözünün önündekini görmemek || to be blind to the obvious
+w: um den heißen Brei reden = lafı dolandırmak || to beat around the bush
+w: jemandem auf die Nerven gehen = birinin sinirine dokunmak || to get on someone's nerves
+w: einen Kater haben = akşamdan kalma olmak || to have a hangover
+w: peinlich = utanç verici || embarrassing
+w: wörtlich = kelimesi kelimesine || literally
+s: Streitet euch ruhig, das ist nicht mein Bier. = İstediğiniz kadar tartışın, beni ilgilendirmez. || Argue as much as you like, it's none of my business.
+s: Ich habe die Nase voll von diesem Lärm. = Bu gürültüden bıktım. || I'm fed up with this noise.
+s: Wenn du das glaubst, bist du auf dem Holzweg. = Buna inanıyorsan yanlış yoldasın. || If you believe that, you're barking up the wrong tree.
+s: Entschuldigung, ich habe den Faden verloren. = Özür dilerim, lafın ucunu kaçırdım. || Sorry, I've lost my thread.
+s: Mit dieser Frage ist er ins Fettnäpfchen getreten. = Bu soruyla pot kırdı. || He put his foot in it with that question.
+s: Red nicht um den heißen Brei herum! = Lafı dolandırma! || Don't beat around the bush!
+s: Hast du Tomaten auf den Augen? = Gözünün önündekini görmüyor musun? || Are you blind?
+t: die Nase voll haben von + Dativ = «Burnu dolu olmak» = bıkmak. Neden bıktığını «von» + Dativ söyler: von diesem Lärm, von der Arbeit. || «To have your nose full» = to be fed up. «von» + dative says with what: von diesem Lärm, von der Arbeit.
+t: auf dem Holzweg sein = Kelimesi kelimesine «odun yolunda olmak»: orman işçilerinin hiçbir köye çıkmayan yolu. || Literally «to be on the wood path»: a forest track for loggers that leads to no village.
+n: «Jetzt geht es um die Wurst!» (Şimdi mesele sosis!) = Artık iş ciddi, her şey buna bağlı. Almancada yemekli deyim çoktur. || «Jetzt geht es um die Wurst!» (Now it's about the sausage!) = it's now or never. German has plenty of food idioms.
+story: Peinlich, peinlich
+> Rojda: Ich bin heute total ins Fettnäpfchen getreten. = Bugün feci pot kırdım. || I really put my foot in it today.
+> Max: Was ist passiert? Red nicht um den heißen Brei herum! = Ne oldu? Lafı dolandırma! || What happened? Don't beat around the bush!
+> Rojda: Ich habe der Chefin zum Baby gratuliert. Sie ist gar nicht schwanger. = Patronu bebek için tebrik ettim. Hamile değilmiş. || I congratulated the boss on her baby. She isn't pregnant at all. ? Rojda ne yaptı? || What did Rojda do? = Ich habe der Chefin zum Baby gratuliert. Sie ist gar nicht schwanger. / Ich habe den Faden verloren und bin eingeschlafen. / Ich habe der Chefin Blumen geschenkt.
+> Max: Autsch! Und was hat sie gesagt? = Ah! Peki ne dedi? || Ouch! And what did she say?
+> Rojda: Nichts. Aber ich glaube, sie hat die Nase voll von mir. = Hiçbir şey. Ama galiba benden bıktı. || Nothing. But I think she's fed up with me.
+
+## studie | Die Studie belegt | Akademik dil ve grafikler || Academic language and charts | #2F6B4F
+w: belegen = kanıtlamak, göstermek || to prove, to show
+w: die Studie = araştırma || study
+w: der Anteil = pay, oran || share, proportion
+w: betragen = … tutarında olmak || to amount to
+w: im Vergleich zu = -e kıyasla || compared with
+w: zunehmen um = … kadar artmak || to increase by
+w: die Umfrage = anket || survey
+w: die Ursache = sebep || cause
+w: zurückführen auf = -e bağlamak || to attribute to
+w: aussagekräftig = anlamlı, bir şey ortaya koyan || meaningful, conclusive
+w: der Zusammenhang = bağlantı || connection, correlation
+s: Die Studie belegt einen Zusammenhang zwischen Schlaf und Leistung. = Araştırma uyku ile başarı arasında bir bağlantı olduğunu gösteriyor. || The study shows a connection between sleep and performance.
+s: Der Anteil der Nichtraucher ist um zehn Prozent gestiegen. = Sigara içmeyenlerin oranı yüzde on arttı. || The proportion of non-smokers has risen by ten per cent.
+s: Im Vergleich zum Vorjahr hat die Zahl deutlich abgenommen. = Önceki yıla kıyasla sayı belirgin şekilde azaldı. || Compared with the previous year the number has clearly fallen.
+s: Das lässt sich auf mehrere Ursachen zurückführen. = Bu, birden çok sebebe bağlanabilir. || This can be attributed to several causes.
+s: Aus der Grafik geht hervor, dass immer mehr Menschen allein leben. = Grafikten, giderek daha çok insanın yalnız yaşadığı anlaşılıyor. || The chart shows that more and more people live alone.
+s: Die Umfrage ist nur bedingt aussagekräftig. = Anket ancak sınırlı ölçüde anlamlı. || The survey is only meaningful to a limited extent.
+s: Zusammenfassend lässt sich sagen, dass weitere Forschung nötig ist. = Özetle, daha fazla araştırmaya ihtiyaç olduğu söylenebilir. || In summary, it can be said that further research is needed.
+t: um / auf + Prozent = «um» farkı, «auf» varılan sayıyı söyler: um 10 Prozent gestiegen (%10 arttı), auf 10 Prozent gestiegen (%10'a çıktı). || «um» gives the difference, «auf» the result: um 10 Prozent gestiegen (rose by 10%), auf 10 Prozent gestiegen (rose to 10%).
+t: Aus … geht hervor, dass … = Kaynak göstermenin ve grafik anlatmanın kalıbı; «Die Grafik zeigt» demenin resmî yolu. || The set phrase for quoting a source or describing a chart; a formal way to say «Die Grafik zeigt».
+n: Akademik Almancada «ich» az kullanılır; yerine «man», edilgen ya da «es lässt sich …» gelir. || Academic German avoids «ich»; it uses «man», the passive or «es lässt sich …» instead.
+story: Die Schokoladenstudie
+> Max: Aus dieser Studie geht hervor, dass Schokolade klug macht! = Bu araştırmadan, çikolatanın zeki yaptığı anlaşılıyor! || This study shows that chocolate makes you clever!
+> Lena: Wie viele Personen wurden denn befragt? = Peki kaç kişiye sorulmuş? || And how many people were surveyed?
+> Max: Zwölf. Und der Anteil der Zufriedenen beträgt hundert Prozent. = On iki. Ve memnun olanların oranı yüzde yüz. || Twelve. And the proportion of happy ones is a hundred per cent. ? Kaç kişiye sorulmuş? || How many people were surveyed? = Zwölf. Und der Anteil der Zufriedenen beträgt hundert Prozent. / Zwölftausend in ganz Europa. / Das steht leider nicht in der Studie.
+> Lena: Das ist kaum aussagekräftig. Wer hat die Studie bezahlt? = Bu pek anlamlı değil. Araştırmanın parasını kim ödemiş? || That's hardly conclusive. Who paid for the study?
+> Max: Hm. Eine Schokoladenfabrik. = Hım. Bir çikolata fabrikası. || Hm. A chocolate factory.
+
+## rede | Ich möchte darauf hinweisen | İkna ve resmî konuşma || Persuasion and formal speech | #1C8FC7
+w: hinweisen auf = -e dikkat çekmek || to point out
+w: angesichts = karşısında, göz önüne alınca || in view of
+w: hinsichtlich = ilişkin, bakımından || regarding
+w: infolge = sonucunda || as a result of
+w: zugunsten = lehine || in favour of
+w: einräumen = (haklılığını) kabul etmek || to concede
+w: entgegnen = karşılık vermek || to reply, to counter
+w: das Anliegen = mesele, istek || concern, matter
+w: der Kompromiss = uzlaşma || compromise
+w: die Verantwortung = sorumluluk || responsibility
+w: der Standpunkt = bakış açısı, duruş || point of view
+s: Ich möchte darauf hinweisen, dass die Zeit knapp wird. = Zamanın daraldığına dikkat çekmek istiyorum. || I would like to point out that time is running short.
+s: Angesichts der hohen Kosten brauchen wir einen neuen Plan. = Yüksek masraflar karşısında yeni bir plana ihtiyacımız var. || In view of the high costs we need a new plan.
+s: Hinsichtlich der Finanzierung gibt es noch offene Fragen. = Finansmana ilişkin hâlâ açık sorular var. || There are still open questions regarding the funding.
+s: Ich räume ein, dass Ihr Einwand berechtigt ist. = İtirazınızın haklı olduğunu kabul ediyorum. || I concede that your objection is justified.
+s: Infolge des Sturms fiel der Unterricht aus. = Fırtına sonucunda dersler iptal oldu. || As a result of the storm, lessons were cancelled.
+s: Wir alle tragen Verantwortung für unsere Sprache. = Hepimiz dilimize karşı sorumluluk taşıyoruz. || We all bear responsibility for our language.
+s: Ich bin davon überzeugt, dass wir einen Kompromiss finden. = Bir uzlaşma bulacağımıza inanıyorum. || I am convinced that we will find a compromise.
+t: darauf hinweisen, dass … = Fiilin edatı bir «dass» cümlesini gösterecekse «da(r)-» alır: hinweisen auf → darauf; überzeugt von → davon. || When the verb's preposition points to a «dass» clause it becomes «da(r)-»: hinweisen auf → darauf; überzeugt von → davon.
+t: angesichts, hinsichtlich, infolge + Genitiv = Resmî dilin edatları Genitiv ister: angesichts der Kosten, infolge des Sturms. || These formal prepositions take the genitive: angesichts der Kosten, infolge des Sturms.
+n: İyi bir konuşma önce karşı görüşü kabul eder: «Ich räume ein, dass… Dennoch…». Almancada bu zayıflık değil, güven göstergesidir. || A good speech first concedes a point: «Ich räume ein, dass… Dennoch…». In German this is a sign of confidence, not weakness.
+story: Die Rede im Rathaus
+> Azad: Meine Damen und Herren, ich möchte auf ein wichtiges Anliegen hinweisen. = Hanımefendiler, beyefendiler, önemli bir meseleye dikkat çekmek istiyorum. || Ladies and gentlemen, I would like to point out an important matter.
+> Herr Weber: Bitte, Azad. Sie haben drei Minuten. = Buyurun Azad. Üç dakikanız var. || Please go ahead, Azad. You have three minutes.
+> Azad: Unsere Bibliothek braucht mehr Bücher auf Kurdisch. = Kütüphanemizin daha çok Kürtçe kitaba ihtiyacı var. || Our library needs more books in Kurdish. ? Azad ne istiyor? || What does Azad want? = Unsere Bibliothek braucht mehr Bücher auf Kurdisch. / Die Bibliothek soll geschlossen werden. / Wir brauchen dringend ein neues Schwimmbad.
+> Herr Weber: Ich räume ein, dass das fehlt. Aber angesichts der Kosten… = Bunun eksik olduğunu kabul ediyorum. Ama masraflar karşısında… || I concede that this is missing. But in view of the costs…
+> Azad: Die ersten hundert Bücher schenken wir Ihnen! = İlk yüz kitabı biz size hediye ediyoruz! || We'll give you the first hundred books as a present!
+> Herr Weber: Dann bin ich überzeugt! = O hâlde ikna oldum! || Then I'm convinced!

@@ -10,7 +10,8 @@ Format (one unit per "##" block):
   n: Türkçe not
   story: Story title
   > Speaker: English line = Türkçe ? Soru? = doğru / yanlış1 / yanlış2
-Meanings are Turkish only (the course is offered with a Turkish interface only).
+Meanings are «Türkçe|English»: A1–B2 take the English from en.json, C1 is written as «Türkçe || English».
+Tip names may also be «Türkçe || English».
 """
 import json, re, sys, pathlib
 
@@ -34,7 +35,64 @@ SAYINGS = [
     ["Ende gut, alles gut.", "Sonu iyi biten her şey iyidir."],
     ["Viele Köche verderben den Brei.", "Bir gemide iki kaptan olmaz."],
 ]
-FILES = ["a1.txt", "a2.txt", "b1.txt", "b2.txt"]
+FILES = ["a1.txt", "a2.txt", "b1.txt", "b2.txt", "c1.txt"]
+# Names of grammar notes that contain Turkish words.
+KEYS = {
+    "können / wollen / müssen + fiil": "können / wollen / müssen + verb",
+    "weil + … + fiil sonda": "weil + … + verb last",
+    "dass + … + fiil sonda": "dass + … + verb last",
+    "deshalb + fiil": "deshalb + verb",
+    "der, die, das + fiil sonda": "der, die, das + verb last",
+    "obwohl + fiil sonda": "obwohl + verb last",
+    "trotzdem + fiil": "trotzdem + verb",
+    "damit + fiil sonda": "damit + verb last",
+    "ob / wann / wie + fiil sonda": "ob / wann / wie + verb last",
+    "zu + sıfat": "zu + adjective",
+    "Konjunktiv II yedek olarak": "Konjunktiv II as a stand-in",
+    "İki parçalı bağlaçlar": "Two-part connectors",
+    "entweder… oder + söz dizimi": "entweder… oder + word order",
+    "Bağlaç zarfları": "Connecting adverbs",
+    "Konjunktiv II geçmiş": "Konjunktiv II in the past",
+    "werden + wohl + mastar": "werden + wohl + infinitive",
+    "Kesinlik derecesi": "Degrees of certainty",
+    "Ad yapma (Nominalisierung)": "Noun style (Nominalisierung)",
+    "Partizip I sıfat olarak": "Partizip I as an adjective",
+    "Partizip II sıfat olarak": "Partizip II as an adjective"
+}
+EN = json.loads((SRC / "en.json").read_text(encoding="utf-8"))
+
+
+def translate(d):
+    """Adds the English meaning: A1–B2 from en.json («German<TAB>Turkish» → English), C1 is written as «Türkçe || English»."""
+    missing = []
+
+    def m(key, tr):
+        if "||" in tr:
+            return "|".join(x.strip() for x in tr.split("||"))
+        e = EN.get(f"{key}\t{tr}")
+        if e is None:
+            missing.append(f"{key} | {tr}")
+            return tr
+        return f"{tr}|{e}"
+    for s in d["SECTIONS"]:
+        s["name"], s["sub"] = m("#sec", s["name"]), m("#sec", s["sub"])
+        for u in s["units"]:
+            u["name"] = m("#unit " + u["ku"], u["name"])
+            for w in u["words"] + u["sents"]:
+                w[1] = m(w[0], w[1])
+            for t in u.get("tips", []):
+                k = t[0]
+                t[1] = m("#T " + k, t[1])
+                t[0] = "|".join(x.strip() for x in k.split("||")) if "||" in k else f"{k}|{KEYS[k]}" if k in KEYS else k
+            if u.get("note"):
+                u["note"] = m("#N", u["note"])
+            for l in u.get("story", {}).get("lines", []):
+                l[2] = m(l[1], l[2])
+                if len(l) > 3:
+                    l[3]["q"] = m("#Q", l[3]["q"])
+    for x in d["SAYINGS"]:
+        x[1] = m(x[0], x[1])
+    return missing
 
 
 def build():
@@ -45,7 +103,7 @@ def build():
         if not p.exists():
             continue
         for ln, raw in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-            line = raw.strip()
+            line = raw.strip().replace("||", "\x01")
             if not line or line.startswith("//"):
                 continue
             where = f"{fn}:{ln}"
@@ -77,6 +135,10 @@ def build():
                 unit["sents"].append([en.strip(), tr.strip()])
             elif line.startswith("t:"):
                 en, _, tr = line[2:].partition(" = ")
+                if "\x01" in tr and "\x01" not in en and tr.count(" = ") and tr.index("\x01") < tr.index(" = ") and tr.count("\x01") == 2:
+                    b = tr.index("\x01")  # «ad = x || name = y = açıklama || explanation»
+                    k2 = tr[b + 1:].split(" = ")
+                    en, tr = f"{en} = {tr[:b + 1]}{k2[0]} = {k2[1]}", " = ".join(k2[2:])
                 unit["tips"].append([en.strip(), tr.strip()])
             elif line.startswith("n:"):
                 unit["note"] = line[2:].strip()
@@ -108,7 +170,8 @@ def build():
                 problems.append(f"{u['id']}: only {len(u['words'])} words")
             if len(u["sents"]) < 5:
                 problems.append(f"{u['id']}: only {len(u['sents'])} sentences")
-    out = {"SECTIONS": sections, "CHARS": CHARS, "SAYINGS": SAYINGS}
+    out = json.loads(json.dumps({"SECTIONS": sections, "CHARS": CHARS, "SAYINGS": SAYINGS}, ensure_ascii=False).replace("\\u0001", "||").replace("\x01", "||"))
+    problems += [f"no English: {x}" for x in translate(out)]
     (ROOT / "src/content/course_deu.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     units = [u for s in sections for u in s["units"]]
     print(f"{len(sections)} sections, {len(units)} units, {sum(len(u['words']) for u in units)} words, "

@@ -29,11 +29,11 @@ const ALL_COURSES: { id: CourseId; name: string; sub: Meaning; beta?: boolean; b
   { id: "kmr", name: "Kurmancî", sub: "Kürtçe (Kurmancî)|Kurdish (Kurmanji)|Kurdisch (Kurmancî)" },
   { id: "zza", name: "Kirmanckî", sub: "Zazaca (Kirmanckî)|Zazaki (Kirmanckî)|Zazaki (Kirmanckî)", beta: true },
   { id: "ckb", name: "Soranî", sub: "Kürtçe (Soranî)|Kurdish (Sorani)|Kurdisch (Soranî)", beta: true },
-  // English is taught from Turkish only, so it is offered only with a Turkish interface.
+  // English is taught from Turkish only; German from Turkish and English. They are offered with those interface languages.
   { id: "eng", name: "English", sub: "İngilizce|English|Englisch", beta: true, base: ["tr"] },
-  { id: "deu", name: "Deutsch", sub: "Almanca|German|Deutsch", beta: true, base: ["tr"] },
+  { id: "deu", name: "Deutsch", sub: "Almanca|German|Deutsch", beta: true, base: ["tr", "en"] },
 ];
-/** Foreign-language courses taught from Turkish: read by the device voice, no Kurdish-only extras. */
+/** Foreign-language courses: read by the device voice, no Kurdish-only extras. */
 export const FOREIGN: Partial<Record<CourseId, { tts: string; hi: string }>> = { eng: { tts: "en-US", hi: "Hello, how are you?" }, deu: { tts: "de-DE", hi: "Hallo, wie geht es dir?" } };
 export const isForeign = (id: CourseId = courseId()) => !!FOREIGN[id];
 
@@ -43,7 +43,7 @@ export const COURSES = ALL_COURSES.filter((c) => (DATA[c.id]?.SECTIONS?.length ?
 export const coursesFor = (lang: string | null) => COURSES.filter((c) => !c.base || c.base.includes(lang || "tr"));
 /** The switcher lists every course; one taught from another language says so after its name. */
 const TAUGHT: Record<string, string> = { en: " · taught in Turkish", de: " · auf Türkisch erklärt" };
-export const taughtNote = (c: { base?: string[] }, lang: string | null) => (c.base && !c.base.includes(lang || "tr") ? TAUGHT[lang || "tr"] ?? "" : "");
+export const taughtNote = (c: { base?: string[] }, lang: string | null) => (!c.base || c.base.includes(lang || "tr") ? "" : lang === "de" && c.base.includes("en") ? " · auf Englisch erklärt" : TAUGHT[lang || "tr"] ?? "");
 let COURSE: CourseId = "kmr"; let SCRIPT: Script = "both";
 export const scriptOf = () => (COURSE === "ckb" ? SCRIPT : null);
 /** Soranî: Arabic-script text → Latin, and Latin → Arabic (for the active course only). */

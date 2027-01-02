@@ -7,7 +7,7 @@ export const T = strings.T as Record<string, (string | string[])[]>;
 const LI = () => Math.max(0, ["tr", "en", "de"].indexOf(getS().lang || "tr"));
 
 /** Pick the current language out of a "tr|en|de" string. */
-export const M = (s?: string | null) => { if (s == null) return ""; const p = String(s).split("|"); return p[LI()] ?? p[0]; };
+export const M = (s?: string | null) => { if (s == null) return ""; const p = String(s).split("|"); return p[LI()] ?? (p[1] && LI() ? p[1] : p[0]); }; // no German text: English is closer than Turkish
 export function t(k: string, v: Record<string, string | number> = {}): string {
   const row = T[k]; if (!row) return k;
   let s = (row[LI()] ?? row[0]) as string;
@@ -37,7 +37,7 @@ function toCkb(s: string) {
 function toEng(s: string) {
   return s.replace(/Kurmancî/g, "İngilizce").replace(/Kurmanji/g, "English").replace(/Kürtçe/g, "İngilizce");
 }
-/** Interface strings for the German course (taught from Turkish). */
+/** Interface strings for the German course (taught from Turkish and English). */
 function toDeu(s: string) {
-  return s.replace(/Kurmancî/g, "Almanca").replace(/Kurmanji/g, "German").replace(/Kürtçe/g, "Almanca");
+  return s.replace(/Kurmancî/g, "Almanca").replace(/Kurmanji/g, "German").replace(/Kürtçe/g, "Almanca").replace(/\bKurdish\b/g, "German");
 }

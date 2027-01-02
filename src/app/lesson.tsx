@@ -313,7 +313,7 @@ function GoodTip({ v }: { v: Info }) {
   return (
     <View style={{ marginTop: 6, gap: 2, padding: 10, borderRadius: 10, borderTopLeftRadius: 3, backgroundColor: th.surface, borderWidth: 1, borderColor: th.line2 }}>
       <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.keskDeep }}>{t("tipKind")}</Text>
-      <Text style={{ fontFamily: F.serif, fontSize: TS.md, color: th.ink }}>{tip.ku}</Text>
+      <Text style={{ fontFamily: F.serif, fontSize: TS.md, color: th.ink }}>{M(tip.ku)}</Text>
       <Text style={{ fontFamily: F.body, fontSize: TS.sm, lineHeight: 20, color: th.ink }}>{tip.m}</Text>
     </View>);
 }
@@ -333,7 +333,7 @@ function WhyBox({ v }: { v: Info }) {
       {why.lines.map((l, i) => <Text key={i} style={{ fontFamily: F.body, fontSize: TS.sm, lineHeight: 20, color: th.ink }}>{l}</Text>)}
       {why.tip ? <View style={{ gap: 2, marginTop: 2 }}>
         <Text style={{ fontFamily: F.bodyHeavy, fontSize: TS.xs, color: th.muted }}>{t("tipKind")}</Text>
-        <Text style={{ fontFamily: F.serif, fontSize: TS.md, color: th.ink }}>{why.tip.ku}</Text>
+        <Text style={{ fontFamily: F.serif, fontSize: TS.md, color: th.ink }}>{M(why.tip.ku)}</Text>
         <Text style={{ fontFamily: F.body, fontSize: TS.sm, lineHeight: 20, color: th.ink }}>{why.tip.m}</Text>
       </View> : null}
     </View>);
@@ -651,7 +651,7 @@ function TipCard({ unit }: { unit: string }) {
       <KilimRule color={th.zer} accent={th.sor} h={10} seed={u.ku.length * 3} />
       {(u.tips || []).map(([ku, m], i) => (
         <View key={i} style={{ gap: 4 }}>
-          <Text style={{ fontFamily: F.serif, fontSize: 22, lineHeight: 28, color: th.ink }}>{ku}</Text>
+          <Text style={{ fontFamily: F.serif, fontSize: 22, lineHeight: 28, color: th.ink }}>{M(ku)}</Text>
           <Text style={{ fontFamily: F.body, fontSize: TS.md, lineHeight: 23, color: th.muted }}>{M(m)}</Text>
         </View>))}
     </View>

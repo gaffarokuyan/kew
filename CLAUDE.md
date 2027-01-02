@@ -262,3 +262,9 @@ Kullanıcının isteğiyle uygulamanın tamamı Kotlin'le de yazıldı. React Na
 - İçerik ünitenin kendi `tips` notları. Hangi cümlenin hangi kelimesi kuralı gösteriyor: `tools/rules/{kmr,zza,ckb,eng,deu}.txt` → `node tools/rules/pack.mjs` → `src/content/rules.json`. Ünite cümlesi değişirse yeniden çalıştır; bulunamayan işaret hata verir.
 - Mantık `src/lib/gram/unit.ts`: ısınma (`guess`), kural (`rule`), sonra karo / yazmalı boşluk / dinle-yaz. Arap harfli Soranîde yazma yerine seçenek ve karo. Kural anahtarı `ünite#sıra`; aralıklı tekrar (1/3/7/21 gün) ve «Kurallarım» artık her dilde.
 - Açıklamalar seslendirilmedi: Piko için ElevenLabs kredisi bitmişti (39.486 / 40.000). Kredi gelince `tips` açıklamaları için ses üretilip RuleStep'e bağlanabilir. Yalnızca örnek cümleler kayıtlı sesle okunur.
+
+## 7e. Almanca: İngilizce üzerinden ve C1 (2 Ocak 2027, deneme)
+
+- Almanca kursu artık Türkçe **ve** İngilizce arayüzde (`course.ts` base `["tr","en"]`); anlamlar «tr|en». A1–B2 İngilizcesi `tools/deu/en.json` (anahtar: Almanca⇥Türkçe), C1 doğrudan `tools/deu/c1.txt` içinde «Türkçe || English». Kurs: `python3 tools/deu/build.py` (İngilizcesi eksik metni «no English» diye bildirir). Podcast ve sahneler: `tools/deu/en_extra.py`.
+- C1: 8 ünite (`de_laesst` … `de_rede`). Ses kaydı yok, telefonun Almanca sesi okur; ElevenLabs kredisi 1 Şubat 2027'de yenilenince `tools/deu/voice.py`.
+- `M()`: Almanca arayüzde Almancası olmayan metin Türkçe yerine İngilizceye düşer. Kotlin'de `turkishOnly` hâlâ açık; taşınırken değiştir.

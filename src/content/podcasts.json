@@ -7474,125 +7474,125 @@
    "lvl": "A1",
    "n": 1,
    "title": "Hallo, ich bin Dilan!",
-   "name": "Merhaba, ben Dilan!",
-   "sub": "Tanışma · sein, heißen, kommen aus",
+   "name": "Merhaba, ben Dilan!|Hello, I'm Dilan!",
+   "sub": "Tanışma · sein, heißen, kommen aus|Introductions · sein, heißen, kommen aus",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-01.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/deu-a1-01.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo und herzlich willkommen bei Kaffeepause mit Dilan!",
-     "m": "Merhaba, Dilan'la Kahve Molası'na hoş geldin!",
+     "m": "Merhaba, Dilan'la Kahve Molası'na hoş geldin!|Hello and welcome to Coffee Break with Dilan!",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Ich heiße Dilan. Ich bin dreiundzwanzig Jahre alt.",
-     "m": "Benim adım Dilan. Yirmi üç yaşındayım.",
+     "m": "Benim adım Dilan. Yirmi üç yaşındayım.|My name is Dilan. I am twenty-three years old.",
      "at": 5.45
     },
     {
      "s": "Dilan",
      "t": "Ich komme aus Amed, aber ich wohne jetzt in Berlin.",
-     "m": "Amed'liyim ama şimdi Berlin'de oturuyorum.",
+     "m": "Amed'liyim ama şimdi Berlin'de oturuyorum.|I'm from Amed, but now I live in Berlin.",
      "at": 8.87
     },
     {
      "s": "Dilan",
      "t": "Ich bin Studentin. Ich studiere Grafikdesign.",
-     "m": "Öğrenciyim. Grafik tasarım okuyorum.",
+     "m": "Öğrenciyim. Grafik tasarım okuyorum.|I'm a student. I study graphic design.",
      "at": 12.11
     },
     {
      "s": "Dilan",
      "t": "Meine Wohnung ist klein, aber sie ist sehr gemütlich.",
-     "m": "Dairem küçük ama çok rahat.",
+     "m": "Dairem küçük ama çok rahat.|My flat is small, but it's very cosy.",
      "at": 15.43
     },
     {
      "s": "Dilan",
      "t": "Ich trinke gern Kaffee. Deshalb heißt meine Sendung Kaffeepause!",
-     "m": "Kahve içmeyi severim. Bu yüzden programımın adı Kahve Molası!",
+     "m": "Kahve içmeyi severim. Bu yüzden programımın adı Kahve Molası!|I like drinking coffee. That's why my show is called Coffee Break!",
      "at": 18.95
     },
     {
      "s": "Dilan",
      "t": "Ich spreche Kurdisch, Türkisch, Englisch und ein bisschen Deutsch.",
-     "m": "Kürtçe, Türkçe, İngilizce ve biraz Almanca konuşuyorum.",
+     "m": "Kürtçe, Türkçe, İngilizce ve biraz Almanca konuşuyorum.|I speak Kurdish, Turkish, English and a little German.",
      "at": 23.19
     },
     {
      "s": "Dilan",
      "t": "Deutsch ist schwer, aber es macht Spaß.",
-     "m": "Almanca zor ama eğlenceli.",
+     "m": "Almanca zor ama eğlenceli.|German is hard, but it's fun.",
      "at": 27.43
     },
     {
      "s": "Dilan",
      "t": "Und du? Wie heißt du? Woher kommst du?",
-     "m": "Ya sen? Adın ne? Nerelisin?",
+     "m": "Ya sen? Adın ne? Nerelisin?|And you? What's your name? Where are you from?",
      "at": 30.41
     },
     {
      "s": "Dilan",
      "t": "Sag es laut: Ich heiße… Ich komme aus…",
-     "m": "Yüksek sesle söyle: Benim adım… …lıyım.",
+     "m": "Yüksek sesle söyle: Benim adım… …lıyım.|Say it out loud: My name is… I'm from…",
      "at": 33.37
     },
     {
      "s": "Dilan",
      "t": "Super! Bis zum nächsten Mal. Tschüss!",
-     "m": "Süper! Bir dahaki sefere görüşürüz. Hoşça kal!",
+     "m": "Süper! Bir dahaki sefere görüşürüz. Hoşça kal!|Great! Until next time. Bye!",
      "at": 37.17
     }
    ],
    "words": [
     [
      "die Studentin",
-     "(kız) öğrenci"
+     "(kız) öğrenci|student (female)"
     ],
     [
      "gemütlich",
-     "rahat, sıcacık"
+     "rahat, sıcacık|cosy"
     ],
     [
      "die Sendung",
-     "program, yayın"
+     "program, yayın|show, programme"
     ],
     [
      "ein bisschen",
-     "biraz"
+     "biraz|a little"
     ],
     [
      "schwer",
-     "zor"
+     "zor|hard, difficult"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan nereli?",
+     "q": "Dilan nereli?|Where is Dilan from?",
      "o": [
-      "Amed",
-      "Berlin",
-      "İstanbul"
+      "Amed|Amed",
+      "Berlin|Berlin",
+      "İstanbul|Istanbul"
      ],
      "a": 0
     },
     {
-     "q": "Dilan ne okuyor?",
+     "q": "Dilan ne okuyor?|What does Dilan study?",
      "o": [
-      "Grafik tasarım",
-      "Tıp",
-      "Almanca"
+      "Grafik tasarım|Graphic design",
+      "Tıp|Medicine",
+      "Almanca|German"
      ],
      "a": 0
     },
     {
-     "q": "Dilan'ın dairesi nasıl?",
+     "q": "Dilan'ın dairesi nasıl?|What is Dilan's flat like?",
      "o": [
-      "Küçük ama rahat",
-      "Büyük ve modern",
-      "Çok pahalı"
+      "Küçük ama rahat|Small but cosy",
+      "Büyük ve modern|Big and modern",
+      "Çok pahalı|Very expensive"
      ],
      "a": 0
     }
@@ -7606,7 +7606,7 @@
       "heißt",
       "heißen"
      ],
-     "m": "Benim adım Dilan."
+     "m": "Benim adım Dilan.|My name is Dilan."
     },
     {
      "s": "Ich komme ___ Amed.",
@@ -7616,7 +7616,7 @@
       "in",
       "nach"
      ],
-     "m": "Amed'liyim."
+     "m": "Amed'liyim.|I'm from Amed."
     }
    ],
    "dur": 40.0
@@ -7627,119 +7627,119 @@
    "lvl": "A1",
    "n": 2,
    "title": "Mein Kiez in Berlin",
-   "name": "Berlin'deki mahallem",
-   "sub": "Şehir · es gibt, der/die/das",
+   "name": "Berlin'deki mahallem|My neighbourhood in Berlin",
+   "sub": "Şehir · es gibt, der/die/das|City · es gibt, der/die/das",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-02.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a1-02.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo, hier ist wieder Dilan! Heute zeige ich dir meinen Kiez.",
-     "m": "Merhaba, yine ben Dilan! Bugün sana mahallemi gösteriyorum.",
+     "m": "Merhaba, yine ben Dilan! Bugün sana mahallemi gösteriyorum.|Hello, it's Dilan again! Today I'll show you my neighbourhood.",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Kiez ist ein Berliner Wort. Es bedeutet: Nachbarschaft.",
-     "m": "Kiez Berlin'e özgü bir kelime. Anlamı: mahalle.",
+     "m": "Kiez Berlin'e özgü bir kelime. Anlamı: mahalle.|Kiez is a Berlin word. It means: neighbourhood.",
      "at": 5.89
     },
     {
      "s": "Dilan",
      "t": "Ich wohne in Kreuzberg. Hier gibt es viele Cafés und kleine Geschäfte.",
-     "m": "Kreuzberg'de oturuyorum. Burada çok sayıda kafe ve küçük dükkân var.",
+     "m": "Kreuzberg'de oturuyorum. Burada çok sayıda kafe ve küçük dükkân var.|I live in Kreuzberg. There are lots of cafés and small shops here.",
      "at": 10.09
     },
     {
      "s": "Dilan",
      "t": "Neben meinem Haus gibt es eine Bäckerei. Das Brot ist sehr lecker.",
-     "m": "Evimin yanında bir fırın var. Ekmeği çok lezzetli.",
+     "m": "Evimin yanında bir fırın var. Ekmeği çok lezzetli.|There's a bakery next to my house. The bread is delicious.",
      "at": 14.91
     },
     {
      "s": "Dilan",
      "t": "Gegenüber ist ein Park. Im Sommer sitzen dort viele Leute.",
-     "m": "Karşıda bir park var. Yazın orada çok insan oturur.",
+     "m": "Karşıda bir park var. Yazın orada çok insan oturur.|There's a park opposite. Lots of people sit there in summer.",
      "at": 19.39
     },
     {
      "s": "Dilan",
      "t": "Es gibt auch einen Markt. Er ist dienstags und freitags.",
-     "m": "Bir de pazar var. Salı ve cuma günleri kuruluyor.",
+     "m": "Bir de pazar var. Salı ve cuma günleri kuruluyor.|There's also a market. It's on Tuesdays and Fridays.",
      "at": 23.37
     },
     {
      "s": "Dilan",
      "t": "Dort kaufe ich Obst, Gemüse und manchmal Blumen.",
-     "m": "Oradan meyve, sebze ve bazen çiçek alırım.",
+     "m": "Oradan meyve, sebze ve bazen çiçek alırım.|I buy fruit, vegetables and sometimes flowers there.",
      "at": 26.97
     },
     {
      "s": "Dilan",
      "t": "Mein Lieblingsort ist das Café an der Ecke. Der Kaffee ist super und die Musik auch.",
-     "m": "En sevdiğim yer köşedeki kafe. Kahvesi süper, müziği de.",
+     "m": "En sevdiğim yer köşedeki kafe. Kahvesi süper, müziği de.|My favourite place is the café on the corner. The coffee is great and so is the music.",
      "at": 30.51
     },
     {
      "s": "Dilan",
      "t": "Was gibt es in deiner Straße? Gibt es eine Bäckerei? Einen Park?",
-     "m": "Senin sokağında ne var? Fırın var mı? Park var mı?",
+     "m": "Senin sokağında ne var? Fırın var mı? Park var mı?|What is there in your street? Is there a bakery? A park?",
      "at": 36.07
     },
     {
      "s": "Dilan",
      "t": "Danke fürs Zuhören. Bis bald!",
-     "m": "Dinlediğin için teşekkürler. Yakında görüşürüz!",
+     "m": "Dinlediğin için teşekkürler. Yakında görüşürüz!|Thanks for listening. See you soon!",
      "at": 40.45
     }
    ],
    "words": [
     [
      "der Kiez",
-     "mahalle (Berlin)"
+     "mahalle (Berlin)|neighbourhood (Berlin)"
     ],
     [
      "die Bäckerei",
-     "fırın"
+     "fırın|bakery"
     ],
     [
      "gegenüber",
-     "karşısında"
+     "karşısında|opposite"
     ],
     [
      "der Markt",
-     "pazar"
+     "pazar|market"
     ],
     [
      "der Lieblingsort",
-     "en sevilen yer"
+     "en sevilen yer|favourite place"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan hangi semtte oturuyor?",
+     "q": "Dilan hangi semtte oturuyor?|Which part of Berlin does Dilan live in?",
      "o": [
-      "Kreuzberg",
-      "Mitte",
-      "Neukölln"
+      "Kreuzberg|Kreuzberg",
+      "Mitte|Mitte",
+      "Neukölln|Neukölln"
      ],
      "a": 0
     },
     {
-     "q": "Pazar hangi günler kuruluyor?",
+     "q": "Pazar hangi günler kuruluyor?|Which days is the market on?",
      "o": [
-      "Salı ve cuma",
-      "Her gün",
-      "Cumartesi ve pazar"
+      "Salı ve cuma|Tuesday and Friday",
+      "Her gün|Every day",
+      "Cumartesi ve pazar|Saturday and Sunday"
      ],
      "a": 0
     },
     {
-     "q": "Dilan'ın en sevdiği yer neresi?",
+     "q": "Dilan'ın en sevdiği yer neresi?|What is Dilan's favourite place?",
      "o": [
-      "Köşedeki kafe",
-      "Park",
-      "Fırın"
+      "Köşedeki kafe|The café on the corner",
+      "Park|The park",
+      "Fırın|The bakery"
      ],
      "a": 0
     }
@@ -7753,7 +7753,7 @@
       "ist",
       "hat"
      ],
-     "m": "Burada çok kafe var."
+     "m": "Burada çok kafe var.|There are lots of cafés here."
     },
     {
      "s": "___ Brot ist sehr lecker.",
@@ -7763,7 +7763,7 @@
       "Der",
       "Die"
      ],
-     "m": "Ekmek çok lezzetli."
+     "m": "Ekmek çok lezzetli.|The bread is delicious."
     }
    ],
    "dur": 42.6
@@ -7774,119 +7774,119 @@
    "lvl": "A1",
    "n": 3,
    "title": "Was isst du gern?",
-   "name": "Ne yemeyi seversin?",
-   "sub": "Yemek · gern, mögen, möchten",
+   "name": "Ne yemeyi seversin?|What do you like to eat?",
+   "sub": "Yemek · gern, mögen, möchten|Food · gern, mögen, möchten",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-03.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a1-03.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo! Heute sprechen wir über Essen. Mein Lieblingsthema!",
-     "m": "Merhaba! Bugün yemek hakkında konuşuyoruz. En sevdiğim konu!",
+     "m": "Merhaba! Bugün yemek hakkında konuşuyoruz. En sevdiğim konu!|Hello! Today we're talking about food. My favourite topic!",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Zum Frühstück esse ich gern Brot mit Käse und Oliven. Wie zu Hause in Amed.",
-     "m": "Kahvaltıda ekmekle peynir ve zeytin yemeyi severim. Amed'deki evimdeki gibi.",
+     "m": "Kahvaltıda ekmekle peynir ve zeytin yemeyi severim. Amed'deki evimdeki gibi.|For breakfast I like bread with cheese and olives. Just like at home in Amed.",
      "at": 5.79
     },
     {
      "s": "Dilan",
      "t": "Die Deutschen essen oft Brötchen mit Marmelade. Das mag ich auch.",
-     "m": "Almanlar çoğu zaman reçelli küçük ekmek yer. Onu da severim.",
+     "m": "Almanlar çoğu zaman reçelli küçük ekmek yer. Onu da severim.|Germans often eat bread rolls with jam. I like that too.",
      "at": 11.15
     },
     {
      "s": "Dilan",
      "t": "Mittags esse ich in der Mensa. Das ist das Restaurant an der Uni.",
-     "m": "Öğlen yemekhanede yerim. Orası üniversitedeki restoran.",
+     "m": "Öğlen yemekhanede yerim. Orası üniversitedeki restoran.|At midday I eat in the Mensa. That's the restaurant at the university.",
      "at": 15.43
     },
     {
      "s": "Dilan",
      "t": "Das Essen ist billig, aber nicht immer lecker.",
-     "m": "Yemekler ucuz ama her zaman lezzetli değil.",
+     "m": "Yemekler ucuz ama her zaman lezzetli değil.|The food is cheap, but not always tasty.",
      "at": 19.51
     },
     {
      "s": "Dilan",
      "t": "Abends koche ich. Ich mache oft Linsensuppe. Sie ist einfach und gesund.",
-     "m": "Akşamları yemek yaparım. Sık sık mercimek çorbası yaparım. Kolay ve sağlıklı.",
+     "m": "Akşamları yemek yaparım. Sık sık mercimek çorbası yaparım. Kolay ve sağlıklı.|In the evening I cook. I often make lentil soup. It's simple and healthy.",
      "at": 22.77
     },
     {
      "s": "Dilan",
      "t": "Ich mag keine Würstchen. Aber ich liebe Apfelkuchen!",
-     "m": "Sosis sevmem. Ama elmalı pastaya bayılırım!",
+     "m": "Sosis sevmem. Ama elmalı pastaya bayılırım!|I don't like sausages. But I love apple cake!",
      "at": 27.87
     },
     {
      "s": "Dilan",
      "t": "Im Café sage ich: Ich möchte einen Kaffee und ein Stück Kuchen, bitte.",
-     "m": "Kafede şöyle derim: Bir kahve ve bir dilim pasta istiyorum lütfen.",
+     "m": "Kafede şöyle derim: Bir kahve ve bir dilim pasta istiyorum lütfen.|In the café I say: I'd like a coffee and a piece of cake, please.",
      "at": 32.05
     },
     {
      "s": "Dilan",
      "t": "Und du? Was isst du gern? Was magst du nicht?",
-     "m": "Ya sen? Neyi yemeyi seversin? Neyi sevmezsin?",
+     "m": "Ya sen? Neyi yemeyi seversin? Neyi sevmezsin?|And you? What do you like to eat? What don't you like?",
      "at": 36.21
     },
     {
      "s": "Dilan",
      "t": "Guten Appetit und bis zum nächsten Mal!",
-     "m": "Afiyet olsun, bir dahaki sefere görüşürüz!",
+     "m": "Afiyet olsun, bir dahaki sefere görüşürüz!|Enjoy your meal and until next time!",
      "at": 39.27
     }
    ],
    "words": [
     [
      "das Brötchen",
-     "küçük ekmek"
+     "küçük ekmek|bread roll"
     ],
     [
      "die Mensa",
-     "üniversite yemekhanesi"
+     "üniversite yemekhanesi|university canteen"
     ],
     [
      "die Linsensuppe",
-     "mercimek çorbası"
+     "mercimek çorbası|lentil soup"
     ],
     [
      "das Würstchen",
-     "sosis"
+     "sosis|sausage"
     ],
     [
      "der Apfelkuchen",
-     "elmalı pasta"
+     "elmalı pasta|apple cake"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan kahvaltıda ne yemeyi sever?",
+     "q": "Dilan kahvaltıda ne yemeyi sever?|What does Dilan like for breakfast?",
      "o": [
-      "Peynir ve zeytinli ekmek",
-      "Sosis",
-      "Müsli"
+      "Peynir ve zeytinli ekmek|Bread with cheese and olives",
+      "Sosis|Sausages",
+      "Müsli|Muesli"
      ],
      "a": 0
     },
     {
-     "q": "Mensa nedir?",
+     "q": "Mensa nedir?|What is the Mensa?",
      "o": [
-      "Üniversitedeki restoran",
-      "Bir kafe",
-      "Bir pazar"
+      "Üniversitedeki restoran|The restaurant at the university",
+      "Bir kafe|A café",
+      "Bir pazar|A market"
      ],
      "a": 0
     },
     {
-     "q": "Dilan neyi sevmiyor?",
+     "q": "Dilan neyi sevmiyor?|What doesn't Dilan like?",
      "o": [
-      "Sosisi",
-      "Elmalı pastayı",
-      "Mercimek çorbasını"
+      "Sosisi|Sausages",
+      "Elmalı pastayı|Apple cake",
+      "Mercimek çorbasını|Lentil soup"
      ],
      "a": 0
     }
@@ -7900,7 +7900,7 @@
       "möchtest",
       "möchten"
      ],
-     "m": "Bir kahve istiyorum lütfen."
+     "m": "Bir kahve istiyorum lütfen.|I'd like a coffee, please."
     },
     {
      "s": "Ich mag ___ Würstchen.",
@@ -7910,7 +7910,7 @@
       "nicht",
       "kein"
      ],
-     "m": "Sosis sevmem."
+     "m": "Sosis sevmem.|I don't like sausages."
     }
    ],
    "dur": 41.7
@@ -7921,119 +7921,119 @@
    "lvl": "A1",
    "n": 4,
    "title": "Mein Wochenende",
-   "name": "Hafta sonum",
-   "sub": "Zaman · saatler, ayrılan fiiller",
+   "name": "Hafta sonum|My weekend",
+   "sub": "Zaman · saatler, ayrılan fiiller|Time · clock times, separable verbs",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a1-04.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a1-04.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo, hier ist Dilan! Wie ist dein Wochenende? Ich erzähle dir von meinem.",
-     "m": "Merhaba, ben Dilan! Hafta sonun nasıl? Sana benimkini anlatayım.",
+     "m": "Merhaba, ben Dilan! Hafta sonun nasıl? Sana benimkini anlatayım.|Hello, it's Dilan! How is your weekend? Let me tell you about mine.",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Am Samstag stehe ich spät auf, so um zehn Uhr.",
-     "m": "Cumartesi geç kalkarım, saat on gibi.",
+     "m": "Cumartesi geç kalkarım, saat on gibi.|On Saturday I get up late, at about ten.",
      "at": 6.35
     },
     {
      "s": "Dilan",
      "t": "Dann rufe ich meine Mutter in Amed an. Wir sprechen eine Stunde!",
-     "m": "Sonra Amed'deki annemi ararım. Bir saat konuşuruz!",
+     "m": "Sonra Amed'deki annemi ararım. Bir saat konuşuruz!|Then I call my mother in Amed. We talk for an hour!",
      "at": 10.09
     },
     {
      "s": "Dilan",
      "t": "Am Nachmittag kaufe ich auf dem Markt ein.",
-     "m": "Öğleden sonra pazarda alışveriş yaparım.",
+     "m": "Öğleden sonra pazarda alışveriş yaparım.|In the afternoon I do my shopping at the market.",
      "at": 14.65
     },
     {
      "s": "Dilan",
      "t": "Am Abend gehe ich mit Freunden aus. Wir gehen ins Kino oder in ein Konzert.",
-     "m": "Akşam arkadaşlarımla dışarı çıkarım. Sinemaya ya da bir konsere gideriz.",
+     "m": "Akşam arkadaşlarımla dışarı çıkarım. Sinemaya ya da bir konsere gideriz.|In the evening I go out with friends. We go to the cinema or a concert.",
      "at": 17.27
     },
     {
      "s": "Dilan",
      "t": "Am Sonntag ist in Deutschland fast alles zu. Die Geschäfte sind geschlossen!",
-     "m": "Almanya'da pazar günü neredeyse her şey kapalı. Dükkânlar kapalı!",
+     "m": "Almanya'da pazar günü neredeyse her şey kapalı. Dükkânlar kapalı!|On Sunday almost everything in Germany is closed. The shops are shut!",
      "at": 22.55
     },
     {
      "s": "Dilan",
      "t": "Also mache ich einen Spaziergang im Park und räume meine Wohnung auf.",
-     "m": "Ben de parkta yürüyüş yapar, evimi toplarım.",
+     "m": "Ben de parkta yürüyüş yapar, evimi toplarım.|So I go for a walk in the park and tidy my flat.",
      "at": 27.55
     },
     {
      "s": "Dilan",
      "t": "Am Abend sehe ich fern und trinke einen Tee.",
-     "m": "Akşam televizyon izler, bir çay içerim.",
+     "m": "Akşam televizyon izler, bir çay içerim.|In the evening I watch TV and drink a cup of tea.",
      "at": 31.87
     },
     {
      "s": "Dilan",
      "t": "Am Montag fängt die Woche wieder an. Aber das ist okay.",
-     "m": "Pazartesi hafta yeniden başlar. Ama sorun değil.",
+     "m": "Pazartesi hafta yeniden başlar. Ama sorun değil.|On Monday the week starts again. But that's okay.",
      "at": 34.95
     },
     {
      "s": "Dilan",
      "t": "Was machst du am Wochenende? Schönes Wochenende und tschüss!",
-     "m": "Sen hafta sonu ne yaparsın? İyi hafta sonları, hoşça kal!",
+     "m": "Sen hafta sonu ne yaparsın? İyi hafta sonları, hoşça kal!|What do you do at the weekend? Have a nice weekend and bye!",
      "at": 38.81
     }
    ],
    "words": [
     [
      "aufstehen",
-     "kalkmak"
+     "kalkmak|to get up"
     ],
     [
      "anrufen",
-     "aramak (telefon)"
+     "aramak (telefon)|to call, to phone"
     ],
     [
      "einkaufen",
-     "alışveriş yapmak"
+     "alışveriş yapmak|to go shopping"
     ],
     [
      "ausgehen",
-     "dışarı çıkmak"
+     "dışarı çıkmak|to go out"
     ],
     [
      "aufräumen",
-     "toplamak, düzenlemek"
+     "toplamak, düzenlemek|to tidy up"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan cumartesi saat kaçta kalkıyor?",
+     "q": "Dilan cumartesi saat kaçta kalkıyor?|What time does Dilan get up on Saturday?",
      "o": [
-      "Ona doğru",
-      "Yedide",
-      "Öğlen"
+      "Ona doğru|At about ten",
+      "Yedide|At seven",
+      "Öğlen|At noon"
      ],
      "a": 0
     },
     {
-     "q": "Almanya'da pazar günü dükkânlar nasıl?",
+     "q": "Almanya'da pazar günü dükkânlar nasıl?|What are the shops like on Sundays in Germany?",
      "o": [
-      "Kapalı",
-      "Açık",
-      "Yarım gün açık"
+      "Kapalı|Closed",
+      "Açık|Open",
+      "Yarım gün açık|Open half the day"
      ],
      "a": 0
     },
     {
-     "q": "Dilan pazar günü ne yapıyor?",
+     "q": "Dilan pazar günü ne yapıyor?|What does Dilan do on Sunday?",
      "o": [
-      "Yürüyüş yapıp evini topluyor",
-      "Alışverişe gidiyor",
-      "Çalışıyor"
+      "Yürüyüş yapıp evini topluyor|Goes for a walk and tidies her flat",
+      "Alışverişe gidiyor|Goes shopping",
+      "Çalışıyor|Works"
      ],
      "a": 0
     }
@@ -8047,7 +8047,7 @@
       "an",
       "aus"
      ],
-     "m": "Saat onda kalkarım."
+     "m": "Saat onda kalkarım.|I get up at ten o'clock."
     },
     {
      "s": "Ich ___ meine Mutter an.",
@@ -8057,7 +8057,7 @@
       "anrufe",
       "rufen"
      ],
-     "m": "Annemi ararım."
+     "m": "Annemi ararım.|I call my mother."
     }
    ],
    "dur": 42.4
@@ -8068,119 +8068,119 @@
    "lvl": "A2",
    "n": 1,
    "title": "Mein erster Tag in Berlin",
-   "name": "Berlin'deki ilk günüm",
-   "sub": "Anı · Perfekt (haben/sein)",
+   "name": "Berlin'deki ilk günüm|My first day in Berlin",
+   "sub": "Anı · Perfekt (haben/sein)|Memories · Perfekt (haben/sein)",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-01.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a2-01.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo, ihr Lieben! Heute erzähle ich euch von meinem ersten Tag in Berlin.",
-     "m": "Merhaba sevgili dinleyiciler! Bugün size Berlin'deki ilk günümü anlatacağım.",
+     "m": "Merhaba sevgili dinleyiciler! Bugün size Berlin'deki ilk günümü anlatacağım.|Hello, my dears! Today I'll tell you about my first day in Berlin.",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Das war vor drei Jahren, im Oktober. Ich bin mit zwei großen Koffern angekommen.",
-     "m": "Üç yıl önceydi, ekimde. İki büyük bavulla geldim.",
+     "m": "Üç yıl önceydi, ekimde. İki büyük bavulla geldim.|That was three years ago, in October. I arrived with two big suitcases.",
      "at": 5.25
     },
     {
      "s": "Dilan",
      "t": "Am Flughafen habe ich zuerst die U-Bahn gesucht. Ich habe mich sofort verlaufen!",
-     "m": "Havalimanında önce metroyu aradım. Hemen kayboldum!",
+     "m": "Havalimanında önce metroyu aradım. Hemen kayboldum!|At the airport I looked for the underground first. I got lost straight away!",
      "at": 11.01
     },
     {
      "s": "Dilan",
      "t": "Eine nette Frau hat mir geholfen. Sie hat mir den Weg gezeigt und sogar meinen Koffer getragen.",
-     "m": "Kibar bir kadın bana yardım etti. Bana yolu gösterdi, hatta bavulumu bile taşıdı.",
+     "m": "Kibar bir kadın bana yardım etti. Bana yolu gösterdi, hatta bavulumu bile taşıdı.|A nice woman helped me. She showed me the way and even carried my suitcase.",
      "at": 16.85
     },
     {
      "s": "Dilan",
      "t": "Mein Zimmer war in einer WG. Meine Mitbewohner haben mich mit Kuchen begrüßt.",
-     "m": "Odam paylaşımlı bir evdeydi. Ev arkadaşlarım beni pastayla karşıladı.",
+     "m": "Odam paylaşımlı bir evdeydi. Ev arkadaşlarım beni pastayla karşıladı.|My room was in a shared flat. My flatmates welcomed me with cake.",
      "at": 22.57
     },
     {
      "s": "Dilan",
      "t": "Am Abend bin ich allein spazieren gegangen. Es war kalt und es hat geregnet.",
-     "m": "Akşam tek başıma yürüyüşe çıktım. Hava soğuktu ve yağmur yağdı.",
+     "m": "Akşam tek başıma yürüyüşe çıktım. Hava soğuktu ve yağmur yağdı.|In the evening I went for a walk on my own. It was cold and it rained.",
      "at": 27.39
     },
     {
      "s": "Dilan",
      "t": "Ich habe meine Familie sehr vermisst. Ich habe ein bisschen geweint, das gebe ich zu.",
-     "m": "Ailemi çok özledim. Biraz ağladım, itiraf ediyorum.",
+     "m": "Ailemi çok özledim. Biraz ağladım, itiraf ediyorum.|I missed my family very much. I cried a little, I admit it.",
      "at": 33.15
     },
     {
      "s": "Dilan",
      "t": "Aber dann habe ich ein kurdisches Restaurant gefunden. Der Besitzer kommt aus Mêrdîn!",
-     "m": "Ama sonra bir Kürt restoranı buldum. Sahibi Mêrdîn'li!",
+     "m": "Ama sonra bir Kürt restoranı buldum. Sahibi Mêrdîn'li!|But then I found a Kurdish restaurant. The owner is from Mêrdîn!",
      "at": 38.87
     },
     {
      "s": "Dilan",
      "t": "Wir haben stundenlang Kurdisch gesprochen. Plötzlich habe ich mich zu Hause gefühlt.",
-     "m": "Saatlerce Kürtçe konuştuk. Birden kendimi evimde hissettim.",
+     "m": "Saatlerce Kürtçe konuştuk. Birden kendimi evimde hissettim.|We spoke Kurdish for hours. Suddenly I felt at home.",
      "at": 44.25
     },
     {
      "s": "Dilan",
      "t": "Wie war dein erster Tag in einer neuen Stadt? Erzähl es mir! Tschüss!",
-     "m": "Yeni bir şehirdeki ilk günün nasıldı? Bana anlat! Hoşça kal!",
+     "m": "Yeni bir şehirdeki ilk günün nasıldı? Bana anlat! Hoşça kal!|What was your first day in a new city like? Tell me! Bye!",
      "at": 49.95
     }
    ],
    "words": [
     [
      "sich verlaufen",
-     "yolunu kaybetmek"
+     "yolunu kaybetmek|to get lost"
     ],
     [
      "begrüßen",
-     "karşılamak, selamlamak"
+     "karşılamak, selamlamak|to greet, to welcome"
     ],
     [
      "vermissen",
-     "özlemek"
+     "özlemek|to miss (someone)"
     ],
     [
      "der Besitzer",
-     "sahibi"
+     "sahibi|owner"
     ],
     [
      "plötzlich",
-     "birden"
+     "birden|suddenly"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan Berlin'e ne zaman geldi?",
+     "q": "Dilan Berlin'e ne zaman geldi?|When did Dilan come to Berlin?",
      "o": [
-      "Üç yıl önce, ekimde",
-      "Geçen yıl yazın",
-      "Bir ay önce"
+      "Üç yıl önce, ekimde|Three years ago, in October",
+      "Geçen yıl yazın|Last year in summer",
+      "Bir ay önce|A month ago"
      ],
      "a": 0
     },
     {
-     "q": "Ev arkadaşları Dilan'ı nasıl karşıladı?",
+     "q": "Ev arkadaşları Dilan'ı nasıl karşıladı?|How did her flatmates welcome Dilan?",
      "o": [
-      "Pastayla",
-      "Çiçekle",
-      "Hiç karşılamadılar"
+      "Pastayla|With cake",
+      "Çiçekle|With flowers",
+      "Hiç karşılamadılar|They didn't welcome her"
      ],
      "a": 0
     },
     {
-     "q": "Dilan kendini nerede evinde hissetti?",
+     "q": "Dilan kendini nerede evinde hissetti?|Where did Dilan feel at home?",
      "o": [
-      "Kürt restoranında",
-      "Havalimanında",
-      "Parkta"
+      "Kürt restoranında|In the Kurdish restaurant",
+      "Havalimanında|At the airport",
+      "Parkta|In the park"
      ],
      "a": 0
     }
@@ -8194,7 +8194,7 @@
       "habe",
       "war"
      ],
-     "m": "İki bavulla geldim."
+     "m": "İki bavulla geldim.|I arrived with two suitcases."
     },
     {
      "s": "Eine Frau hat mir ___.",
@@ -8204,7 +8204,7 @@
       "gehelft",
       "helfen"
      ],
-     "m": "Bir kadın bana yardım etti."
+     "m": "Bir kadın bana yardım etti.|A woman helped me."
     }
    ],
    "dur": 54.4
@@ -8215,119 +8215,119 @@
    "lvl": "A2",
    "n": 2,
    "title": "Arbeiten im Café",
-   "name": "Kafede çalışmak",
-   "sub": "İş · weil, dass, Dativ",
+   "name": "Kafede çalışmak|Working in a café",
+   "sub": "İş · weil, dass, Dativ|Work · weil, dass, dative",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-02.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a2-02.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo, hier ist Dilan! Wusstet ihr, dass ich neben dem Studium in einem Café arbeite?",
-     "m": "Merhaba, ben Dilan! Okulun yanında bir kafede çalıştığımı biliyor muydunuz?",
+     "m": "Merhaba, ben Dilan! Okulun yanında bir kafede çalıştığımı biliyor muydunuz?|Hello, it's Dilan! Did you know that I work in a café alongside my studies?",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Ich arbeite dort am Wochenende, weil ich Geld für die Miete brauche.",
-     "m": "Orada hafta sonları çalışıyorum, çünkü kira için paraya ihtiyacım var.",
+     "m": "Orada hafta sonları çalışıyorum, çünkü kira için paraya ihtiyacım var.|I work there at weekends because I need money for the rent.",
      "at": 6.17
     },
     {
      "s": "Dilan",
      "t": "Meine Chefin heißt Ute. Sie ist streng, aber fair.",
-     "m": "Patronumun adı Ute. Sert ama adil.",
+     "m": "Patronumun adı Ute. Sert ama adil.|My boss is called Ute. She's strict but fair.",
      "at": 9.89
     },
     {
      "s": "Dilan",
      "t": "Am Anfang war es schwer, weil die Gäste sehr schnell sprechen.",
-     "m": "Başlarda zordu, çünkü müşteriler çok hızlı konuşuyor.",
+     "m": "Başlarda zordu, çünkü müşteriler çok hızlı konuşuyor.|It was hard at first because the customers speak very fast.",
      "at": 13.81
     },
     {
      "s": "Dilan",
      "t": "Einmal hat ein Mann einen Kaffee mit Hafermilch bestellt, und ich habe ihm Tee gebracht!",
-     "m": "Bir keresinde bir adam yulaf sütlü kahve istedi, ben de ona çay getirdim!",
+     "m": "Bir keresinde bir adam yulaf sütlü kahve istedi, ben de ona çay getirdim!|Once a man ordered a coffee with oat milk, and I brought him tea!",
      "at": 17.55
     },
     {
      "s": "Dilan",
      "t": "Er hat gelacht und gesagt, dass Tee auch gut ist.",
-     "m": "Güldü ve çayın da iyi olduğunu söyledi.",
+     "m": "Güldü ve çayın da iyi olduğunu söyledi.|He laughed and said that tea is good too.",
      "at": 22.91
     },
     {
      "s": "Dilan",
      "t": "Heute verstehe ich fast alles. Ich glaube, dass die Arbeit mein Deutsch sehr verbessert hat.",
-     "m": "Bugün neredeyse her şeyi anlıyorum. Bence bu iş Almancamı çok geliştirdi.",
+     "m": "Bugün neredeyse her şeyi anlıyorum. Bence bu iş Almancamı çok geliştirdi.|Today I understand almost everything. I think the job has improved my German a lot.",
      "at": 26.05
     },
     {
      "s": "Dilan",
      "t": "Mein Tipp für euch: Sprecht so viel wie möglich mit Menschen.",
-     "m": "Size tavsiyem: İnsanlarla olabildiğince çok konuşun.",
+     "m": "Size tavsiyem: İnsanlarla olabildiğince çok konuşun.|My tip for you: talk to people as much as you can.",
      "at": 31.61
     },
     {
      "s": "Dilan",
      "t": "Fehler sind nicht schlimm. Die Leute helfen euch gern.",
-     "m": "Hatalar kötü değil. İnsanlar size seve seve yardım eder.",
+     "m": "Hatalar kötü değil. İnsanlar size seve seve yardım eder.|Mistakes aren't bad. People are happy to help you.",
      "at": 35.53
     },
     {
      "s": "Dilan",
      "t": "Bis zum nächsten Mal in der Kaffeepause!",
-     "m": "Kahve Molası'nda bir dahaki sefere görüşmek üzere!",
+     "m": "Kahve Molası'nda bir dahaki sefere görüşmek üzere!|Until next time in the Coffee Break!",
      "at": 38.71
     }
    ],
    "words": [
     [
      "die Chefin",
-     "(kadın) patron"
+     "(kadın) patron|boss (female)"
     ],
     [
      "fair",
-     "adil"
+     "adil|fair"
     ],
     [
      "der Gast",
-     "müşteri, misafir"
+     "müşteri, misafir|guest, customer"
     ],
     [
      "bestellen",
-     "sipariş vermek"
+     "sipariş vermek|to order"
     ],
     [
      "verbessern",
-     "geliştirmek"
+     "geliştirmek|to improve"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan neden kafede çalışıyor?",
+     "q": "Dilan neden kafede çalışıyor?|Why does Dilan work in the café?",
      "o": [
-      "Kira için paraya ihtiyacı var",
-      "Kahveyi çok seviyor",
-      "Okul zorunlu kılıyor"
+      "Kira için paraya ihtiyacı var|She needs money for the rent",
+      "Kahveyi çok seviyor|She loves coffee",
+      "Okul zorunlu kılıyor|Her school requires it"
      ],
      "a": 0
     },
     {
-     "q": "Adam ne sipariş etmişti?",
+     "q": "Adam ne sipariş etmişti?|What had the man ordered?",
      "o": [
-      "Yulaf sütlü kahve",
-      "Çay",
-      "Pasta"
+      "Yulaf sütlü kahve|Coffee with oat milk",
+      "Çay|Tea",
+      "Pasta|Cake"
      ],
      "a": 0
     },
     {
-     "q": "Dilan'ın tavsiyesi ne?",
+     "q": "Dilan'ın tavsiyesi ne?|What is Dilan's advice?",
      "o": [
-      "İnsanlarla çok konuşmak",
-      "Hiç hata yapmamak",
-      "Sadece kitaptan çalışmak"
+      "İnsanlarla çok konuşmak|Talk to people a lot",
+      "Hiç hata yapmamak|Never make mistakes",
+      "Sadece kitaptan çalışmak|Only study from books"
      ],
      "a": 0
     }
@@ -8341,7 +8341,7 @@
       "brauchen",
       "ich brauche"
      ],
-     "m": "Orada çalışıyorum, çünkü paraya ihtiyacım var."
+     "m": "Orada çalışıyorum, çünkü paraya ihtiyacım var.|I work there because I need money."
     },
     {
      "s": "Ich habe ___ Tee gebracht.",
@@ -8351,7 +8351,7 @@
       "ihn",
       "er"
      ],
-     "m": "Ona çay getirdim."
+     "m": "Ona çay getirdim.|I brought him tea."
     }
    ],
    "dur": 40.9
@@ -8362,119 +8362,119 @@
    "lvl": "A2",
    "n": 3,
    "title": "Newroz in Berlin",
-   "name": "Berlin'de Newroz",
-   "sub": "Kültür · Zeitangaben, wenn, Komparativ",
+   "name": "Berlin'de Newroz|Newroz in Berlin",
+   "sub": "Kültür · Zeitangaben, wenn, Komparativ|Culture · time expressions, wenn, comparative",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-03.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a2-03.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo! Heute ist ein besonderer Tag: Es ist der 21. März. Wir feiern Newroz!",
-     "m": "Merhaba! Bugün özel bir gün: 21 Mart. Newroz'u kutluyoruz!",
+     "m": "Merhaba! Bugün özel bir gün: 21 Mart. Newroz'u kutluyoruz!|Hello! Today is a special day: it's 21 March. We're celebrating Newroz!",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Newroz ist das kurdische Neujahr. Es bedeutet: neuer Tag.",
-     "m": "Newroz Kürt yeni yılıdır. Anlamı: yeni gün.",
+     "m": "Newroz Kürt yeni yılıdır. Anlamı: yeni gün.|Newroz is the Kurdish New Year. It means: new day.",
      "at": 7.05
     },
     {
      "s": "Dilan",
      "t": "Wenn der Frühling kommt, machen wir ein großes Feuer und springen darüber.",
-     "m": "İlkbahar gelince büyük bir ateş yakar ve üzerinden atlarız.",
+     "m": "İlkbahar gelince büyük bir ateş yakar ve üzerinden atlarız.|When spring comes, we make a big fire and jump over it.",
      "at": 11.95
     },
     {
      "s": "Dilan",
      "t": "Die Geschichte von Kawa, dem Schmied, erzählt man jedes Jahr.",
-     "m": "Demirci Kawa'nın hikâyesi her yıl anlatılır.",
+     "m": "Demirci Kawa'nın hikâyesi her yıl anlatılır.|The story of Kawa the blacksmith is told every year.",
      "at": 16.31
     },
     {
      "s": "Dilan",
      "t": "In Berlin feiern wir in einem Park. Es ist kleiner als in Amed, aber genauso fröhlich.",
-     "m": "Berlin'de bir parkta kutluyoruz. Amed'dekinden daha küçük ama aynı derecede neşeli.",
+     "m": "Berlin'de bir parkta kutluyoruz. Amed'dekinden daha küçük ama aynı derecede neşeli.|In Berlin we celebrate in a park. It's smaller than in Amed, but just as joyful.",
      "at": 20.25
     },
     {
      "s": "Dilan",
      "t": "Alle tragen bunte Kleider. Ich trage heute ein grünes Kleid mit Gold.",
-     "m": "Herkes rengârenk kıyafetler giyer. Ben bugün altın işlemeli yeşil bir elbise giyiyorum.",
+     "m": "Herkes rengârenk kıyafetler giyer. Ben bugün altın işlemeli yeşil bir elbise giyiyorum.|Everyone wears colourful clothes. Today I'm wearing a green dress with gold.",
      "at": 25.65
     },
     {
      "s": "Dilan",
      "t": "Wir tanzen Halay. Auch meine deutschen Freunde machen mit. Max tanzt am lustigsten!",
-     "m": "Halay çekiyoruz. Alman arkadaşlarım da katılıyor. En komik Max dans ediyor!",
+     "m": "Halay çekiyoruz. Alman arkadaşlarım da katılıyor. En komik Max dans ediyor!|We dance the halay. My German friends join in too. Max is the funniest dancer!",
      "at": 31.29
     },
     {
      "s": "Dilan",
      "t": "Danach essen wir zusammen: Dolma, Fladenbrot, Baklava.",
-     "m": "Sonra birlikte yiyoruz: dolma, lavaş, baklava.",
+     "m": "Sonra birlikte yiyoruz: dolma, lavaş, baklava.|Afterwards we eat together: dolma, flatbread, baklava.",
      "at": 36.97
     },
     {
      "s": "Dilan",
      "t": "Für mich ist Newroz das schönste Fest des Jahres.",
-     "m": "Benim için Newroz yılın en güzel bayramı.",
+     "m": "Benim için Newroz yılın en güzel bayramı.|For me Newroz is the most beautiful festival of the year.",
      "at": 41.61
     },
     {
      "s": "Dilan",
      "t": "Newroz pîroz be! Ein frohes neues Jahr an alle!",
-     "m": "Newroz pîroz be! Herkese mutlu yıllar!",
+     "m": "Newroz pîroz be! Herkese mutlu yıllar!|Newroz pîroz be! A happy new year to everyone!",
      "at": 45.15
     }
    ],
    "words": [
     [
      "das Neujahr",
-     "yeni yıl"
+     "yeni yıl|New Year"
     ],
     [
      "springen",
-     "atlamak"
+     "atlamak|to jump"
     ],
     [
      "der Schmied",
-     "demirci"
+     "demirci|blacksmith"
     ],
     [
      "fröhlich",
-     "neşeli"
+     "neşeli|cheerful, joyful"
     ],
     [
      "bunt",
-     "rengârenk"
+     "rengârenk|colourful"
     ]
    ],
    "quiz": [
     {
-     "q": "Newroz ne anlama geliyor?",
+     "q": "Newroz ne anlama geliyor?|What does Newroz mean?",
      "o": [
-      "Yeni gün",
-      "Ateş",
-      "İlkbahar"
+      "Yeni gün|New day",
+      "Ateş|Fire",
+      "İlkbahar|Spring"
      ],
      "a": 0
     },
     {
-     "q": "Berlin'deki kutlama nerede?",
+     "q": "Berlin'deki kutlama nerede?|Where is the celebration in Berlin?",
      "o": [
-      "Bir parkta",
-      "Bir okulda",
-      "Dilan'ın evinde"
+      "Bir parkta|In a park",
+      "Bir okulda|In a school",
+      "Dilan'ın evinde|At Dilan's home"
      ],
      "a": 0
     },
     {
-     "q": "En komik kim dans ediyor?",
+     "q": "En komik kim dans ediyor?|Who is the funniest dancer?",
      "o": [
-      "Max",
-      "Dilan",
-      "Kawa"
+      "Max|Max",
+      "Dilan|Dilan",
+      "Kawa|Kawa"
      ],
      "a": 0
     }
@@ -8488,7 +8488,7 @@
       "wie",
       "dann"
      ],
-     "m": "Amed'dekinden daha küçük."
+     "m": "Amed'dekinden daha küçük.|It's smaller than in Amed."
     },
     {
      "s": "Newroz ist das ___ Fest des Jahres.",
@@ -8498,7 +8498,7 @@
       "schöner",
       "schön"
      ],
-     "m": "Newroz yılın en güzel bayramı."
+     "m": "Newroz yılın en güzel bayramı.|Newroz is the most beautiful festival of the year."
     }
    ],
    "dur": 49.1
@@ -8509,119 +8509,119 @@
    "lvl": "A2",
    "n": 4,
    "title": "Beim Arzt",
-   "name": "Doktorda",
-   "sub": "Sağlık · seit, sollen, Imperativ",
+   "name": "Doktorda|At the doctor's",
+   "sub": "Sağlık · seit, sollen, Imperativ|Health · seit, sollen, commands",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-a2-04.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-a2-04.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo… hier ist Dilan. Entschuldigt meine Stimme, ich bin erkältet.",
-     "m": "Merhaba… ben Dilan. Sesim için kusura bakmayın, nezle oldum.",
+     "m": "Merhaba… ben Dilan. Sesim için kusura bakmayın, nezle oldum.|Hello… it's Dilan. Sorry about my voice, I have a cold.",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Seit drei Tagen habe ich Halsschmerzen und Fieber.",
-     "m": "Üç günden beri boğazım ağrıyor ve ateşim var.",
+     "m": "Üç günden beri boğazım ağrıyor ve ateşim var.|I've had a sore throat and a fever for three days.",
      "at": 5.51
     },
     {
      "s": "Dilan",
      "t": "Gestern war ich beim Arzt. Zuerst musste ich einen Termin machen.",
-     "m": "Dün doktordaydım. Önce randevu almam gerekti.",
+     "m": "Dün doktordaydım. Önce randevu almam gerekti.|Yesterday I was at the doctor's. First I had to make an appointment.",
      "at": 9.03
     },
     {
      "s": "Dilan",
      "t": "In Deutschland geht man nicht einfach so zum Arzt. Man ruft an und wartet manchmal lange.",
-     "m": "Almanya'da doktora öylece gidilmez. Arayıp bazen uzun süre beklersin.",
+     "m": "Almanya'da doktora öylece gidilmez. Arayıp bazen uzun süre beklersin.|In Germany you don't just walk into the doctor's. You call and sometimes wait a long time.",
      "at": 13.45
     },
     {
      "s": "Dilan",
      "t": "Im Wartezimmer saßen viele Leute. Alle haben gehustet!",
-     "m": "Bekleme odasında çok insan oturuyordu. Herkes öksürüyordu!",
+     "m": "Bekleme odasında çok insan oturuyordu. Herkes öksürüyordu!|There were lots of people in the waiting room. Everyone was coughing!",
      "at": 19.25
     },
     {
      "s": "Dilan",
      "t": "Die Ärztin war sehr nett. Sie hat gesagt: Sie sollen viel trinken und sich ausruhen.",
-     "m": "Doktor çok kibardı. Şöyle dedi: Bol sıvı almalı ve dinlenmelisiniz.",
+     "m": "Doktor çok kibardı. Şöyle dedi: Bol sıvı almalı ve dinlenmelisiniz.|The doctor was very nice. She said: You should drink a lot and rest.",
      "at": 23.89
     },
     {
      "s": "Dilan",
      "t": "Sie hat mir ein Rezept gegeben. Mit dem Rezept bin ich zur Apotheke gegangen.",
-     "m": "Bana bir reçete verdi. Reçeteyle eczaneye gittim.",
+     "m": "Bana bir reçete verdi. Reçeteyle eczaneye gittim.|She gave me a prescription. I took the prescription to the pharmacy.",
      "at": 29.59
     },
     {
      "s": "Dilan",
      "t": "Jetzt trinke ich Tee mit Honig, wie meine Oma immer sagt.",
-     "m": "Şimdi ninemin hep dediği gibi ballı çay içiyorum.",
+     "m": "Şimdi ninemin hep dediği gibi ballı çay içiyorum.|Now I'm drinking tea with honey, as my grandma always says.",
      "at": 34.35
     },
     {
      "s": "Dilan",
      "t": "Mein Tipp: Bleibt zu Hause, wenn ihr krank seid. Und wascht oft die Hände!",
-     "m": "Tavsiyem: Hastaysanız evde kalın. Ve ellerinizi sık yıkayın!",
+     "m": "Tavsiyem: Hastaysanız evde kalın. Ve ellerinizi sık yıkayın!|My tip: stay at home when you're ill. And wash your hands often!",
      "at": 38.09
     },
     {
      "s": "Dilan",
      "t": "Bis bald, und bleibt gesund!",
-     "m": "Yakında görüşürüz, sağlıkla kalın!",
+     "m": "Yakında görüşürüz, sağlıkla kalın!|See you soon, and stay healthy!",
      "at": 43.37
     }
    ],
    "words": [
     [
      "erkältet",
-     "nezle olmuş"
+     "nezle olmuş|having a cold"
     ],
     [
      "der Termin",
-     "randevu"
+     "randevu|appointment"
     ],
     [
      "das Wartezimmer",
-     "bekleme odası"
+     "bekleme odası|waiting room"
     ],
     [
      "husten",
-     "öksürmek"
+     "öksürmek|to cough"
     ],
     [
      "sich ausruhen",
-     "dinlenmek"
+     "dinlenmek|to rest"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan ne zamandan beri hasta?",
+     "q": "Dilan ne zamandan beri hasta?|How long has Dilan been ill?",
      "o": [
-      "Üç günden beri",
-      "Bir haftadan beri",
-      "Dünden beri"
+      "Üç günden beri|For three days",
+      "Bir haftadan beri|For a week",
+      "Dünden beri|Since yesterday"
      ],
      "a": 0
     },
     {
-     "q": "Doktor ne tavsiye etti?",
+     "q": "Doktor ne tavsiye etti?|What did the doctor advise?",
      "o": [
-      "Bol sıvı ve dinlenme",
-      "Spor yapmak",
-      "Hemen işe dönmek"
+      "Bol sıvı ve dinlenme|Lots to drink and rest",
+      "Spor yapmak|Doing sport",
+      "Hemen işe dönmek|Going straight back to work"
      ],
      "a": 0
     },
     {
-     "q": "Dilan şimdi ne içiyor?",
+     "q": "Dilan şimdi ne içiyor?|What is Dilan drinking now?",
      "o": [
-      "Ballı çay",
-      "Kahve",
-      "Portakal suyu"
+      "Ballı çay|Tea with honey",
+      "Kahve|Coffee",
+      "Portakal suyu|Orange juice"
      ],
      "a": 0
     }
@@ -8635,7 +8635,7 @@
       "Vor",
       "Für"
      ],
-     "m": "Üç günden beri ateşim var."
+     "m": "Üç günden beri ateşim var.|I've had a fever for three days."
     },
     {
      "s": "Sie ___ viel trinken.",
@@ -8645,7 +8645,7 @@
       "sollt",
       "soll"
      ],
-     "m": "Bol sıvı almalısınız."
+     "m": "Bol sıvı almalısınız.|You should drink a lot."
     }
    ],
    "dur": 45.2
@@ -8656,125 +8656,125 @@
    "lvl": "B1",
    "n": 1,
    "title": "Heimweh und Zuhause",
-   "name": "Sıla özlemi ve yuva",
-   "sub": "Duygular · Konjunktiv II, obwohl",
+   "name": "Sıla özlemi ve yuva|Homesickness and home",
+   "sub": "Duygular · Konjunktiv II, obwohl|Feelings · Konjunktiv II, obwohl",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-01.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-b1-01.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo und willkommen zur Kaffeepause. Heute wird es ein bisschen persönlich.",
-     "m": "Merhaba, Kahve Molası'na hoş geldin. Bugün biraz kişisel olacak.",
+     "m": "Merhaba, Kahve Molası'na hoş geldin. Bugün biraz kişisel olacak.|Hello and welcome to the Coffee Break. Today it's going to be a bit personal.",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Viele von euch haben mich gefragt: Vermisst du deine Heimat nicht?",
-     "m": "Birçoğunuz bana sordu: Memleketini özlemiyor musun?",
+     "m": "Birçoğunuz bana sordu: Memleketini özlemiyor musun?|Many of you have asked me: don't you miss your homeland?",
      "at": 5.81
     },
     {
      "s": "Dilan",
      "t": "Die ehrliche Antwort ist: doch, sehr. Obwohl ich Berlin liebe, fehlt mir Amed jeden Tag.",
-     "m": "Dürüst cevap: evet, çok. Berlin'i sevmeme rağmen her gün Amed'i özlüyorum.",
+     "m": "Dürüst cevap: evet, çok. Berlin'i sevmeme rağmen her gün Amed'i özlüyorum.|The honest answer is: yes, very much. Although I love Berlin, I miss Amed every day.",
      "at": 10.17
     },
     {
      "s": "Dilan",
      "t": "Mir fehlen die Stimmen meiner Familie, der Geruch von frischem Brot und die Sonne auf den schwarzen Mauern.",
-     "m": "Ailemin sesleri, taze ekmek kokusu ve siyah surların üzerindeki güneş eksik bana.",
+     "m": "Ailemin sesleri, taze ekmek kokusu ve siyah surların üzerindeki güneş eksik bana.|I miss my family's voices, the smell of fresh bread and the sun on the black walls.",
      "at": 17.33
     },
     {
      "s": "Dilan",
      "t": "Wenn ich mehr Zeit hätte, würde ich jeden Monat nach Hause fliegen.",
-     "m": "Daha çok vaktim olsaydı her ay eve uçardım.",
+     "m": "Daha çok vaktim olsaydı her ay eve uçardım.|If I had more time, I would fly home every month.",
      "at": 23.75
     },
     {
      "s": "Dilan",
      "t": "Aber ich habe gelernt, dass Zuhause nicht nur ein Ort ist. Zuhause sind auch Menschen.",
-     "m": "Ama yuvanın sadece bir yer olmadığını öğrendim. Yuva insanlardır da.",
+     "m": "Ama yuvanın sadece bir yer olmadığını öğrendim. Yuva insanlardır da.|But I've learned that home isn't just a place. Home is people too.",
      "at": 27.91
     },
     {
      "s": "Dilan",
      "t": "Hier in Berlin habe ich Freunde gefunden, die für mich wie eine Familie geworden sind.",
-     "m": "Burada Berlin'de benim için aile gibi olan arkadaşlar buldum.",
+     "m": "Burada Berlin'de benim için aile gibi olan arkadaşlar buldum.|Here in Berlin I've found friends who have become like a family to me.",
      "at": 33.95
     },
     {
      "s": "Dilan",
      "t": "Wenn ich traurig bin, koche ich kurdisches Essen und lade alle ein. Dann ist die Wohnung voller Lachen.",
-     "m": "Hüzünlendiğimde Kürt yemekleri pişirip herkesi davet ederim. O zaman ev kahkahayla dolar.",
+     "m": "Hüzünlendiğimde Kürt yemekleri pişirip herkesi davet ederim. O zaman ev kahkahayla dolar.|When I'm sad, I cook Kurdish food and invite everyone. Then the flat is full of laughter.",
      "at": 39.05
     },
     {
      "s": "Dilan",
      "t": "Ich glaube, man kann zwei Heimaten haben. Das Herz ist groß genug dafür.",
-     "m": "Bence insanın iki memleketi olabilir. Kalp buna yetecek kadar büyük.",
+     "m": "Bence insanın iki memleketi olabilir. Kalp buna yetecek kadar büyük.|I think you can have two homes. The heart is big enough for that.",
      "at": 45.59
     },
     {
      "s": "Dilan",
      "t": "Was bedeutet Zuhause für dich? Ich würde mich freuen, wenn du es mir schreibst.",
-     "m": "Senin için yuva ne demek? Bana yazarsan sevinirim.",
+     "m": "Senin için yuva ne demek? Bana yazarsan sevinirim.|What does home mean to you? I'd be happy if you wrote to me.",
      "at": 50.91
     },
     {
      "s": "Dilan",
      "t": "Bis zum nächsten Mal. Pass auf dich auf!",
-     "m": "Bir dahaki sefere görüşürüz. Kendine iyi bak!",
+     "m": "Bir dahaki sefere görüşürüz. Kendine iyi bak!|Until next time. Take care of yourself!",
      "at": 55.05
     }
    ],
    "words": [
     [
      "das Heimweh",
-     "sıla özlemi"
+     "sıla özlemi|homesickness"
     ],
     [
      "die Heimat",
-     "memleket, vatan"
+     "memleket, vatan|home, homeland"
     ],
     [
      "fehlen",
-     "eksik olmak, özlenmek"
+     "eksik olmak, özlenmek|to be missing, to be missed"
     ],
     [
      "der Geruch",
-     "koku"
+     "koku|smell"
     ],
     [
      "ehrlich",
-     "dürüst"
+     "dürüst|honest"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan Amed'den en çok neleri özlüyor?",
+     "q": "Dilan Amed'den en çok neleri özlüyor?|What does Dilan miss most about Amed?",
      "o": [
-      "Ailesinin seslerini, ekmek kokusunu ve güneşi",
-      "Okulunu",
-      "Kışları"
+      "Ailesinin seslerini, ekmek kokusunu ve güneşi|Her family's voices, the smell of bread and the sun",
+      "Okulunu|Her school",
+      "Kışları|The winters"
      ],
      "a": 0
     },
     {
-     "q": "Dilan'a göre yuva nedir?",
+     "q": "Dilan'a göre yuva nedir?|What is home, according to Dilan?",
      "o": [
-      "Sadece bir yer değil, insanlar da",
-      "Sadece doğduğun şehir",
-      "Büyük bir ev"
+      "Sadece bir yer değil, insanlar da|Not just a place, but people too",
+      "Sadece doğduğun şehir|Only the city you were born in",
+      "Büyük bir ev|A big house"
      ],
      "a": 0
     },
     {
-     "q": "Dilan hüzünlenince ne yapıyor?",
+     "q": "Dilan hüzünlenince ne yapıyor?|What does Dilan do when she's sad?",
      "o": [
-      "Kürt yemekleri pişirip arkadaşlarını davet ediyor",
-      "Uyuyor",
-      "Film izliyor"
+      "Kürt yemekleri pişirip arkadaşlarını davet ediyor|Cooks Kurdish food and invites her friends",
+      "Uyuyor|Sleeps",
+      "Film izliyor|Watches films"
      ],
      "a": 0
     }
@@ -8788,7 +8788,7 @@
       "Weil",
       "Trotzdem"
      ],
-     "m": "Berlin'i sevmeme rağmen Amed'i özlüyorum."
+     "m": "Berlin'i sevmeme rağmen Amed'i özlüyorum.|Although I love Berlin, I miss Amed."
     },
     {
      "s": "Wenn ich mehr Zeit ___, würde ich fliegen.",
@@ -8798,7 +8798,7 @@
       "habe",
       "hatte"
      ],
-     "m": "Daha çok vaktim olsaydı uçardım."
+     "m": "Daha çok vaktim olsaydı uçardım.|If I had more time, I would fly."
     }
    ],
    "dur": 57.8
@@ -8809,125 +8809,125 @@
    "lvl": "B1",
    "n": 2,
    "title": "Mülltrennung: eine deutsche Leidenschaft",
-   "name": "Çöp ayırma: bir Alman tutkusu",
-   "sub": "Toplum · Passiv, um … zu, damit",
+   "name": "Çöp ayırma: bir Alman tutkusu|Sorting rubbish: a German passion",
+   "sub": "Toplum · Passiv, um … zu, damit|Society · passive, um … zu, damit",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-02.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-b1-02.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo, hier ist Dilan! Heute geht es um ein Thema, das jeden Neuankömmling verwirrt: Mülltrennung.",
-     "m": "Merhaba, ben Dilan! Bugün her yeni geleni şaşırtan bir konu: çöp ayırma.",
+     "m": "Merhaba, ben Dilan! Bugün her yeni geleni şaşırtan bir konu: çöp ayırma.|Hello, it's Dilan! Today's topic confuses every newcomer: sorting rubbish.",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "In meiner ersten Woche habe ich alles in eine Tonne geworfen. Mein Nachbar war entsetzt!",
-     "m": "İlk haftamda her şeyi tek bir kutuya attım. Komşum dehşete düştü!",
+     "m": "İlk haftamda her şeyi tek bir kutuya attım. Komşum dehşete düştü!|In my first week I threw everything into one bin. My neighbour was horrified!",
      "at": 7.87
     },
     {
      "s": "Dilan",
      "t": "Er hat mir dann erklärt, wie das System funktioniert.",
-     "m": "Sonra bana sistemin nasıl işlediğini açıkladı.",
+     "m": "Sonra bana sistemin nasıl işlediğini açıkladı.|Then he explained to me how the system works.",
      "at": 14.43
     },
     {
      "s": "Dilan",
      "t": "Plastik und Verpackungen werden in die gelbe Tonne geworfen. Papier kommt in die blaue.",
-     "m": "Plastik ve ambalajlar sarı kutuya atılır. Kâğıt maviye gider.",
+     "m": "Plastik ve ambalajlar sarı kutuya atılır. Kâğıt maviye gider.|Plastic and packaging are thrown into the yellow bin. Paper goes in the blue one.",
      "at": 17.61
     },
     {
      "s": "Dilan",
      "t": "Essensreste werden in der braunen Tonne gesammelt, damit daraus Kompost gemacht werden kann.",
-     "m": "Yemek artıkları kahverengi kutuda toplanır, böylece ondan kompost yapılabilir.",
+     "m": "Yemek artıkları kahverengi kutuda toplanır, böylece ondan kompost yapılabilir.|Food scraps are collected in the brown bin so that compost can be made from them.",
      "at": 23.47
     },
     {
      "s": "Dilan",
      "t": "Und Flaschen? Für viele Flaschen bekommt man Pfand zurück, also ein bisschen Geld.",
-     "m": "Peki şişeler? Birçok şişe için depozito, yani biraz para geri alınır.",
+     "m": "Peki şişeler? Birçok şişe için depozito, yani biraz para geri alınır.|And bottles? For many bottles you get a deposit back, so a little money.",
      "at": 29.07
     },
     {
      "s": "Dilan",
      "t": "Man bringt sie in den Supermarkt, um das Geld zurückzubekommen.",
-     "m": "Parayı geri almak için onları süpermarkete götürürsün.",
+     "m": "Parayı geri almak için onları süpermarkete götürürsün.|You take them to the supermarket to get the money back.",
      "at": 34.53
     },
     {
      "s": "Dilan",
      "t": "Am Anfang fand ich das übertrieben. Aber jetzt verstehe ich, warum es so wichtig ist.",
-     "m": "Başta bunu abartılı buldum. Ama şimdi neden bu kadar önemli olduğunu anlıyorum.",
+     "m": "Başta bunu abartılı buldum. Ama şimdi neden bu kadar önemli olduğunu anlıyorum.|At first I found that over the top. But now I understand why it's so important.",
      "at": 38.11
     },
     {
      "s": "Dilan",
      "t": "Deutschland recycelt einen großen Teil seines Mülls. Davon könnten viele Länder etwas lernen.",
-     "m": "Almanya çöpünün büyük bir kısmını geri dönüştürüyor. Birçok ülke bundan bir şey öğrenebilir.",
+     "m": "Almanya çöpünün büyük bir kısmını geri dönüştürüyor. Birçok ülke bundan bir şey öğrenebilir.|Germany recycles a large part of its rubbish. Many countries could learn something from that.",
      "at": 44.13
     },
     {
      "s": "Dilan",
      "t": "Inzwischen bin ich strenger als mein Nachbar. Ich kontrolliere sogar die Tonnen meiner Freunde!",
-     "m": "Artık komşumdan daha katıyım. Arkadaşlarımın çöp kutularını bile kontrol ediyorum!",
+     "m": "Artık komşumdan daha katıyım. Arkadaşlarımın çöp kutularını bile kontrol ediyorum!|By now I'm stricter than my neighbour. I even check my friends' bins!",
      "at": 49.61
     },
     {
      "s": "Dilan",
      "t": "Tschüss und trennt euren Müll!",
-     "m": "Hoşça kalın ve çöplerinizi ayırın!",
+     "m": "Hoşça kalın ve çöplerinizi ayırın!|Bye, and sort your rubbish!",
      "at": 56.11
     }
    ],
    "words": [
     [
      "die Mülltrennung",
-     "çöp ayırma"
+     "çöp ayırma|sorting rubbish"
     ],
     [
      "die Tonne",
-     "çöp kutusu, varil"
+     "çöp kutusu, varil|bin, barrel"
     ],
     [
      "entsetzt",
-     "dehşete düşmüş"
+     "dehşete düşmüş|horrified"
     ],
     [
      "das Pfand",
-     "depozito"
+     "depozito|(bottle) deposit"
     ],
     [
      "übertrieben",
-     "abartılı"
+     "abartılı|exaggerated, over the top"
     ]
    ],
    "quiz": [
     {
-     "q": "Plastik hangi kutuya atılır?",
+     "q": "Plastik hangi kutuya atılır?|Which bin does plastic go in?",
      "o": [
-      "Sarı",
-      "Mavi",
-      "Kahverengi"
+      "Sarı|The yellow one",
+      "Mavi|The blue one",
+      "Kahverengi|The brown one"
      ],
      "a": 0
     },
     {
-     "q": "Pfand nedir?",
+     "q": "Pfand nedir?|What is Pfand?",
      "o": [
-      "Şişeler için geri alınan biraz para",
-      "Bir çöp kutusu",
-      "Bir ceza"
+      "Şişeler için geri alınan biraz para|A little money you get back for bottles",
+      "Bir çöp kutusu|A bin",
+      "Bir ceza|A fine"
      ],
      "a": 0
     },
     {
-     "q": "Dilan şimdi ne yapıyor?",
+     "q": "Dilan şimdi ne yapıyor?|What does Dilan do now?",
      "o": [
-      "Arkadaşlarının çöplerini bile kontrol ediyor",
-      "Hâlâ her şeyi tek kutuya atıyor",
-      "Çöp ayırmayı bıraktı"
+      "Arkadaşlarının çöplerini bile kontrol ediyor|She even checks her friends' rubbish",
+      "Hâlâ her şeyi tek kutuya atıyor|She still throws everything into one bin",
+      "Çöp ayırmayı bıraktı|She has stopped sorting rubbish"
      ],
      "a": 0
     }
@@ -8941,7 +8941,7 @@
       "ist",
       "hat"
      ],
-     "m": "Kâğıt mavi kutuya atılır."
+     "m": "Kâğıt mavi kutuya atılır.|Paper is thrown into the blue bin."
     },
     {
      "s": "Man bringt sie in den Supermarkt, ___ das Geld zurückzubekommen.",
@@ -8951,7 +8951,7 @@
       "damit",
       "für"
      ],
-     "m": "Parayı geri almak için süpermarkete götürürsün."
+     "m": "Parayı geri almak için süpermarkete götürürsün.|You take them to the supermarket to get the money back."
     }
    ],
    "dur": 58.8
@@ -8962,125 +8962,125 @@
    "lvl": "B1",
    "n": 3,
    "title": "Mein Vorstellungsgespräch",
-   "name": "İş görüşmem",
-   "sub": "İş · indirekte Fragen, Plusquamperfekt",
+   "name": "İş görüşmem|My job interview",
+   "sub": "İş · indirekte Fragen, Plusquamperfekt|Work · indirect questions, Plusquamperfekt",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-03.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-b1-03.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo zusammen! Ich habe Neuigkeiten: Ich hatte letzte Woche mein erstes Vorstellungsgespräch!",
-     "m": "Herkese merhaba! Haberlerim var: Geçen hafta ilk iş görüşmemi yaptım!",
+     "m": "Herkese merhaba! Haberlerim var: Geçen hafta ilk iş görüşmemi yaptım!|Hello everyone! I have news: last week I had my first job interview!",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Es ging um ein Praktikum in einer Designagentur. Ich hatte die Bewerbung schon im Januar geschickt.",
-     "m": "Bir tasarım ajansında staj içindi. Başvuruyu ocakta göndermiştim zaten.",
+     "m": "Bir tasarım ajansında staj içindi. Başvuruyu ocakta göndermiştim zaten.|It was for an internship at a design agency. I had already sent the application in January.",
      "at": 6.75
     },
     {
      "s": "Dilan",
      "t": "Bevor ich hingegangen bin, hatte ich stundenlang geübt.",
-     "m": "Gitmeden önce saatlerce pratik yapmıştım.",
+     "m": "Gitmeden önce saatlerce pratik yapmıştım.|Before I went, I had practised for hours.",
      "at": 12.83
     },
     {
      "s": "Dilan",
      "t": "Die Chefin hat mich gefragt, warum ich mich für Design interessiere.",
-     "m": "Patron neden tasarımla ilgilendiğimi sordu.",
+     "m": "Patron neden tasarımla ilgilendiğimi sordu.|The boss asked me why I'm interested in design.",
      "at": 16.67
     },
     {
      "s": "Dilan",
      "t": "Ich habe erzählt, dass mein Opa Kilims gewebt hat und dass mich die Muster schon als Kind fasziniert haben.",
-     "m": "Dedemin kilim dokuduğunu ve desenlerin çocukken beni büyülediğini anlattım.",
+     "m": "Dedemin kilim dokuduğunu ve desenlerin çocukken beni büyülediğini anlattım.|I told her that my grandpa wove kilims and that the patterns fascinated me even as a child.",
      "at": 20.49
     },
     {
      "s": "Dilan",
      "t": "Dann wollte sie wissen, ob ich im Team arbeiten kann.",
-     "m": "Sonra ekip içinde çalışıp çalışamayacağımı öğrenmek istedi.",
+     "m": "Sonra ekip içinde çalışıp çalışamayacağımı öğrenmek istedi.|Then she wanted to know whether I can work in a team.",
      "at": 26.75
     },
     {
      "s": "Dilan",
      "t": "Ich habe von meiner Arbeit im Café berichtet: Stress, viele Gäste, und trotzdem immer freundlich.",
-     "m": "Kafedeki işimden bahsettim: stres, çok müşteri ve buna rağmen her zaman güler yüzlü.",
+     "m": "Kafedeki işimden bahsettim: stres, çok müşteri ve buna rağmen her zaman güler yüzlü.|I told her about my job in the café: stress, lots of customers, and still always friendly.",
      "at": 29.95
     },
     {
      "s": "Dilan",
      "t": "Am Ende habe ich gefragt, wann sie sich entscheiden. Sie hat gelächelt und gesagt: bald.",
-     "m": "Sonunda ne zaman karar vereceklerini sordum. Gülümsedi ve dedi ki: yakında.",
+     "m": "Sonunda ne zaman karar vereceklerini sordum. Gülümsedi ve dedi ki: yakında.|At the end I asked when they would decide. She smiled and said: soon.",
      "at": 36.79
     },
     {
      "s": "Dilan",
      "t": "Und gestern kam die E-Mail: Ich habe das Praktikum bekommen!",
-     "m": "Ve dün e-posta geldi: Stajı aldım!",
+     "m": "Ve dün e-posta geldi: Stajı aldım!|And yesterday the email came: I got the internship!",
      "at": 42.59
     },
     {
      "s": "Dilan",
      "t": "Mein Rat: Erzählt eure eigene Geschichte. Das macht euch besonders.",
-     "m": "Tavsiyem: Kendi hikâyenizi anlatın. Sizi özel kılan bu.",
+     "m": "Tavsiyem: Kendi hikâyenizi anlatın. Sizi özel kılan bu.|My advice: tell your own story. That's what makes you special.",
      "at": 46.91
     },
     {
      "s": "Dilan",
      "t": "Drückt mir die Daumen für den ersten Tag! Tschüss!",
-     "m": "İlk gün için bana şans dileyin! Hoşça kalın!",
+     "m": "İlk gün için bana şans dileyin! Hoşça kalın!|Keep your fingers crossed for my first day! Bye!",
      "at": 51.77
     }
    ],
    "words": [
     [
      "das Praktikum",
-     "staj"
+     "staj|internship"
     ],
     [
      "die Agentur",
-     "ajans"
+     "ajans|agency"
     ],
     [
      "weben",
-     "dokumak"
+     "dokumak|to weave"
     ],
     [
      "das Muster",
-     "desen"
+     "desen|pattern"
     ],
     [
      "die Daumen drücken",
-     "şans dilemek"
+     "şans dilemek|to keep one's fingers crossed"
     ]
    ],
    "quiz": [
     {
-     "q": "Görüşme ne içindi?",
+     "q": "Görüşme ne içindi?|What was the interview for?",
      "o": [
-      "Bir tasarım ajansında staj",
-      "Kafede kalıcı iş",
-      "Üniversite bursu"
+      "Bir tasarım ajansında staj|An internship at a design agency",
+      "Kafede kalıcı iş|A permanent job in the café",
+      "Üniversite bursu|A university scholarship"
      ],
      "a": 0
     },
     {
-     "q": "Dilan tasarıma ilgisini nasıl açıkladı?",
+     "q": "Dilan tasarıma ilgisini nasıl açıkladı?|How did Dilan explain her interest in design?",
      "o": [
-      "Dedesinin kilim dokuması ve desenlerle",
-      "Bilgisayar oyunlarıyla",
-      "Annesinin resimleriyle"
+      "Dedesinin kilim dokuması ve desenlerle|With her grandpa's kilims and their patterns",
+      "Bilgisayar oyunlarıyla|With computer games",
+      "Annesinin resimleriyle|With her mother's paintings"
      ],
      "a": 0
     },
     {
-     "q": "Sonuç ne oldu?",
+     "q": "Sonuç ne oldu?|What was the result?",
      "o": [
-      "Stajı aldı",
-      "Reddedildi",
-      "Henüz cevap gelmedi"
+      "Stajı aldı|She got the internship",
+      "Reddedildi|She was rejected",
+      "Henüz cevap gelmedi|There's no answer yet"
      ],
      "a": 0
     }
@@ -9094,7 +9094,7 @@
       "dass",
       "wenn"
      ],
-     "m": "Ekip içinde çalışıp çalışamayacağımı öğrenmek istedi."
+     "m": "Ekip içinde çalışıp çalışamayacağımı öğrenmek istedi.|She wanted to know whether I can work in a team."
     },
     {
      "s": "Bevor ich hingegangen bin, ___ ich lange geübt.",
@@ -9104,7 +9104,7 @@
       "habe",
       "hätte"
      ],
-     "m": "Gitmeden önce uzun süre pratik yapmıştım."
+     "m": "Gitmeden önce uzun süre pratik yapmıştım.|Before I went, I had practised for a long time."
     }
    ],
    "dur": 54.8
@@ -9115,125 +9115,125 @@
    "lvl": "B1",
    "n": 4,
    "title": "Sprachen öffnen Türen",
-   "name": "Diller kapı açar",
-   "sub": "Fikir · Meinung äußern, je … desto",
+   "name": "Diller kapı açar|Languages open doors",
+   "sub": "Fikir · Meinung äußern, je … desto|Opinion · giving opinions, je … desto",
    "audio": "https://gaffarokuyan.github.io/kew/pod/deu-b1-04.mp3",
    "cover": "https://gaffarokuyan.github.io/kew/pod/v2/k/deu-b1-04.jpg",
    "lines": [
     {
      "s": "Dilan",
      "t": "Hallo und willkommen zur letzten Folge dieser Staffel! Heute möchte ich über Sprachen sprechen.",
-     "m": "Merhaba, bu sezonun son bölümüne hoş geldin! Bugün diller hakkında konuşmak istiyorum.",
+     "m": "Merhaba, bu sezonun son bölümüne hoş geldin! Bugün diller hakkında konuşmak istiyorum.|Hello and welcome to the last episode of this season! Today I'd like to talk about languages.",
      "at": 0.5
     },
     {
      "s": "Dilan",
      "t": "Ich bin mit Kurdisch aufgewachsen, habe in der Schule Türkisch gelernt, dann Englisch und jetzt Deutsch.",
-     "m": "Kürtçeyle büyüdüm, okulda Türkçe öğrendim, sonra İngilizce ve şimdi Almanca.",
+     "m": "Kürtçeyle büyüdüm, okulda Türkçe öğrendim, sonra İngilizce ve şimdi Almanca.|I grew up with Kurdish, learned Turkish at school, then English and now German.",
      "at": 6.83
     },
     {
      "s": "Dilan",
      "t": "Meiner Meinung nach ist jede Sprache ein neuer Blick auf die Welt.",
-     "m": "Bence her dil dünyaya yeni bir bakıştır.",
+     "m": "Bence her dil dünyaya yeni bir bakıştır.|In my opinion every language is a new view of the world.",
      "at": 13.15
     },
     {
      "s": "Dilan",
      "t": "Auf Kurdisch sage ich «ez te hez dikim», auf Deutsch «ich liebe dich». Es fühlt sich jeweils ein bisschen anders an.",
-     "m": "Kürtçe «ez te hez dikim», Almanca «ich liebe dich» derim. Her birinde biraz farklı hissettiriyor.",
+     "m": "Kürtçe «ez te hez dikim», Almanca «ich liebe dich» derim. Her birinde biraz farklı hissettiriyor.|In Kurdish I say «ez te hez dikim», in German «ich liebe dich». Each one feels a little different.",
      "at": 17.33
     },
     {
      "s": "Dilan",
      "t": "Einerseits ist es anstrengend, ständig zwischen Sprachen zu wechseln. Andererseits macht es mich kreativer.",
-     "m": "Bir yandan sürekli diller arasında geçiş yapmak yorucu. Öte yandan beni daha yaratıcı yapıyor.",
+     "m": "Bir yandan sürekli diller arasında geçiş yapmak yorucu. Öte yandan beni daha yaratıcı yapıyor.|On the one hand it's tiring to switch between languages all the time. On the other hand it makes me more creative.",
      "at": 25.41
     },
     {
      "s": "Dilan",
      "t": "Je mehr Sprachen man spricht, desto leichter lernt man die nächste.",
-     "m": "İnsan ne kadar çok dil konuşursa bir sonrakini o kadar kolay öğrenir.",
+     "m": "İnsan ne kadar çok dil konuşursa bir sonrakini o kadar kolay öğrenir.|The more languages you speak, the easier it is to learn the next one.",
      "at": 32.11
     },
     {
      "s": "Dilan",
      "t": "Wichtig ist auch, dass wir unsere Muttersprache nicht vergessen. Sie ist unsere Wurzel.",
-     "m": "Ana dilimizi unutmamamız da önemli. O bizim kökümüz.",
+     "m": "Ana dilimizi unutmamamız da önemli. O bizim kökümüz.|It's also important that we don't forget our mother tongue. It's our root.",
      "at": 36.15
     },
     {
      "s": "Dilan",
      "t": "Deshalb spreche ich mit meinen kurdischen Freunden hier immer Kurdisch, auch wenn Deutsch manchmal einfacher wäre.",
-     "m": "Bu yüzden buradaki Kürt arkadaşlarımla her zaman Kürtçe konuşurum, Almanca bazen daha kolay olsa da.",
+     "m": "Bu yüzden buradaki Kürt arkadaşlarımla her zaman Kürtçe konuşurum, Almanca bazen daha kolay olsa da.|That's why I always speak Kurdish with my Kurdish friends here, even if German would sometimes be easier.",
      "at": 41.49
     },
     {
      "s": "Dilan",
      "t": "Mein Rat: Habt keine Angst vor Fehlern. Jeder Fehler ist ein Schritt nach vorn.",
-     "m": "Tavsiyem: Hatalardan korkmayın. Her hata ileriye doğru bir adımdır.",
+     "m": "Tavsiyem: Hatalardan korkmayın. Her hata ileriye doğru bir adımdır.|My advice: don't be afraid of mistakes. Every mistake is a step forward.",
      "at": 48.01
     },
     {
      "s": "Dilan",
      "t": "Danke, dass ihr diese Staffel mit mir verbracht habt. Ihr wart die beste Kaffeepause!",
-     "m": "Bu sezonu benimle geçirdiğiniz için teşekkürler. En güzel kahve molası sizdiniz!",
+     "m": "Bu sezonu benimle geçirdiğiniz için teşekkürler. En güzel kahve molası sizdiniz!|Thank you for spending this season with me. You were the best coffee break!",
      "at": 53.67
     },
     {
      "s": "Dilan",
      "t": "Bis zur nächsten Staffel. Tschüss und bis bald!",
-     "m": "Bir sonraki sezona kadar. Hoşça kalın, yakında görüşürüz!",
+     "m": "Bir sonraki sezona kadar. Hoşça kalın, yakında görüşürüz!|Until the next season. Bye and see you soon!",
      "at": 58.77
     }
    ],
    "words": [
     [
      "aufwachsen",
-     "büyümek (çocuk)"
+     "büyümek (çocuk)|to grow up"
     ],
     [
      "der Blick",
-     "bakış"
+     "bakış|view, look"
     ],
     [
      "wechseln",
-     "değiştirmek, geçiş yapmak"
+     "değiştirmek, geçiş yapmak|to change, to switch"
     ],
     [
      "die Muttersprache",
-     "ana dil"
+     "ana dil|mother tongue"
     ],
     [
      "die Wurzel",
-     "kök"
+     "kök|root"
     ]
    ],
    "quiz": [
     {
-     "q": "Dilan'a göre her dil nedir?",
+     "q": "Dilan'a göre her dil nedir?|What is every language, according to Dilan?",
      "o": [
-      "Dünyaya yeni bir bakış",
-      "Sadece bir araç",
-      "Bir sınav konusu"
+      "Dünyaya yeni bir bakış|A new view of the world",
+      "Sadece bir araç|Just a tool",
+      "Bir sınav konusu|An exam subject"
      ],
      "a": 0
     },
     {
-     "q": "Dil öğrenmekle ilgili hangi kuralı söylüyor?",
+     "q": "Dil öğrenmekle ilgili hangi kuralı söylüyor?|Which rule about learning languages does she mention?",
      "o": [
-      "Ne kadar çok dil bilirsen, sonrakini o kadar kolay öğrenirsin",
-      "Bir dili öğrenince öbürünü unutursun",
-      "Yetişkinler dil öğrenemez"
+      "Ne kadar çok dil bilirsen, sonrakini o kadar kolay öğrenirsin|The more languages you know, the easier you learn the next one",
+      "Bir dili öğrenince öbürünü unutursun|When you learn one language you forget the other",
+      "Yetişkinler dil öğrenemez|Adults can't learn languages"
      ],
      "a": 0
     },
     {
-     "q": "Dilan Kürt arkadaşlarıyla hangi dilde konuşuyor?",
+     "q": "Dilan Kürt arkadaşlarıyla hangi dilde konuşuyor?|What language does Dilan speak with her Kurdish friends?",
      "o": [
-      "Kürtçe",
-      "Almanca",
-      "İngilizce"
+      "Kürtçe|Kurdish",
+      "Almanca|German",
+      "İngilizce|English"
      ],
      "a": 0
     }
@@ -9247,7 +9247,7 @@
       "als",
       "so"
      ],
-     "m": "Ne kadar çok dil konuşursan o kadar kolay öğrenirsin."
+     "m": "Ne kadar çok dil konuşursan o kadar kolay öğrenirsin.|The more languages you speak, the easier it is to learn."
     },
     {
      "s": "___ Meinung nach ist jede Sprache wichtig.",
@@ -9257,7 +9257,7 @@
       "Meine",
       "Mein"
      ],
-     "m": "Bence her dil önemli."
+     "m": "Bence her dil önemli.|In my opinion every language is important."
     }
    ],
    "dur": 61.7

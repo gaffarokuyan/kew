@@ -23,7 +23,7 @@ const LEVEL_CHOICES = [0, 1, 2, 3, 4];
 const COURSE_SAMPLE: Record<CourseId, { hi: string; hiLat?: string; where: string }> = {
   kmr: { hi: "Silav, tu çawa yî?", where: "Bakur, Rojava, Başûr (Behdînan) ve diaspora|Bakur, Rojava, Başûr (Behdînan) and the diaspora|Bakur, Rojava, Başûr (Behdînan) und die Diaspora" },
   ckb: { hi: "سڵاو، چۆنی؟", hiLat: "Sillaw, çonî?", where: "Başûr (Hewlêr, Silêmanî) ve Rojhelat|Başûr (Hewlêr, Silêmanî) and Rojhelat|Başûr (Hewlêr, Silêmanî) und Rojhelat" },
-  deu: { hi: "Hallo, wie geht es dir?", where: "Almanya, Avusturya, İsviçre: Türkçe üzerinden, A1|Germany, Austria, Switzerland|Deutschland, Österreich, Schweiz" },
+  deu: { hi: "Hallo, wie geht es dir?", where: "Almanya, Avusturya, İsviçre: A1'den C1'e|Germany, Austria, Switzerland: A1 to C1|Deutschland, Österreich, Schweiz" },
   eng: { hi: "Hello, how are you?", where: "Dünyanın ortak dili: Türkçe üzerinden, A1'den B1'e|The world's common language|Die Weltsprache" },
   zza: { hi: "Merheba, ti senî yê?", where: "Dersim, Çewlîg, Palu, Sêwregi ve diaspora|Dersim, Çewlîg, Palu, Sêwregi and the diaspora|Dersim, Çewlîg, Palu, Sêwregi und die Diaspora" },
 };

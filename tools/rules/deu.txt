@@ -55,3 +55,11 @@ de_bedauern|0=0:Hätte+gewusst+wäre+gekommen;1:hätte+bestanden|1=2:hätte+ents
 de_vermutung|0=0:wird wohl krank sein;1:wird+verpasst haben|1=3:müsste;2:dürfte;4:könnte
 de_sprache|0=5:Einführung|1=0:Entscheidung getroffen;1:tritt+in Kraft
 de_heimat|0=0:lebende|1=6:gekochte;1:geborenen
+de_laesst|0=0:lässt sich+lösen;1:ließ sich+beheben;5:lassen sich+umsetzen|1=2:sind+zu berechnen;6:ist+zu berücksichtigen|2=3:nachvollziehbar;4:unvermeidbar
+de_attribute|0=0:seit Jahren steigenden;3:von der Krise betroffenen;1:vom Stadtrat beschlossene|1=4:zu lösende
+de_konnektoren|0=0:indem+benutzt|1=2:geschweige denn|2=3:es sei denn
+de_verbgefuege|0=0:in Betracht ziehen;1:zur Sprache;5:zum Ausdruck bringen|1=3:nehmen+Rücksicht auf;4:Beitrag+leisten
+de_geruecht|0=0:soll+sein;2:soll+verschwunden sein|1=1:will+gesehen haben;3:will+gewusst haben
+de_redewendungen|0=1:die Nase voll von|1=2:auf dem Holzweg
+de_studie|0=1:um zehn Prozent|1=4:Aus der Grafik geht hervor
+de_rede|0=0:darauf hinweisen;6:davon überzeugt|1=1:Angesichts der;4:Infolge des;2:Hinsichtlich der
