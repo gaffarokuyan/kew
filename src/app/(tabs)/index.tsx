@@ -225,7 +225,7 @@ function PathNode({ n, off, prev, next, cur, here, deco, onPress }: { n: NodeT; 
   const c = dn ? th.zer : un ? uc : th.locked;
   const lip = dn ? shade(th.zer, 0.72) : un ? shade(uc, 0.66) : th.line2;
   // A locked stop shows what is waiting there (grey), not a padlock.
-  const Ic = dn ? Icon.check : n.type === "story" ? Icon.story : n.type === "sent" ? Icon.chat : n.type === "topic" ? Icon.book : n.type === "write" ? Icon.pen : n.type === "gtest" ? Icon.target : Icon.star;
+  const Ic = dn ? Icon.check : n.type === "story" ? Icon.story : n.type === "sent" ? Icon.chat : n.type === "topic" || n.type === "rule" ? Icon.book : n.type === "write" ? Icon.pen : n.type === "gtest" ? Icon.target : Icon.star;
   const unitNodes = NODES.filter((x) => x.unit === n.unit); const unitPct = unitNodes.filter((x) => s.done[x.id]).length / unitNodes.length;
   const sq = 60; // side of the lozenge before rotation; its diagonal is ~85px
   return (
@@ -292,7 +292,7 @@ function NodeSheets({ sheet, close }: { sheet: null | { type: string; id: string
   }
   if (sheet.type === "node") {
     const n = NODES.find((x) => x.id === sheet.id)!; const u = UNIT[n.unit]; const xp = n.type === "story" ? 15 : 10;
-    const desc = n.type === "learn" ? u.words.slice(...n.range!).map((w) => w[0]).join(" · ") : n.type === "sent" ? t("descSent") : n.type === "topic" ? t("descTopic") : n.type === "write" ? t("descWrite") : n.type === "gtest" ? t("descGtest") : t("descStory"); const topics = NODES.filter((x) => x.unit === u.id && x.type === "topic");
+    const desc = n.type === "learn" ? u.words.slice(...n.range!).map((w) => w[0]).join(" · ") : n.type === "sent" ? t("descSent") : n.type === "rule" ? (u.tips ?? []).map((x) => M(x[0])).join("  ·  ") : n.type === "topic" ? t("descTopic") : n.type === "write" ? t("descWrite") : n.type === "gtest" ? t("descGtest") : t("descStory"); const topics = NODES.filter((x) => x.unit === u.id && x.type === "topic");
     return (
       <Sheet visible onClose={close} tint={ucol(u.col, th)}>
         <Text style={{ color: "rgba(255,255,255,0.9)", fontFamily: F.italic, fontSize: TS.md }}>{u.ku}, {M(u.name)}{n.type === "topic" ? ` · ${t("topicStop")} ${n.k! + 1}/${topics.length}` : ""}</Text>

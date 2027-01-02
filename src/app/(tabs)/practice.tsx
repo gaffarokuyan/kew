@@ -58,7 +58,7 @@ export default function Practice() {
   const claimChest = () => { const r = openChest(); sfx("chest"); buzz("win"); confetti(); toast(t("gemsWon", { n: r.gems }) + (r.freeze ? " " + t("chestFreeze") : "")); };
   type Mode = { k: string; c: string; ic: React.ReactNode; ti: string; su: string; to: Href; dis?: boolean; need?: [number, number] };
   const drill = (practice: string): Href => ({ pathname: "/lesson", params: { practice } });
-  const nRules = courseId() === "eng" ? Object.keys(s.gram?.mem ?? {}).length : 0;
+  const nRules = Object.keys(s.gram?.mem ?? {}).filter((k) => ruleEx(k)).length;
   const nMist = s.mistakes.length + s.msents.length, noVoice = !s.set.voice;
   /* Games are the bright tiles; everything else is a calm list grouped by what you want to do. */
   const games: Mode[] = [
@@ -71,7 +71,7 @@ export default function Practice() {
     { ti: t("grpReview"), items: [
       { k: "weak", c: th.kesk, ic: <Icon.redo size={24} />, ti: t("pWords"), su: due ? t("pWordsDue", { n: due }) : t("pWordsSub", { n: weak.length }), to: drill("weak"), dis: lw.length < 4, need: [lw.length, 4] },
       { k: "cards", c: th.tile, ic: <Icon.cards size={24} color={th.tileInk} />, ti: t("cards"), su: t("cardsSub"), to: "/cards", dis: lw.length < 4, need: [lw.length, 4] },
-      ...(courseId() === "eng" ? [{ k: "rules", c: th.turq, ic: <Icon.pen size={22} />, ti: t("rulesTitle"), su: nRules ? t("rulesSub", { n: nRules }) : t("rulesNone"), to: "/rules", dis: !nRules } as Mode] : []),
+      ...[{ k: "rules", c: th.turq, ic: <Icon.pen size={22} />, ti: t("rulesTitle"), su: nRules ? t("rulesSub", { n: nRules }) : t("rulesNone"), to: "/rules", dis: !nRules } as Mode],
       { k: "mistakes", c: th.sor, ic: <Icon.target size={24} color="#fff" />, ti: t("pMist"), su: t("pMistSub", { n: s.mistakes.length, m: s.msents.length }), to: drill("mistakes"), dis: nMist < 2, need: [nMist, 2] },
     ] },
     { ti: t("grpInput"), items: [

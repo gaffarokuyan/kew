@@ -1,0 +1,8 @@
+zza_silam|0=0:Ti+yê|1=1:Ez+a;4:ez+a
+zza_ez|0=4:Ez+a;5:O+o;6:Ma+ê|1=2:Dêrsim ra;3:Çewlig ra;7:kotî ra
+zza_keye|0=0:Maya mi;1:Piyê mi;2:Birayê mi;3:Waya mi|1=0:keye de;1:dewe de;5:sûke de
+zza_hume|0=4:panc kesî;2:Di birayê mi|1=3:estê;2:estê;4:estê
+zza_nan|0=0:Ez+wena;1:O+weno;2:Ma+şimenê|1=6:nêwena
+zza_reng|0=1:No;2:Na;5:Na|1=0:Sêwa sure
+zza_roj|0=0:ez şina;4:şino
+zza_kar|0=5:fam nêkena;3:nêzana|1=5:vace

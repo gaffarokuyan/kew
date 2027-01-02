@@ -212,7 +212,7 @@ Claude sesi **dinleyemez**; doğrulama yalnızca STT ile. Şüpheli satırları 
 
 ## 7b. Konu formatı (Ocak 2027, deneme)
 
-- Yalnız İngilizce `en_past` ve `en_irr`. Hangi ünitede hangi yeni durak var: `course.ts` `GRAM_PLAN`; içerik `src/lib/gram/past.js`, cümle motoru `engine.js`, alıştırma ve kural hafızası `index.ts`, ekran `src/ui/Gram.tsx`, «Kurallarım» `src/app/rules.tsx`. Plansız üniteler eskisi gibi çalışır.
+- Sesli film yalnız İngilizce `en_past` ve `en_irr` (öbür üniteler: §7d). Hangi ünitede hangi yeni durak var: `course.ts` `GRAM_PLAN`; içerik `src/lib/gram/past.js`, cümle motoru `engine.js`, alıştırma ve kural hafızası `index.ts`, ekran `src/ui/Gram.tsx`, «Kurallarım» `src/app/rules.tsx`. Plansız üniteler eskisi gibi çalışır.
 - Yeni duraklar: `:k0…` konu (film + tahta + cümle kurma, can gitmez), `:w` yaz ve düzelt, `:t` 10 yeni cümle testi. Eski öğrenci geri düşmez (`store.ts` settle).
 - İlk yanlışta neden gösterilir ve düzeltme şansı verilir; ikinci yanlışta can gider, aynı kural yeni cümleyle geri gelir. Kurallar 1/3/7/21 gün (`s.gram`), 14. gün testi Pratik'te.
 - Türkçe anlatım sesi `assets/konu/`: ElevenLabs v4, **Piko** `TA7RCSTD5b2z14h1TDTX` (kullanıcı 6 ses içinden seçti, 1 Ocak 2027; üretim `tools/gram/anlat.py`). İngilizce yalnız uygulamanın kendi kayıtları.
@@ -255,3 +255,10 @@ Kullanıcının isteğiyle uygulamanın tamamı Kotlin'le de yazıldı. React Na
 - `src/ui/TodayRow.tsx` + `src/lib/today.ts`: Öğren'de ünite başlığının altında Ders / Tekrar / Podcast; yapılan yeşil tik olur. Tekrar, 4 kelimeden sonra görünür.
 - Podcast kaldığı yerden açılır: `s.podAt` (id → saniye, süre, zaman); Podcast rafında «Devam et» kartı. Bölüm bitince silinir. Kotlin'de yok.
 - Kilitli duraklarda kilit yerine durağın kendi simgesi (gri).
+
+## 7d. Kural durağı: bütün diller, bütün seviyeler (2 Ocak 2027, deneme)
+
+- Her ünitede kelime derslerinden sonra, «Cümleler»den önce bir «Kural» durağı (`:r`, `NodeT` "rule"). Kendi sesli konusu olan üniteler (`GRAM_PLAN`: en_past, en_irr) hariç. Eski öğrenci geri düşmez (settle).
+- İçerik ünitenin kendi `tips` notları. Hangi cümlenin hangi kelimesi kuralı gösteriyor: `tools/rules/{kmr,zza,ckb,eng,deu}.txt` → `node tools/rules/pack.mjs` → `src/content/rules.json`. Ünite cümlesi değişirse yeniden çalıştır; bulunamayan işaret hata verir.
+- Mantık `src/lib/gram/unit.ts`: ısınma (`guess`), kural (`rule`), sonra karo / yazmalı boşluk / dinle-yaz. Arap harfli Soranîde yazma yerine seçenek ve karo. Kural anahtarı `ünite#sıra`; aralıklı tekrar (1/3/7/21 gün) ve «Kurallarım» artık her dilde.
+- Açıklamalar seslendirilmedi: Piko için ElevenLabs kredisi bitmişti (39.486 / 40.000). Kredi gelince `tips` açıklamaları için ses üretilip RuleStep'e bağlanabilir. Yalnızca örnek cümleler kayıtlı sesle okunur.

@@ -1,0 +1,57 @@
+de_hallo|0=0:dir;1:Mir|1=4:bitte
+de_ich|0=1:Ich heiße|1=3:aus der Türkei|2=3:komme;2:kommst
+de_sein|0=0:bin;3:Bist;4:ist;2:sind|1=1:Lehrerin|2=4:nicht
+de_zahl|1=1:Ich bin;0:bist
+de_familie|1=1:Meine;4:Mein;0:meine|2=3:Ich habe;2:Hast du
+de_essen|0=2:gern|1=4:keine|2=3:habe Hunger
+de_haus|0=1:Es gibt;3:Gibt es|1=4:dem Tisch
+de_zeit|0=3:am Samstag
+de_tag|0=0:stehe+auf;3:sehen+fern|1=4:liest
+de_stadt|0=1:Gehen Sie|1=0:wo
+de_kaufen|0=4:Ich möchte|1=5:Kann ich+bezahlen
+de_wetter|0=3:Es regnet;1:Es ist|1=2:Im Winter;5:Im Januar
+de_wollen|0=4:will+lernen;5:muss+arbeiten;3:kann+schwimmen|1=0:Kannst;3:kann
+de_beruf|0=0:von Beruf;1:Ich bin|1=2:als
+de_koerper|0=0:tut weh;5:tut weh|1=4:Gute Besserung
+de_hobby|0=3:gehen wir;5:treffe ich|1=1:gern;0:gern
+de_gestern|0=1:habe+gelernt;3:ist+gefahren|1=2:gegessen;0:gemacht;5:gesehen
+de_urlaub|0=1:habe+gemacht;3:Hast+gesehen|1=6:gekauft;2:gegessen;5:getrunken
+de_reise|0=0:bin+geflogen;1:sind+gefahren;3:ist+gegangen|1=2:angekommen
+de_bahnhof|0=2:welchem|1=2:fährt+ab
+de_hotel|0=6:Ich möchte|1=5:gibt es
+de_war|0=0:war;3:waren;5:war|1=6:hatte;1:hatten;4:Hattest
+de_weg|0=0:zum|1=3:neben der Post
+de_feiern|0=3:ihm ein Buch|1=4:mir;2:ihr
+de_jahreszeit|0=4:weil+regnet;1:weil+ist|1=0:Im Winter;2:Im Sommer
+de_kleidung|0=6:den grünen;3:rote|1=3:steht dir
+de_vergleich|0=0:größer als;1:älter als|1=5:am schnellsten;3:der höchste
+de_arbeit|0=3:dass+ist;5:dass+arbeite|1=0:als
+de_arzt|0=2:Seit|1=4:Nehmen Sie
+de_wohnung|0=4:auf den Tisch;5:auf dem Tisch|1=5:liegt;4:lege
+de_freizeit|0=0:interessiere mich;1:treffen uns|1=2:freue mich auf
+de_handy|0=3:musste;4:wollten;0:konnte|1=0:deshalb konnte
+de_zukunft|0=1:werde+studieren;0:wirst+machen|1=2:Wenn+habe
+de_erinnern|0=0:Als+war;1:Wenn|1=4:erzählte;0:lebten;5:schlief
+de_freunde|0=0:der+wohnt;1:die+habe;2:das+hast|1=6:mit denen
+de_wg|0=0:Obwohl+ist|1=1:trotzdem bleibe
+de_wuensche|0=5:würde+lernen;2:würde+lernen|1=2:hätte;0:wäre;3:Könnten
+de_rat|0=1:solltest+schlafen
+de_passiv|0=0:wird+gebacken;1:wurde+gebaut;3:wird+repariert|1=4:von Bell
+de_umwelt|0=0:um+zu schützen;4:um+zu sparen|1=1:damit
+de_bildung|0=0:Wegen;1:Trotz;2:Während|1=1:des Regens;2:des Studiums
+de_bewerbung|0=2:ob+bekomme;5:wie+ist|1=1:Können Sie mir sagen
+de_nachrichten|0=5:hatte+gehört|1=1:Nachdem+hatte
+de_beschwerde|0=4:Ich hätte gern|1=5:zu spät
+de_kultur|0=0:Bevor+essen|1=3:ist es üblich+zu sein
+de_geld|0=3:brauchst nicht+zu bezahlen|1=6:zu sparen
+de_gesund|0=0:Je mehr+desto besser;4:Je früher+desto fitter|1=1:versuche+zu vermeiden
+de_technik|0=2:wird wahrscheinlich+schlafen;1:wird+verändern
+de_meinung|0=6:Was hältst du|1=2:stimme ich dir zu
+de_medien|0=0:sei;1:habe;4:werde
+de_buero|0=0:muss+erledigt werden;2:soll+verschoben werden;5:sollte+überarbeitet werden|1=4:von der Chefin
+de_grossstadt|0=0:sowohl+als auch;1:weder+noch|1=2:Entweder ziehen wir+oder
+de_debatte|0=2:Dennoch fand;3:folglich kaufen|1=4:dir widersprechen;5:Dem stimme ich
+de_bedauern|0=0:Hätte+gewusst+wäre+gekommen;1:hätte+bestanden|1=2:hätte+entschuldigen sollen
+de_vermutung|0=0:wird wohl krank sein;1:wird+verpasst haben|1=3:müsste;2:dürfte;4:könnte
+de_sprache|0=5:Einführung|1=0:Entscheidung getroffen;1:tritt+in Kraft
+de_heimat|0=0:lebende|1=6:gekochte;1:geborenen

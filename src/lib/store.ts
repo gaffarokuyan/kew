@@ -97,7 +97,7 @@ export function useStore<T>(sel: (s: State) => T): T {
 }
 /** Stops added to a unit later never send a learner back: a skipped new stop counts as done once a later stop is. */
 function settle(s: State) {
-  for (let i = NODES.length - 2; i >= 0; i--) { const n = NODES[i]; if (["topic", "write", "gtest"].includes(n.type) && !s.done[n.id] && s.done[NODES[i + 1].id]) s.done[n.id] = true; }
+  for (let i = NODES.length - 2; i >= 0; i--) { const n = NODES[i]; if (["topic", "write", "gtest", "rule"].includes(n.type) && !s.done[n.id] && s.done[NODES[i + 1].id]) s.done[n.id] = true; }
 }
 /** Trial link «?unite=en_past»: English course, everything before that unit open. */
 function openTrial() {

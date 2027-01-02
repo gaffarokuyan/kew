@@ -1,0 +1,105 @@
+silav|0=0:Silav|1=3:Rojbaş
+nas|0=0:Navê te;1:Navê min|1=1:ye;0:ye
+ez|0=0:Ez+im|1=1:Tu+yî|2=2:Ew+e|3=3:Em+in;4:Hûn+in
+hejmar|1=2:salî me
+malbat|0=0:bavê min;4:Mamê min|1=1:xwişka min;2:Dayika min;5:Malbata me|2=3:birayên min
+heye|0=0:min heye;1:min tune|1=3:Ev;4:Ew
+xwarin|0=0:dixwim|1=1:vedixwim;6:vedixwim|2=4:dixwazî
+reng|0=0:sor;1:zer;2:spî
+sifet|0=4:Pisîka biçûk;5:Hespê mezin|1=2:pîr
+mal|0=3:li malê|1=2:li ser masê
+las|0=0:diêşe
+dem|0=0:sibê
+saet|0=0:û nîv|1=2:kêm çaryek
+hefte|0=2:duşemê
+meh|0=0:di+de;1:di+de;3:di+de
+bajar|0=0:li ku ye|1=1:diçim bazarê
+ciwar|0=0:li bin masê;1:li kêleka parkê|1=2:Rasterast
+rojane|0=2:dixwînim;0:dipeyivim
+kirin|0=0:çiqas e
+hewa|0=1:dibare;2:dibare|1=3:Zivistan;4:Bihar
+hest|0=2:ji+hez dikim
+heywan|0=0:vedixwe
+pirs|0=0:kengî;1:kî;3:li ku
+neyini|0=2:naxwim;4:naçim|1=0:nizanim
+rewiti|0=0:Bilêtek
+cil|0=0:xweş
+hejmar2|0=3:Bîst û yek;1:bîst û pênc
+kar|0=0:cotkar;3:nivîskar;2:ajokar
+saxi|0=1:cem bijîşk
+cejn|0=0:pîroz be;1:pîroz be
+bori|0=0:hatim;1:çûn;2:hatî;3:rabûm
+rutin|0=0:saet di heftan de;4:saet di nehan de|1=0:şiyar dibim
+xwaringeh2|0=5:Destê te sax be
+malanu|0=2:sêyem|1=3:vala
+karemale|0=0:alîkariya+dikim
+dibistan|0=3:bi kurdî çi ye|1=0:fêr dibim
+demavala|0=1:ji+hez dikî
+werzis|0=3:ji bo
+xweza|0=1:heyv
+gund2|0=0:zozanan
+welat|0=1:bi+dizanî;2:bi+dizanim|1=2:kurdî+tirkî+îngilîzî
+libajer|0=1:bizivire rastê
+teknoloji|0=3:telefonî min bike|1=0:ji te re
+ofis|0=2:li+digerim
+mevan|0=2:Mala te ava
+pere|0=3:bêpere
+rica|0=4:Sax bî
+betlane|0=0:Em ê+biçin
+paseroj|0=0:Ez ê+werim;3:ez ê+bimînim;1:Em ê+biçin|1=2:Tu yê
+ferman|0=1:vexwe;2:Binêre;4:biaxive|1=3:Neçe
+modal|0=0:dikarim+bixwînim;1:nikarim werim|1=3:Dibe;4:nabe
+bori2|0=0:Min;1:Te;5:Min|1=2:Wî;4:Wê;3:Me
+berawird|0=0:ji Rojda dirêjtir;1:ji gund mezintir;3:ji qehweyê baştir|1=2:herî bilind
+girêdan|0=0:Eger+bibare
+xwe|0=2:xwe
+biranin|0=0:diçûm;1:dijiyan;2:dilîst
+muzik|0=0:Dengbêj
+cirok|0=0:Hebû tune bû
+gotin|0=3:dewê min tirş e|1=0:Dilop dilop
+mitbex|0=0:di tenûrê de
+bijisk2|1=2:Ji duh ve;1:Ji kengî ve
+xuyabun|0=0:bejndirêj
+kesayeti|0=0:dilovan
+hest2|0=0:bêriya+dikim
+raman|0=1:rast dibêjî
+b1_zarokati|0=3:diçûn;4:dixwend;1:dilîst|1=7:em+dikirin
+b1_ger|0=1:Pêşî;2:Piştre;7:di dawiyê de
+b1_qewimi|0=1:dimeşiyam+hat
+b1_nuce|0=7:bihîstiye;0:xwendine;6:kiriye|1=1:hatiye vekirin
+b1_gundkevn|0=0:hatibûn çêkirin|1=4:Bêrîvanan+didotin;6:Koçeran+vedidan
+b1_dawet|0=1:Berî ku+bike|1=3:Piştî ku;6:heta ku
+b1_serpehati|0=0:qet+ceribandiye;4:qet+nedîtiye|1=2:hêj derneketime
+b1_vegotin|0=1:Wî bihîstibû;2:wî soz dabû;7:bihîstibû|1=5:gihîştin miradê xwe
+b1_tenduristi|0=2:divê+bibin;1:divê+bikim;6:divê+bikî
+b1_pise|0=3:dixwazim+pêş bikevim|1=4:hatin avêtin
+b1_perwerde|0=1:Ji bo ku+wergirim
+b1_medya|0=3:belav dibin|1=2:Berî ku+parve bikî
+b1_jingeh|0=6:ji komirê paqijtir;2:germtir|1=1:her ku diçe
+b1_bajarvani|0=3:Ji ber
+b1_gili|0=5:Mafê te heye ku+bistînî|1=0:vegerînim
+b1_tekili|0=2:hevdu;1:ji hev xeyidîn|1=5:bibexşîne;0:lêborînê
+b1_dahatu|0=0:em ê+herin;2:ez ê+bigerim;7:ez ê+bibînim|1=6:Ez ê+neçim
+b1_heke|0=0:Heke+bibare;1:Heke+nekevî|1=7:zanîba+bihatama;6:hebûya+biçûma
+b1_hatiye|0=4:hat betal kirin;5:tê weşandin;0:hatiye ava kirin|1=1:ji aliyê+ve
+b1_mirovku|0=0:Kesê ku;1:pirtûka ku;3:Saeta ku|1=2:lê;4:diçinê
+b1_gotku|0=0:got ku;1:pirsî ka;6:pirsî ka|1=3:Wê;6:Min
+b1_xwezi|0=0:ku+bibim;2:da ku+bikim|1=4:Bila+bilîzin;3:Xwezî+bihatama
+b1_hesiyan|0=0:dan çêkirin;1:bide zanîn|1=2:şewitand;5:dikenînin
+b1_lebele|0=1:ne tenê+lê+jî;3:ne+ne jî|1=0:Her çiqas+be jî;6:Tevî ku
+b1_bihar|0=0:tê pîroz kirin;7:tên li dar xistin
+b1_awaz|0=0:ji ber dikirin|1=4:tembûrê bijenî;5:lê didin
+b1_weje|0=7:hatiye wergerandin
+b1_dilan|0=7:bi kal û pîrî|1=7:pîrozbahî li+kir
+b1_sifre|0=7:destê te sax be|1=0:mêvanperwerî
+b1_pend|0=2:kevir li cihê xwe giran e|1=1:Derziyê li xwe bixe
+b1_erdnigari|0=5:Em+çûn+me+xwar|1=1:Agirî
+b1_nasname|0=0:zaravayên|1=4:derbasî+dikin
+b2_kar|0=1:ka|1=4:Berî ku+îmze bikin
+b2_jingeh|0=5:da ku|1=2:bê av+bê sî
+b2_teknoloji|0=3:ne jî|1=6:nayên kirin
+b2_maf|0=0:xwedî maf e|1=3:li aliyê me ye
+b2_wêje|0=3:hatiye wergerandin|1=2:têne gotin
+b2_sinema|0=2:ewqas+ku;6:ewqas+ku|1=4:li dar dixe
+b2_dirok|0=1:ji ya+kevnartir|1=4:ne tenê
+b2_nîqaş|0=5:Heke+zanîbûya+bikira|1=2:Digel ku

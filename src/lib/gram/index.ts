@@ -7,6 +7,8 @@ import { recorded } from "@/lib/audio";
 import { day, dayAdd, getS, type State } from "@/lib/store";
 import { QE as ENGINE } from "./engine";
 import * as RAW from "./past";
+import { checkGap, isUnitRule, unitDrill, unitRuleEx, unitRuleName, unitRuleText, type Shown } from "./unit";
+import type { SentRow } from "@/lib/course";
 
 export type Grade = { ok: boolean; note?: string; msg?: string; tag?: string };
 type Made = { tr: string; acc: string[]; kind: string; b: string; p: string; o: string; w: string; show: string };
@@ -36,7 +38,7 @@ export type Gr = {
   ask?: string; text?: string; tr?: string; acc?: string[]; gaps?: string[]; cue?: string; hear?: boolean; at?: number;
   full: string; after?: string; help?: string; id?: string; show?: string;
 };
-export type GramEx = Gr | { t: "film" | "board"; n: number; intro?: boolean } | { t: "warm"; text: string; at: number; why: string; first: boolean } | { t: "own" } | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean; rule: string };
+export type GramEx = Gr | { t: "film" | "board"; n: number; intro?: boolean } | { t: "warm"; text: string; at: number; why: string; first: boolean } | { t: "rule"; k: string; ex: Shown | null } | { t: "guess"; s: SentRow; hot: number[]; opts: string[]; ans: string } | { t: "fill"; s: SentRow; j: number; opts: string[]; ans: string; rule?: string } | { t: "own" } | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean; rule?: string };
 
 /* ---------- which rules and exercises belong to which unit ---------- */
 type Plan = { verbs: string[] | null; write: string[]; traps: string[]; sent: string[]; rules: string[] };
@@ -49,10 +51,10 @@ export const topicTitle = (n: number) => DERS[n].t;
 export const CORE = ["past", "base", "ask"];
 const KIND: Record<string, string> = { past: "+", base: "-", ask: "?" };
 const CORE_NAME: Record<string, [string, string]> = { past: ["Olumlu geçmiş", "I went home."], base: ["Olumsuz geçmiş", "I didn’t go home."], ask: ["Geçmişte soru", "Did you go home?"] };
-export const ruleName = (k: string) => CORE_NAME[k]?.[0] ?? TRAPS[k]?.n ?? k;
-export const ruleEx = (k: string) => CORE_NAME[k]?.[1] ?? TRAPS[k]?.right ?? "";
+export const ruleName = (k: string) => isUnitRule(k) ? unitRuleName(k) : CORE_NAME[k]?.[0] ?? TRAPS[k]?.n ?? k;
+export const ruleEx = (k: string) => isUnitRule(k) ? unitRuleEx(k) : courseId() !== "eng" ? "" : CORE_NAME[k]?.[1] ?? TRAPS[k]?.right ?? "";
 /** Short rule text for the «Kuralı göster» box. */
-export const ruleText = (k: string) => { const i = CORE.indexOf(k); return i >= 0 ? DERS[i].lead : TRAPS[k]?.why ?? ""; };
+export const ruleText = (k: string) => { if (isUnitRule(k)) return unitRuleText(k); const i = CORE.indexOf(k); return i >= 0 ? DERS[i].lead : TRAPS[k]?.why ?? ""; };
 /** Every rule taught so far in the course, in path order. */
 export const ALL_RULES = Object.values(PLAN).flatMap((p) => [...p.rules, ...p.traps, ...p.sent]);
 const UNIT_OF: Record<string, string> = Object.fromEntries(Object.entries(PLAN).flatMap(([u, p]) => [...p.rules, ...p.traps, ...p.sent].map((k) => [k, u])));
@@ -70,7 +72,9 @@ export function rateRule(s: State, k: string, ok: boolean) {
   if (!ok) { c.lv = 0; c.due = dayAdd(td, 1); }
   else if (td >= c.due) { c.lv = Math.min(4, c.lv + 1); c.due = dayAdd(td, GAPS[c.lv]); }
 }
-export const dueRules = (s: State = getS()) => (courseId() !== "eng" ? [] : Object.keys(s.gram?.mem ?? {}).filter((k) => ruleEx(k) && s.gram!.mem[k].due <= day()));
+export const dueRules = (s: State = getS()) => Object.keys(s.gram?.mem ?? {}).filter((k) => ruleEx(k) && s.gram!.mem[k].due <= day());
+/** One exercise for a rule of any kind. */
+export const anyDrill = (k: string, head?: string, o: Parameters<typeof drill>[2] = {}): GramEx => (isUnitRule(k) ? unitDrill(k, head)! : drill(k, head, o));
 /** The delayed test is offered 14 days after the first one. */
 export function test14Due(s: State = getS()) {
   const t = s.gram?.tests ?? []; const first = t.find((x) => !x.late);
@@ -105,7 +109,7 @@ const fromRow = (id: string): Gr => {
 export function gapOf(sent: string, tr: string, word: string): Gr {
   return { t: "gr", k: "gap", text: sent.split(" ").map((w) => (w.replace(/[.,!?]/g, "") === word ? "___" + (/[.,!?]$/.test(w) ? w.slice(-1) : "") : w)).join(" "), tr, gaps: [word], full: sent };
 }
-export const warmRules = (n: number) => dueRules().slice(0, n).map((k) => drill(k, "Isınma: önceki günlerden"));
+export const warmRules = (n: number) => dueRules().slice(0, n).map((k) => anyDrill(k, "Isınma: önceki günlerden"));
 export function genTopic(unit: string, n: number): GramEx[] {
   const verbs = PLAN[unit].verbs, used = new Set<string>(), k = CORE[n], d = (r: string, head: string, help = false) => drill(r, head, { verbs, used, help });
   const show: GramEx[] = [{ t: "film", n }, { t: "board", n }, tilesEx(k, verbs, used), d(k, "Şimdi yaz", true)];
@@ -119,7 +123,7 @@ export function genWrite(unit: string): GramEx[] {
 }
 /** Extra typed steps for the «Cümleler» stop of a grammar unit. */
 export const sentTraps = (unit: string) => (PLAN[unit]?.sent ?? []).flatMap(trapSteps);
-export const genRules = (n = 10, only?: string) => { if (only && ruleEx(only)) { const used = new Set<string>(); return [1, 2, 3, 4].map(() => drill(only, ruleName(only), { used })); } const due = shuffle(dueRules()); return (due.length ? due : shuffle(Object.keys(getS().gram?.mem ?? {}).filter((k) => ruleEx(k)))).slice(0, n).map((k) => drill(k, `Tekrar: ${ruleName(k)}`)); };
+export const genRules = (n = 10, only?: string) => { if (only && ruleEx(only)) { const used = new Set<string>(); return [1, 2, 3, 4].map(() => anyDrill(only, ruleName(only), { used })); } const due = shuffle(dueRules()); return (due.length ? due : shuffle(Object.keys(getS().gram?.mem ?? {}).filter((k) => ruleEx(k)))).slice(0, n).map((k) => anyDrill(k, isUnitRule(k) ? ruleName(k) : `Tekrar: ${ruleName(k)}`)); };
 export const genTest = (): Gr[] => { const used = new Set<string>(); return shuffle(["past", "past", "past", "base", "base", "base", "base", "ask", "ask", "ask"]).map((k, i) => drill(k, `${i + 1} / 10`, { used, test: true })); };
 /** After a miss the same rule returns later in the lesson with a different sentence. */
 export const another = (e: Gr): Gr => (e.k === "build" && e.rule ? { ...drill(e.rule, "Bir kez daha, yeni cümleyle"), again: true } : { ...e, again: true });
@@ -147,6 +151,7 @@ export function helpOf(e: Gr): { s: string; big?: boolean }[] {
 export function check(e: Gr, val: string): Grade {
   if (e.k === "find") return +val === e.at ? { ok: true } : { ok: false, msg: "Bu kelime bugün için de aynı kalırdı. Zamanı değiştiren kelimeyi ara." };
   if (e.k === "rule") return /yal[ıi]n|birinci|ilk|1\.?|normal|k[oö]k|eks[iı]z|mastar|asl|asıl|temel|sade|de[ğg]i[şs]memi[şs]/.test(val.toLocaleLowerCase("tr")) ? { ok: true } : { ok: false, msg: "Yaklaş: finish, call… Bunlara ek gelmiş mi?" };
+  if (e.k === "gap" && isUnitRule(e.rule)) return checkGap(e, val);
   if (e.k === "gap") {
     const v = val.split("\u0001"), parts = e.text!.split("___"); let note: string | undefined;
     for (let i = 0; i < e.gaps!.length; i++) {

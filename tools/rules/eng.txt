@@ -1,0 +1,76 @@
+en_hello|0=0:how are you;1:I am|1=2:Good morning;3:Good night
+en_me|0=0:What is;2:Where are|1=3:I am from;6:is from
+en_be|0=0:I am;3:We are;5:You are|1=1:She;2:He;6:It|2=7:not
+en_num|0=0:How old;1:I am|1=2:cats;3:brothers;4:students
+en_fam|0=1:My;2:His;3:Her;4:Our
+en_things|0=0:a book|1=3:red phone|2=4:Is this
+en_food|0=0:eat;2:drink|1=3:does not drink|2=4:I am
+en_home|0=0:There is;1:There are;3:Is there|1=4:next to;1:in
+en_time|0=4:on Saturday;5:on Friday|1=3:Monday;6:Sunday
+en_day|0=1:goes;2:works;4:reads|1=5:go home
+en_like|0=4:swimming;5:dancing|1=1:dogs;3:cats
+en_ask|0=0:Do you;3:Does she|1=2:Where do
+en_city|0=5:Excuse me|1=1:Turn left+go
+en_shop|0=0:How much is;6:How much are|1=3:These;6:those
+en_weather|0=1:It is;2:It is;3:It is|1=2:in winter;5:in January
+en_body|0=4:feet|1=0:hurts
+en_clothes|0=2:trousers|1=0:am wearing;1:is wearing
+en_can|0=0:can swim;5:can ride;3:can sing|1=2:Can you;4:Can you
+en_now|0=0:am reading;2:is studying;3:are watching;4:is snowing|1=1:doing
+en_was|0=0:was;3:were;2:was;6:Were|1=4:was born
+en_travel|0=3:by bus|1=4:Don't forget
+en_rest|0=2:would like;3:Would you like|1=5:Can we have
+en_going|0=0:am going to visit;2:is going to learn;4:are going to move|1=5:is going to rain
+en_comp|0=0:bigger than;1:taller than;2:cheaper than|1=4:more interesting|2=5:better
+en_sup|0=1:the highest;2:the tallest;3:the most famous|1=1:in the world;3:in the country
+en_job|0=0:do you do|1=2:as a nurse
+en_school|0=1:do your homework|1=3:favourite
+en_hobby|0=1:often;2:sometimes;4:never|1=1:play;4:play
+en_health|0=2:should rest;3:should not eat|1=1:have
+en_must|0=0:have to;1:must;3:have to|1=2:mustn't;4:don't have to
+en_much|0=0:some;1:any|1=3:many;4:much;2:much
+en_often|0=2:twice a week
+en_invite|0=0:Would you like to|1=4:Let's go
+en_house2|0=0:Could you;5:Could you|1=1:borrow;5:lend
+en_pp1|0=4:have seen;1:have+eaten|1=0:Have you ever;3:Have you ever|2=2:been
+en_pp2|0=4:for;5:since|1=0:just;2:already;1:yet|2=4:have lived here for
+en_pc|0=0:was walking;1:were+doing;2:was cooking|1=3:while;0:when
+en_used|0=0:used to live|1=2:didn't use to;1:use to
+en_will|0=1:will help;0:will rain;2:won't be
+en_if1|0=0:rains+will stay;1:don't hurry+will miss
+en_if2|0=1:won+would buy;0:were+would travel|1=3:If I were you
+en_pass|0=0:was built;1:is spoken;5:is grown|1=3:by
+en_rel|0=0:who;1:which;5:that|1=2:where;3:whose
+en_rep|0=0:said;1:told me|1=0:was;1:loved;3:was
+en_ger|0=0:enjoy reading;2:mind opening;6:avoid eating|1=1:decided to study;4:need to finish|2=3:stopped smoking
+en_env|0=0:should
+en_tech|0=4:spend+time|1=3:online
+en_feel|0=5:proud of;0:excited about;1:disappointed
+en_culture|0=0:is celebrated|1=0:on the twenty-first of March
+en_phr|0=0:looking for;1:look after;2:give up
+en_pastperf|0=0:had+left;2:had forgotten;4:had finished|1=1:By the time
+en_third|0=0:had known+would have helped;1:had applied+would have got|1=3:could have come
+en_musthave|0=0:must have forgotten;4:must have left|1=2:can't have finished|2=3:should have called
+en_wish|0=0:wish+had|1=1:wish+had learned|2=3:wish+wouldn't complain
+en_interview|0=1:years of experience in|1=5:would you be able to
+en_media|0=0:According to
+en_healthy|0=5:cut down on|1=2:avoid
+en_debate|0=1:Although;2:Despite
+en_invert|0=0:Never have I;1:Rarely do we|1=3:No sooner+than
+en_cleft|0=0:What I need is|1=1:It was+who
+en_passadv|0=0:It is said that|1=1:is believed to be;2:is expected to
+en_hedge|0=1:tend to|1=4:suggests that
+en_idioms|0=0:a piece of cake
+en_science|0=4:research
+en_identity|0=0:belong to|1=5:homesick
+en_persuade|0=3:worth considering|1=5:To sum up;0:First and foremost
+en_nuance|0=5:reticent|1=2:arguably
+en_subjunctive|0=1:Had I known;2:Should you|1=3:be
+en_stance|0=0:would appear|1=3:albeit
+en_idioms2|0=3:the elephant in the room
+en_phrasal|0=4:iron out;6:stems from|1=1:comes across as
+en_rhetoric|0=0:a bit;5:not a bad idea|1=2:of the people+by the people+for the people
+en_collocations|0=4:doing research|1=3:utterly;2:deeply
+en_humour|0=0:put down
+en_negotiate|0=2:I concede that+but|1=4:That's a valid point
+en_literary|0=1:as soft as|1=6:whispered

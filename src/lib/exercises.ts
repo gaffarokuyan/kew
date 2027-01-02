@@ -3,7 +3,7 @@ import { M, locale } from "./i18n";
 import { hasAudio } from "./audio";
 import { speakOn } from "./speech";
 import { getS, learned, need } from "./store";
-import { dueRules, drill, gapOf, hasGram, sentTraps, type GramEx } from "./gram";
+import { anyDrill, dueRules, gapOf, hasGram, sentTraps, type GramEx } from "./gram";
 
 export type W = { ku: string; m: string; pic: string | null; unit?: string };
 export type Ex =
@@ -13,7 +13,7 @@ export type Ex =
   | { t: "match"; pairs: W[] }
   | { t: "build"; prompt: string; ans: string; toks: string[]; say: string; rev?: boolean; rule?: string }
   | GramEx
-  | { t: "fill"; s: SentRow; j: number; opts: string[]; ans: string }
+  | { t: "fill"; s: SentRow; j: number; opts: string[]; ans: string; rule?: string }
   | { t: "type"; w: W }
   | { t: "speak"; w: W; sent?: boolean; recall?: boolean }
   | { t: "recall"; w: W }
@@ -157,7 +157,7 @@ export function genLegend(uid: string, voice: boolean): Ex[] {
 export const nodeOf = (id: string) => NODE[id];
 /** Every Kurmancî string an exercise might speak — used to warm the audio player. */
 export const exTexts = (e: Ex): string[] =>
-  e.t === "tip" || e.t === "gr" || e.t === "film" || e.t === "board" || e.t === "own" || e.t === "warm" ? [] : "w" in e ? [e.w.ku] : e.t === "match" ? e.pairs.map((w) => w.ku) : e.t === "build" ? [e.say] : e.t === "fill" ? [e.s[0]] : [];
+  e.t === "tip" || e.t === "gr" || e.t === "film" || e.t === "board" || e.t === "own" || e.t === "warm" || e.t === "rule" || e.t === "guess" ? [] : "w" in e ? [e.w.ku] : e.t === "match" ? e.pairs.map((w) => w.ku) : e.t === "build" ? [e.say] : e.t === "fill" ? [e.s[0]] : [];
 
 /** «My mistakes» mini lesson: grammar tip of each unit the learner stumbled in, then those sentences and words again. */
 export function genMistakes(words: string[], sents: string[], voice: boolean): Ex[] {
@@ -194,7 +194,7 @@ export function genDaily(voice: boolean): Ex[] {
     if (say.length) { const x = pick(say, 1)[0]; ex.push({ t: "type", w: { ku: x[0], m: x[1], pic: null } }); }
     pick(learned(s).filter((k) => !own.has(k) && hasAudio(k)), 2).forEach((k) => { const w = WORD[k] as W; ex.push(lsEx(w, ALLWORDS.filter((x) => x.unit === w.unit) as W[])); });
   }
-  dueRules(s).slice(0, 3).forEach((k) => ex.push(drill(k, "Kural tekrarı")));
+  dueRules(s).slice(0, 3).forEach((k) => ex.push(anyDrill(k, M("Kural tekrarı|Rule review|Regel wiederholen")) as Ex));
   return head.concat(shuffle(ex));
 }
 
