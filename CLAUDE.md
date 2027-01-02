@@ -28,7 +28,7 @@ Bu dosya, projeye başka bir Claude oturumundan / hesabından devam edebilmek i�
 | **Zazakî** (`zza`) | A1 beta, Vate yazımı | yok (TTS desteklemiyor) |
 | **Soranî** (`ckb`) | A1–B2 beta, **iki alfabe** (Arap / Latin / ikisi) | ders sesi yok; podcast sesli |
 | **English** (`eng`) | A1–C1 beta, 68 ünite (B2/C1: 8'er ünite, Aralık 2026; ders sesi yok, cihaz sesi), **yalnızca Türkçe arayüzle** (`base: ["tr"]`) | ElevenLabs v4 kayıtları `assets/audio_en/` + `audioMap_eng.ts` (`tools/eng/voice.py`; hikâyede karakter başına ses). Kayıt yoksa cihaz sesi |
-| **Deutsch** (`deu`) | A1–B2, 57 ünite (B2: `tools/deu/b2.txt`, 8 ünite, Aralık 2026), yalnızca Türkçe arayüzle | **ElevenLabs v4 kayıtları** `assets/audio_de/` + `audioMap_deu.ts` (anlatıcı **Lea Brandt** `pMrwpTuGOma7Nubxs5jo`, kullanıcı seçti; hikâyede karakter başına anadili Almanca sesler). Üretim MCP ile (karakter başına 0,5 kredi): `tools/deu/mcp/` — chunks.py → MCP generate → fetch.py → split.py (whisper ile kesme) → recheck.py → writemap.py. Kayıt yoksa cihaz sesi |
+| **Deutsch** (`deu`) | A1–C1, 65 ünite (bkz. §7e), Türkçe ve İngilizce arayüzle | **ElevenLabs v4 kayıtları** `assets/audio_de/` + `audioMap_deu.ts` (anlatıcı **Lea Brandt** `pMrwpTuGOma7Nubxs5jo`, kullanıcı seçti; hikâyede karakter başına anadili Almanca sesler). Üretim MCP ile (karakter başına 0,5 kredi): `tools/deu/mcp/` — chunks.py → MCP generate → fetch.py → split.py (whisper ile kesme) → recheck.py → writemap.py. Kayıt yoksa cihaz sesi |
 
 Yabancı dil kursları `course.ts` → `FOREIGN` (tts dili + örnek cümle) ve `isForeign()` ile tanımlanır; yeni dil = FOREIGN'a satır + `tools/<dil>/` içerik + `CourseBadge` kodu/rengi + i18n `to<Dil>` + lig sunucusundaki COURSES listesi.
 
@@ -266,5 +266,5 @@ Kullanıcının isteğiyle uygulamanın tamamı Kotlin'le de yazıldı. React Na
 ## 7e. Almanca: İngilizce üzerinden ve C1 (2 Ocak 2027, deneme)
 
 - Almanca kursu artık Türkçe **ve** İngilizce arayüzde (`course.ts` base `["tr","en"]`); anlamlar «tr|en». A1–B2 İngilizcesi `tools/deu/en.json` (anahtar: Almanca⇥Türkçe), C1 doğrudan `tools/deu/c1.txt` içinde «Türkçe || English». Kurs: `python3 tools/deu/build.py` (İngilizcesi eksik metni «no English» diye bildirir). Podcast ve sahneler: `tools/deu/en_extra.py`.
-- C1: 8 ünite (`de_laesst` … `de_rede`). Ses kaydı yok, telefonun Almanca sesi okur; ElevenLabs kredisi 1 Şubat 2027'de yenilenince `tools/deu/voice.py`.
+- C1: 8 ünite (`de_laesst` … `de_rede`). Ses kayıtları 2 Ocak 2027'de üretildi (368 kayıt, Lea Brandt + hikâye sesleri): `EL_KEY=<depo dışı anahtar> python3 tools/deu/voice_new.py` yalnızca eksik metinleri seslendirir ve haritaya ekler. Eski `voice.py` farklı anlatıcı (Emily) kullanır ve haritayı baştan yazar; kullanma.
 - `M()`: Almanca arayüzde Almancası olmayan metin Türkçe yerine İngilizceye düşer. Kotlin'de `turkishOnly` hâlâ açık; taşınırken değiştir.
